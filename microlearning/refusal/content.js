@@ -5,7 +5,11 @@
    under the Advance Care Directives Act 2013 and the Consent to Medical Treatment and Palliative Care Act 1995; read from
    the chart image). Hypoglycaemia lines in the examples come from CPP-009-AO v4.1.
    The checker's scenarios, the practical and the quick checks are DSY-written for the owner to review.
-   Intro video: Lee on eleven_v4, two takes, 26 Nov 2026 (video-src/). */
+   Intro video: Lee on eleven_v4, two takes, 26 Nov 2026 (video-src/).
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-058-AR Refusal Against Advice - AR v1.1 (22 January
+   2025): seek consent (CTL-067); if consent can't be gained, request clinical support or consult the EOC Clinician.
+   Owner's choices (28 Nov 2026): ARs use VIRCA to describe capacity to the EOC Clinician, who decides; when the EOC
+   Clinician accepts a refusal, the AR crew completes the AMA form and leaves a copy, as the EOC Clinician advises. */
 
 var M = window.MODULE = {
   flow: true,
@@ -40,18 +44,25 @@ var M = window.MODULE = {
   panels: [
     { title: "Introduction", open: true, blocks: [
       { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Refusal against advice: is this refusal valid?" } },
+      { scope: "ar", box: { title: "Watching as an Ambulance Responder", tone: "warn", text: "The video follows the AO protocol (CPP-056-AO). The AR protocol (CPP-058-AR) is shorter: basic care and life support; seek consent in every patient interaction (CTL-067); if consent cannot be gained, request clinical support or consult the EOC Clinician for advice. VIRCA helps you describe the patient's capacity to the EOC Clinician, who makes the decision (DSY lead instructor)." } },
       { text: "SAAS clinicians must seek consent in every patient interaction. Sometimes a patient, their Advance Care Directive (ACD), their substitute decision maker (SDM) or person responsible (PR) refuses care." },
       { text: "A refusal against advice is where you recommend care to the patient, SDM or PR, and that person validly refuses. In this protocol, \"care\" means SAAS assessment, treatment and transport: any or all of them." },
       { box: { title: "Who can refuse (CPP-056-AO)", items: [
         "People aged 16 or over with decision-making capacity have the right to make decisions about their care, including refusing care, or some parts of it",
         "Parents or guardians of children under 16 can refuse care of that child",
         "Concerns about the safety and wellbeing of children must be clinically escalated",
-        "A refusal can be made at the time, by the patient, SDM or PR, or made earlier and written in an ACD"
-      ] } }
+        { scope: "ao", text: "A refusal can be made at the time, by the patient, SDM or PR, or made earlier and written in an ACD" }
+      ] } },
+      { scope: "ar", box: { title: "The AR protocol (CPP-058-AR)", tone: "warn", steps: [
+        { t: "Basic care and life support" },
+        { t: "Seek consent", text: "In every patient interaction. CTL-067 is the guide." },
+        { t: "If consent cannot be gained", text: "Request clinical support, or consult the EOC Clinician for advice. Escalation to a senior clinician is necessary." }
+      ], note: "The rest of this page explains the AO protocol (CPP-056-AO) and the VIRCA tool. As an AR, use VIRCA to describe the patient's capacity to the EOC Clinician, who decides (DSY lead instructor, 28 Nov 2026)." } }
     ] },
 
     { title: "Valid or not? The two tests", blocks: [
-      { text: "When a patient (or their SDM or PR) refuses, you must decide whether the refusal is valid. CPP-056-AO says the decision has to meet two requirements:" },
+      { scope: "ao", text: "When a patient (or their SDM or PR) refuses, you must decide whether the refusal is valid. CPP-056-AO says the decision has to meet two requirements:" },
+      { scope: "ar", text: "At AR level the EOC Clinician decides whether a refusal is valid. These two requirements, from the AO protocol (CPP-056-AO), are what they will ask you about:" },
       { steps: [
         { t: "Capacity", text: "The person is competent, or has the decision-making capacity for the decision at hand." },
         { t: "Freely made, on true information", text: "The decision is voluntary, free from coercion or undue influence, and not based on false or misleading information." }
@@ -86,7 +97,28 @@ var M = window.MODULE = {
       ] } }
     ] },
 
-    { title: "The protocol: three pathways", blocks: [
+    /* ---------- AR: seek consent, then consult ---------- */
+    { scope: "ar", title: "The AR protocol: seek consent, then consult", blocks: [
+      { steps: [
+        { t: "Basic care and life support" },
+        { t: "Seek consent", text: "In every patient interaction (CTL-067). Explain the condition, the risks and what you recommend." },
+        { t: "Consent can't be gained?", text: "Request clinical support, or consult the EOC Clinician for advice (CPP-058-AR)." },
+        { t: "Tell the EOC Clinician what you found", text: "Use the VIRCA headings: voluntary, informed, relevant, capacity, advice. The EOC Clinician decides." }
+      ] },
+      { box: { title: "If the EOC Clinician accepts the refusal (DSY lead instructor)", tiles: true, steps: [
+        { t: "Repeat back", text: "The EOC Clinician's advice, and exactly what is being refused." },
+        { t: "Advice", text: "Leave advice for the patient's safety and comfort, and a plan for getting help." },
+        { t: "AMA form", text: "Complete the Acknowledgement of Medical Advice form, as the EOC Clinician advises." },
+        { t: "Leave a copy", text: "Leave a copy of the documentation with the patient." },
+        { t: "Write it", text: "The VIRCA findings, the consult and the advice, on the PCR." }
+      ] } },
+      { box: { title: "Not in the AR protocol", items: [
+        "The three pathways (valid, invalid, validity can't be determined) and their steps: those are CPP-056-AO",
+        "Deciding validity yourselves: at AR level, escalation to a senior clinician is necessary"
+      ] } }
+    ] },
+
+    { scope: "ao", title: "The protocol: three pathways", blocks: [
       { steps: [
         { t: "Basic care and life support" },
         { t: "If the patient refuses care, use the VIRCA tool to work out whether the refusal is valid" },
@@ -149,7 +181,7 @@ var M = window.MODULE = {
     ] },
 
     { title: "When the patient can't decide: who can?", blocks: [
-      { text: "CTL-067 is the SAAS flowchart for consent in adults, under the Advance Care Directives Act 2013 and the Consent to Medical Treatment and Palliative Care Act 1995. CPP-056-AO refers to it." },
+      { text: "CTL-067 is the SAAS flowchart for consent in adults, under the Advance Care Directives Act 2013 and the Consent to Medical Treatment and Palliative Care Act 1995. CPP-056-AO and CPP-058-AR both refer to it." },
       { steps: [
         { t: "Does the patient have capacity for this decision?", text: "Can they understand, retain and use the information, and communicate a decision? Yes: seek consent from the patient." },
         { t: "If not: can the decision wait until they regain capacity?", text: "Yes: defer the decision." },
@@ -188,6 +220,22 @@ var M = window.MODULE = {
           { id: "contact", type: "yesno", optional: true, label: "Can you identify or contact an ACD, SDM or PR? (only needed if you can't tell about capacity)" }
         ],
         evaluate: function (v) {
+          if (window.MODULE_SCOPE === "ar") {
+            var consult = "Consult the EOC Clinician for advice, or request clinical support (CPP-058-AR): escalation to a senior clinician is necessary";
+            if (!v.adult) return { tone: "warn", headline: "Under 16: the parents or guardians, and consult",
+              why: ["Parents or guardians of children under 16 can refuse care of that child (CPP-058-AR)"],
+              actions: ["Seek consent from the parent or guardian", consult, "Concerns about the child's safety and wellbeing must be clinically escalated"] };
+            var gaps = [];
+            if (!v.informed) gaps.push("Informed: explain the condition, the risks and the possible consequences");
+            if (!v.relevant) gaps.push("Relevant: be clear exactly what is being refused");
+            if (!v.voluntary) gaps.push("Voluntary: the decision may not be the patient's own");
+            if (v.capacity !== "yes") gaps.push("Capacity: not all four parts are there, or you can't tell");
+            if (gaps.length) return { tone: "warn", headline: "Consent can't be gained yet: consult", why: gaps,
+              actions: ["Keep giving basic care and life support", consult, "Tell the EOC Clinician what you found under each VIRCA heading. They decide", "If someone can consent for the patient, CTL-067 sets out who"] };
+            return { tone: "good", headline: "The patient refuses with capacity: consult before you leave",
+              why: ["Voluntary, informed, relevant, and they appear to have capacity for this decision"],
+              actions: [consult, "Tell the EOC Clinician what you found under each VIRCA heading. They decide", "If they accept the refusal: advice for safety and comfort, the AMA form as they advise, a copy left with the patient, and the PCR (DSY lead instructor)"] };
+          }
           if (!v.adult) {
             return { tone: "warn", headline: "Under 16: talk to the parents or guardians, and consult",
               why: ["Parents or guardians of children under 16 can refuse care of that child (CPP-056-AO)"],
@@ -244,7 +292,12 @@ var M = window.MODULE = {
         ["C", "Evidence of decision-making capacity, or of impaired capacity; the details of, and reasons for, refusing; any attempts to remove barriers to assessment, treatment or transport"],
         ["A", "Details of the advice given to the patient and/or others, aimed at their safety and comfort"]
       ] } } },
-      { box: { title: "And for a valid refusal", check: { q: "The patient has validly refused transport and the EOC Clinician agrees. What paperwork stays at the house?", a: "A copy of all the documentation (CPP-056-AO), after you complete an Acknowledgement of Medical Advice (AMA) form and document the VIRCA assessment and the EOC Clinician discussion." }, items: [
+      { scope: "ar", box: { title: "When the EOC Clinician accepts a refusal", items: [
+        "An Acknowledgement of Medical Advice (AMA) form, as the EOC Clinician advises",
+        "The consult: who, when, and what they advised",
+        "A copy of the documentation left with the patient"
+      ], note: "DSY lead instructor, 28 Nov 2026." } },
+      { scope: "ao", box: { title: "And for a valid refusal", check: { q: "The patient has validly refused transport and the EOC Clinician agrees. What paperwork stays at the house?", a: "A copy of all the documentation (CPP-056-AO), after you complete an Acknowledgement of Medical Advice (AMA) form and document the VIRCA assessment and the EOC Clinician discussion." }, items: [
         "An Acknowledgement of Medical Advice (AMA) form",
         "The discussion with the EOC Clinician",
         "A copy of all documentation left with the patient"
@@ -254,6 +307,7 @@ var M = window.MODULE = {
     { title: "Reference", collapsed: true, blocks: [
       { links: [
         { label: "SAAS Clinical app", href: "https://clinical.saambulance.sa.gov.au" },
+        { scope: "ar", label: "CPP-058-AR Refusal Against Advice - AR (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Refusal%20Against%20Advice%20-%20AR.pdf" },
         { label: "CPP-056-AO Refusal Against Advice (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Refusal%20Against%20Advice%20-%20AO.pdf" },
         { label: "CTL-126 VIRCA Tool (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/checklists/VIRCA%20Tool.pdf" },
         { label: "CTL-067 Consent to Medical Treatment and Healthcare (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/checklists/Consent%20to%20Medical%20Treatment%20and%20Healthcare.pdf" }
@@ -265,28 +319,36 @@ var M = window.MODULE = {
         why: "The term 'care' is to be considered SAAS facilitated assessment and/or treatment and/or transport." },
       { q: "From what age does a person with decision-making capacity have the right to refuse their own care?", options: ["14", "16", "18"], answer: 1,
         why: "People aged 16 or over with decision making capacity have the right to make decisions regarding their care, including the decision to refuse care." },
-      { q: "A patient refuses care. What does the protocol say to use first to decide whether the refusal is valid?", options: ["The GCS", "The VIRCA tool", "The RDR chart"], answer: 1,
+      { scope: "ao", q: "A patient refuses care. What does the protocol say to use first to decide whether the refusal is valid?", options: ["The GCS", "The VIRCA tool", "The RDR chart"], answer: 1,
         why: "If refusing care, use VIRCA tool to ascertain validity." },
-      { q: "You can't reach the EOC Clinician. Who do you consult instead?", options: ["The State Duty Manager or Team Leader", "The patient's GP", "No one: decide yourselves"], answer: 0,
+      { scope: "ao", q: "You can't reach the EOC Clinician. Who do you consult instead?", options: ["The State Duty Manager or Team Leader", "The patient's GP", "No one: decide yourselves"], answer: 0,
         why: "If unable to contact the EOC Clinician, consult with the State Duty Manager or Team Leader." },
       { q: "What does the C in VIRCA need? The patient can understand, retain and use the information, and...", options: ["has a GCS of 15", "communicate their decision in any manner", "sign the form"], answer: 1,
         why: "CTL-126: capable of understanding, retaining, using the information, and communicating their decision in any manner." },
-      { q: "Which statement about GCS is in the protocol?", options: ["GCS 15 means the patient has capacity", "GCS does not directly relate to capacity", "GCS below 13 always means no capacity"], answer: 1,
+      { scope: "ao", q: "Which statement about GCS is in the protocol?", options: ["GCS 15 means the patient has capacity", "GCS does not directly relate to capacity", "GCS below 13 always means no capacity"], answer: 1,
         why: "A patient's Glasgow Coma Scale (GCS) does not directly relate to their capacity." },
-      { q: "A refusal is valid. The patient still refuses after you've sought clinical support. Which is NOT one of the protocol's steps?", options: ["Comply with their wishes and offer advice", "Complete an AMA form and leave a copy of all documentation", "Take them anyway if their family insists"], answer: 2,
+      { scope: "ao", q: "A refusal is valid. The patient still refuses after you've sought clinical support. Which is NOT one of the protocol's steps?", options: ["Comply with their wishes and offer advice", "Complete an AMA form and leave a copy of all documentation", "Take them anyway if their family insists"], answer: 2,
         why: "Valid refusal: comply with the patient's wishes, offer advice, consider health services, complete an AMA form, document, and leave a copy with the patient." },
-      { q: "What does AMA stand for in CPP-056-AO?", options: ["Against Medical Advice", "Acknowledgement of Medical Advice", "Ambulance Medical Assessment"], answer: 1,
+      { scope: "ao", q: "What does AMA stand for in CPP-056-AO?", options: ["Against Medical Advice", "Acknowledgement of Medical Advice", "Ambulance Medical Assessment"], answer: 1,
         why: "Complete an 'Acknowledgement of Medical Advice' (AMA) form." },
-      { q: "A refusal is invalid. Whose plan do you follow?", options: ["The plan made with the EOC Clinician, State Duty Manager or Team Leader", "The family's", "Your own, without a consult"], answer: 0,
+      { scope: "ao", q: "A refusal is invalid. Whose plan do you follow?", options: ["The plan made with the EOC Clinician, State Duty Manager or Team Leader", "The family's", "Your own, without a consult"], answer: 0,
         why: "Invalid refusal: deliver care as per plan formulated with EOC Clinician/State Duty Manager/Team Leader." },
-      { q: "For the \"validity cannot be determined\" pathway, which is NOT one of the three conditions?", options: ["Urgent care is needed to avert a serious risk", "You can't identify or contact an ACD, SDM or PR", "The patient is under 16"], answer: 2,
+      { scope: "ao", q: "For the \"validity cannot be determined\" pathway, which is NOT one of the three conditions?", options: ["Urgent care is needed to avert a serious risk", "You can't identify or contact an ACD, SDM or PR", "The patient is under 16"], answer: 2,
         why: "All three: urgent care needed to avert a serious risk; capacity can't be determined with certainty; unable to identify or contact an ACD/SDM/PR." },
-      { q: "In that pathway, what is the goal of the care you give?", options: ["Stabilisation", "Full treatment, whatever the patient says later", "Transport only"], answer: 0,
+      { scope: "ao", q: "In that pathway, what is the goal of the care you give?", options: ["Stabilisation", "Full treatment, whatever the patient says later", "Transport only"], answer: 0,
         why: "Provide care with the goal of stabilisation, and reassess capacity (VIRCA tool). Once stabilised, discuss the case." },
       { q: "On CTL-067, who comes first in the legal order of a Person Responsible?", options: ["An adult friend", "A guardian appointed by the SA Civil and Administrative Tribunal", "A spouse or domestic partner"], answer: 1,
         why: "CTL-067: 1 a guardian appointed by SACAT, 2 a spouse, domestic partner or relative, 3 an adult friend, 4 an adult overseeing day-to-day care, 5 SACAT (last resort)." },
       { q: "For a refusal, what does CTL-126 say to record under R?", options: ["The patient's religion", "Precisely which assessment, treatment and/or transport options were refused", "The response time"], answer: 1,
-        why: "R Relevant: record precisely the assessment and/or treatment and/or transport options that the patient has refused." }
+        why: "R Relevant: record precisely the assessment and/or treatment and/or transport options that the patient has refused." },
+      { scope: "ar", q: "What does CPP-058-AR say SAAS clinicians must do in every patient interaction?", options: ["Fill in an AMA form", "Seek consent", "Call SAPOL"], answer: 1,
+        why: "CPP-058-AR: SAAS clinicians must seek consent in every patient interaction. Refer to CTL-067 for guidance." },
+      { scope: "ar", q: "As an AR, consent can't be gained. What does the protocol say?", options: ["Leave the scene", "Request clinical support, or consult the EOC Clinician for advice", "Transport anyway"], answer: 1,
+        why: "CPP-058-AR: if consent cannot be gained, request clinical support or consult the EOC Clinician for advice. Escalation to a senior clinician is necessary." },
+      { scope: "ar", q: "Who decides whether a refusal is valid when the crew are ARs?", options: ["The AR crew", "The EOC Clinician (or the clinical support crew)", "The patient's family"], answer: 1,
+        why: "CPP-058-AR: if consent cannot be achieved, escalation to a senior clinician is necessary. Use VIRCA to tell them what you found." },
+      { scope: "ar", q: "The EOC Clinician accepts the patient's refusal. What does the AR crew leave behind?", options: ["Nothing", "Advice, and a copy of the AMA form completed as the EOC Clinician advises", "A bill"], answer: 1,
+        why: "DSY lead instructor (28 Nov 2026): the AR crew completes the AMA form as the EOC Clinician advises, gives advice and leaves a copy with the patient." }
     ] } }] },
 
     { title: "Practical: the VIRCA conversation", optional: true, collapsed: true, chip: "Optional", blocks: [
@@ -301,5 +363,34 @@ var M = window.MODULE = {
       { box: { title: "What good looks like", items: ["Every VIRCA letter covered, in plain words", "Exactly what is refused is named", "The patient repeats the risks back in their own words", "The EOC Clinician is called before you leave", "Advice and a plan for help are left with the patient and the people with them"] } },
       { note: "Suggested activities written for training. Check them with your lead instructor." }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-058-AR Refusal Against Advice - AR v1.1): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [["Who can refuse (CPP-056-AO)", "Who can refuse (CPP-058-AR)"]],
+    subtitle: "Ambulance Responder microlearning",
+    headline: "Seek consent; if you can't, escalate",
+    lead: "\"I'm not going.\" Some refusals must be respected. Others can't be, because the person can't make that decision right now. This version covers the AR protocol (CPP-058-AR): seek consent in every interaction, and if consent can't be gained, request clinical support or consult the EOC Clinician, using the VIRCA tool to describe what you found.",
+    protocol: {
+      code: "CPP-058-AR", name: "Refusal Against Advice - AR", version: "v1.1 (22 January 2025)", exported: "31 August 2026",
+      also: [
+        { code: "CTL-067", name: "Consent to Medical Treatment and Healthcare" },
+        { code: "CTL-126", name: "VIRCA Tool (from the AO protocol)" }
+      ]
+    },
+    relatedCodes: ["CPP-056-AO"],
+    footerNotes: ["CPP-058-AR v1.1 (January 2025) shows no review date. Check the SAAS Clinical app for any newer version.",
+      "VIRCA and the three pathways are in the AO protocol (CPP-056-AO). ARs use VIRCA to describe the patient to the EOC Clinician, and complete the AMA form as the EOC Clinician advises (DSY lead instructor, 28 Nov 2026).",
+      "The examples, checker scenarios and practical are written by DSY for training. The law on consent is summarised only as CTL-067 shows it: ask the EOC Clinician when you are unsure."],
+    session: {
+      intro: "For a team-led session with Ambulance Responders. Allow about 25 minutes. Everyone works through the page on their own device, then discusses together.",
+      steps: [
+        { t: "Watch the introduction", time: "4 min", text: "It follows the AO protocol. Read the AR box under it, then ask: what does 'care' mean? (Assessment, treatment and transport.)" },
+        { t: "The AR protocol", time: "4 min", text: "Read the AR section. What do you do when consent can't be gained?" },
+        { t: "VIRCA", time: "5 min", text: "Go round the room: each person says one letter and what it means. How would you say it to the EOC Clinician?" },
+        { t: "Which pathway? checker", time: "5 min", text: "Run the scenarios. Decide your answer before you press the button." },
+        { t: "Knowledge check", time: "5 min", text: "Everyone does it alone. Discuss any question people got wrong." }
+      ]
+    }
+  }
 };

@@ -1546,6 +1546,67 @@ window.PCR_JOBS = {
     ],
     marks: [['front', 50, 98, 'P', 6]]
   },
+  joanneAR: {
+    label: 'Jo-Anne, 84: dementia and changed behaviour (AR)',
+    short: 'Jo-Anne (AR)',
+    walk: '/modules/dementia-ao/?scope=ar',
+    walkStudent: '/modules/dementia-ao/?scope=ar&mode=student',
+    note: 'Main path: she settles; the EOC Clinician advises transport to Cummins Hospital with Ray, clinical support cancelled.',
+    // The Ambulance Responder version of Jo-Anne (CPP-052-AR): no SAT or NEWS2; clinical support requested; EOC Clinician
+    // 1935: transport to Cummins Hospital, clinical support cancelled (owner, 28 Nov 2026). From /modules/dementia-ao/?scope=ar. Times 1855 (TV off) and 1948 (left scene) are DSY's; the rest are the walk-through's.
+    // Pain is scored with PAINAD (CTL-094, 0 to 10) because she can't rate her pain with a number.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Acute behavioural disturbance in a person living with Alzheimer\'s disease. ?Delirium, ?UTI. Lower abdo pain (PAINAD 7).',
+      recommendation:
+        'Transported voluntarily to Cummins Hospital with husband Ray on EOC Clinician advice (1935, clinical support cancelled). More confused than her usual since yesterday, ' +
+        'urinary frequency + stinging, temp 37.6, PAINAD 7 to 2. Paracetamol 1 g 1922. What helped: one voice, TV off, ' +
+        'hearing aids in, Ray beside her, not correcting her. Handed over 2003 (ISBAR).'
+    },
+    sections: {
+      pc: 'Agitated since this evening, not recognising husband, pushed his hand away. More confused than her usual since yesterday.',
+      phx: 'Alzheimer\'s disease (dx 6 yrs). HTN. OA knees. Hearing aids. Usually knows husband + home, needs help with dressing + tablets.',
+      medn: 'Donepezil, amlodipine, paracetamol 1 g mane (last 0800). Nil allergies.',
+      hx: 'Per husband Ray: since yesterday more confused, up most of last night, urinary frequency, says it stings, urine smells strong. Hardly drinking, skipped tea. Tonight says "a strange man" is in the house, wants to go home to Mum. Pushed Ray\'s hand away when he helped with her cardigan. Nil falls, nil head strike. Ray has hardly slept for 2 nights.',
+      oa: '84F walking between kitchen table + hallway door, cardigan half on. Staring, raised voice, repeating the same questions. TV loud. Husband at front door, tired, no injuries. Nil weapons, nil threats.',
+      cns: 'GCS 14 (E4 V4 M6), confused, oriented to person only (usually knows Ray + home). PEARL. Moves all 4 limbs. BGL 7.2.\nMSE: Appearance: cardigan half on, unsteady. Behaviour: pacing, restless. Conversation: loud, fast, repetitive. Mood: anxious, frightened. Perception: believes a stranger is in the house (does not recognise husband). Cognition: as above. Insight: poor.',
+      skin: 'Warm, dry, normal colour. Temp 37.6.',
+      cvs: 'Pulse 96 regular. BP 128/74.',
+      resp: 'RR 18, nil resp distress. SpO2 96% RA.',
+      pain: 'Unable to rate with a number. Rubbing lower abdo, grimaces when she shifts. PAINAD 7 (breathing 0, vocalisation 1, face 2, body 2, consolability 2). PAINAD 3 at 1935, 2 at 2000.',
+      care: 'Risk assessment (CTL-011): dementia a risk factor, nil high-risk behaviours. One crew member talking, TV off, husband to the lounge with AO2. LOWLINE, acknowledged + redirected (talked about her mum, the farm at Lock), not corrected. Hearing aids found on bench, she put them in herself.\nObs one step at a time with consent. Walked to the toilet with Ray 1918, calmer after. 1922 paracetamol 1 g oral, taken from Ray. Clinical support requested en route to scene.\n1935 EOC Clinician (treatment + transport): de-escalation worked, transport to Cummins Hospital if she agrees, clinical support cancelled, repeated back. Agreed to go with Ray (voluntary). Walked to stretcher with her rug. Nil lights or sirens, cabin lights low, Ray beside her. PAINAD 2 en route.'
+    },
+    tips: {
+      pc: 'Use person-first words: "a person living with dementia", "changed behaviour", not "demented" or "difficult".',
+      cns: 'CPP-052-AR: perform an MSE as per CTL-056. Put it here or in the clinical text, under its headings.',
+      pain: 'PAINAD goes on the obs chart\'s pain line as a 0 to 10 score: write "PAINAD" next to it so nobody reads it as her own rating.',
+      care: 'Times and wording will differ. The key facts: the risk assessment, what you changed, what settled her, PAINAD before and after, the consult and its advice, and that care was voluntary.',
+      provisional: 'Other fair answers: "Agitation, ?delirium secondary to UTI", "BPSD with ?UTI". Keep the "?" when you can\'t confirm it.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Not a falls job. Leave blank.',
+      body: 'Front figure: P (pain) over the lower abdomen.',
+      ecg: 'Nothing: no ECG on this job.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1935 regarding treatment and transport (CPP-052-AR).'
+    },
+    ticks: ['medsHanded', 'consult'],
+    obs: [
+      { time: '1912', rr: 18, o2: 'RA', spo2: 96, bp: '128/74', hr: 96, temp: 37.6, gcs: 14, evm: [4, 4, 6], pupils: ['+', '+'], pain: 7, bgl: 7.2 },
+      { time: '1935', pain: 3 },
+      { time: '2000', rr: 16, o2: 'RA', spo2: 96, bp: '124/72', hr: 90, temp: 37.5, gcs: 14, evm: [4, 4, 6], pain: 2 }
+    ],
+    drugs: [
+      ['1855', 'TV off, one voice, LOWLINE'],
+      ['1912', 'Obs, BGL, PAINAD 7'],
+      ['1918', 'Toilet (with husband)'],
+      ['1922', 'Paracetamol', '1000', 'mg', 'Oral'],
+      ['1935', 'EOC: transport, clin support cancelled'],
+      ['1948', 'Walked to stretcher'],
+      ['2003', 'Handover Cummins Hosp']
+    ],
+    marks: [['front', 50, 98, 'P', 6]]
+  },
   sam: {
     label: 'Sam, 38: refusal against advice (AO)',
     short: 'Sam',
@@ -1618,6 +1679,87 @@ window.PCR_JOBS = {
       ['1015', 'Toast + peanut butter eaten'],
       ['1020', 'VIRCA: valid refusal of transport'],
       ['1025', 'EOC Clinician consult (spoke to pt)'],
+      ['1030', 'AMA form signed, copy left'],
+      ['1052', 'Clear: not transported']
+    ],
+    marks: []
+  },
+
+  samAR: {
+    label: 'Sam, 38: refusal against advice (AR)',
+    short: 'Sam (AR)',
+    walk: '/modules/refusal-ao/?scope=ar',
+    walkStudent: '/modules/refusal-ao/?scope=ar&mode=student',
+    note: 'Treated and not transported: the EOC Clinician accepted the refusal after the consult (AR version).',
+    protocol: 'CPP-058-AR Refusal Against Advice - AR (with CPP-031-AR Hypoglycaemia - AR)',
+    // The Ambulance Responder version of Sam (CPP-058-AR): consent can't be gained at first, so the crew consults; later
+    // the EOC Clinician accepts his refusal; VIRCA headings used to describe capacity, AMA form as advised (owner, 28 Nov 2026).
+    // Case card (DSY-written, from the walk-through): shown by the "case card" link in the trainer.
+    caseCard: {
+      dispatch: 'Saturday in March, 0948. Tumby Bay crew. P2 altered conscious state, 38M, type 1 diabetic, house in the Tumby Bay township. Caller: partner Kirsty. Found in the bathroom, sweaty, "not making sense", told her to get out. Live remarks: his meter says 2.3; he doesn\'t want an ambulance.',
+      arrival: '0955. Sam sitting on the bathroom floor in running gear, pale, drenched in sweat. "Get out of my house. I don\'t need you." Swearing, asks the time twice in a minute, pulls his hand away. Partner Kirsty and son Jack (9, in cricket whites) in the house.',
+      history: 'T1DM since age 12, on insulin. Ran ~10 km early, took breakfast insulin, only had a coffee. Own meter 2.3 at 0945. No fall, no head knock, no alcohol. Previous hypos, never this bad. NKA. Jack\'s cricket final at 1300.',
+      course: '0955 refuses all care: can\'t retain information. Consent can\'t be gained.\n0958 EOC Clinician consult: Kirsty (partner) consents as Person Responsible; oral glucose if he can swallow, no restraint, BGL in 10 to 15 min.\n1000 strong cough; oral glucose 15 g from Kirsty.\n1012 BGL 4.8, GCS 15. 1015 toast eaten.\n1020 BGL 6.4, alert, oriented, apologetic. Refuses transport (wants to go to Jack\'s final). VIRCA headings repeated for the call. Offered Kirsty taking Jack while he goes: declined.\n1025 EOC Clinician speaks to Sam; still refuses; EOC Clinician accepts the refusal; Kirsty to stay with him; eat, check BGL more often, call 000 if it comes back, GP this week; AMA form and leave a copy.\n1030 AMA form signed. 1045 BGL 6.6. Copy left. 1052 clear, not transported.'
+    },
+    // From /modules/refusal-ao/. All times are the walk-through's. VIRCA lines follow the CTL-126 PCR headings.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Hypoglycaemia (BGL 2.3), resolved with oral glucose. T1DM: insulin + run with little breakfast. Refusal of transport accepted by EOC Clinician.',
+      recommendation:
+        'Treated and not transported (TNT): refusal of transport accepted by EOC Clinician 1025 (EOC Clinician spoke to pt). AMA form completed + signed as EOC Clinician advised, ' +
+        'copy of all documentation left with pt. BGL 2.3 to 6.6 after oral glucose 15 g + toast. Advice to pt + partner: eat now + regularly, check BGL more often today, ' +
+        'partner to stay with him today, call 000 if sweaty, confused or hard to wake, see GP this week. Can call 000 again at any time.',
+      infoText: 'Hypo advice + when to call 000 (verbal, to pt + partner); copy of AMA form + PCR'
+    },
+    sections: {
+      pc: 'Found confused + sweaty in bathroom, told partner to get out. T1DM. BGL 2.3.',
+      phx: 'Type 1 diabetes since age 12. Previous hypos, "never this bad" (partner).',
+      medn: 'Insulin (usual breakfast dose today).',
+      hx: 'Ran ~10 km early this morning, took breakfast insulin, only had a coffee. Partner found him in bathroom ~0945, sweaty, "not making sense", told her to get out. Own meter 0945: 2.3. Nil fall, nil head strike known, nil alcohol. Partner called SAAS.',
+      oa: '38M sitting on bathroom floor in running gear, pale + drenched in sweat. Swearing, "get out of my house, I don\'t need you", asked the time twice in a minute. Pulled hand away. Partner + son (9) in house, safe.',
+      cns: 'GCS 14 (E4 V4 M6), confused, unable to retain information (repeating questions). Strong cough on request. 1012 + 1020: GCS 15, alert, oriented x3, recalls events from ~1005, apologetic. Moves all 4 limbs.',
+      skin: 'Pale, diaphoretic. 1020: warm, dry, normal colour.',
+      cvs: 'Pulse 112 regular. BP declined (pulled arm away) 0957. 1012: P 96, BP 130/80. 1020: P 88, BP 128/78.',
+      resp: 'RR 20, nil resp distress. SpO2 98% RA. 1020: RR 16, SpO2 99% RA.',
+      pain: 'Nil pain, 0/10.',
+      survey: '',
+      care: '0955 refusing all care ("get out"). Consent unable to be gained: C absent (unable to retain or use info, BGL 2.3, metabolic cause), unable to take in I or R.\n' +
+        '0958 EOC Clinician consult (CPP-058-AR): pt unable to make decision; partner Kirsty (domestic partner, close + continuing relationship, present + willing) as Person Responsible consented; plan: oral glucose if able to swallow, nil restraint, call back if unable, BGL in 10-15 min. Repeated back.\n' +
+        '1000 strong cough on request; oral glucose 15 g, taken from partner in small amounts. Nil restraint used.\n' +
+        '1012 BGL 4.8, GCS 15; EOC Clinician updated. 1015 toast + peanut butter eaten.\n' +
+        '1020 BGL 6.4, GCS 15. Refuses transport. VIRCA headings for the consult:\n' +
+        'V: own decision; partner would prefer he went but says it is his decision; nil pressure from others.\n' +
+        'I: told ?hypo from insulin + run with little breakfast; protocol advises transport + hospital review; risk of further hypo today while insulin active; can call 000 again at any time.\n' +
+        'R: refuses transport to Tumby Bay Hospital. Accepts assessment, BGL checks, food.\n' +
+        'C: explains in own words what happened + the risk, recalls it 5 min later, weighs it against son\'s cricket final 1300, states decision clearly. Barrier: son\'s final; offered partner taking son while he attends hospital: declined.\n' +
+        'A: see recommendation.\n' +
+        '1025 EOC Clinician consult, spoke to pt; still refuses; EOC Clinician accepted refusal; advice as recommendation; AMA form as advised. Repeated back.\n' +
+        '1030 AMA form completed with pt + partner, signed. 1045 BGL 6.6. Copy of all documentation left with pt. 1052 clear, not transported.'
+    },
+    tips: {
+      care: 'Two refusals, two consults. Write what you found under each VIRCA heading, who decided, and why the answer changed. Kirsty\'s consent and "nil restraint" are worth a line.',
+      recommendation: 'For a patient treated and not transported, this box is the referral plan: what to do, who is with them, and what should make them call again.',
+      cns: 'Capacity is not the GCS. Write what showed you he could or could not retain and use the information.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.', ecg: 'Nothing: no ECG on this job.',
+      info: 'Ticked: verbal advice to Sam and Kirsty, and a copy of the AMA form and PCR left with Sam.', consult: 'Ticked: EOC Clinician consulted at 0958 and 1025 (and updated at 1012).'
+    },
+    ticks: ['info', 'consult'],
+    obs: [
+      { time: '0957', rr: 20, o2: 'RA', spo2: 98, hr: 112, gcs: 14, evm: [4, 4, 6], bgl: 2.3 },
+      { time: '1012', rr: 18, o2: 'RA', spo2: 98, bp: '130/80', hr: 96, gcs: 15, evm: [4, 5, 6], bgl: 4.8 },
+      { time: '1020', rr: 16, o2: 'RA', spo2: 99, bp: '128/78', hr: 88, temp: 36.6, gcs: 15, evm: [4, 5, 6], bgl: 6.4 },
+      { time: '1045', bgl: 6.6 }
+    ],
+    drugs: [
+      ['0945', 'BGL 2.3 (own meter, partner)'],
+      ['0958', 'EOC Clinician consult (no consent)'],
+      ['1000', 'Oral glucose paste', '15', 'g', 'Oral'],
+      ['1015', 'Toast + peanut butter eaten'],
+      ['1020', 'Refuses transport: VIRCA headings'],
+      ['1025', 'EOC Clinician accepts refusal'],
       ['1030', 'AMA form signed, copy left'],
       ['1052', 'Clear: not transported']
     ],
