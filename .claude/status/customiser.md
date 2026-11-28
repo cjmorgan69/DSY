@@ -39,3 +39,9 @@ Row inserted with `published` false, md5 of template and fields checked. Publish
 `amputation-ao` (28 Nov 2026): 12 fields (Tom stays a man, his wife stays "wife"/she; page 07:00 to 19:30); the template
 carries the AR version too. Converter `scenarios/tools/convert-amputation.js` (0 differences at defaults). Row inserted
 with `published` false, md5 of template and fields checked. Published after the merge (PR #400, 28 Nov 2026).
+
+## Narcotic overdose
+
+`overdose-ao` (28 Nov 2026): 12 fields (Dorothy stays a woman, her husband stays "husband"/he; page 08:00 to 16:00, the
+0300 tablets stay fixed); the template carries the AR version too. Converter `scenarios/tools/convert-overdose.js`
+(0 differences at defaults). Row inserted with `published` false, md5 of template and fields checked. Publish after the merge.

@@ -178,7 +178,15 @@ window.MDT_JOBS = [
     note:'46M HAND CAUGHT IN GRAIN AUGER - HEAVY BLEEDING', patient:'ASHDALE, TOM', age:'46Y', weight:'', caller:'WIFE (KATE)',
     unitLoc:'KIMBA AMBULANCE STATION',
     remarks:'RIGHT HAND CAUGHT IN GRAIN AUGER\n"BLEEDING EVERYWHERE - TWO FINGERS ARE OFF"\nAUGER NOW STOPPED - PT CONSCIOUS\nFIELD BIN 2 KM UP FARM TRACK FROM HOUSE - WIFE TO MEET CREW AT GATE\n+8 PATIENT FEELING FAINT - WIFE PRESSING A TOWEL ON IT',
-    expected:'KIMBA HOSPITAL, about 20 minutes, as the EOC Clinician advised (scenario)' }
+    expected:'KIMBA HOSPITAL, about 20 minutes, as the EOC Clinician advised (scenario)' },
+  // Narcotic overdose (28 Nov 2026): Dorothy, 74, prescribed opioids (patches and oxycodone), at home in Cowell. Remark
+  // timing is DSY-written: the extra tablets at 1043 (+3), while the crew is en route.
+  { id:'overdose', label:'Narcotic overdose: Dorothy, 74 (Cowell, 1040)', scenario:'/modules/overdose-ao/',
+    priority:'1', startTime:'10:40', typeName:'Unconscious / hard to wake', town:'Cowell', street:'HOUSE IN TOWNSHIP',
+    note:'74F HARD TO WAKE - BREATHING SLOW', patient:'AINSBY, DOROTHY', age:'74Y', weight:'', caller:'HUSBAND (BILL)',
+    unitLoc:'COWELL AMBULANCE STATION',
+    remarks:'"SHE WONT WAKE UP PROPERLY AND SHES SNORING FUNNY"\nON PAIN PATCHES AND TABLETS FOR HER BACK\nFRONT DOOR OPEN\n+3 HUSBAND SAYS SHE HAD SOME EXTRA PAIN TABLETS IN THE NIGHT',
+    expected:'COWELL HOSPITAL, about 5 minutes: transport to definitive care, notify (scenario)' }
 ];
 
 /* Links from the scenario customiser (Supabase public.scenarios) for the jobs that have no custom() of their own.
@@ -238,6 +246,8 @@ window.MDT_JOBS = [
     v => 'Not transported: valid refusal against advice (scenario). Clear from scene (hold MOBILE 2 s); ' + U(v.hospital || 'Tumby Bay Hospital') + ' if he changes his mind');
   link('amputation', 'amputation-ao', { patient:'Tom', age:'46', partner:'wife', partner_name:'Kate', town:'Kimba', station:'Kimba', hospital_town:'Kimba', response:'15', transport:'20', dispatch:'15:30' },
     v => U(v.hospital_town || 'Kimba') + ' HOSPITAL, as the EOC Clinician advised');
+  link('overdose', 'overdose-ao', { patient:'Dorothy', age:'74', partner:'husband', partner_name:'Bill', town:'Cowell', station:'Cowell', hospital_town:'Cowell', response:'6', transport:'5', dispatch:'10:40' },
+    v => U(v.hospital_town || 'Cowell') + ' HOSPITAL: transport to definitive care, notify');
 })();
 
 /* Eyre Peninsula call signs (owner, 11 and 16 Nov 2026): team letters + 81 for jobs between 0800 and 1800, + 181

@@ -50,7 +50,9 @@ window.DSY_TOPICS = [
   { id:'seizures', group:'brain', title:'Seizures', protocol:'CPP-014-AO', patient:'Josh, 27: seizing again at a 21st in a shearing shed near Cleve',
     module:'seizures', walk:'/modules/seizures-ao/', mdt:'seizures', custom:'seizures-ao', stations:'/stations/seizures/', pcr:'josh', slides:'/classroom/seizures/' },
   { id:'amputation', group:'trauma', title:'Amputation and haemorrhage', protocol:'CPP-042-AO', patient:'Tom, 46: hand caught in a grain auger north of Kimba',
-    module:'amputation', walk:'/modules/amputation-ao/', mdt:'amputation', custom:'amputation-ao', stations:'/stations/amputation/', pcr:'tom', slides:'/classroom/amputation/' }
+    module:'amputation', walk:'/modules/amputation-ao/', mdt:'amputation', custom:'amputation-ao', stations:'/stations/amputation/', pcr:'tom', slides:'/classroom/amputation/' },
+  { id:'overdose', group:'medical', title:'Narcotic overdose', protocol:'CPP-011-AO', patient:'Dorothy, 74: hard to wake after a change to her pain patches',
+    module:'overdose', walk:'/modules/overdose-ao/', mdt:'overdose', custom:'overdose-ao', stations:'/stations/overdose/', pcr:'dorothy', slides:'/classroom/overdose/' }
 ];
 
 /* Categories on Run a session (11 Nov 2026, owner). */
@@ -70,7 +72,6 @@ window.DSY_GROUPS = [
 window.DSY_PLANNED = [
   { group:'heart', title:'Cardiac arrest (adult and children)', protocol:'CPP-002-AO, CPP-043-AO, CPP-020-AO' },
   { group:'trauma', title:'Chest trauma', protocol:'CPP-158-AO' },
-  { group:'medical', title:'Narcotic overdose', protocol:'CPP-011-AO' },
   { group:'medical', title:'Hypothermia (severe and unresponsive)', protocol:'CPP-019-AO' },
   { group:'medical', title:'Button battery ingestion', protocol:'CPP-065-AO' },
   { group:'birth', title:'Pregnancy and birth', protocol:'CPP-059-AO' },
