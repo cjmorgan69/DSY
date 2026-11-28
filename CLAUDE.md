@@ -19,7 +19,7 @@ settings or play files you leave in the container: send files with the file tool
 - `/modules/` - walk-through scenarios. 19 are rebuilt (16 converted plus the new refusal, seizures, amputation and overdose ones; 28 Nov 2026) on the microlearning template with facilitator and student
   versions (their `index.html` loads `microlearning/shared/module.js`); the rest are the old standalone style.
 - `/scenarios/` - trial scenario customiser: pick a walk-through and change its local details (names, places, times).
-  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 19 templates (every rebuilt walk-through except spinal; overdose unpublished until merged).
+  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 19 templates (every rebuilt walk-through except spinal), all published (28 Nov 2026).
 - `/training/` - the training-session app (Supabase). `/teams/`, `/region/` - team and region pages. A session can
   have several lessons (`sessions.lesson_ids`, in order; a trigger keeps `lesson_id` = the first one).
 - `/userguides/` - user guides: home, Team Leaders (`leaders/`, source for the dashboard's Ask DSY helper), rosters, MDT.
@@ -200,7 +200,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   deck. Live (PR #400, merged 28 Nov 2026); eight lessons added in Supabase.
 - Narcotic overdose topic (28 Nov 2026), AO and a short AR version (no AR protocol; owner's choice): module + video,
   walk-through (Dorothy, 74, prescribed opioids, Cowell), MDT, PCR `dorothy`/`dorothyAR`, customiser `overdose-ao`
-  (unpublished until merged), stations, case-night deck. On a branch, not merged.
+  (published), stations, case-night deck. Live (PR #402, merged 28 Nov 2026); eight lessons added in Supabase.
 - Next new topic: owner to pick from the completion plan (cardiac arrest, pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.

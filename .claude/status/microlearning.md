@@ -341,4 +341,4 @@ bleeding checker (AR pathway adds the consult), 13 quiz questions across both ve
 a short AR version (28 Nov 2026) built on CPP-025-AR (airway, IPPV, resuscitation, clinical support, EOC Clinician; AR
 pages keep naming CPP-011-AO where they quote it). Overdose checker (three paths, child note, repeat-dose path), naloxone
 tile row (AO), 16 quiz questions, Resus Room "Opioid Overdose; Roadside to Resus" (Apr 2025). Intro video: Lee, two
-takes (29.8 s + 46.3 s), 1:18. On a branch, not merged.
+takes (29.8 s + 46.3 s), 1:18. Live (PR #402, merged 28 Nov 2026).

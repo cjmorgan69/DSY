@@ -67,4 +67,4 @@ Amputation job `amputation` (28 Nov 2026): Tom, 46, field bin 18 km north of Kim
 (+8 feeling faint). Customiser link via `link('amputation', 'amputation-ao', ...)`. Live (PR #400, merged 28 Nov 2026).
 
 Overdose job `overdose` (28 Nov 2026): Dorothy, 74, Cowell township, 1040 (CW81), one live remark (+3 extra tablets in
-the night). Customiser link via `link('overdose', 'overdose-ao', ...)`. On a branch, not merged.
+the night). Customiser link via `link('overdose', 'overdose-ao', ...)`. Live (PR #402, merged 28 Nov 2026).
