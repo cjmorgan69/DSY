@@ -113,4 +113,4 @@ break points with decision slides, MDT screenshots (KI81, Kimba Hospital), one A
 
 `/classroom/overdose/` (28 Nov 2026): copy of the amputation deck; video and key points from the module, Dorothy's eight
 break points with decision slides, MDT screenshots (CW81, Cowell Hospital), one AR slide (CPP-025-AR), PCR `dorothy`,
-next week `/stations/overdose/`, feedback `t=overdose`. On a branch, not merged.
+next week `/stations/overdose/`, feedback `t=overdose`. Live (PR #402, merged 28 Nov 2026).

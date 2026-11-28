@@ -213,4 +213,4 @@ gags on the OPA, transport (paramedics meet at Cowell). AR: no naloxone, IPPV th
 Cowell, clinical support cancelled (owner confirmed, 28 Nov 2026). The EOC Clinician's advice to take off the older
 patch is DSY-written; owner chose to keep it, and approved the story, cards and the surname Ainsby (28 Nov 2026). MDT `overdose`, PCR `dorothy` and
 `dorothyAR`, card on `/ao/` (replaces the old `/modules/narcotic_od/` card; the old page stays, unlinked), customiser
-`overdose-ao` (row inserted unpublished, md5 checked; publish after merge). On a branch, not merged.
+`overdose-ao` (published after the merge). Live (PR #402, merged 28 Nov 2026).

@@ -44,4 +44,4 @@ with `published` false, md5 of template and fields checked. Published after the 
 
 `overdose-ao` (28 Nov 2026): 12 fields (Dorothy stays a woman, her husband stays "husband"/he; page 08:00 to 16:00, the
 0300 tablets stay fixed); the template carries the AR version too. Converter `scenarios/tools/convert-overdose.js`
-(0 differences at defaults). Row inserted with `published` false, md5 of template and fields checked. Publish after the merge.
+(0 differences at defaults). Row inserted with `published` false, md5 of template and fields checked. Published after the merge (PR #402, 28 Nov 2026).
