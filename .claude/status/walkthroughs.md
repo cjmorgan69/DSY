@@ -202,5 +202,4 @@ times, EOC Clinician lines all DSY-written (owner to review). MDT job `seizures`
 on the forearm 1551, two fingers bagged in iced water, methoxyflurane, EOC Clinician 1600. AO: advise the EOC Clinician
 (Kimba Hospital, paramedics meet there). AR: consult regarding treatment and transport: Kimba Hospital, clinical support
 cancelled (owner to confirm the option). Story, obs, times, EOC Clinician lines DSY-written (owner to review). MDT job
-`amputation`, PCR `tom` and `tomAR`, card on `/ao/`, customiser `amputation-ao` (row inserted unpublished, md5 checked;
-publish after merge). On a branch, not merged.
+`amputation`, PCR `tom` and `tomAR`, card on `/ao/`, customiser `amputation-ao` (published after the merge). Live (PR #400, merged 28 Nov 2026).

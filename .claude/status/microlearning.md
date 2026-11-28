@@ -332,4 +332,4 @@ AR pathway), NPA tile row (AO), 18 quiz questions across both versions, Resus Ro
 (4 Jan 2019), CPPRO-004 Arterial Tourniquet Application v1.1 (review date Aug 2018 passed): all old, said on the page.
 Key points (every bleeding patient, the tourniquet, the three must-nots, SOF tourniquet tile row, complete amputation),
 bleeding checker (AR pathway adds the consult), 13 quiz questions across both versions. Intro video: Lee, two takes
-(31.9 s + 36.4 s), 1:10. On a branch, not merged.
+(31.9 s + 36.4 s), 1:10. Live (PR #400, merged 28 Nov 2026).
