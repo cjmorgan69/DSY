@@ -226,4 +226,4 @@ or care and control (scoped AO); clinical support requested en route; consult at
 clinical support cancelled (owner chose). AR ISBAR, variation 2 for ARs. PCR `joanneAR`. Customiser `dementia-ao` updated
 (md5 checked). Refusal AR version (Sam, 28 Nov 2026): `/modules/refusal-ao/?scope=ar`. "Consent can't be gained" in place
 of the invalid/valid pathways; the EOC Clinician decides; VIRCA headings on the call; AMA form as the EOC Clinician
-advises (owner chose). PCR `samAR`. Customiser `refusal-ao` updated (md5 checked). On a branch, not merged.
+advises (owner chose). PCR `samAR`. Customiser `refusal-ao` updated (md5 checked). Live (PR #406, merged 28 Nov 2026).

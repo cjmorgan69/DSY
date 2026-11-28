@@ -94,4 +94,4 @@ PCR job `frankAR` (28 Nov 2026): Frank's stroke, AR (FAST, clinical support 1106
 handed to the paramedics at the RV 1132). Times are DSY's, like `frank`. Live (PR #404, merged 28 Nov 2026).
 
 PCR jobs `joanneAR` and `samAR` (28 Nov 2026): AR versions of Jo-Anne (no SAT or NEWS2; consult 1935, transport, clinical
-support cancelled) and Sam (consent can't be gained, then the EOC Clinician accepts the refusal; AMA form as advised). On a branch, not merged.
+support cancelled) and Sam (consent can't be gained, then the EOC Clinician accepts the refusal; AMA form as advised). Live (PR #406, merged 28 Nov 2026).

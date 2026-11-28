@@ -354,4 +354,4 @@ Health Act section scoped AO; AR box under the video (Lee mentions oral sedation
 Refusal AR version (28 Nov 2026): `/microlearning/refusal/?scope=ar` on CPP-058-AR v1.1: seek consent; if consent can't
 be gained, request clinical support or consult the EOC Clinician. Owner: ARs use VIRCA to describe capacity on the call,
 and complete the AMA form as the EOC Clinician advises. Three-pathway panel scoped AO; AR checker path; 4 AR quiz
-questions. On a branch, not merged.
+questions. Live (PR #406, merged 28 Nov 2026).
