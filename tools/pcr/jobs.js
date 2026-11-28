@@ -348,6 +348,61 @@ window.PCR_JOBS = {
     ],
     marks: [['front', 22, 90, 'W', -6], ['front', 44, 190, 'W', -6]]
   },
+  frankAR: {
+    label: 'Frank, 78: stroke (AR)',
+    short: 'Frank (AR)',
+    walk: '/modules/stroke-AO/?scope=ar',
+    walkStudent: '/modules/stroke-AO/?scope=ar&mode=student',
+    // The Ambulance Responder version of Frank (CPP-039-AR): FAST, clinical support, urgent transport; EOC Clinician
+    // 1110 advised transport and RV with the paramedics on the Coffin Bay Road (owner, 28 Nov 2026). The walk-through
+    // gives no clock times: onset 1015 and every time on this card are DSY's.
+    note: 'The walk-through has no clock times, so the times on this card are made up: use your own.',
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Suspected acute stroke (R face, arm weakness + slurred speech). FAST positive signs.',
+      recommendation: 'Suspected stroke: FAST R facial droop, R arm drift, slurred speech; onset 1015 (witnessed, wife), independent before. Clinical support requested 1106. EOC Clinician 1110: urgent transport towards Port Lincoln Hospital, RV with paramedics en route; EOC notified hospital. On warfarin. Wife Margaret following, phone ____. Handed over to paramedics at RV 1132 (ISBAR).',
+      ecg: 'Irregular rhythm (known AF).'
+    },
+    sections: {
+      pc: 'Sudden R facial droop, R arm weakness + slurred speech, onset 1015 (witnessed).',
+      phx: 'HTN, AF, type 2 diabetes. Fully independent: drives, walks to the shops, manages own tablets.',
+      medn: 'Warfarin, metoprolol, metformin, perindopril.',
+      hx: 'Morning tea with wife 1015: went to pick up his cup and dropped it, face "looked funny", speech not understandable. Wife sure of the time. Nil change since. Nil seizure, LOC, fall or head injury. Nil seizure hx. Wife called SAAS.',
+      oa: '78M sitting at the kitchen table, eyes open, looking at us. Broken teacup on the floor to his R. R side of mouth drooping, R arm sliding off the table. Tries to greet us, words slurred. Wife Margaret let us in.',
+      cns: 'GCS 14 (E4 V4 M6). FAST: face R droop (can\'t smile evenly), arm R drifts down, speech slurred but understands. BGL 6.2.',
+      skin: 'Warm, dry, normal colour.',
+      cvs: 'Pulse 82 irregular (known AF). BP 172/94. Nil blood loss.',
+      resp: 'RR 18, nil resp distress, normal effort. SpO2 96% RA, airway clear.',
+      pain: 'Nil pain.',
+      survey: '',
+      care: 'BGL 6.2 (hypo excluded), FAST: face, arm, speech signs. Clinical support requested 1106. EOC Clinician consulted 1110 (treatment + transport): urgent transport towards Port Lincoln Hospital, RV with paramedics on Coffin Bay Rd; EOC to notify hospital; repeated back. Nil by mouth. Carry chair, R side supported, stretcher. Obs, GCS + deficits rechecked: unchanged. RV 1132, ISBAR to paramedics.'
+    },
+    tips: {
+      survey: 'No trauma, so no secondary survey.',
+      cns: 'The stroke findings belong here: each part of FAST and the BGL.',
+      skin: 'The walk-through doesn\'t describe his skin: write what you saw.',
+      pain: 'The walk-through doesn\'t give a pain score: ask him, and write what he says.',
+      recommendation: 'The exact onset time, warfarin, and the RV with its time.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'W (weakness) on the right arm of the front figure, and a note of the right facial droop.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted regarding treatment and transport (CPP-039-AR).'
+    },
+    ticks: ['medsHanded', 'consult'],
+    obs: [
+      { time: '1104', rr: 18, o2: 'RA', spo2: 96, bp: '172/94', hr: 82, temp: 36.4, gcs: 14, evm: [4, 4, 6], pain: 0, bgl: 6.2 },
+      { time: '1109', rr: 16, o2: 'RA', spo2: 97, bp: '168/92', hr: 78, gcs: 14, evm: [4, 4, 6] }
+    ],
+    drugs: [
+      ['1104', 'BGL 6.2, FAST signs'],
+      ['1106', 'Clinical support requested'],
+      ['1110', 'EOC: transport + RV'],
+      ['1115', 'Carry chair to stretcher'],
+      ['1132', 'RV: handed to paramedics']
+    ],
+    marks: [['front', 22, 90, 'W', -6]]
+  },
 
   jason: {
     label: 'Jason, 34: high-speed MVA (AO)',

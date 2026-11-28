@@ -35,7 +35,7 @@ Each AR version starts with the AR PDF, read again on the day: AR PDFs were expo
 | Asthma | CPP-048-AR, big | none | **done 28 Nov 2026** (module, walk-through, PCR `karenAR`; Karen goes to hospital) |
 | Chest pain | CPP-029-AR, big | none | **done 28 Nov 2026** (module, walk-through, PCR `grahamAR`; Graham goes to Cleve) |
 | Pain management | CPP-036-AR, big | stations | **done 28 Nov 2026** (module, walk-through, PCR `garyAR`; Gary has an RV with the paramedics) |
-| Stroke | CPP-039-AR, big | deck? | full: FAST only, no ROSIER or Code Stroke pathway, consult |
+| Stroke | CPP-039-AR, big | deck? | **done 28 Nov 2026** (module, walk-through, PCR `frankAR`; RV with the paramedics en route) |
 | Dementia (ABD) | CPP-052-AR, big | lesson for stations, PCR `joanne` lesson, deck? | full: risk assessment, MSE, clinical support, SAPOL, consult |
 | Refusal | CPP-058-AR, big | PCR `sam` lesson | full: seek consent, clinical support or consult; no VIRCA steps |
 | Anaphylaxis | CPP-022-AR, small | deck? | light |

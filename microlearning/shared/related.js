@@ -103,9 +103,12 @@ window.RELATED = {
     { kind: "PCR trainer", title: "Write Ron's patient care record", href: "/tools/pcr/#job=ron", arHref: "/tools/pcr/#job=ronAR", arText: "After the AR walk-through: write the PCR, including the BGL trend, oral glucose, the EOC Clinician's advice and the RV. Tap any heading to see what goes there, then compare with the model card.", text: "After the walk-through: write the PCR on a copy of the card, including the BGL trend, oral glucose and glucagon. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
   "CPP-016-AO": [
-    { kind: "Microlearning module", title: "Stroke", href: "/microlearning/stroke/", text: "BGL, ROSIER, the Code Stroke criteria and the eligibility checker, with a narrated video and quiz." },
-    { kind: "Walk-through scenario", title: "Stroke - AO: Frank, 78", href: "/modules/stroke-AO/", text: "Two-person AO crew, Code Stroke from Coffin Bay to Port Lincoln. Facilitator and student versions." },
-    { kind: "PCR trainer", title: "Write Frank's patient care record", href: "/tools/pcr/#job=frank", text: "After the walk-through: write the PCR on a copy of the card, including the onset time, ROSIER, ACT and the Code Stroke call. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
+    { kind: "Microlearning module", title: "Stroke", href: "/microlearning/stroke/", text: "BGL, ROSIER, the Code Stroke criteria and the eligibility checker, with a narrated video and quiz.",
+      arText: "Basic care, the BGL, FAST, urgent transport and the EOC Clinician consult, with the stroke checker, a narrated video and quiz." },
+    { kind: "Walk-through scenario", title: "Stroke - AO: Frank, 78", href: "/modules/stroke-AO/", text: "Two-person AO crew, Code Stroke from Coffin Bay to Port Lincoln. Facilitator and student versions.",
+      arTitle: "Stroke - AR: Frank, 78", arText: "Two-person AR crew at Coffin Bay: FAST, clinical support, urgent transport and an RV with the paramedics on the way to Port Lincoln. Facilitator and student versions." },
+    { kind: "PCR trainer", title: "Write Frank's patient care record", href: "/tools/pcr/#job=frank", arHref: "/tools/pcr/#job=frankAR", text: "After the walk-through: write the PCR on a copy of the card, including the onset time, ROSIER, ACT and the Code Stroke call. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
+      arText: "After the AR walk-through: write the PCR, including the onset time, FAST, the consult and the RV. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPP-003-AO": [
     { kind: "Microlearning module", title: "Anaphylaxis", href: "/microlearning/anaphylaxis/", text: "The adrenaline pathway, the auto-injector and the adrenaline checker, with a narrated video and quiz." },

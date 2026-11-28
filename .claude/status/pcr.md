@@ -89,3 +89,6 @@ approved, 28 Nov 2026). Live (PR #400, merged 28 Nov 2026).
 
 PCR jobs `dorothy` and `dorothyAR` (28 Nov 2026): Dorothy's prescribed-opioid overdose, AO (IPPV 1050, naloxone
 1054, Cowell 1110) and AR (IPPV throughout, no naloxone, consult 1053). DSY-written (owner approved, 28 Nov 2026). Live (PR #402, merged 28 Nov 2026).
+
+PCR job `frankAR` (28 Nov 2026): Frank's stroke, AR (FAST, clinical support 1106, EOC Clinician 1110 transport and RV,
+handed to the paramedics at the RV 1132). Times are DSY's, like `frank`. On a branch, not merged.

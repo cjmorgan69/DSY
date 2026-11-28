@@ -45,3 +45,6 @@ with `published` false, md5 of template and fields checked. Published after the 
 `overdose-ao` (28 Nov 2026): 12 fields (Dorothy stays a woman, her husband stays "husband"/he; page 08:00 to 16:00, the
 0300 tablets stay fixed); the template carries the AR version too. Converter `scenarios/tools/convert-overdose.js`
 (0 differences at defaults). Row inserted with `published` false, md5 of template and fields checked. Published after the merge (PR #402, 28 Nov 2026).
+
+`stroke-ao` updated 28 Nov 2026 with the AR version of Frank's walk-through (new AR text customises the hospital,
+paramedic time, town and age; 0 differences at defaults; md5 checked).
