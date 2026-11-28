@@ -214,3 +214,9 @@ Cowell, clinical support cancelled (owner confirmed, 28 Nov 2026). The EOC Clini
 patch is DSY-written; owner chose to keep it, and approved the story, cards and the surname Ainsby (28 Nov 2026). MDT `overdose`, PCR `dorothy` and
 `dorothyAR`, card on `/ao/` (replaces the old `/modules/narcotic_od/` card; the old page stays, unlinked), customiser
 `overdose-ao` (published after the merge). Live (PR #402, merged 28 Nov 2026).
+
+Stroke AR version (Frank, 28 Nov 2026): `/modules/stroke-AO/?scope=ar`. FAST replaces ROSIER, ACT and Code Stroke
+(those panels scoped AO); request clinical support; EOC Clinician advises urgent transport towards Port Lincoln Hospital
+and an RV with the paramedics on the road about 15 minutes out (owner chose transport and RV); ISBAR to the paramedics
+at the RV. Seven break points. PCR `frankAR`. Customiser template `stroke-ao` updated with the AR version (md5 checked;
+the row was already published). On a branch, not merged.

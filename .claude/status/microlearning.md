@@ -342,3 +342,8 @@ a short AR version (28 Nov 2026) built on CPP-025-AR (airway, IPPV, resuscitatio
 pages keep naming CPP-011-AO where they quote it). Overdose checker (three paths, child note, repeat-dose path), naloxone
 tile row (AO), 16 quiz questions, Resus Room "Opioid Overdose; Roadside to Resus" (Apr 2025). Intro video: Lee, two
 takes (29.8 s + 46.3 s), 1:18. Live (PR #402, merged 28 Nov 2026).
+
+Stroke AR version (28 Nov 2026, owner approved the list of AR changes): `?scope=ar` on `/microlearning/stroke/` from
+CPP-039-AR v2.0 (4 Jan 2019, much older than the AO v6.0: said on the page). FAST key points and reference table, the
+consult and its three options, "when in doubt, manage as a stroke"; AO-only boxes (v6.0 changes, Code Stroke, CSU/STS
+lists) scoped AO; checker AR path (BGL, FAST, consult) with its own scenarios; 5 AR quiz questions; AR practical. On a branch, not merged.
