@@ -88,4 +88,4 @@ advised 1600, Kimba 1622) and AR (same care, consult 1600: transport, clinical s
 approved, 28 Nov 2026). Live (PR #400, merged 28 Nov 2026).
 
 PCR jobs `dorothy` and `dorothyAR` (28 Nov 2026): Dorothy's prescribed-opioid overdose, AO (IPPV 1050, naloxone
-1054, Cowell 1110) and AR (IPPV throughout, no naloxone, consult 1053). DSY-written (owner to review). On a branch, not merged.
+1054, Cowell 1110) and AR (IPPV throughout, no naloxone, consult 1053). DSY-written (owner approved, 28 Nov 2026). On a branch, not merged.
