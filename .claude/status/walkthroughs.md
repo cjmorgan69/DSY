@@ -220,3 +220,10 @@ Stroke AR version (Frank, 28 Nov 2026): `/modules/stroke-AO/?scope=ar`. FAST rep
 and an RV with the paramedics on the road about 15 minutes out (owner chose transport and RV); ISBAR to the paramedics
 at the RV. Seven break points. PCR `frankAR`. Customiser template `stroke-ao` updated with the AR version (md5 checked;
 the row was already published). Live (PR #404, merged 28 Nov 2026).
+
+Dementia AR version (Jo-Anne, 28 Nov 2026): `/modules/dementia-ao/?scope=ar`. No SAT, NEWS2 sepsis screen, oral sedation
+or care and control (scoped AO); clinical support requested en route; consult at 1935: transport to Cummins Hospital,
+clinical support cancelled (owner chose). AR ISBAR, variation 2 for ARs. PCR `joanneAR`. Customiser `dementia-ao` updated
+(md5 checked). Refusal AR version (Sam, 28 Nov 2026): `/modules/refusal-ao/?scope=ar`. "Consent can't be gained" in place
+of the invalid/valid pathways; the EOC Clinician decides; VIRCA headings on the call; AMA form as the EOC Clinician
+advises (owner chose). PCR `samAR`. Customiser `refusal-ao` updated (md5 checked). On a branch, not merged.

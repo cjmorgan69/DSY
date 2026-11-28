@@ -347,3 +347,11 @@ Stroke AR version (28 Nov 2026, owner approved the list of AR changes): `?scope=
 CPP-039-AR v2.0 (4 Jan 2019, much older than the AO v6.0: said on the page). FAST key points and reference table, the
 consult and its three options, "when in doubt, manage as a stroke"; AO-only boxes (v6.0 changes, Code Stroke, CSU/STS
 lists) scoped AO; checker AR path (BGL, FAST, consult) with its own scenarios; 5 AR quiz questions; AR practical. Live (PR #404, merged 28 Nov 2026).
+
+Dementia AR version (28 Nov 2026, owner approved the AR changes): `/microlearning/dementia/?scope=ar` on CPP-052-AR v2.0
+(1 Sep 2024): risk assessment and MSE, request clinical support, the consult and SAPOL; SAT, oral sedation and the Mental
+Health Act section scoped AO; AR box under the video (Lee mentions oral sedation); 3 AR quiz questions; AR practical step.
+Refusal AR version (28 Nov 2026): `/microlearning/refusal/?scope=ar` on CPP-058-AR v1.1: seek consent; if consent can't
+be gained, request clinical support or consult the EOC Clinician. Owner: ARs use VIRCA to describe capacity on the call,
+and complete the AMA form as the EOC Clinician advises. Three-pathway panel scoped AO; AR checker path; 4 AR quiz
+questions. On a branch, not merged.

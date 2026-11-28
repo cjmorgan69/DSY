@@ -48,3 +48,6 @@ with `published` false, md5 of template and fields checked. Published after the 
 
 `stroke-ao` updated 28 Nov 2026 with the AR version of Frank's walk-through (new AR text customises the hospital,
 paramedic time, town and age; 0 differences at defaults; md5 checked).
+
+`dementia-ao` and `refusal-ao` updated 28 Nov 2026 with the AR versions of Jo-Anne's and Sam's walk-throughs (new dementia
+swaps for the AR text; 0 differences at defaults; md5 checked; both rows already published).
