@@ -219,4 +219,4 @@ Stroke AR version (Frank, 28 Nov 2026): `/modules/stroke-AO/?scope=ar`. FAST rep
 (those panels scoped AO); request clinical support; EOC Clinician advises urgent transport towards Port Lincoln Hospital
 and an RV with the paramedics on the road about 15 minutes out (owner chose transport and RV); ISBAR to the paramedics
 at the RV. Seven break points. PCR `frankAR`. Customiser template `stroke-ao` updated with the AR version (md5 checked;
-the row was already published). On a branch, not merged.
+the row was already published). Live (PR #404, merged 28 Nov 2026).
