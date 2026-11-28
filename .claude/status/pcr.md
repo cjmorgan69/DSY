@@ -95,3 +95,7 @@ handed to the paramedics at the RV 1132). Times are DSY's, like `frank`. Live (P
 
 PCR jobs `joanneAR` and `samAR` (28 Nov 2026): AR versions of Jo-Anne (no SAT or NEWS2; consult 1935, transport, clinical
 support cancelled) and Sam (consent can't be gained, then the EOC Clinician accepts the refusal; AMA form as advised). Live (PR #406, merged 28 Nov 2026).
+
+PCR jobs `danielAR` and `neilAR` (28 Nov 2026): AR versions of Daniel (EOC Clinician 1902: transport and RV with the
+paramedics, paracetamol and Penthrox) and Neil (no ondansetron; clinical support requested, EOC Clinician 1506: Tumby Bay
+Hospital, clinical support cancelled). On a branch, not merged.

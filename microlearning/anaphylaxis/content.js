@@ -1,7 +1,9 @@
 /* Anaphylaxis - AO microlearning. Content only: the layout lives in ../shared/module.js.
    Sources: SAAS CPP-003-AO Anaphylaxis - AO, version 3.0 (8 December 2016), exported 31.08.2026, plus the related
    procedures CPPRO-008 Medication Checks and CPPRO-011 Intramuscular Injection (including EpiPen auto-injector
-   administration), each v1.0, effective 05/07/2017. Nothing clinical here goes beyond those documents. */
+   administration), each v1.0, effective 05/07/2017. Nothing clinical here goes beyond those documents.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-022-AR Anaphylaxis - AR v2.0 (4 January 2019): the
+   same care; the EOC Clinician consult covers transport (owner approved the list of AR changes). */
 var M = window.MODULE = {
   flow: true,                         // open sections that fade in, swipe tiles and quick-check flash cards (see ../README.md)
   draft: false,                       // true shows "coming soon" boxes for empty video/podcast slots
@@ -63,7 +65,8 @@ var M = window.MODULE = {
       { t: "Use the prescribed adrenaline auto-injector as a priority", text: "For example an EpiPen." },
       { t: "If no auto-injector is available", text: "Consult the EOC Clinician, who may advise IM adrenaline 10 microg/kg (single maximum dose 500 microg), with further doses of adrenaline if required." },
       { t: "Continue basic care" },
-      { t: "Provide prompt transport", text: "And notify the receiving facility." }
+      { scope: "ao", t: "Provide prompt transport", text: "And notify the receiving facility." },
+      { scope: "ar", t: "Consult the EOC Clinician about transport", text: "They may advise: transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring until clinical support arrives." }
     ] },
     { title: "Asthma and an allergy", tone: "warn", text: "If someone with known asthma and an allergy to food, insects or medication has sudden breathing difficulty, treat them for anaphylaxis before giving any asthma medication." },
     { title: "Everyone goes to hospital", tone: "no", text: "All patients presenting with allergy and anaphylaxis are to be transported to a health facility, regardless of apparent recovery after treatment." }
@@ -85,7 +88,7 @@ var M = window.MODULE = {
       { id: "weight", type: "number", label: "Patient weight in kg (if known)", optional: true, step: "0.5", placeholder: "needed for the dose" }
     ],
     evaluate: function (v) {
-      var tail = ["Continue basic care", "Provide prompt transport and notify the receiving facility"];
+      var tail = ["Continue basic care", window.MODULE_SCOPE === "ar" ? "Consult the EOC Clinician about transport: transport and cancel clinical support, transport and RV en route, or monitoring until clinical support arrives" : "Provide prompt transport and notify the receiving facility"];
       var allergy = "All patients with allergy or anaphylaxis go to a health facility, regardless of apparent recovery";
       if (!v.suspected) {
         return { tone: "", headline: "Anaphylaxis not suspected", why: ["This pathway is for suspected anaphylaxis"],
@@ -237,12 +240,23 @@ var M = window.MODULE = {
     { label: "Khan Academy: What is shock? (about 7 minutes)", href: "https://www.youtube.com/watch?v=AvtS_IrlbYk" },
     { label: "The Resus Room: Anaphylaxis; Roadside to Resus (2020)", href: "https://theresusroom.libsyn.com/anaphylaxis-roadside-to-resus" },
     { label: "The Resus Room: Angioedema (2019)", href: "https://theresusroom.libsyn.com/angioedema" }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-022-AR Anaphylaxis - AR v2.0): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [["CPP-003-AO", "CPP-022-AR"], ["version 3.0", "version 2.0"]],
+    subtitle: "Ambulance Responder microlearning",
+    lead: "Anaphylaxis is a medical emergency that needs immediate treatment. This version covers the AR protocol: which patients get adrenaline, the auto-injector first, the dose when the EOC Clinician advises it, why every patient goes to hospital, and the EOC Clinician consult about transport.",
+    protocol: { code: "CPP-022-AR", name: "Anaphylaxis - AR", version: "v2.0 (4 January 2019)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-003-AO"],
+    videoNote: { title: "Watching as an Ambulance Responder", tone: "warn",
+      text: "The video follows the AO protocol (CPP-003-AO). The care is the same for ARs (CPP-022-AR): request clinical support, the auto-injector first, and IM adrenaline only on EOC Clinician advice. The difference is transport: as an AR, consult the EOC Clinician, who may advise transport and cancel clinical support, transport and RV with clinical support en route, or monitoring until clinical support arrives." }
+  }
 };
 
 /* Layout: the same content as the shorthand keys above, arranged for scrolling on a phone. */
 M.panels = [
-  { title: "Introduction", blocks: [{ video: M.video }].concat(M.intro.map(function (t) { return { text: t }; })) },
+  { title: "Introduction", blocks: [{ video: M.video }, { scope: "ar", box: M.ar.videoNote }].concat(M.intro.map(function (t) { return { text: t }; })) },
   { title: "Recognise it", blocks: [
     { box: M.keyPoints[0] }
   ] },

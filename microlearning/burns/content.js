@@ -2,7 +2,10 @@
    Source: SAAS CPP-006-AO Burns - AO v5.0 (8 December 2016), exported 31.08.2026. The PDF shows no review date.
    Body surface area from CTL-050 Wallace's Rule of Nines for Calculating BSA in Adults and CTL-051 Paediatric Rule of
    Nines (both exported 31.08.2026; read from the chart images). Pain relief points come from CPP-013-AO, as checked for
-   the pain module. CPP-006-AO does not define a "significant burn" by size or site, so this module does not either. */
+   the pain module. CPP-006-AO does not define a "significant burn" by size or site, so this module does not either.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-027-AR Burns - AR v3.0 (4 January 2019): the same
+   cooling and dressings; AR pain relief is paracetamol and methoxyflurane (CPP-036-AR); the EOC Clinician consult covers
+   treatment and transport (owner approved the list of AR changes). */
 var M = window.MODULE = {
   flow: true,                         // open sections that fade in, one tile row and a few quick checks (see ../README.md)
   draft: false,
@@ -37,6 +40,7 @@ var M = window.MODULE = {
   panels: [
     { title: "Introduction", open: true, blocks: [
       { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Burns: airway first, then cool" } },
+      { scope: "ar", box: { title: "Watching as an Ambulance Responder", tone: "warn", text: "The video follows the AO protocol (CPP-006-AO). The cooling, hydrogel, cover and airway-burn steps are the same for ARs (CPP-027-AR). The differences: pain relief is paracetamol and methoxyflurane (CPP-036-AR), and once cooling is done you consult the EOC Clinician regarding treatment and transport. The Adelaide burns-unit line is AO only." } },
       { text: "Burns are best treated by removing the heat source and cooling effectively with running water, to minimise tissue damage and pain. Then add analgesia to get the pain under control." },
       { text: "Basic care and life support come first, including pain control as per CPP-013-AO." }
     ] },
@@ -55,7 +59,7 @@ var M = window.MODULE = {
         "Airway management and urgent transport take precedence over burn cooling",
         "Request clinical support",
         "Consult the EOC Clinician for advice",
-        "Provide urgent transport and notify the receiving facility"
+        { scope: "ao", text: "Provide urgent transport and notify the receiving facility" }
       ] } }
     ] },
 
@@ -91,11 +95,13 @@ var M = window.MODULE = {
         { t: "Keep cooling if needed", text: "Continue cooling over the burn cover as needed." },
         { t: "Watch closely", text: "Monitor for deterioration or signs of airway compromise." },
         { t: "Keep them warm", text: "Manage the environment so the patient does not become hypothermic." },
-        { t: "Transport", text: "Provide transport and notify the receiving facility." }
+        { scope: "ao", t: "Transport", text: "Provide transport and notify the receiving facility." },
+        { scope: "ar", t: "Consult", text: "Consult the EOC Clinician regarding treatment and transport: transport and cancel clinical support, transport and RV en route, or monitoring until clinical support arrives." }
       ] } },
       { box: { title: "Consult the EOC Clinician if", items: [
         "Significant or chemical burns",
-        "You are near the Adelaide metro area, about transporting directly to a burns unit: Royal Adelaide Hospital (adults) or Women's and Children's Hospital (children)"
+        { scope: "ao", text: "You are near the Adelaide metro area, about transporting directly to a burns unit: Royal Adelaide Hospital (adults) or Women's and Children's Hospital (children)" },
+        { scope: "ar", text: "For every burn once cooling is done, regarding treatment and transport (CPP-027-AR)" }
       ] } }
     ] },
 
@@ -103,9 +109,10 @@ var M = window.MODULE = {
       { text: "Cooling itself eases pain. Then add analgesia as per CPP-013-AO. The pain module has the detail." },
       { box: { title: "From CPP-013-AO", items: [
         "Paracetamol, if none in the past 4 hours: adults 1000 mg oral. Under 16: consult the EOC Clinician",
-        "Ibuprofen, for crews who have completed the training, if no NSAIDs in the past 6 hours: adults 400 mg oral. Under 16: consult",
+        { scope: "ao", text: "Ibuprofen, for crews who have completed the training, if no NSAIDs in the past 6 hours: adults 400 mg oral. Under 16: consult" },
         "Methoxyflurane 3 mL, repeated once if needed. Never more than 2 doses in 24 hours, or 15 mL in a week",
-        "IN fentanyl and sublingual ketamine only for AOs with a specific SAAS authority, as in the pain module"
+        { scope: "ao", text: "IN fentanyl and sublingual ketamine only for AOs with a specific SAAS authority, as in the pain module" },
+        { scope: "ar", text: "Ibuprofen, IN fentanyl and ketamine are not in the AR protocol. If pain stays uncontrolled, consult the EOC Clinician" }
       ] } },
       { links: [{ label: "Pain management module", href: "/microlearning/pain/" }] }
     ] },
@@ -178,5 +185,13 @@ var M = window.MODULE = {
         { label: "Burns (2016)", href: "https://theresusroom.libsyn.com/burns" }
       ] }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-027-AR Burns - AR v3.0): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [["CPP-006-AO", "CPP-027-AR"], ["Burns%20-%20AO.pdf", "Burns%20-%20AR.pdf"], ["CPP-013-AO", "CPP-036-AR"], ["version 5.0", "version 3.0"]],
+    subtitle: "Ambulance Responder microlearning",
+    protocol: { code: "CPP-027-AR", name: "Burns - AR", version: "v3.0 (4 January 2019)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-006-AO"]
+  }
 };

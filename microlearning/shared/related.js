@@ -43,14 +43,19 @@ window.RELATED = {
       arText: "After the AR walk-through: write the PCR, including the MSE, PAINAD before and after, the paracetamol time, the EOC Clinician's advice, and what helped her settle. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPP-018-AO": [
-    { kind: "Microlearning module", title: "Walked in, still not cleared", href: "/microlearning/spinal/", text: "A ladder fall, a knock-out and a patient who denies neck pain: the CPP-018-AO red flags, self-extrication risk factors, the modified towel roll, pain relief and ondansetron." },
-    { kind: "Walk-through scenario", title: "Spinal precautions - AO: Neil, 67", href: "/modules/spinal-ao/", text: "Two-person AO crew in Tumby Bay: a ladder fall, a knock-out, a patient who walked to the kitchen table, the towel roll, pain relief, ondansetron and the handover. Facilitator and student versions." },
-    { kind: "PCR trainer", title: "Write Neil's patient care record", href: "/tools/pcr/#job=neil", text: "After the walk-through: write the PCR on a copy of the card, including the spinal risk factors, why no collar, and the medicines with times. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
+    { kind: "Microlearning module", title: "Walked in, still not cleared", href: "/microlearning/spinal/", text: "A ladder fall, a knock-out and a patient who denies neck pain: the CPP-018-AO red flags, self-extrication risk factors, the modified towel roll, pain relief and ondansetron.",
+      arText: "A ladder fall, a knock-out and a patient who denies neck pain: the CPP-018-AR red flags, self-extrication risk factors, the modified towel roll, pain relief at AR level and the EOC Clinician consult." },
+    { kind: "Walk-through scenario", title: "Spinal precautions - AO: Neil, 67", href: "/modules/spinal-ao/", text: "Two-person AO crew in Tumby Bay: a ladder fall, a knock-out, a patient who walked to the kitchen table, the towel roll, pain relief, ondansetron and the handover. Facilitator and student versions.",
+      arTitle: "Spinal precautions - AR: Neil, 67", arText: "Two-person AR crew in Tumby Bay: a ladder fall, a knock-out, a patient who walked to the kitchen table, the towel roll, pain relief, the EOC Clinician consult and the handover. Facilitator and student versions." },
+    { kind: "PCR trainer", title: "Write Neil's patient care record", href: "/tools/pcr/#job=neil", arHref: "/tools/pcr/#job=neilAR", text: "After the walk-through: write the PCR on a copy of the card, including the spinal risk factors, why no collar, and the medicines with times. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
+      arText: "After the AR walk-through: write the PCR, including the spinal risk factors, why no collar, the pain relief with times and the EOC Clinician's advice. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPP-063-AO": [
-    { kind: "Microlearning module", title: "Baseline obs at a high-speed MVA", href: "/microlearning/mva-baseline/", text: "Why the first complete set matters: obs every 15 minutes, the RDR chart's escalation triggers, the Major Trauma Tool, shock and the cold in the trend, and AO care at the crash." }
+    { kind: "Microlearning module", title: "Baseline obs at a high-speed MVA", href: "/microlearning/mva-baseline/", text: "Why the first complete set matters: obs every 15 minutes, the RDR chart's escalation triggers, the Major Trauma Tool, shock and the cold in the trend, and AO care at the crash.",
+      arText: "Why the first complete set matters: obs every 15 minutes, the RDR chart's escalation triggers, the Major Trauma Tool, shock and the cold in the trend, and AR care at the crash." }
 ,
-    { kind: "Walk-through scenario", title: "High-speed MVA - AO: Jason, 34", href: "/modules/mva-ao/", text: "Two-person AO crew near Cummins: a rollover, a patient who climbed out, a baseline set of obs and a trend that turns from white to red. Facilitator and student versions." },
+    { kind: "Walk-through scenario", title: "High-speed MVA - AO: Jason, 34", href: "/modules/mva-ao/", text: "Two-person AO crew near Cummins: a rollover, a patient who climbed out, a baseline set of obs and a trend that turns from white to red. Facilitator and student versions.",
+      arTitle: "High-speed MVA - AR: Jason, 34", arText: "Two-person AR crew near Cummins: a rollover, a patient who climbed out, a baseline set of obs, a trend that turns from white to red, the EOC Clinician consult and an RV with the paramedics. Facilitator and student versions." },
     { kind: "PCR trainer", title: "Write Jason's patient care record", href: "/tools/pcr/#job=jason", text: "After the walk-through: write the PCR on a copy of the card, including his rising pulse, falling BP and the secondary survey. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
   "CPG-113-P": [
@@ -58,9 +63,12 @@ window.RELATED = {
     { kind: "Microlearning module (rural ED nursing)", title: "Asthma or COPD? In the rural ED", href: "/microlearning/asthma-copd-ed/", text: "The first hour in a rural ED: grading, the 88 to 92% oxygen target, nebs, steroids, magnesium, escalation and the ambulance handover." }
   ],
   "CPP-006-AO": [
-    { kind: "Microlearning module", title: "Burns", href: "/microlearning/burns/", text: "Airway burns first, 20 minutes of running water, hydrogel limits, chemical burns, covering and keeping warm, and the rule of nines." },
-    { kind: "Walk-through scenario", title: "Burns - AO: Daniel, 42", href: "/modules/burns/", text: "Two-person AO crew near Port Neill: a diesel flash burn to the face, a suspected airway burn, cover and go, pain relief and airway monitoring en route. Facilitator and student versions." },
-    { kind: "PCR trainer", title: "Write Daniel's patient care record", href: "/tools/pcr/#job=daniel", text: "After the walk-through: write the PCR on a copy of the card, including the airway signs, the cooling time and the burn on the body chart. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
+    { kind: "Microlearning module", title: "Burns", href: "/microlearning/burns/", text: "Airway burns first, 20 minutes of running water, hydrogel limits, chemical burns, covering and keeping warm, and the rule of nines.",
+      arText: "Airway burns first, 20 minutes of running water, hydrogel limits, chemical burns, covering and keeping warm, the rule of nines, and the EOC Clinician consult about treatment and transport." },
+    { kind: "Walk-through scenario", title: "Burns - AO: Daniel, 42", href: "/modules/burns/", text: "Two-person AO crew near Port Neill: a diesel flash burn to the face, a suspected airway burn, cover and go, pain relief and airway monitoring en route. Facilitator and student versions.",
+      arTitle: "Burns - AR: Daniel, 42", arText: "Two-person AR crew near Port Neill: a diesel flash burn to the face, a suspected airway burn, cover and go, pain relief at AR level, the EOC Clinician consult and an RV with the paramedics. Facilitator and student versions." },
+    { kind: "PCR trainer", title: "Write Daniel's patient care record", href: "/tools/pcr/#job=daniel", arHref: "/tools/pcr/#job=danielAR", text: "After the walk-through: write the PCR on a copy of the card, including the airway signs, the cooling time and the burn on the body chart. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
+      arText: "After the AR walk-through: write the PCR, including the airway signs, the cooling time, the burn on the body chart, the pain relief and the EOC Clinician's advice. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPG-135-P": [
     { kind: "Microlearning module", title: "Crush syndrome", href: "/microlearning/crush/", text: "Who to worry about, saline before and after release, the ECG and hyperkalaemia, and what the ICP adds." }
@@ -93,8 +101,10 @@ window.RELATED = {
     { kind: "PCR trainer", title: "Write Gary's patient care record", href: "/tools/pcr/#job=gary", arHref: "/tools/pcr/#job=garyAR", arText: "After the AR walk-through: write the PCR, including the pain scores, every analgesic with times, the EOC Clinician's advice and the RV. Tap any heading to see what goes there, then compare with the model card.", text: "After the walk-through: write the PCR on a copy of the card, including the pain scores, every analgesic with times and why ibuprofen was withheld. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
   "CPP-045-AO": [
-    { kind: "Microlearning module", title: "Falls", href: "/microlearning/falls/", text: "Mobility assessment, transport criteria, the FROP falls screen with Country Referral Unit referral, and the Braden pressure injury screen." },
-    { kind: "Walk-through scenario", title: "Falls - AO: Mavis, 81", href: "/modules/falls-ao/", text: "Two-person AO crew in Cummins: a long lie on the bathroom floor, the mobility check, the Raizer lifting chair, and dizziness once she sits up. Facilitator and student versions." },
+    { kind: "Microlearning module", title: "Falls", href: "/microlearning/falls/", text: "Mobility assessment, transport criteria, the FROP falls screen with Country Referral Unit referral, and the Braden pressure injury screen.",
+      arText: "Mobility assessment, when to consult the EOC Clinician about treatment and transport, the FROP falls screen with Country Referral Unit referral, and the Braden pressure injury screen." },
+    { kind: "Walk-through scenario", title: "Falls - AO: Mavis, 81", href: "/modules/falls-ao/", text: "Two-person AO crew in Cummins: a long lie on the bathroom floor, the mobility check, the Raizer lifting chair, and dizziness once she sits up. Facilitator and student versions.",
+      arTitle: "Falls - AR: Mavis, 81", arText: "Two-person AR crew in Cummins: a long lie on the bathroom floor, the mobility check, the Raizer lifting chair, dizziness once she sits up, and the EOC Clinician consult. Facilitator and student versions." },
     { kind: "PCR trainer", title: "Write Mavis's patient care record", href: "/tools/pcr/#job=mavis", text: "After the walk-through: write her PCR on a copy of the card, tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
   "CPP-062-AO": [
@@ -117,8 +127,10 @@ window.RELATED = {
       arText: "After the AR walk-through: write the PCR, including the onset time, FAST, the consult and the RV. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPP-003-AO": [
-    { kind: "Microlearning module", title: "Anaphylaxis", href: "/microlearning/anaphylaxis/", text: "The adrenaline pathway, the auto-injector and the adrenaline checker, with a narrated video and quiz." },
-    { kind: "Walk-through scenario", title: "Anaphylaxis - AO: David, 54", href: "/modules/anaphylaxis/", text: "Two-person AO crew, bee sting with an expired EpiPen at a rural property. Facilitator and student versions." },
+    { kind: "Microlearning module", title: "Anaphylaxis", href: "/microlearning/anaphylaxis/", text: "The adrenaline pathway, the auto-injector and the adrenaline checker, with a narrated video and quiz.",
+      arText: "The adrenaline pathway at AR level (CPP-022-AR), the auto-injector, the EOC Clinician consult and the adrenaline checker, with a narrated video and quiz." },
+    { kind: "Walk-through scenario", title: "Anaphylaxis - AO: David, 54", href: "/modules/anaphylaxis/", text: "Two-person AO crew, bee sting with an expired EpiPen at a rural property. Facilitator and student versions.",
+      arTitle: "Anaphylaxis - AR: David, 54", arText: "Two-person AR crew, bee sting with an expired EpiPen at a rural property, the EOC Clinician consult and an RV with the paramedics. Facilitator and student versions." },
     { kind: "PCR trainer", title: "Write David's patient care record", href: "/tools/pcr/#job=david", text: "After the walk-through: write the PCR on a copy of the card, including both adrenaline doses with times and the expired EpiPen. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
   "CPP-008-AO": [

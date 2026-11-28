@@ -7,7 +7,10 @@
    Sources, all exported 31.08.2026: CPP-063-AO Prolonged Care v1.0, CTL-070 Adult RDR Chart, CTL-042 Major Trauma Tool
    v1.2, CPP-004-AO Basic Care and Life Support v4.0, CPP-018-AO Spinal Injury v5.0, CPP-158-AO Chest Trauma v1.0,
    CPP-042-AO Amputation and Haemorrhage v4.0, CTL-069 Secondary Survey Aide Memoire, CPP-013-AO Pain Management v7.2
-   (as checked for the pain module), CTL-054 ISBAR. The story, observations, timings and EOC Clinician replies are DSY's. */
+   (as checked for the pain module), CTL-054 ISBAR. The story, observations, timings and EOC Clinician replies are DSY's.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-064-AR Prolonged Care - AR, CPP-025-AR Basic Care,
+   CPP-018-AR Spinal Injury and CPP-036-AR Pain: the same story (transport and RV with the paramedics, owner's choice);
+   oxygen by mask as in CPP-025-AR; no AR chest trauma protocol; no fentanyl at AR level. */
 window.MODULE = {
   flow: true,
   scenario: true,                     // facilitator / student toggle; break points (see /microlearning/README.md)
@@ -39,7 +42,8 @@ window.MODULE = {
         "Plot each set on the Adult RDR Chart (CTL-070) and recognise CPP-063-AO's escalation triggers",
         "Check each set against the Major Trauma Tool's Level 1 criteria (CTL-042)",
         "Manage a patient who has self-extricated after a high-speed collision (CPP-018-AO)",
-        "Assess the chest and abdomen (CPP-158-AO, CTL-069), keep the patient warm, and give pain relief per CPP-013-AO",
+        { scope: "ao", text: "Assess the chest and abdomen (CPP-158-AO, CTL-069), keep the patient warm, and give pain relief per CPP-013-AO" },
+        { scope: "ar", text: "Assess the chest and abdomen (CTL-069), keep the patient warm, and give pain relief per CPP-036-AR" },
         "Request clinical support and consult the EOC Clinician early, and hand over the trend using ISBAR"
       ] } },
       { box: { title: "Required equipment", items: [
@@ -314,8 +318,38 @@ window.MODULE = {
     { title: "Scenario variations", optional: true, collapsed: true, chip: "Optional", blocks: [
       { box: { title: "1. Older, on a blood thinner, trapped", text: "Driver, 70, on an anticoagulant, trapped in the car for 40 minutes on a winter night. Prolonged extrication of 30 minutes or more is a Level 2 mechanism, and anticoagulant therapy and age 65 or over are high risk groups (CTL-042). Baseline: RR 20, SpO2 95, BP 112, pulse 98, temp 35.4, GCS 15. Latest: RR 28, SpO2 92, BP 96, pulse 118, temp 34.8, GCS 13. Work through the obs trend checker in the module." } },
       { box: { title: "2. A passenger with a femur fracture", text: "A passenger, 19, has a deformed, shortened right thigh and can't move the leg. Discuss the CT-6 traction splint (CPPRO-028) and the SAM Pelvic Sling (CPPRO-045, which goes on before a traction splint if both are needed). Femur plus one other long bone fracture is a Level 1 injury (CTL-042). Two patients and one crew: request more resources early." } },
-      { box: { title: "3. Pain not controlled", text: "Jason's rib pain stays at 8/10 after paracetamol and methoxyflurane. CPP-158-AO says consider clinical support for pain relief in chest trauma. If your crew is authorised for IN fentanyl, run through the pain module's criteria first. With a falling BP, consult the EOC Clinician." } },
+      { scope: "ar", box: { title: "3. Pain not controlled", text: "Jason's rib pain stays at 8/10 after paracetamol and methoxyflurane. That is all CPP-036-AR has. Consult the EOC Clinician: the paramedic crew meeting you can give more pain relief. With a falling BP, tell the EOC Clinician straight away." } },
+      { scope: "ao", box: { title: "3. Pain not controlled", text: "Jason's rib pain stays at 8/10 after paracetamol and methoxyflurane. CPP-158-AO says consider clinical support for pain relief in chest trauma. If your crew is authorised for IN fentanyl, run through the pain module's criteria first. With a falling BP, consult the EOC Clinician." } },
       { box: { title: "4. A short trip", text: "The crash is 2 km from Cummins and the paramedics are much further away. Discuss with the EOC Clinician: closest ED with early notification (CTL-042 for an unstable patient), or meet the paramedics. Either way, keep the obs going and hand over the trend." } }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-064-AR Prolonged Care - AR v1.0): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [
+      ["What does CPP-158-AO say about oxygen in major trauma?", "Which oxygen can you give him as ARs (CPP-025-AR)?"],
+      ["(CPP-158-AO: suspect pulmonary contusion)", "(DSY)"],
+      ["The initial approach to major trauma, including chest trauma, includes high-flow oxygen (CPP-158-AO)", "Supplemental oxygen by face mask or non-rebreather mask, or IPPV with a bag-valve-mask as required (CPP-025-AR). There is no AR chest trauma protocol"],
+      ["then look, listen and feel (CPP-158-AO)", "then look, listen and feel (DSY)"],
+      ["because it relies on his breathing (CPP-158-AO)", "because it relies on his breathing (CPP-158-AO, the AO chest trauma protocol)"],
+      ["CPP-004-AO: consult the EOC Clinician when advice is needed.", "CPP-025-AR: consult the EOC Clinician for advice, and before any transport."],
+      ["Transport now. Clinical support is meeting you on the way", "Transport and RV with clinical support en route, as the EOC Clinician advised (CPP-025-AR)"],
+      ["Ambulance Officer", "Ambulance Responder"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"],
+      ["CPP-063-AO", "CPP-064-AR"], ["CPP-004-AO", "CPP-025-AR"], ["CPP-018-AO", "CPP-018-AR"], ["CPP-042-AO", "CPP-024-AR"], ["CPP-013-AO", "CPP-036-AR"]
+    ],
+    title: "High-speed MVA - AR",
+    subtitle: "Walk-through scenario: 2-person volunteer AR crew",
+    lead: "A single-vehicle rollover for a two-person volunteer AR crew, with seven break points for discussion, skills practice and decisions. The patient climbed out and says he's fine. The key skill: take a full baseline set of obs, repeat it, and act on the trend, with the EOC Clinician consult and an RV with the paramedics. Use the Facilitator version to run it as a group, or send the Student version to work through on a phone.",
+    protocol: {
+      code: "CPP-064-AR", name: "Prolonged Care - AR", version: "v1.0 (15 January 2026)", exported: "31 August 2026",
+      also: [{ code: "CTL-070", name: "Adult RDR Chart" },
+             { code: "CTL-042", name: "Major Trauma Tool", version: "v1.2" },
+             { code: "CPP-025-AR", name: "Basic Care and Life Support - AR", version: "v2.0" },
+             { code: "CPP-018-AR", name: "Spinal Injury - AR", version: "v3.0" },
+             { code: "CPP-036-AR", name: "Pain Management - AR" }]
+    },
+    relatedCodes: ["CPP-063-AO", "CPP-042-AO", "CPP-018-AO", "CPP-158-AO"],
+    footerNotes: ["The patient, story, observations, timings and EOC Clinician replies are a training scenario written by DSY. Check it with your lead instructor.",
+      "CPP-025-AR v2.0 dates from January 2019 and shows no review date. There is no AR chest trauma protocol. Check the SAAS Clinical app for newer versions."]
+  }
 };

@@ -3,6 +3,9 @@
    CPP-018-AO Spinal Injury - AO v5.0 (31 July 2020, no review date shown).
    CPPRO-021 Cervical Spine Immobilisation v1.2 (effective 4 Mar 2020; review date 4 Mar 2023 has passed).
    CPP-013-AO Pain Management - AO v7.2 (3 Dec 2025). CPP-047-AO Nausea and Vomiting - AO v2.3 (4 June 2025).
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-018-AR Spinal Injury - AR v3.0 (31 July 2020) and
+   CPP-036-AR: the same precautions; no ibuprofen, fentanyl, ketamine or ondansetron at AR level; consult the EOC
+   Clinician regarding treatment and transport (owner approved the list of AR changes).
    CPPRO-001 Patient Mobility Assessment (suspected spinal injury = no mobility assessment), as in the falls module.
    Owner's choices (3 Nov 2026): the case is the owner's (ladder fall, about 2.8 m to the torso, onto decking, witnessed
    LOC about 2 minutes, walked inside, left hip pain, no neck or back pain, concussed with amnesia); patient 67; use the
@@ -49,6 +52,7 @@ var M = window.MODULE = {
   panels: [
     { title: "Introduction", open: true, blocks: [
       { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Walked in, still not cleared" } },
+      { scope: "ar", box: { title: "Watching as an Ambulance Responder", tone: "warn", text: "The video follows the AO protocol (CPP-018-AO). The spinal precautions, the towel roll and the extrication rules are the same for ARs (CPP-018-AR). The differences: pain relief is paracetamol and methoxyflurane (CPP-036-AR), there is no ondansetron at AR level, and you consult the EOC Clinician regarding treatment and transport." } },
       { text: "Neil, 67, was cleaning the gutters at home in Tumby Bay. He fell from the ladder onto the timber decking. His wife saw it: his torso was about gutter height, roughly 2.8 metres up. He hit his head and was knocked out for about two minutes." },
       { text: "When he came round, his wife and a neighbour helped him walk inside. You find him sitting at the kitchen table. He's holding his left hip and that's all he wants to talk about. He says his neck and back are fine. He keeps asking what happened, and he can't remember the fall." },
       { box: { title: "Before you read on", tone: "warn", items: [
@@ -206,7 +210,7 @@ var M = window.MODULE = {
           } else if (precautions) {
             actions.push("No self-extrication risk factors ticked: you may consider coaching the patient through a controlled self-extrication. Tell them to stop and wait to be moved if they get numbness, tingling, weakness, or new or worse spinal pain (CPP-018-AO)");
           }
-          actions.push("Consider pain management (CPP-013-AO) and clinical support for advanced assessment. Consult the EOC Clinician. Transport and notify the receiving facility (CPP-018-AO)");
+          actions.push("Consider pain management (CPP-013-AO) and clinical support for advanced assessment. Consult the EOC Clinician. " + (window.MODULE_SCOPE === "ar" ? "The EOC Clinician advises on transport (CPP-018-AR)" : "Transport and notify the receiving facility (CPP-018-AO)"));
 
           if (precautions && !v.spine) note = "No spinal pain doesn't cancel the other reasons: CPP-018-AO lists them separately. AOs don't try to clear a C-spine when risk factors are present (DSY, lead instructor).";
           if (!precautions) note = "None of CPP-018-AO's precaution criteria ticked. Go over the mechanism again, and consult the EOC Clinician if you're unsure." + (risks.length ? " The patient factors you ticked (" + risks.join("; ") + ") still matter if you find a mechanism." : "");
@@ -233,11 +237,12 @@ var M = window.MODULE = {
       { text: "CPP-018-AO says to consider pain management as per CPP-013-AO. Start with the basics: reassurance, posture, splinting and temperature control all help. Record pain scores before and after." },
       { box: { title: "Multimodal analgesia for Neil", items: [
         "Paracetamol: adults oral 1000 mg, if no doses in the past 4 hours",
-        "Ibuprofen (if you've completed the training): adults oral 400 mg, if no ibuprofen or other NSAIDs in the past 6 hours. Check the contraindications in the drug monograph. If there's any ambiguity about its safe use, withhold it",
+        { scope: "ao", text: "Ibuprofen (if you've completed the training): adults oral 400 mg, if no ibuprofen or other NSAIDs in the past 6 hours. Check the contraindications in the drug monograph. If there's any ambiguity about its safe use, withhold it" },
         "Methoxyflurane 3 mL, repeated once if needed. No more than 2 doses in 24 hours or 15 mL a week. Useful for brief painful procedures such as extrication: time it for the move to the stretcher",
-        "IN fentanyl, if you're authorised: consult the EOC Clinician, who may advise a dose if the sedation score is less than 2, the pain is uncontrolled or severe, and the systolic BP is 100 or more"
+        { scope: "ao", text: "IN fentanyl, if you're authorised: consult the EOC Clinician, who may advise a dose if the sedation score is less than 2, the pain is uncontrolled or severe, and the systolic BP is 100 or more" },
+        { scope: "ar", text: "Ibuprofen, IN fentanyl and ketamine are not in the AR protocol (CPP-036-AR). If pain stays uncontrolled, consult the EOC Clinician" }
       ] } },
-      { box: { title: "A ketamine wafer?", tone: "no",
+      { scope: "ao", box: { title: "A ketamine wafer?", tone: "no",
         check: { q: "Neil's pain is 8/10. Can an authorised AO give him a sublingual ketamine wafer?", a: "Not on the protocol alone. The wafer needs GCS 15 or the patient's normal GCS, and Neil is concussed. He's also 67: over 64 needs a SAAS Medical Officer consult. Talk to the EOC Clinician." },
         items: [
           "May be considered if the pain score is 7 to 10, AND GCS is 15 or the patient's normal, AND the patient is 16 to 64",
@@ -247,7 +252,16 @@ var M = window.MODULE = {
       { links: [{ label: "Pain management module", href: "/microlearning/pain/" }] }
     ] },
 
-    { title: "Nausea (CPP-047-AO)", blocks: [
+    { scope: "ar", title: "Nausea", blocks: [
+      { text: "Neil says he feels sick. A patient who vomits while his head and neck are held still is a real problem for his airway and his spine." },
+      { box: { title: "As an Ambulance Responder", tone: "warn", items: [
+        "Ondansetron is not in the AR protocols (it is CPP-047-AO, for AOs)",
+        "Have suction ready and keep the airway clear (CPP-025-AR)",
+        "Tell the EOC Clinician that he feels sick when you consult"
+      ] } }
+    ] },
+
+    { scope: "ao", title: "Nausea (CPP-047-AO)", blocks: [
       { text: "Neil says he feels sick. A patient who vomits while his head and neck are held still is a real problem for his airway and his spine." },
       { box: { title: "What the protocol says", items: [
         "Ondansetron may be given prior to transport in patients with head, spine or eye trauma where the risk of complications associated with vomiting is high",
@@ -264,7 +278,8 @@ var M = window.MODULE = {
       { box: { title: "For Neil", items: [
         "Consider clinical support for advanced assessment, and consult the EOC Clinician (CPP-018-AO)",
         "Any paralysis, tingling, weakness, numbness or hypotension: request clinical support (CPP-018-AO)",
-        "Transport and notify the receiving facility",
+        { scope: "ao", text: "Transport and notify the receiving facility" },
+        { scope: "ar", text: "Consult the EOC Clinician regarding treatment and transport options (CPP-018-AR)" },
         "Hand over the mechanism, the loss of consciousness, that he walked in, and why the C-spine isn't cleared. The sticker says it for everyone who handles him after you"
       ] } }
     ] },
@@ -275,7 +290,7 @@ var M = window.MODULE = {
         { label: "CPP-018-AO Spinal Injury (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Spinal%20Injury%20-%20AO.pdf" },
         { label: "CPPRO-021 Cervical Spine Immobilisation (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/files/CPPRO-021%20Cervical%20Spine%20Immobilisation.pdf" },
         { label: "CPP-013-AO Pain Management (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Pain%20Management%20-%20AO.pdf" },
-        { label: "CPP-047-AO Nausea and Vomiting (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Nausea%20and%20Vomiting%20-%20AO.pdf" }
+        { scope: "ao", label: "CPP-047-AO Nausea and Vomiting (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Nausea%20and%20Vomiting%20-%20AO.pdf" }
       ] }
     ] },
 
@@ -300,9 +315,13 @@ var M = window.MODULE = {
         why: "CPP-018-AO: evidence of SCI (paralysis, tingling, weakness, numbness or hypotension): request clinical support and package the patient in a vacuum mattress, if available." },
       { q: "Can you do a mobility assessment on Neil before moving him?", options: ["Yes, to see if he can walk to the stretcher", "No: a suspected spinal injury is a contraindication", "Only the seated part"], answer: 1,
         why: "CPPRO-001: a suspected spinal injury is a contraindication to the mobility assessment." },
-      { q: "Neil, 67 and concussed, has pain of 8/10. Why not a ketamine wafer on the protocol alone?", options: ["Ketamine is only for children", "It needs GCS 15 or normal, and over 64 needs a SAAS Medical Officer consult", "His pain score is too low"], answer: 1,
+      { scope: "ao", q: "Neil, 67 and concussed, has pain of 8/10. Why not a ketamine wafer on the protocol alone?", options: ["Ketamine is only for children", "It needs GCS 15 or normal, and over 64 needs a SAAS Medical Officer consult", "His pain score is too low"], answer: 1,
         why: "CPP-013-AO: a ketamine wafer may be considered with pain 7 to 10, GCS 15 or normal GCS, and age 16 to 64. Consult a SAAS Medical Officer if over 64." },
-      { q: "What does CPP-047-AO say about ondansetron in head or spine trauma?", options: ["It's contraindicated", "It may be given before transport where the risk of complications from vomiting is high", "Only after a consult for the first dose"], answer: 1,
+      { scope: "ar", q: "As an AR, what pain relief can you give Neil?", options: ["Ibuprofen and fentanyl", "Paracetamol and methoxyflurane (CPP-036-AR)", "Ketamine"], answer: 1,
+        why: "CPP-018-AR: consider pain management as per CPP-036-AR: paracetamol and methoxyflurane. Ibuprofen, fentanyl and ketamine are not in the AR protocol." },
+      { scope: "ar", q: "Who decides Neil's transport at AR level?", options: ["The crew", "The EOC Clinician, after a consult regarding treatment and transport", "Neil"], answer: 1,
+        why: "CPP-018-AR: consult the EOC Clinician, who may advise transport and cancellation of clinical support, transport and RV with clinical support en route, or monitoring until clinical support arrives." },
+      { scope: "ao", q: "What does CPP-047-AO say about ondansetron in head or spine trauma?", options: ["It's contraindicated", "It may be given before transport where the risk of complications from vomiting is high", "Only after a consult for the first dose"], answer: 1,
         why: "CPP-047-AO: ondansetron may be given prior to transport in patients with head, spine or eye trauma where the risk of complications associated with vomiting is high. Adults: 4 mg ODT; the first dose no longer needs a consult." }
     ] } }] },
 
@@ -319,5 +338,16 @@ var M = window.MODULE = {
       { box: { title: "What good looks like", items: ["The patient doesn't stand or walk again", "Manual stabilisation held until the towel roll is in place", "Head never taped to the stretcher", "The red flags named in the handover"] } },
       { note: "Suggested activity written for training. Check it with your lead instructor." }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-018-AR Spinal Injury - AR v3.0): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [["Choose Neil's pain relief and say why not a ketamine wafer.", "Choose Neil's pain relief at AR level."], ["CPP-018-AO", "CPP-018-AR"], ["CPP-013-AO", "CPP-036-AR"],
+      ["Spinal%20Injury%20-%20AO.pdf", "Spinal%20Injury%20-%20AR.pdf"], ["Pain%20Management%20-%20AO.pdf", "Pain%20Management%20-%20AR.pdf"],
+      [" and CPP-047-AO only.", " only."], ["AOs don't", "ARs don't"], ["no AO head injury protocol", "no AR head injury protocol"]],
+    lead: "A fall from a ladder, a knock-out, and a patient sitting at the kitchen table who only wants to talk about his hip. This module works through why he still needs spinal precautions at AR level: the red flags in CPP-018-AR Spinal Injury, the self-extrication risk factors, choosing a technique (CPPRO-021), his pain (CPP-036-AR) and the EOC Clinician consult.",
+    subtitle: "Ambulance Responder microlearning",
+    protocol: { code: "CPP-018-AR", name: "Spinal Injury - AR", version: "v3.0 (31 July 2020)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-018-AO", "CPP-013-AO"]
+  }
 };

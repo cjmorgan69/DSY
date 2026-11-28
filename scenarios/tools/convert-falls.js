@@ -13,7 +13,8 @@ C.run({
     ["Aged 81 and on the floor", "Aged {{age}} and on the floor"],
     ["Handover at Cummins Hospital", "Handover at {{hospital_town}} Hospital"],
     ["I'm [name], Ambulance Officer from Cummins. This is Mavis Treloar, 81.", "I'm {{clinician|[name]}}, Ambulance Officer from {{station}}. This is {{patient}} Treloar, {{age}}."],
-    ["0624", "{{t-6}}"], ["0638", "{{a+0}}"], ["0646", "{{a+8}}"], ["0652", "{{a+14}}"], ["0702", "{{a+24}}"], ["0704", "{{a+26}}"], ["0708", "{{a+30}}"], ["0728", "{{h+0}}"],
+    ["Cummins Hospital is 5 minutes away: transport her there", "{{hospital_town}} Hospital is {{transport}} minutes away: transport her there"],
+    ["0624", "{{t-6}}"], ["0638", "{{a+0}}"], ["0646", "{{a+8}}"], ["0652", "{{a+14}}"], ["0702", "{{a+24}}"], ["0704", "{{a+26}}"], ["0708", "{{a+30}}"], ["0710", "{{a+32}}"], ["0728", "{{h+0}}"],
     ...C.crewSwaps,
     ["Mavis", "{{patient}}"]
   ],
