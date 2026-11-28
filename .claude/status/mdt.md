@@ -64,4 +64,4 @@ Clear Event Confirm, no hospital list (`act.clearFromScene`, run log "Cleared fr
 MDT user guide's status table. Customiser link via `link('refusal', 'refusal-ao', ...)`. Live (PR #377, merged 26 Nov 2026).
 
 Amputation job `amputation` (28 Nov 2026): Tom, 46, field bin 18 km north of Kimba, 1530 (KI81), one live remark
-(+8 feeling faint). Customiser link via `link('amputation', 'amputation-ao', ...)`. On a branch, not merged.
+(+8 feeling faint). Customiser link via `link('amputation', 'amputation-ao', ...)`. Live (PR #400, merged 28 Nov 2026).

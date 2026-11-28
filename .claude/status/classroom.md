@@ -107,4 +107,4 @@ points (AO version), MDT screenshots page 2140, Enroute 2141, remarks 2150, scen
 
 `/classroom/amputation/` (28 Nov 2026): copy of the seizures deck; video and key points from the module, Tom's eight
 break points with decision slides, MDT screenshots (KI81, Kimba Hospital), one AR slide, PCR `tom`, next week
-`/stations/amputation/`, feedback `t=amputation`. On a branch, not merged.
+`/stations/amputation/`, feedback `t=amputation`. Live (PR #400, merged 28 Nov 2026).
