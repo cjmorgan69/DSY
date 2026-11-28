@@ -65,3 +65,6 @@ MDT user guide's status table. Customiser link via `link('refusal', 'refusal-ao'
 
 Amputation job `amputation` (28 Nov 2026): Tom, 46, field bin 18 km north of Kimba, 1530 (KI81), one live remark
 (+8 feeling faint). Customiser link via `link('amputation', 'amputation-ao', ...)`. Live (PR #400, merged 28 Nov 2026).
+
+Overdose job `overdose` (28 Nov 2026): Dorothy, 74, Cowell township, 1040 (CW81), one live remark (+3 extra tablets in
+the night). Customiser link via `link('overdose', 'overdose-ao', ...)`. On a branch, not merged.

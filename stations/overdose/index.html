@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="/shared/gate.js?v=20261129c" data-level="stations"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Narcotic overdose skills stations - DSY Training</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../shared/dsy-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../shared/dsy-favicon-192.png">
+<link rel="apple-touch-icon" href="../../shared/dsy-touch-180.png">
+<meta name="theme-color" content="#1f5b43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../training/theme.css?v=20261129c">
+<style>
+/* Skills stations: a self-run practical night. The pages are drawn from STATIONS below.
+   Routes: #s1 to #s4 one station, #end finish together, #setup instructor sheet, #print everything for printing. */
+.wrap { gap: 1.1rem; }
+.top a { color: inherit; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.card h3 { font-size: 1.1rem; }
+.card.warn { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.card.red { background: color-mix(in srgb, var(--danger) 11%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.card.dsy { border-style: dashed; }
+.src { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.src b { color: var(--brand); font-weight: 700; }
+.door { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-left: 8px solid var(--brand); border-radius: var(--radius); padding: .9rem 1rem; }
+.door .n { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
+  background: var(--brand-soft); color: var(--brand); font-size: 1.15rem; }
+.door.done .n { background: var(--ok); color: #fff; }
+.door div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.door small { color: var(--muted); }
+.door.alt { border-left-color: var(--accent); }
+ol.steps { padding-left: 1.4rem; display: flex; flex-direction: column; gap: .45rem; list-style: decimal; }
+ul.dots { display: flex; flex-direction: column; gap: .35rem; }
+ul.dots li { padding-left: 1.1rem; position: relative; }
+ul.dots li::before { content: "›"; position: absolute; left: 0; font-weight: 800; color: var(--brand); }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+.case .who { font-weight: 700; }
+.case details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.case details[open] summary { margin-bottom: .35rem; }
+.answer { font-size: .95rem; }
+table.t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.t th, table.t td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ticks { display: flex; flex-direction: column; gap: .2rem; }
+.ticks label { display: flex; gap: .65rem; align-items: flex-start; padding: .35rem 0; cursor: pointer; }
+.ticks input { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .15rem; accent-color: var(--brand); }
+.field { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.field input, .field textarea { font-weight: 400; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qr { display: flex; align-items: center; gap: 1rem; }
+.qr .code { flex: none; background: #fff; padding: 6px; border-radius: 6px; }
+.qr .code img, .qr .code canvas { display: block; width: 110px; height: 110px; }
+.foot { font-size: .8rem; color: var(--muted); }
+.pagebreak { display: none; }
+.printonly { display: none; }
+[hidden] { display: none !important; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --brand: #1f5b43; --brand-soft: #e7efe9; color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  .wrap, .stack { display: block; width: 100%; padding: 0; }
+  .wrap > * + *, .stack > * + * { margin-top: .6rem; }
+  .card { display: block; } .card > * + * { margin-top: .4rem; }
+  .noprint { display: none !important; }
+  .printonly { display: block; }
+  .pagebreak { display: block; break-after: page; height: 0; }
+  .case, tr, li, .qr, .ticks label { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .card { padding: .6rem .8rem; gap: .4rem; }
+  .case details summary { display: none; }
+  .answer::before { content: "Answer: "; font-weight: 700; }
+  .ticks label { display: block; padding: .15rem 0; }
+  .ticks label::before { content: "☐"; font-size: 1.1rem; margin-right: .5rem; }
+  .ticks input { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Narcotic overdose skills stations (AO, with AR boxes). Built 28 Nov 2026 with the module /microlearning/overdose/ and the
+   walk-through /modules/overdose-ao/ (Dorothy, 74). Sources: CPP-011-AO Narcotic Overdose - AO v4.0 (8 Dec 2016);
+   CPP-004-AO and CPP-025-AR Basic Care and Life Support (no AR narcotic overdose protocol: owner chose a short AR
+   version); CPPRO-010 Drawing Up and Labelling Medications, CPPRO-011 Intramuscular Injection v1.0; naloxone presentation
+   and syringe from the SAAS Clinical app (DMO-024). Patient cards, EOC Clinician lines, the call script and how-to-run
+   notes are DSY-written. */
+var SRC = {
+  cpp011: "CPP-011-AO Narcotic Overdose - AO v4.0",
+  cpp004: "CPP-004-AO Basic Care and Life Support - AO",
+  cpp025: "CPP-025-AR Basic Care and Life Support - AR",
+  c010: "CPPRO-010 Drawing Up and Labelling Medications",
+  c011: "CPPRO-011 Intramuscular Injection v1.0",
+  app: "SAAS Clinical app (naloxone, DMO-024)",
+  lead: "DSY lead instructor",
+  dsy: "DSY-written for practice: check with your instructor"
+};
+
+var STATIONS = [
+{ id: "s1", n: 1, title: "Which path? Breathing and the airway", mins: 15,
+  goal: "Decide the protocol's path from the breathing, the airway reflexes and the pulse.",
+  kit: ["A partner as the patient", "A torch", "The patient cards below"],
+  blocks: [
+    { h: "The two paths (CPP-011-AO)", src: ["cpp011"], list: [
+      "Effective breathing, airway patent (intact gag and cough reflexes): basic care, consider clinical support, transport and notify",
+      "Ineffective breathing, airway compromised (absent gag and cough reflexes): basic care including IPPV, consult the EOC Clinician, request clinical support, transport and notify",
+      "Unresponsive and pulseless: start CPR as per the adult or paediatric cardiac arrest protocol"
+    ] },
+    { h: "Ambulance Responders", src: ["cpp025"], tone: "warn", list: [
+      "There is no AR narcotic overdose protocol. Use basic care: the airway, oxygen and IPPV, resuscitation if needed, clinical support, and the EOC Clinician for treatment advice and transport"
+    ] },
+    { h: "Patient cards: which path?", src: ["dsy", "cpp011"], cases: [
+      { who: "A. Dorothy, 74", text: "Prescribed patches and oxycodone. RR 6, snoring, accepts an OPA with no gag, pulse 58.",
+        answer: "Ineffective breathing, airway compromised: basic care including IPPV, then consult the EOC Clinician." },
+      { who: "B. Drowsy, coughing", text: "Took extra pain tablets. RR 14, talks in words, coughs when you suction.",
+        answer: "Effective breathing, airway patent: basic care, consider clinical support, transport and notify." },
+      { who: "C. No pulse", text: "Found beside a syringe, not breathing, no pulse.",
+        answer: "Start CPR as per the adult cardiac arrest protocol." },
+      { who: "D. A toddler", text: "A 2 year old with a grandparent's tablets, floppy, breathing slowly and shallowly, no gag.",
+        answer: "Ineffective breathing, airway compromised: basic care including IPPV, consult the EOC Clinician (paediatric naloxone doses are designed for complete reversal)." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Your partner reads a card aloud as the patient. You say the path out loud, and why.",
+      "Say what tells you about the gag and cough reflexes (an OPA accepted with no gag; coughing when suctioned).",
+      "Swap after each card."
+    ] }
+  ],
+  checks: ["Checked the pulse first", "Named the breathing as effective or ineffective", "Used the gag and cough reflexes to judge the airway", "Picked the right path for every card"] },
+
+{ id: "s2", n: 2, title: "The airway and IPPV", mins: 20,
+  goal: "Open and hold the airway and give effective IPPV with a bag-valve-mask, one- and two-person.",
+  kit: ["An airway manikin", "BVM with reservoir and oxygen", "Suction", "Oropharyngeal airways (and nasopharyngeal airways for AOs)", "A pillow and a soft surface to show the bed problem"],
+  blocks: [
+    { h: "Basic care: airway and breathing", src: ["cpp004", "cpp025"], list: [
+      "Airway: manual procedures such as a jaw lift, suction and an oropharyngeal airway (AOs also nasopharyngeal or supraglottic)",
+      "Breathing: supplemental oxygen by face mask or non-rebreather mask, or IPPV with a bag-valve-mask as required",
+      "If the patient becomes unresponsive with absent or abnormal breathing, commence resuscitation"
+    ] },
+    { h: "Practical points", src: ["dsy"], tone: "warn", list: [
+      "Pillows out and the head to the edge of the bed, or move to the floor",
+      "Two-person BVM when you can: one holds the seal with both hands, one squeezes",
+      "Watch the chest rise with every breath; a good seal matters more than a big squeeze",
+      "If they start to gag on the OPA, take it out and keep the airway open"
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Size and insert an OPA in the manikin. Two minutes of one-person BVM: your partner watches the chest rise.",
+      "Two minutes of two-person BVM. Compare: which gives better chest rise?",
+      "The facilitator says \"she's gagging\": take the OPA out and keep the airway open. Swap."
+    ] }
+  ],
+  checks: ["OPA sized and inserted", "Good seal, visible chest rise", "Two-person BVM done", "Oxygen connected with the reservoir", "OPA removed when gagging"] },
+
+{ id: "s3", n: 3, title: "IM naloxone (AO)", mins: 15,
+  goal: "Draw up naloxone 400 microg and give it IM on a pad, with IPPV continuing.",
+  kit: ["Training ampoules of water labelled TRAINING (never real naloxone)", "3 mL syringes, blunt fill and IM needles", "Alcohol swabs, a sharps container, an injection pad", "The SAAS Clinical app"],
+  blocks: [
+    { h: "Safety", src: ["lead"], tone: "red", list: ["Water in training ampoules only. Inject into a pad, never into a person"] },
+    { h: "IM naloxone, only as the EOC Clinician advises", src: ["cpp011", "app"], list: [
+      "400 microg IM (the app lists 400 microg for all ages)",
+      "Presentation 400 microg in 1 mL, undiluted; use a 3 mL syringe (app)",
+      "Repeat doses only as the EOC Clinician directs",
+      "Adults: the aim is airway control and effective ventilation, with oxygen and the minimum dose. Children: doses are designed to cause complete reversal"
+    ] },
+    { h: "Draw up and give it (CPPRO-010, CPPRO-011)", src: ["c010", "c011"], steps: [
+      "Medication checks before preparing: drug, strength, expiry, dose; check allergies. Hand hygiene.",
+      "Blunt fill needle on the 3 mL syringe. Snap the ampoule away from you; the top straight into the sharps container.",
+      "Draw up 1 mL, change to the IM needle, prime.",
+      "Mid anterior-lateral thigh, swab and let it dry, 90 degrees, inject slowly, withdraw quickly, straight into the sharps container.",
+      "Record the dose, site and time, and who advised it."
+    ] },
+    { h: "Ambulance Responders", src: ["cpp025"], tone: "warn", list: ["Naloxone is not at AR level. ARs keep up the IPPV at station 2 or practise the call at station 4"] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "One person keeps ventilating the manikin the whole time.",
+      "The other draws up 1 mL of water with the checks said aloud, and injects the pad.",
+      "Say the record line: \"Naloxone 400 micrograms IM, left thigh, 1054, on EOC Clinician advice.\" Swap."
+    ] }
+  ],
+  checks: ["Medication checks said aloud", "3 mL syringe, 1 mL drawn up", "Thigh, 90 degrees, sharps straight in the container", "IPPV kept going throughout", "Recorded dose, site, time and who advised it"] },
+
+{ id: "s4", n: 4, title: "The call, the medicines and the handover", mins: 20,
+  goal: "Make the EOC Clinician call, gather the medicines, and give a handover.",
+  kit: ["Two phones for the call", "Empty medicine boxes, a blister strip and two dated 'patches' (sticky notes)", "A zip-lock bag", "A PCR card or the PCR trainer"],
+  blocks: [
+    { h: "The call", src: ["cpp011", "cpp025"], list: [
+      "AO: ineffective breathing, airway compromised: consult the EOC Clinician, who may advise IM naloxone 400 microg, and repeat doses as directed",
+      "AR: consult the EOC Clinician for treatment advice, and before transport: transport and cancel clinical support, transport and RV en route, or monitoring until clinical support arrives"
+    ] },
+    { h: "The medicines", src: ["dsy"], tone: "warn", list: [
+      "Look for every box, blister strip and patch; read the doses and dates",
+      "Tell the EOC Clinician about every patch on the skin",
+      "Bag the medicines and packets and hand them over with the patient"
+    ] },
+    { h: "The call (patient cards)", src: ["dsy"], cases: [
+      { who: "A. AO crew, 1053", text: "Dorothy, 74. New stronger fentanyl patch Sunday, old one still on, extra oxycodone overnight. RR 6, no gag, GCS 6, pinpoint pupils, SpO2 84% on air, 93% with IPPV, BGL 5.9.",
+        answer: "Say the breathing and the reflexes first. Ask for advice on naloxone, and about the patches.",
+        eoc: "\"Give IM naloxone 400 micrograms and keep ventilating. Take off the older patch, put it in a bag and bring both packets. Call me back in 5 minutes.\"" },
+      { who: "B. AR crew, 1053", text: "The same patient. No naloxone at AR level. IPPV going. Cowell Hospital 5 minutes, paramedics 70.",
+        answer: "Ask for treatment advice and the transport option.",
+        eoc: "\"Keep up the IPPV with oxygen. Take off the older patch and bag it. Load and go to Cowell, keep ventilating, and notify them. I'll cancel the paramedic crew.\"" }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Find the medicines and the two 'patches' on the table and your partner. Read the dates aloud.",
+      "Make the call for your card. The facilitator reads the EOC Clinician's reply; repeat it back.",
+      "Give a 60-second ISBAR, handing over the bag. Swap."
+    ] }
+  ],
+  checks: ["Found every medicine and both patches", "Breathing rate and reflexes first on the call", "AO: asked about naloxone; AR: asked about treatment and transport", "Repeated the advice back", "Handover had the times, the medicines and what was given"] }
+];
+
+var END = { title: "Finish together", mins: 25,
+  steps: [
+    "Run the whole job as one crew with the student walk-through: Dorothy, 74, hard to wake at home in Cowell. Use each station's kit as you reach that part. ARs use the AR version (the AO / AR switch at the top).",
+    "Then each person does the knowledge check in the microlearning on their own phone.",
+    "Write any questions for the instructor below, then send your record."
+  ] };
+
+var KEY = "dsy-stations-overdose";
+
+var state = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+state.ticks = state.ticks || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+var app = document.getElementById("app");
+// QR codes and printed links always point at the live site, so a pack printed from a test copy still works.
+var root = "https://dsytraining.com/";
+var here = root + "stations/overdose/";
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function a(text, href, cls) { var x = el("a", cls || "btn small ghost", text); x.href = href; return x; }
+function srcLine(keys) {
+  var p = el("p", "src");
+  keys.forEach(function (k, i) { if (i) p.appendChild(document.createTextNode(" · ")); var b = el(k === "dsy" ? "span" : "b", null, SRC[k]); p.appendChild(b); });
+  return p;
+}
+function header(sub) {
+  var h = el("header", "top"), b = el("a", "brand"); b.href = "#";
+  b.innerHTML = '<div class="brand-icon"><img src="../../microlearning/shared/dsy-logo.png" alt="" width="40" height="40"></div>';
+  var t = el("div"); t.appendChild(el("h1", null, "Narcotic overdose skills stations")); t.appendChild(el("p", null, sub)); b.appendChild(t); h.appendChild(b);
+  return h;
+}
+function qr(box, url) {
+  var c = el("div", "code"); box.appendChild(c);
+  if (window.QRCode) new QRCode(c, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+function done(s) { var t = state.ticks[s.id] || {}; return s.checks.every(function (_, i) { return t[i]; }); }
+
+function block(b) {
+  var c = el("section", "card" + (b.tone ? " " + b.tone : "") + (b.src && b.src.indexOf("dsy") >= 0 ? " dsy" : ""));
+  if (b.h) c.appendChild(el("h3", null, b.h));
+  if (b.text) c.appendChild(el("p", null, b.text));
+  if (b.list) { var u = el("ul", "dots"); b.list.forEach(function (x) { u.appendChild(el("li", null, x)); }); c.appendChild(u); }
+  if (b.steps) { var o = el("ol", "steps"); b.steps.forEach(function (x) { o.appendChild(el("li", null, x)); }); c.appendChild(o); }
+  if (b.table) {
+    var t = el("table", "t"), tr = el("tr"); b.table.head.forEach(function (x) { tr.appendChild(el("th", null, x)); }); t.appendChild(tr);
+    b.table.rows.forEach(function (r) { var row = el("tr"); r.forEach(function (x) { row.appendChild(el("td", null, x)); }); t.appendChild(row); });
+    c.appendChild(t);
+  }
+  if (b.cases) b.cases.forEach(function (k) {
+    var d = el("div", "case"); d.appendChild(el("p", "who", k.who)); if (k.text) d.appendChild(el("p", null, k.text));
+    var det = el("details"); det.appendChild(el("summary", null, "Show the answer"));
+    var inner = el("div"); inner.appendChild(el("p", "answer", k.answer));
+    if (k.eoc) { var e = el("p", "answer"); e.innerHTML = "<b>EOC Clinician (role-play):</b> "; e.appendChild(document.createTextNode(k.eoc)); inner.appendChild(e); }
+    det.appendChild(inner); d.appendChild(det); c.appendChild(d);
+  });
+  if (b.choose) {
+    // pick-one toggle (e.g. CT-6 or Slishman): the choice is kept on this phone; printing shows every option
+    var ch = b.choose; c.appendChild(el("h3", null, ch.h));
+    var row = el("div", "btns noprint"), body = el("div", "stack");
+    function show() {
+      body.innerHTML = "";
+      ch.options.forEach(function (o) { if (PRINT || state[ch.key] === o.value) o.blocks.forEach(function (x) { body.appendChild(block(x)); }); });
+      if (!PRINT && !state[ch.key]) body.appendChild(el("p", "src", "Choose one to see its steps."));
+      row.querySelectorAll("button").forEach(function (x) { x.className = "btn small" + (state[ch.key] === x.value ? "" : " ghost"); });
+    }
+    ch.options.forEach(function (o) {
+      var btn = el("button", "btn small ghost", o.label); btn.type = "button"; btn.value = o.value;
+      btn.addEventListener("click", function () { state[ch.key] = o.value; save(); show(); }); row.appendChild(btn);
+    });
+    c.appendChild(row); c.appendChild(body); show();
+  }
+  if (b.src) c.appendChild(srcLine(b.src));
+  return c;
+}
+
+function stationPage(s, print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Station " + s.n + " of " + STATIONS.length));
+  var head = el("section", "stack");
+  var hq = el("div", "qr");
+  if (print) qr(hq, here + "#" + s.id);
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Station " + s.n + " · about " + s.mins + " minutes"));
+  ht.appendChild(el("h2", null, s.title)); ht.appendChild(el("p", null, s.goal));
+  if (print) ht.appendChild(el("p", "src", "Scan for this station on your phone"));
+  hq.appendChild(ht); head.appendChild(hq); f.appendChild(head);
+  f.appendChild(block({ h: "Kit", list: s.kit }));
+  s.blocks.forEach(function (b) { f.appendChild(block(b)); });
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Partner check"));
+  c.appendChild(el("p", "src", "Your partner ticks each one when they see you do it. Swap and go again."));
+  var box = el("div", "ticks"), t = state.ticks[s.id] = state.ticks[s.id] || {};
+  s.checks.forEach(function (x, i) {
+    var l = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!t[i];
+    cb.addEventListener("change", function () { t[i] = cb.checked; save(); });
+    l.appendChild(cb); l.appendChild(el("span", null, x)); box.appendChild(l);
+  });
+  c.appendChild(box); f.appendChild(c);
+  if (!print) {
+    var nav = el("div", "btns noprint"), i = STATIONS.indexOf(s);
+    nav.appendChild(a("All stations", "#", "btn small ghost"));
+    nav.appendChild(i < STATIONS.length - 1 ? a("Next: station " + (i + 2), "#" + STATIONS[i + 1].id, "btn small") : a("Finish together", "#end", "btn small"));
+    f.appendChild(nav);
+  }
+  return f;
+}
+
+function endPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Finish together"));
+  var head = el("div", "qr"); if (print) qr(head, here + "#end");
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Last · about " + END.mins + " minutes")); ht.appendChild(el("h2", null, END.title));
+  head.appendChild(ht); f.appendChild(head);
+  f.appendChild(block({ steps: END.steps }));
+  var links = el("div", "btns noprint");
+  links.appendChild(a("Student walk-through", "../../modules/overdose-ao/?mode=student", "btn small"));
+  links.appendChild(a("Knowledge check (microlearning)", "../../microlearning/overdose/", "btn small ghost"));
+  f.appendChild(links);
+  if (print) { f.appendChild(el("p", "printonly src", "Walk-through: " + root + "modules/overdose-ao/?mode=student")); return f; }
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Send your record to the instructor"));
+  var nm = el("label", "field", "Names of everyone here"), ni = el("input"); ni.value = state.names || ""; ni.placeholder = "First names";
+  ni.addEventListener("input", function () { state.names = ni.value; save(); }); nm.appendChild(ni); c.appendChild(nm);
+  var qq = el("label", "field", "Questions or anything that didn't work"), qt = el("textarea"); qt.rows = 3; qt.value = state.q || "";
+  qt.addEventListener("input", function () { state.q = qt.value; save(); }); qq.appendChild(qt); c.appendChild(qq);
+  var b = el("button", "btn", "Share the record"); b.type = "button"; var msg = el("p", "src");
+  b.addEventListener("click", function () {
+    var lines = ["DSY narcotic overdose skills stations, " + new Date().toLocaleDateString("en-AU"), "Crew: " + (state.names || "(no names)")];
+    STATIONS.forEach(function (s) {
+      var t = state.ticks[s.id] || {}, n = s.checks.filter(function (_, i) { return t[i]; }).length;
+      lines.push("Station " + s.n + " " + s.title + ": " + n + " of " + s.checks.length + " ticked");
+      s.checks.forEach(function (x, i) { if (!t[i]) lines.push("  not ticked: " + x); });
+    });
+    if (state.q) lines.push("Questions: " + state.q);
+    var text = lines.join("\n");
+    if (navigator.share) { navigator.share({ title: "Narcotic overdose skills stations", text: text }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { msg.textContent = "Copied. Paste it into a message to your instructor."; }, function () { msg.textContent = text; });
+  });
+  c.appendChild(b); c.appendChild(msg);
+  var r = el("button", "btn small ghost", "Clear the ticks for the next group"); r.type = "button";
+  r.addEventListener("click", function () { if (confirm("Clear all ticks, names and questions on this phone?")) { state = { ticks: {} }; save(); go(); } });
+  c.appendChild(r);
+  f.appendChild(c);
+  return f;
+}
+
+function setupPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Instructor setup"));
+  f.appendChild(el("h2", null, "Instructor setup sheet"));
+  f.appendChild(block({ h: "The night at a glance", table: { head: ["Time", "What"], rows: [
+    ["Before", "Everyone does the microlearning \"Narcotic overdose\" (about 20 min). Send the link a few days ahead. ARs use the AR version."],
+    ["0:00", "Read the safety box at station 3 together (water only, inject a pad, never a person). Split into pairs or threes."],
+    ["0:05", "Rotate through stations 1 to 4 (about 15 to 20 min each). Partners tick the checks on the phone."],
+    ["about 1:25", "Finish together: the student walk-through as one crew, then the knowledge check."],
+    ["End", "Share the record with the instructor. Pack up and reset."]
+  ] } }));
+  var kit = el("section", "card"); kit.appendChild(el("h3", null, "Kit by station"));
+  STATIONS.forEach(function (s) { kit.appendChild(el("p", null, s.n + ". " + s.title)); var u = el("ul", "dots"); s.kit.forEach(function (x) { u.appendChild(el("li", null, x)); }); kit.appendChild(u); });
+  f.appendChild(kit);
+  f.appendChild(block({ h: "Set up", src: ["dsy"], steps: [
+    "Tape each station's printed page (with its QR code) at the station, or print one pack per pair.",
+    "Station 1: the patient cards and a torch.",
+    "Station 2: an airway manikin, BVM with reservoir, oxygen, suction, OPAs (and NPAs for AOs), a pillow.",
+    "Station 3: training ampoules of water labelled TRAINING, 3 mL syringes, blunt fill and IM needles, swabs, a sharps container and an injection pad. Keep it apart from operational stock: no real naloxone.",
+    "Station 4: two phones, empty medicine boxes, a blister strip, two dated sticky-note 'patches', a zip-lock bag, a PCR card.",
+    "Leave this page open on one phone so the group can find the finish."
+  ] }));
+  f.appendChild(block({ h: "Pack up and reset", src: ["dsy"], list: [
+    "Sharps container closed and returned. Used syringes and needles only ever go in the sharps container.",
+    "Training ampoules back in their labelled training box.",
+    "Manikin airway cleaned; BVM, suction and oxygen reset.",
+    "On the phone used for ticks: Finish together > Clear the ticks for the next group."
+  ] }));
+  var q = el("section", "card"); q.appendChild(el("h3", null, "Station links"));
+  var row = el("div", "stack");
+  STATIONS.concat([{ id: "end", n: "", title: END.title }]).forEach(function (s) {
+    var x = el("div", "qr"); qr(x, here + "#" + s.id); var t = el("div"); t.appendChild(el("b", null, (s.n ? "Station " + s.n + ": " : "") + s.title));
+    t.appendChild(el("p", "src", here + "#" + s.id)); x.appendChild(t); row.appendChild(x);
+  });
+  q.appendChild(row); f.appendChild(q);
+  return f;
+}
+
+function home() {
+  var f = document.createDocumentFragment();
+  f.appendChild(header("A practical night you can run as a team"));
+  var i = el("section", "stack");
+  i.appendChild(el("p", null, "Four stations to practise the hands-on parts of an overdose job, then one full job together. Ambulance Responders do every station: the AR boxes say what changes. Work in pairs or threes. At each station, read the page, practise, and have your partner tick the checks."));
+  var pre = el("div", "card warn"); pre.appendChild(el("h3", null, "Before you start"));
+  pre.appendChild(el("p", null, "Everyone does the microlearning \"Narcotic overdose\" first (about 20 minutes)."));
+  var pb = el("div", "btns"); pb.appendChild(a("Open the microlearning", "../../microlearning/overdose/", "btn small")); pre.appendChild(pb);
+  i.appendChild(pre); f.appendChild(i);
+  var list = el("nav", "stack");
+  STATIONS.forEach(function (s) {
+    var d = a("", "#" + s.id, "door" + (done(s) ? " done" : "")); d.appendChild(el("span", "n", done(s) ? "✓" : String(s.n)));
+    var t = el("div"); t.appendChild(el("b", null, s.title)); t.appendChild(el("small", null, "About " + s.mins + " minutes")); d.appendChild(t); list.appendChild(d);
+  });
+  var e = a("", "#end", "door alt"); e.appendChild(el("span", "n", "★")); var et = el("div"); et.appendChild(el("b", null, END.title));
+  et.appendChild(el("small", null, "Full job, knowledge check, send your record")); e.appendChild(et); list.appendChild(e);
+  f.appendChild(list);
+  var ins = el("div", "btns"); ins.appendChild(a("Instructor setup sheet", "#setup")); ins.appendChild(a("Print all pages or save as PDF", "#print"));
+  f.appendChild(ins);
+  f.appendChild(el("p", "foot", "Steps come from " + [SRC.cpp011, SRC.cpp004, SRC.cpp025, SRC.c010, SRC.c011, SRC.app].join(", ") +
+    ". CPP-011-AO and CPP-004-AO (2016) and CPP-025-AR (2019) are old documents: check the SAAS Clinical app for a newer version. There is no AR narcotic overdose protocol. Dashed boxes are DSY-written for practice. Training resource only: it does not replace the SAAS protocols or advice from the EOC Clinician."));
+  return f;
+}
+
+function printAll() {
+  var f = document.createDocumentFragment();
+  var bar = el("div", "btns noprint"); var pb = el("button", "btn", "Print or save as PDF"); pb.type = "button"; pb.onclick = function () { window.print(); };
+  bar.appendChild(pb); bar.appendChild(a("Back", "#")); f.appendChild(bar);
+  f.appendChild(header("Instructor setup")); f.appendChild(setupPage(true)); f.appendChild(el("div", "pagebreak"));
+  STATIONS.forEach(function (s) { f.appendChild(header("Station " + s.n)); f.appendChild(stationPage(s, true)); f.appendChild(el("div", "pagebreak")); });
+  f.appendChild(header("Finish together")); f.appendChild(endPage(true));
+  return f;
+}
+
+var PRINT = false;
+function go() {
+  var h = location.hash.slice(1); PRINT = h === "print"; var s = STATIONS.filter(function (x) { return x.id === h; })[0];
+  app.innerHTML = "";
+  app.appendChild(s ? stationPage(s) : h === "end" ? endPage() : h === "setup" ? setupPage() : h === "print" ? printAll() : home());
+  if (h === "print") app.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+go();
+</script>
+</body>
+</html>

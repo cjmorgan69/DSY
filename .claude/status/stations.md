@@ -155,3 +155,9 @@ into a pad (AO; CPPRO-010, 011), 4 the airway afterwards (NPA for AOs, OPA/sucti
 `/stations/amputation/` (28 Nov 2026): 1 direct pressure and elevation (is-pressure-enough cards), 2 the SOF tourniquet
 on a training limb only (placement cards), 3 packaging the amputated part, 4 pain, the EOC Clinician call (AO and AR
 cards) and the handover. AR boxes where the AR protocol differs. DSY-written cards and lines (owner approved, 28 Nov 2026). Live (PR #400, merged 28 Nov 2026).
+
+## Narcotic overdose
+
+`/stations/overdose/` (28 Nov 2026): 1 which path (breathing, gag and cough, pulse cards), 2 the airway and IPPV (one- and
+two-person BVM), 3 IM naloxone with water on a pad (AO; CPPRO-010, 011), 4 the call, the medicines and patches, and the
+handover (AO and AR cards). AR boxes throughout. DSY-written cards and lines (owner to review). On a branch, not merged.

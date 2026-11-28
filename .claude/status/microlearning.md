@@ -333,3 +333,12 @@ AR pathway), NPA tile row (AO), 18 quiz questions across both versions, Resus Ro
 Key points (every bleeding patient, the tourniquet, the three must-nots, SOF tourniquet tile row, complete amputation),
 bleeding checker (AR pathway adds the consult), 13 quiz questions across both versions. Intro video: Lee, two takes
 (31.9 s + 36.4 s), 1:10. Live (PR #400, merged 28 Nov 2026).
+
+## Narcotic overdose (AO and short AR, 28 Nov 2026)
+
+`/microlearning/overdose/`: sources CPP-011-AO v4.0 (8 Dec 2016), CPP-004-AO / CPP-025-AR Basic Care, CPPRO-011; naloxone
+400 microg/1 mL and the 3 mL syringe from the app (DMO-024, AO Consult, no AR scope). No AR overdose protocol: owner chose
+a short AR version (28 Nov 2026) built on CPP-025-AR (airway, IPPV, resuscitation, clinical support, EOC Clinician; AR
+pages keep naming CPP-011-AO where they quote it). Overdose checker (three paths, child note, repeat-dose path), naloxone
+tile row (AO), 16 quiz questions, Resus Room "Opioid Overdose; Roadside to Resus" (Apr 2025). Intro video: Lee, two
+takes (29.8 s + 46.3 s), 1:18. On a branch, not merged.

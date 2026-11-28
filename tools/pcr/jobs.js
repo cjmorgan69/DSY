@@ -787,6 +787,111 @@ window.PCR_JOBS = {
     marks: [['front', 22, 100, 'L H', -6], ['front', 17, 126, 'amp', -6]]
   },
 
+  dorothy: {
+    label: 'Dorothy, 74: narcotic overdose (AO)',
+    short: 'Dorothy',
+    walk: '/modules/overdose-ao/',
+    // From /modules/overdose-ao/ (28 Nov 2026). All times are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Opioid overdose (prescribed fentanyl patches x2 + extra oxycodone): ineffective breathing, airway compromised.',
+      recommendation: 'Transported to Cowell Hospital, notified. IPPV + O2 from 1050. Naloxone 400 microg IM L thigh 1054 (EOC Clinician 1053). RR 6 to 10, SpO2 84% RA to 96% O2, GCS 6, 9, 10. Older patch removed + bagged with packets and tablets. Naloxone may wear off: watch resps. Paramedics to meet at Cowell. Handed over 1110 (ISBAR).',
+      ecg: 'Sinus bradycardia, then sinus rhythm.'
+    },
+    sections: {
+      pc: 'Found hard to wake by husband 1035. RR 6 shallow, snoring, nil gag, pinpoint pupils. Suspected opioid overdose (prescribed fentanyl patches + oxycodone).',
+      phx: 'Osteoarthritis, chronic back pain, hypertension.',
+      medn: 'Fentanyl patch: new stronger patch Sun (old patch still on). Oxycodone: extra doses ~0300. Antihypertensive. NKDA.',
+      hx: 'GP changed fentanyl patch to a stronger one Sun; husband (Bill) unsure old patch removed. Up ~0300 with back pain, took extra oxycodone (several gaps in blister strip). Last seen normal ~0330. Found hard to wake + snoring 1035.',
+      oa: '74F supine in bed, eyes closed, snoring with pauses between breaths. Oxycodone box + blister strip (several gaps) + new patch packet on bedside table.',
+      skin: 'Cool, dry. 2 fentanyl patches upper back (one dated Sun, one older).',
+      survey: 'Nil injuries found.',
+      cns: 'GCS 6 (E1 V1 M4), pinpoint pupils. 1058 GCS 9. 1107 GCS 10 (E2 V3 M5), pupils small.',
+      cvs: 'HR 58 regular, BP 108/62. 1107 HR 72, BP 118/68.',
+      resp: 'RR 6 shallow, long pauses, snoring, lips dusky, SpO2 84% RA. OPA tolerated, nil gag/cough. IPPV + O2: SpO2 93%. After naloxone RR 10, gag returned (OPA out), SpO2 95-96% O2.',
+      pain: 'Unable to assess on arrival.',
+      care: 'Pillows out, head tilt/jaw lift, OPA (nil gag). BGL 5.9. Clinical support requested.\n1050 IPPV BVM + O2, 2-person seal: chest rise, SpO2 93%. 1053 EOC Clinician: naloxone 400 microg IM advised, repeated back; older patch to be removed + bagged.\n1054 naloxone 400 microg IM L thigh (3 mL syringe). 1058 RR 10, gagging on OPA: removed, O2. Older patch off + bagged. 1059 EOC Clinician updated: nil further naloxone, transport. Stretcher, Cowell Hospital notified.'
+    },
+    tips: {
+      pc: 'Say what was taken and when: the patches (with dates) and the extra tablets.',
+      care: 'IPPV: when it started and how she responded. Naloxone: dose, route, site, time and who advised it.',
+      survey: 'Say you looked for injuries, and where the patches were.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie (found in bed, last normal 0330).', falls: 'Nothing: not a fall.', body: 'Nothing required; you may note the patch sites on the back figure.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1053 and updated at 1059.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1048', rr: 6, o2: 'RA', spo2: 84, bp: '108/62', hr: 58, gcs: 6, evm: [1, 1, 4], pupils: ['pin', 'pin'], bgl: 5.9 },
+      { time: '1058', rr: 10, o2: 'FM', spo2: 95, hr: 68, gcs: 9, evm: [2, 2, 5] },
+      { time: '1107', rr: 10, o2: 'FM', spo2: 96, bp: '118/68', hr: 72, gcs: 10, evm: [2, 3, 5] }
+    ],
+    drugs: [
+      ['1048', 'BGL 5.9'],
+      ['1050', 'IPPV BVM + oxygen'],
+      ['1053', 'EOC Clinician: naloxone advised'],
+      ['1054', 'Naloxone (EOC advice)', '400', 'microg', 'IM L thigh'],
+      ['1058', 'Older fentanyl patch removed'],
+      ['1059', 'EOC Clinician updated'],
+      ['1110', 'Handover Cowell Hospital']
+    ],
+    marks: []
+  },
+
+  dorothyAR: {
+    label: 'Dorothy, 74: narcotic overdose (AR)',
+    short: 'Dorothy (AR)',
+    walk: '/modules/overdose-ao/?scope=ar',
+    walkStudent: '/modules/overdose-ao/?scope=ar&mode=student',
+    // The Ambulance Responder version of Dorothy (CPP-025-AR; no AR overdose protocol, no naloxone): IPPV throughout, EOC Clinician 1053 (transport to Cowell, clinical support cancelled). DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Opioid overdose (prescribed fentanyl patches x2 + extra oxycodone): ineffective breathing, airway compromised.',
+      recommendation: 'Transported to Cowell Hospital on EOC Clinician advice (1053, clinical support cancelled), notified. IPPV + O2 from 1050, still required. Nil naloxone (AR). RR 6 own, SpO2 84% RA to 95% IPPV, GCS 6 throughout. Older patch removed + bagged with packets and tablets. Handed over 1110 (ISBAR).',
+      ecg: 'Sinus bradycardia, then sinus rhythm.'
+    },
+    sections: {
+      pc: 'Found hard to wake by husband 1035. RR 6 shallow, snoring, nil gag, pinpoint pupils. Suspected opioid overdose (prescribed fentanyl patches + oxycodone).',
+      phx: 'Osteoarthritis, chronic back pain, hypertension.',
+      medn: 'Fentanyl patch: new stronger patch Sun (old patch still on). Oxycodone: extra doses ~0300. Antihypertensive. NKDA.',
+      hx: 'GP changed fentanyl patch to a stronger one Sun; husband (Bill) unsure old patch removed. Up ~0300 with back pain, took extra oxycodone (several gaps in blister strip). Last seen normal ~0330. Found hard to wake + snoring 1035.',
+      oa: '74F supine in bed, eyes closed, snoring with pauses between breaths. Oxycodone box + blister strip (several gaps) + new patch packet on bedside table.',
+      skin: 'Cool, dry. 2 fentanyl patches upper back (one dated Sun, one older).',
+      survey: 'Nil injuries found.',
+      cns: 'GCS 6 (E1 V1 M4) throughout, pinpoint pupils.',
+      cvs: 'HR 58 regular, BP 108/62. 1107 HR 66, BP 112/64.',
+      resp: 'RR 6 shallow, long pauses, snoring, lips dusky, SpO2 84% RA. OPA tolerated, nil gag/cough. IPPV + O2: SpO2 93-95%. Own RR stays ~6.',
+      pain: 'Unable to assess.',
+      care: 'Pillows out, head tilt/jaw lift, OPA (nil gag). BGL 5.9. Clinical support requested.\n1050 IPPV BVM + O2, 2-person seal: chest rise, SpO2 93%. 1053 EOC Clinician consult (treatment + transport): continue IPPV, older patch off + bagged, transport to Cowell Hospital, clinical support cancelled; repeated back.\n1058 older patch off + bagged. Stretcher with IPPV continuing, Cowell Hospital notified. Nil naloxone (not at AR level).'
+    },
+    tips: {
+      pc: 'Say what was taken and when: the patches (with dates) and the extra tablets.',
+      care: 'IPPV: when it started and how she responded. Record that no naloxone was given at AR level, and the EOC Clinician consult with its time and advice.',
+      survey: 'Say you looked for injuries, and where the patches were.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie (found in bed, last normal 0330).', falls: 'Nothing: not a fall.', body: 'Nothing required; you may note the patch sites on the back figure.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1053 regarding treatment and transport (CPP-025-AR).'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1048', rr: 6, o2: 'RA', spo2: 84, bp: '108/62', hr: 58, gcs: 6, evm: [1, 1, 4], pupils: ['pin', 'pin'], bgl: 5.9 },
+      { time: '1100', rr: 6, o2: 'IPPV', spo2: 94, hr: 66, gcs: 6, evm: [1, 1, 4] },
+      { time: '1107', rr: 6, o2: 'IPPV', spo2: 95, bp: '112/64', hr: 66, gcs: 6, evm: [1, 1, 4] }
+    ],
+    drugs: [
+      ['1048', 'BGL 5.9'],
+      ['1050', 'IPPV BVM + oxygen'],
+      ['1053', 'EOC: transport, clin support cancelled'],
+      ['1058', 'Older fentanyl patch removed'],
+      ['1110', 'Handover Cowell Hospital']
+    ],
+    marks: []
+  },
+
   ron: {
     label: 'Ron, 67: hypoglycaemia (AO)',
     short: 'Ron',

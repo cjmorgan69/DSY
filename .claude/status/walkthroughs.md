@@ -203,3 +203,14 @@ on the forearm 1551, two fingers bagged in iced water, methoxyflurane, EOC Clini
 (Kimba Hospital, paramedics meet there). AR: consult regarding treatment and transport: Kimba Hospital, clinical support
 cancelled (owner confirmed, 28 Nov 2026). Story, obs, times, EOC Clinician lines DSY-written; owner approved them and the surname Ashdale (28 Nov 2026). MDT job
 `amputation`, PCR `tom` and `tomAR`, card on `/ao/`, customiser `amputation-ao` (published after the merge). Live (PR #400, merged 28 Nov 2026).
+
+## Narcotic overdose (Dorothy, 74, 28 Nov 2026)
+
+`/modules/overdose-ao/`: new, AO and short AR in one file. Owner chose an older woman on prescribed opioids. Cowell
+township, page 1040 (CW81), Cowell Hospital 5 min, paramedic 70 min. New stronger fentanyl patch with the old one still
+on, extra oxycodone overnight; RR 6, no gag, GCS 6. IPPV 1050; AO: consult 1053, naloxone 400 microg IM 1054, RR 10,
+gags on the OPA, transport (paramedics meet at Cowell). AR: no naloxone, IPPV throughout, consult 1053: transport to
+Cowell, clinical support cancelled (follows the owner's hospital-when-closer pattern; owner to confirm). The EOC
+Clinician's advice to take off the older patch is DSY-written (owner to review). MDT `overdose`, PCR `dorothy` and
+`dorothyAR`, card on `/ao/` (replaces the old `/modules/narcotic_od/` card; the old page stays, unlinked), customiser
+`overdose-ao` (row inserted unpublished, md5 checked; publish after merge). On a branch, not merged.

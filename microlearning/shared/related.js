@@ -2,6 +2,14 @@
    codes in its relatedCodes). Each page lists the others under "Built on the same protocol" and leaves itself out.
    Add a line here whenever a microlearning module or a walk-through scenario is built for a protocol. */
 window.RELATED = {
+  "CPP-011-AO": [
+    { kind: "Microlearning module", title: "Narcotic overdose", href: "/microlearning/overdose/", text: "Breathing and the airway decide the path, IPPV, the EOC Clinician consult and IM naloxone, with the overdose checker, a narrated video and quiz.",
+      arText: "What an AR does without naloxone: the airway, oxygen and IPPV, CPR if needed, clinical support and the EOC Clinician, with the overdose checker, a narrated video and quiz." },
+    { kind: "Walk-through scenario", title: "Narcotic overdose - AO: Dorothy, 74", href: "/modules/overdose-ao/", text: "Two-person AO crew in Cowell: an older woman on prescribed opioid patches and tablets, hard to wake and barely breathing. The path, IPPV, the consult, IM naloxone and transport. Facilitator and student versions.",
+      arTitle: "Narcotic overdose - AR: Dorothy, 74", arText: "Two-person AR crew in Cowell: an older woman on prescribed opioid patches and tablets, hard to wake and barely breathing. The path, IPPV all the way, and the EOC Clinician consult about treatment and transport. Facilitator and student versions." },
+    { kind: "PCR trainer", title: "Write Dorothy's patient care record", href: "/tools/pcr/#job=dorothy", arHref: "/tools/pcr/#job=dorothyAR", text: "After the walk-through: write the PCR, including what she took and when, the airway reflexes, IPPV, naloxone with dose, site, time and who advised it, and the patches. Tap any heading to see what goes there, then compare with the model card.",
+      arText: "After the AR walk-through: write the PCR, including what she took and when, the airway reflexes, IPPV, that no naloxone was given, and the EOC Clinician's advice. Tap any heading to see what goes there, then compare with the model card." }
+  ],
   "CPP-042-AO": [
     { kind: "Microlearning module", title: "Amputation and haemorrhage", href: "/microlearning/amputation/", text: "Direct pressure first, the arterial tourniquet as a last resort (where, how tight, the time, and what it must never be), packaging an amputated part, and the bleeding checker, with a narrated video and quiz.",
       arText: "Direct pressure first, the arterial tourniquet as a last resort, packaging an amputated part, and the EOC Clinician consult about treatment and transport, with a narrated video and quiz." },

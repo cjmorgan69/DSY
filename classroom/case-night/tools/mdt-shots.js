@@ -31,7 +31,10 @@ const SHOTS = {
     toEnroute: 1, toRemarks: 4, toScene: 2, onScene: 57 },
   // Tom: page 1530 (day, so KI81), Enroute 1531, remark 1538, scene 1545, mobile 1602, Kimba Hospital 1622.
   'amputation': { job: 'amputation', start: '15:29:50', callsign: 'KI81', hospital: 'KIMBA HOSPITAL',
-    toEnroute: 1, toRemarks: 7, toScene: 7, onScene: 17, transport: 20 }
+    toEnroute: 1, toRemarks: 7, toScene: 7, onScene: 17, transport: 20 },
+  // Dorothy: page 1040 (day, so CW81), Enroute 1041, remark 1043, scene 1046, mobile 1105, Cowell Hospital 1110.
+  'overdose': { job: 'overdose', start: '10:39:50', callsign: 'CW81', hospital: 'COWELL HOSPITAL',
+    toEnroute: 1, toRemarks: 2, toScene: 3, onScene: 19, transport: 5 }
 };
 const deck = process.argv[2], S = SHOTS[deck];
 if (!S) { console.log('Usage: node mdt-shots.js ' + Object.keys(SHOTS).join('|')); process.exit(1); }
