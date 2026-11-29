@@ -44,10 +44,10 @@ Each AR version starts with the AR PDF, read again on the day: AR PDFs were expo
 | Burns | CPP-027-AR, small | MDT job, deck? | **done 28 Nov 2026** (module, Daniel's walk-through, PCR `danielAR`; transport and RV) |
 | Spinal precautions | CPP-018-AR, small | MDT job, customiser, deck? | **done 28 Nov 2026** (module, Neil's walk-through, PCR `neilAR`; Tumby Bay Hospital, clinical support cancelled) |
 | Baseline obs at MVA | CPP-064-AR, small | deck? | **done 28 Nov 2026** (module, Jason's walk-through; transport and RV; no AR chest trauma protocol) |
-| Sepsis | none | lesson for stations, deck? | short "What an AR does" |
-| ACPO | none | none | short |
-| Headache | none | deck? | short |
-| Nausea and vomiting | none | deck? | short |
+| Sepsis | none | lesson for stations, deck? | **done 29 Nov 2026** (short AR: module, Robert's walk-through, PCR `robertAR`; transport and RV) |
+| ACPO | none | none | **done 29 Nov 2026** (short AR: module, Kevin's walk-through, PCR `kevinAR`; no GTN, transport and RV) |
+| Headache | none | deck? | **done 29 Nov 2026** (short AR: module, Ian's walk-through, PCR `ianAR`; FAST, transport and RV) |
+| Nausea and vomiting | none | deck? | **done 29 Nov 2026** (short AR: module, Helen's walk-through, PCR `helenAR`; Cummins Hospital, clinical support cancelled) |
 | Bushfire and burnover | crew safety (PRO-239) | none | none needed (same for every level) |
 | Health checks | crew safety (PRO-384) | module? (stations only) | none needed |
 

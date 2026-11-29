@@ -80,19 +80,28 @@ window.RELATED = {
     { kind: "Microlearning module", title: "Traumatic or hypoxic brain injury", href: "/microlearning/tbi/", text: "Secondary brain insults, SpO2 and blood pressure targets, the saline aliquot checker, venous return and the agitated patient." }
   ],
   "CPP-047-AO": [
-    { kind: "Microlearning module", title: "Nausea and vomiting", href: "/microlearning/nausea/", text: "Ondansetron ODT: indications, contraindications and precautions, doses by age, and when to consult." },
-    { kind: "Walk-through scenario", title: "Nausea and Vomiting - AO: Helen, 62", href: "/modules/nausea-vomiting/", text: "Two-person AO crew near Cummins: 8 hours of vomiting, AF as one precaution, a second ondansetron dose on EOC Clinician advice, and watching the BGL. Facilitator and student versions." },
-    { kind: "PCR trainer", title: "Write Helen's patient care record", href: "/tools/pcr/#job=helen", text: "After the walk-through: write the PCR on a copy of the card, including the ondansetron precaution, both doses and the BGL trend. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
+    { kind: "Microlearning module", title: "Nausea and vomiting", href: "/microlearning/nausea/", text: "Ondansetron ODT: indications, contraindications and precautions, doses by age, and when to consult.",
+      arText: "No ondansetron at AR level: the airway, looking for the cause, the BGL, clinical support and the EOC Clinician consult." },
+    { kind: "Walk-through scenario", title: "Nausea and Vomiting - AO: Helen, 62", href: "/modules/nausea-vomiting/", text: "Two-person AO crew near Cummins: 8 hours of vomiting, AF as one precaution, a second ondansetron dose on EOC Clinician advice, and watching the BGL. Facilitator and student versions.",
+      arTitle: "Nausea and Vomiting - AR: Helen, 62", arText: "Two-person AR crew near Cummins: 8 hours of vomiting, AF and diabetes, no antiemetic at AR level, clinical support, and the EOC Clinician sends her to Cummins Hospital. Facilitator and student versions." },
+    { kind: "PCR trainer", title: "Write Helen's patient care record", href: "/tools/pcr/#job=helen", arHref: "/tools/pcr/#job=helenAR", text: "After the walk-through: write the PCR on a copy of the card, including the ondansetron precaution, both doses and the BGL trend. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
+      arText: "After the AR walk-through: write the PCR, including the BGL trend, that no antiemetic was given, clinical support and the EOC Clinician's advice. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPP-061-AO": [
-    { kind: "Microlearning module", title: "Headache", href: "/microlearning/headache/", text: "The ten red flags, when to manage as stroke or sepsis, pain relief and ondansetron, with a red flag checker." },
-    { kind: "Walk-through scenario", title: "Headache - AO: Ian, 62", href: "/modules/headache%20-ao/", text: "Two-person AO crew at the Coffin Bay caravan park: a thunderclap headache, a negative ROSIER, symptom relief, and deterioration. Facilitator and student versions." },
-    { kind: "PCR trainer", title: "Write Ian's patient care record", href: "/tools/pcr/#job=ian", text: "After the walk-through: write the PCR on a copy of the card, including the red flags, the falling GCS and the medicines with times. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
+    { kind: "Microlearning module", title: "Headache", href: "/microlearning/headache/", text: "The ten red flags, when to manage as stroke or sepsis, pain relief and ondansetron, with a red flag checker.",
+      arText: "The ten red flags, FAST, pain relief at AR level, clinical support and the EOC Clinician consult, with a red flag checker." },
+    { kind: "Walk-through scenario", title: "Headache - AO: Ian, 62", href: "/modules/headache%20-ao/", text: "Two-person AO crew at the Coffin Bay caravan park: a thunderclap headache, a negative ROSIER, symptom relief, and deterioration. Facilitator and student versions.",
+      arTitle: "Headache - AR: Ian, 62", arText: "Two-person AR crew at the Coffin Bay caravan park: a thunderclap headache, a negative FAST, paracetamol, deterioration, and an RV with the paramedics. Facilitator and student versions." },
+    { kind: "PCR trainer", title: "Write Ian's patient care record", href: "/tools/pcr/#job=ian", arHref: "/tools/pcr/#job=ianAR", text: "After the walk-through: write the PCR on a copy of the card, including the red flags, the falling GCS and the medicines with times. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
+      arText: "After the AR walk-through: write the PCR, including the red flags, the falling GCS, the paracetamol and the EOC Clinician's advice. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPP-001-AO": [
-    { kind: "Microlearning module", title: "Acute cardiogenic pulmonary oedema", href: "/microlearning/acpo/", text: "Posture, high-flow oxygen, clinical support and the GTN checker (SBP, heart rate, PDE-5 inhibitors)." },
-    { kind: "Walk-through scenario", title: "ACPO - AO: Kevin, 72", href: "/modules/APO/", text: "Two-person AO crew at 3am: posture, high-flow oxygen, the PDE-5 question and GTN spray on EOC Clinician advice. Facilitator and student versions." },
-    { kind: "PCR trainer", title: "Write Kevin's patient care record", href: "/tools/pcr/#job=kevin", text: "After the walk-through: write the PCR on a copy of the card, including the PDE-5 check and both GTN doses with times. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
+    { kind: "Microlearning module", title: "Acute cardiogenic pulmonary oedema", href: "/microlearning/acpo/", text: "Posture, high-flow oxygen, clinical support and the GTN checker (SBP, heart rate, PDE-5 inhibitors).",
+      arText: "No GTN at AR level: sit them up, oxygen by non-rebreather, clinical support, the PDE-5 question for the paramedics, and the EOC Clinician consult." },
+    { kind: "Walk-through scenario", title: "ACPO - AO: Kevin, 72", href: "/modules/APO/", text: "Two-person AO crew at 3am: posture, high-flow oxygen, the PDE-5 question and GTN spray on EOC Clinician advice. Facilitator and student versions.",
+      arTitle: "ACPO - AR: Kevin, 72", arText: "Two-person AR crew at 3am: posture, high-flow oxygen, the PDE-5 question, the EOC Clinician consult and an RV with the paramedics. Facilitator and student versions." },
+    { kind: "PCR trainer", title: "Write Kevin's patient care record", href: "/tools/pcr/#job=kevin", arHref: "/tools/pcr/#job=kevinAR", text: "After the walk-through: write the PCR on a copy of the card, including the PDE-5 check and both GTN doses with times. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
+      arText: "After the AR walk-through: write the PCR, including the posture and oxygen, the PDE-5 answer, the EOC Clinician's advice and the RV. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPP-013-AO": [
     { kind: "Microlearning module", title: "Pain management", href: "/microlearning/pain/", text: "Multimodal analgesia, the sedation score, the IN fentanyl checker and sublingual ketamine for authorised AOs.", arText: "Pain scores, non-drug measures, paracetamol and methoxyflurane, clinical support and the EOC Clinician consult about treatment and transport." },
@@ -108,9 +117,12 @@ window.RELATED = {
     { kind: "PCR trainer", title: "Write Mavis's patient care record", href: "/tools/pcr/#job=mavis", text: "After the walk-through: write her PCR on a copy of the card, tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
   "CPP-062-AO": [
-    { kind: "Microlearning module", title: "Sepsis", href: "/microlearning/sepsis/", text: "NEWS2, the SBP 100 threshold, IM ceftriaxone and the sepsis checker, with a quiz." },
-    { kind: "Walk-through scenario", title: "Sepsis - AO: Robert, 71", href: "/modules/sepsis/", text: "Two-person AO crew, suspected septic shock near Tumby Bay, with ceftriaxone practice. Facilitator and student versions." },
-    { kind: "PCR trainer", title: "Write Robert's patient care record", href: "/tools/pcr/#job=robert", text: "After the walk-through: write the PCR on a copy of the card, including the deteriorating obs and the ceftriaxone decision. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
+    { kind: "Microlearning module", title: "Sepsis", href: "/microlearning/sepsis/", text: "NEWS2, the SBP 100 threshold, IM ceftriaxone and the sepsis checker, with a quiz.",
+      arText: "No AR sepsis protocol: recognising sepsis and meningococcal disease, oxygen, early clinical support and the EOC Clinician consult, with an AR sepsis checker." },
+    { kind: "Walk-through scenario", title: "Sepsis - AO: Robert, 71", href: "/modules/sepsis/", text: "Two-person AO crew, suspected septic shock near Tumby Bay, with ceftriaxone practice. Facilitator and student versions.",
+      arTitle: "Sepsis - AR: Robert, 71", arText: "Two-person AR crew, suspected septic shock near Tumby Bay: oxygen, early clinical support, the EOC Clinician consult and an RV with the paramedics. Facilitator and student versions." },
+    { kind: "PCR trainer", title: "Write Robert's patient care record", href: "/tools/pcr/#job=robert", arHref: "/tools/pcr/#job=robertAR", text: "After the walk-through: write the PCR on a copy of the card, including the deteriorating obs and the ceftriaxone decision. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
+      arText: "After the AR walk-through: write the PCR, including the deteriorating obs, what you told the EOC Clinician, and the RV. Tap any heading to see what goes there, then compare with the model card." }
   ],
   "CPP-009-AO": [
     { kind: "Microlearning module", title: "Hypoglycaemia", href: "/microlearning/hypoglycaemia/", text: "Oral glucose, glucagon on EOC Clinician advice and the treatment checker, with a narrated video and quiz.", arText: "Oral glucose, the EOC Clinician consult when it can't be given or doesn't work, and the treatment checker, with a narrated video and quiz." },

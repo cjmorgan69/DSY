@@ -1107,6 +1107,61 @@ window.PCR_JOBS = {
     ],
     marks: []
   },
+  robertAR: {
+    label: 'Robert, 71: sepsis (AR)',
+    short: 'Robert (AR)',
+    walk: '/modules/sepsis/?scope=ar',
+    walkStudent: '/modules/sepsis/?scope=ar&mode=student',
+    // The Ambulance Responder version of Robert (no AR sepsis protocol; no NEWS2 or ceftriaxone at AR level): EOC
+    // Clinician 2135: transport towards Port Lincoln and RV with the paramedics on the Lincoln Hwy, handed over 2215 (DSY).
+    // From /modules/sepsis/. Times 2131 (oxygen) and 2135 (clinical support with the consult) are DSY's. Oxygen 15 L/min
+    // NRM is DSY's reading of "high-flow oxygen".
+    text: {
+      allergies: 'Nil known (incl. antibiotics)',
+      communicable: 'Nil known',
+      provisional: 'Suspected septic shock, likely urinary source (SBP 100 or less).',
+      recommendation: 'SUSPECTED SEPTIC SHOCK. EOC Clinician 2135: transport towards Port Lincoln + RV with the paramedic crew, Lincoln Hwy. Handed over at the RV 2215. Deteriorating: GCS 9 to 8, BP 92 to 86, mottled. Febrile + altered conscious state: raised with EOC. No antibiotics (not at AR level). Needs urgent treatment.',
+      ecg: 'Sinus tachycardia.'
+    },
+    sections: {
+      pc: '2 days urinary symptoms, now febrile (39.4), confused + hard to rouse.',
+      phx: 'Type 2 diabetes, CKD, enlarged prostate, 3 UTIs in 12 months.',
+      medn: 'Metformin, gliclazide, tamsulosin, aspirin.',
+      hx: '2 days burning + frequency passing urine, lower abdo discomfort. Fever + rigors since yesterday. Today confused, not eating or drinking, very little urine. Nil cough, chest pain, diarrhoea or rash noticed. Wife called SAAS.',
+      oa: '71M lying on the bed in pyjamas, eyes closed, flushed + sweaty, in a warm bedroom with a fan heater running. Groans to his name, doesn\'t open his eyes. Wife at the door.',
+      cns: 'Responds to voice, GCS 9 (E3 V2 M4), confused. 2140 GCS 8 (E2 V2 M4).',
+      skin: 'Hot, flushed, sweaty. 2140 mottled peripheries, cool by 2155. Nil rash.',
+      cvs: 'Pulse 118. BP 92/58 (manual 90/56). CRT 4 s. Nil blood loss.',
+      resp: 'RR 26, nil cough. SpO2 91% RA, 96% on high-flow O2.',
+      pain: 'Lower abdo discomfort (per wife). Unable to score.',
+      survey: '',
+      care: 'PPE. Heater off. High-flow O2. Low BP + infection: clinical support requested "suspected septic shock". EOC Clinician 2135 re treatment + transport (febrile + GCS 9 mentioned): transport towards Port Lincoln, RV with paramedics on the Lincoln Hwy.\n2140: worse, EOC updated. Carry chair to stretcher, flat, O2 + monitor on, suction + BVM ready. Obs every 5 min. 2215 handed over at the RV.'
+    },
+    tips: {
+      survey: 'No trauma, so no secondary survey.',
+      care: 'Write that you told the EOC Clinician he was febrile with an altered conscious state, and what they advised.',
+      recommendation: 'Say the words "suspected septic shock".'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 2135.'
+    },
+    ticks: ['medsHanded', 'consult'],
+    obs: [
+      { time: '2130', rr: 26, o2: 'RA', spo2: 91, bp: '92/58', crt: '>2', hr: 118, temp: 39.4, gcs: 9, evm: [3, 2, 4], bgl: 14.2 },
+      { time: '2140', rr: 28, o2: '15', spo2: 96, bp: '88/54', hr: 122, temp: 39.4, gcs: 8, evm: [2, 2, 4] },
+      { time: '2155', rr: 28, o2: '15', spo2: 95, bp: '86/52', hr: 124, gcs: 8, evm: [2, 2, 4] }
+    ],
+    drugs: [
+      ['2131', 'Oxygen', '15', 'L/min', 'NRM'],
+      ['2135', 'EOC consult: transport + RV'],
+      ['2135', 'Clinical support requested'],
+      ['2140', 'EOC Clinician updated'],
+      ['2145', 'Carry chair to stretcher'],
+      ['2215', 'Handover to paramedics, RV']
+    ],
+    marks: []
+  },
 
   gary: {
     label: 'Gary, 58: pain management (AO)',
@@ -1277,6 +1332,61 @@ window.PCR_JOBS = {
     ],
     marks: []
   },
+  kevinAR: {
+    label: 'Kevin, 72: ACPO (AR)',
+    short: 'Kevin (AR)',
+    walk: '/modules/APO/?scope=ar',
+    walkStudent: '/modules/APO/?scope=ar&mode=student',
+    // The Ambulance Responder version of Kevin (no AR ACPO protocol, no GTN at AR level): posture and oxygen, EOC
+    // Clinician 0309: transport and RV with the paramedics, handed over at the RV 0340 (DSY).
+    // From /modules/APO/. Times 0302 (oxygen), 0309 (EOC Clinician) and 0330 (last set, the handover numbers) are DSY's.
+    // Oxygen 15 L/min NRM is DSY's reading of "high-flow oxygen by non-rebreather".
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Acute cardiogenic pulmonary oedema (ACPO).',
+      recommendation: 'EOC Clinician consulted 0309: transport and RV with the paramedic crew en route. Handed over at the RV 0340. Sat up, high-flow O2 NRM. Nil GTN (not at AR level). Nil PDE-5 inhibitors. A little better: SpO2 82 to 91%, RR 32 to 26. Needs ongoing treatment + monitoring.',
+      ecg: 'Irregular rhythm (known AF), tachycardic.'
+    },
+    sections: {
+      pc: 'Sudden SOB from sleep, can\'t lie down, pink frothy sputum. Cardiac history.',
+      phx: 'Heart failure, AF, MI 4 yrs ago, HTN.',
+      medn: 'Metoprolol, perindopril, frusemide, aspirin, atorvastatin. Nil PDE-5 inhibitors (wife).',
+      hx: 'Woke 0215 short of breath, couldn\'t lie down, coughing pink sputum. Worse than ever before. Fish and chips for dinner ~1900. Wife called SAAS. Hx from wife (pt too breathless).',
+      oa: '72M sitting on the edge of the bed leaning forward on his arms, grey, sweaty, breathing fast + hard, audible from the hallway. Pink frothy sputum at his lips. Wife at the door, distressed.',
+      cns: 'A on AVPU, GCS 15, anxious + distressed.',
+      skin: 'Grey, pale, sweaty.',
+      cvs: 'Pulse 118 irregular, fast radial. BP 156/92. Nil blood loss.',
+      resp: 'RR 32, single words only, working hard, crackles both sides. Pink frothy sputum, airway open. SpO2 82% RA, 89% on O2.',
+      pain: 'Nil c/o chest pain.',
+      survey: '',
+      care: 'Kept sitting up, legs down. High-flow O2 NRM. Clinical support requested. PDE-5 asked (pt + wife): nil. 0309 EOC Clinician consulted re treatment + transport: transport and RV with paramedics en route, obs every 5 min, call back if worse. Nil GTN (not at AR level).\n0316 SpO2 91%, BP 150/92, HR 112, "a little better". Carry chair (upright, nil walking), stretcher head up. O2 + obs every 5 min en route. 0340 handed over to paramedics at the RV.'
+    },
+    tips: {
+      survey: 'No trauma, so no secondary survey.',
+      care: 'Write that you asked about PDE-5 inhibitors, and the answer: the paramedics need it before GTN.',
+      pain: 'No chest pain is still a finding: write it.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 0309 regarding treatment and transport.'
+    },
+    ticks: ['medsHanded', 'consult'],
+    obs: [
+      { time: '0303', rr: 32, o2: 'RA', spo2: 82, bp: '156/92', hr: 118, temp: 36.4, gcs: 15, evm: [4, 5, 6], bgl: 7.8 },
+      { time: '0308', rr: 30, o2: '15', spo2: 89, bp: '152/94', hr: 114, gcs: 15, evm: [4, 5, 6] },
+      { time: '0316', rr: 28, o2: '15', spo2: 91, bp: '150/92', hr: 112, gcs: 15, evm: [4, 5, 6] },
+      { time: '0335', rr: 26, o2: '15', spo2: 91, bp: '148/90', hr: 110 }
+    ],
+    drugs: [
+      ['0302', 'Oxygen', '15', 'L/min', 'NRM'],
+      ['0303', 'Clinical support requested'],
+      ['0309', 'EOC consult: transport + RV'],
+      ['0320', 'Carry chair to stretcher'],
+      ['0340', 'Handover to paramedics, RV']
+    ],
+    marks: []
+  },
 
   ian: {
     label: 'Ian, 62: headache (AO)',
@@ -1324,6 +1434,58 @@ window.PCR_JOBS = {
       ['1440', 'Paracetamol', '1000', 'mg', 'Oral'],
       ['1442', 'Ondansetron ODT', '4', 'mg', 'Oral (ODT)'],
       ['1446', 'EOC Clinician updated'],
+      ['1450', 'Stand + pivot to stretcher']
+    ],
+    marks: []
+  },
+  ianAR: {
+    label: 'Ian, 62: headache (AR)',
+    short: 'Ian (AR)',
+    walk: '/modules/headache%20-ao/?scope=ar',
+    walkStudent: '/modules/headache%20-ao/?scope=ar&mode=student',
+    // The Ambulance Responder version of Ian (no AR headache protocol): FAST in place of ROSIER, paracetamol only (no
+    // ibuprofen or ondansetron at AR level), EOC Clinician consult 1446: transport and RV with the paramedics.
+    // From the headache walk-through. Time 1446 (EOC Clinician update) is DSY's; handover time is not given.
+    text: {
+      allergies: 'Penicillin (rash)',
+      communicable: 'Nil known',
+      provisional: 'Sudden severe (thunderclap) headache with red flags, ?serious secondary cause. Deteriorating GCS.',
+      recommendation: 'EOC Clinician consulted 1446: transport and RV with the paramedics en route (Lincoln Hwy), to Port Lincoln Hospital, notified by EOC. Red flags: sudden worst-ever headache, first severe headache over 50, neck stiffness. GCS 15 to 14, BP 178 to 182. Paracetamol 1 g 1440. No antiemetic (not at AR level). Needs urgent medical assessment.',
+      ecg: 'Sinus rhythm.'
+    },
+    sections: {
+      pc: 'Sudden severe "worst ever" headache ~1340, first ever. Nausea, photophobia, neck stiffness.',
+      phx: 'HTN, mild osteoarthritis. Nil previous headaches like this.',
+      medn: 'Perindopril 5 mg. Paracetamol PRN, none today.',
+      hx: 'Sitting reading at the caravan park ~1340: sudden headache "like someone smashed me with a cricket bat". Back of the head spreading over whole head, constant. Nil exertion, nil head knock. Nausea, nil vomiting. Light hurts. Neck getting stiff over last 15 min. Nil weakness, droop, speech or vision change. Nil seizure, LOC or rash. Lunch 1 hr ago. Wife called SAAS.',
+      oa: '62M in a deck chair under the caravan annex, leaning forward, head in his hands, eyes shut, avoiding the bright sun. Wife anxious.',
+      cns: 'A on AVPU, GCS 15, oriented. PEARL. FAST negative: nil face droop, arm weakness or speech change. Nil vision change. Photophobia, neck stiffness. 1445: GCS 14 (E4 V4 M6), confused.',
+      skin: 'Warm, normal colour. Nil rash.',
+      cvs: 'Pulse 88 regular. BP 178/102, rising to 182/106. Nil blood loss.',
+      resp: 'RR 18, nil resp distress. SpO2 98% RA.',
+      pain: 'Sudden onset, occipital spreading to whole head, "cricket bat", constant, 9/10. 8/10 after paracetamol.',
+      survey: '',
+      care: 'Moved to shade, lights low. BGL 6.8. FAST negative: not the stroke pathway, but red flags. Clinical support requested 1438 (Port Lincoln paramedics). Paracetamol 1 g 1440. Nausea: posture, suction ready.\n1445: GCS 14, confused, BP up. EOC Clinician consulted re treatment + transport: transport and RV with the paramedics on the Lincoln Hwy, hospital notified, GCS every 5 min. Stand + pivot to stretcher, head up ~30 deg.'
+    },
+    tips: {
+      survey: 'No trauma, so no secondary survey.',
+      pain: 'For a headache, the description is the evidence: onset, site, character, severity.',
+      care: 'Pain relief that works is not evidence of a benign cause (CPP-061-AO): the red flags still stand.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1446 regarding treatment and transport.'
+    },
+    ticks: ['medsHanded', 'consult'],
+    obs: [
+      { time: '1435', rr: 18, o2: 'RA', spo2: 98, bp: '178/102', hr: 88, temp: 37.2, gcs: 15, evm: [4, 5, 6], pupils: ['+', '+'], pain: 9, bgl: 6.8 },
+      { time: '1445', rr: 20, o2: 'RA', spo2: 97, bp: '182/106', hr: 92, gcs: 14, evm: [4, 4, 6], pupils: ['+', '+'], pain: 8 }
+    ],
+    drugs: [
+      ['1435', 'BGL 6.8, FAST negative'],
+      ['1438', 'Clinical support requested'],
+      ['1440', 'Paracetamol', '1000', 'mg', 'Oral'],
+      ['1446', 'EOC consult: transport + RV'],
       ['1450', 'Stand + pivot to stretcher']
     ],
     marks: []
@@ -1380,6 +1542,59 @@ window.PCR_JOBS = {
     ],
     marks: []
   },
+  helenAR: {
+    label: 'Helen, 62: nausea and vomiting (AR)',
+    short: 'Helen (AR)',
+    walk: '/modules/nausea-vomiting/?scope=ar',
+    walkStudent: '/modules/nausea-vomiting/?scope=ar&mode=student',
+    // The Ambulance Responder version of Helen: no antiemetic at AR level (no AR nausea protocol); clinical support
+    // requested 2048, EOC Clinician 2100: Cummins Hospital, clinical support cancelled. Times are DSY's, from the AR walk-through.
+    text: {
+      allergies: 'Penicillin (rash)',
+      communicable: 'Nil known',
+      provisional: '?Food poisoning / gastroenteritis with dehydration.',
+      recommendation: 'EOC Clinician consulted 2100: transport to Cummins Hospital, clinical support cancelled. Hospital notified. No antiemetic given (not at AR level). Still vomiting, nausea 8 to 7/10. BGL drifting 4.8 to 4.5, not eating, on metformin: needs fluids, antiemetic + BGL monitoring. On apixaban.',
+      ecg: 'AF (known), rate 104 then 100. Nil acute changes on 4-lead.'
+    },
+    sections: {
+      pc: 'Vomiting ~8 hrs, unable to keep fluids down, near faint walking from the bathroom.',
+      phx: 'AF, type 2 diabetes.',
+      medn: 'Metoprolol 50 mg BD, apixaban 5 mg BD, metformin 1000 mg BD.',
+      hx: 'Reheated chicken at lunch, vomiting from ~1230, 8+ times, now clear. Husband ate the same, well. Dizzy on standing, weak, nearly fainted walking to bed. Nil diarrhoea, chest pain or headache. Water 4 hrs ago, vomited. Husband called SAAS.',
+      oa: '62F on the bathroom floor with a bucket, pale + exhausted. Strong smell of cleaning products.',
+      cns: 'A on AVPU, GCS 15, oriented. Dizzy on standing.',
+      skin: 'Pale, dry mouth.',
+      cvs: 'Pulse 104 irregular (known AF). BP 108/72. CRT 3 s. Nil blood loss.',
+      resp: 'RR 18, nil resp distress. SpO2 97% RA.',
+      pain: 'Mild generalised abdo tenderness. Nil chest pain or headache. Nausea 8/10.',
+      survey: '',
+      care: 'Window opened. Helped to a chair, nil walking. Posture of comfort, vomit bag, suction set up. BGL 4.8. 2048 clinical support requested.\n2100: vomited twice more, nausea 8/10, BGL 4.6. EOC Clinician consulted re treatment + transport: Cummins Hospital, clinical support cancelled, BGL checks (under 3.5 = hypo protocol). 2105 carry chair to stretcher, sitting up. 2110: vomited once into the bag, nausea 7/10, BGL 4.5.'
+    },
+    tips: {
+      survey: 'No trauma, so no secondary survey.',
+      care: 'Write that no antiemetic was given and why (not at AR level): the hospital will look for it.',
+      pain: 'Nausea has its own score: record it with the time, so the trend shows.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 2100 regarding treatment and transport.'
+    },
+    ticks: ['medsHanded', 'consult'],
+    obs: [
+      { time: '2045', rr: 18, o2: 'RA', spo2: 97, bp: '108/72', crt: '>2', hr: 104, temp: 37.4, gcs: 15, evm: [4, 5, 6], bgl: 4.8 },
+      { time: '2100', rr: 18, o2: 'RA', spo2: 97, bp: '106/70', hr: 102, bgl: 4.6 },
+      { time: '2110', bp: '108/72', hr: 100, bgl: 4.5 }
+    ],
+    drugs: [
+      ['2045', 'BGL 4.8. Monitor: AF'],
+      ['2048', 'Clinical support requested'],
+      ['2100', 'EOC consult, clin support cxl'],
+      ['2105', 'Carry chair to stretcher'],
+      ['2110', 'BGL 4.5, nausea 7/10']
+    ],
+    marks: []
+  },
+
 
   daniel: {
     label: 'Daniel, 42: burns (AO)',

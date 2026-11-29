@@ -4,7 +4,10 @@
    presentations (300 microg tablet or 400 microg spray, treated as the same) and "ensure the tablet has dissolved" are
    from the SAAS Clinical app's medicine data, which matches the DSY lead instructor's GTN guidance. CPAP (CPPRO-014) is
    Intensive Care Paramedic only and is mentioned only so crews know what clinical support may bring. Nothing clinical
-   here goes beyond those documents. */
+   here goes beyond those documents.
+   Short Ambulance Responder version (?scope=ar) added 29 Nov 2026 (owner chose): there is no AR ACPO protocol and the
+   SAAS Clinical app lists GTN for ACPO for AOs (on consult) and above, not ARs. The AR view follows CPP-025-AR Basic
+   Care and Life Support: posture, oxygen by non-rebreather mask, request clinical support, consult the EOC Clinician. */
 var M = window.MODULE = {
   flow: true,                         // open sections that fade in, one tile row and a few quick checks (see ../README.md)
   draft: false,
@@ -35,11 +38,35 @@ var M = window.MODULE = {
   panels: [
     { title: "Introduction", open: true, blocks: [
       { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "ACPO: what AOs need to know" } },
+      { scope: "ar", box: { title: "Watching as an Ambulance Responder", tone: "warn", text: "The video follows the AO protocol (CPP-001-AO). There is no AR ACPO protocol, and GTN for ACPO is not at AR level (SAAS Clinical app). For an AR: sit them up, oxygen by non-rebreather mask, request clinical support, and consult the EOC Clinician regarding treatment and transport (CPP-025-AR)." } },
       { text: "Acute cardiogenic pulmonary oedema (ACPO) is best treated by attention to oxygenation and posture. Glyceryl trinitrate (GTN) is beneficial if there is adequate blood pressure." },
-      { text: "A phosphodiesterase-5 (PDE-5) inhibitor is a drug most commonly used to treat erectile dysfunction and pulmonary hypertension. GTN is contraindicated for patients taking PDE-5 medications, because using them together can lead to life-threatening hypotension." }
+      { scope: "ao", text: "A phosphodiesterase-5 (PDE-5) inhibitor is a drug most commonly used to treat erectile dysfunction and pulmonary hypertension. GTN is contraindicated for patients taking PDE-5 medications, because using them together can lead to life-threatening hypotension." }
     ] },
 
-    { title: "The protocol", blocks: [
+    { scope: "ar", title: "What an AR does (CPP-025-AR)", blocks: [
+      { box: { title: "Every patient", steps: [
+        { t: "Basic care, including posture", text: "Sit them up. Don't lie them flat (CPP-001-AO principle: oxygenation and posture)." },
+        { t: "Oxygen", text: "CPP-025-AR: adequate oxygenation by face mask, non-rebreather mask, or IPPV with a bag-valve-mask as required. For ACPO, a non-rebreather mask (CPP-001-AO)." },
+        { t: "Request clinical support", text: "For advanced assessment and treatment (CPP-025-AR)." },
+        { t: "Consult the EOC Clinician", text: "For treatment advice, and before transport." },
+        { t: "Transport as the EOC Clinician advises", text: "Transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring until clinical support arrives (CPP-025-AR)." }
+      ] } },
+      { box: { title: "No GTN at AR level", tone: "no", check: { q: "A patient with ACPO has his own GTN spray. Can an AR crew give it?", a: "No. GTN for ACPO is listed for AOs (on EOC Clinician advice) and above, not ARs. Tell the EOC Clinician he has it." }, items: [
+        "GTN for ACPO is in the AO protocol (CPP-001-AO, on EOC Clinician advice) and the SAAS Clinical app lists it for AOs and above, not ARs",
+        "Any medication given outside a protocol must be authorised by the EOC Clinician"
+      ] } },
+      { box: { title: "What to tell the EOC Clinician (DSY)", items: [
+        "How breathless, sitting position, speaking in words or sentences, frothy sputum",
+        "SpO2 on oxygen, RR, BP, HR, GCS",
+        "Heart history and medicines, including any PDE-5 inhibitor (Viagra, Cialis, Levitra) and when: the paramedics will need it for GTN",
+        "That clinical support is requested, and how far away it is"
+      ] } },
+      { box: { title: "What clinical support may bring", items: [
+        "GTN (AOs on consult, paramedics), and CPAP (CPPRO-014, Intensive Care Paramedics). Your job is posture, oxygen, the call and getting the plan moving"
+      ] } }
+    ] },
+
+    { scope: "ao", title: "The protocol", blocks: [
       { box: { title: "Every patient", steps: [
         { t: "Basic care, including posture", text: "Sit them up." },
         { t: "High-flow oxygen", text: "Via a non-rebreather mask." },
@@ -62,7 +89,7 @@ var M = window.MODULE = {
       ] } }
     ] },
 
-    { title: "GTN checker", blocks: [
+    { scope: "ao", title: "GTN checker", blocks: [
       { tool: {
         title: "GTN checker",
         intro: "Enter the vital signs and the PDE-5 history to see what CPP-001-AO says. The EOC Clinician decides whether to advise GTN.",
@@ -114,7 +141,7 @@ var M = window.MODULE = {
       ] } }
     ] },
 
-    { title: "Reference", collapsed: true, blocks: [
+    { scope: "ao", title: "Reference", collapsed: true, blocks: [
       { table: { title: "GTN limits (CPP-001-AO)", table: { head: ["Check", "GTN may be advised", "No GTN"], rows: [
         ["Systolic BP", "Greater than 100 mmHg", "100 mmHg or less"],
         ["Heart rate", "60 to 120", "Below 60 or above 120"],
@@ -134,27 +161,45 @@ var M = window.MODULE = {
         why: "Basic care including posture (sitting up)." },
       { q: "How is oxygen given in ACPO?", options: ["Nasal cannula at 2 L/min", "High flow via non-rebreather mask", "Only if SpO2 is below 90%"], answer: 1,
         why: "High flow oxygen via non-rebreather mask." },
-      { q: "Who decides whether the AO gives GTN for ACPO?", options: ["The AO alone", "The EOC Clinician, who may advise it", "The patient"], answer: 1,
+      { scope: "ao", q: "Who decides whether the AO gives GTN for ACPO?", options: ["The AO alone", "The EOC Clinician, who may advise it", "The patient"], answer: 1,
         why: "Consult EOC Clinician who may advise sublingual tablet GTN 300 microg if the patient is within the limits." },
-      { q: "What systolic BP is needed for GTN?", options: ["100 mmHg or more", "Greater than 100 mmHg", "Greater than 90 mmHg"], answer: 1,
+      { scope: "ao", q: "What systolic BP is needed for GTN?", options: ["100 mmHg or more", "Greater than 100 mmHg", "Greater than 90 mmHg"], answer: 1,
         why: "Systolic BP > 100 mmHg. Exactly 100 is outside the limit." },
-      { q: "What heart rate range allows GTN?", options: ["50 to 100", "60 to 120", "60 to 140"], answer: 1,
+      { scope: "ao", q: "What heart rate range allows GTN?", options: ["50 to 100", "60 to 120", "60 to 140"], answer: 1,
         why: "Heart rate 60 to 120." },
-      { q: "A patient took sildenafil (Viagra) 20 hours ago. GTN?", options: ["Yes, it's been more than 12 hours", "No: within 24 hours for sildenafil", "Yes, at half dose"], answer: 1,
+      { scope: "ao", q: "A patient took sildenafil (Viagra) 20 hours ago. GTN?", options: ["Yes, it's been more than 12 hours", "No: within 24 hours for sildenafil", "Yes, at half dose"], answer: 1,
         why: "No use of PDE-5 inhibitors within 24 hrs for sildenafil, vardenafil or avanafil." },
-      { q: "Which PDE-5 inhibitor has a 48 hour window?", options: ["Sildenafil", "Tadalafil", "Avanafil"], answer: 1,
+      { scope: "ao", q: "Which PDE-5 inhibitor has a 48 hour window?", options: ["Sildenafil", "Tadalafil", "Avanafil"], answer: 1,
         why: "48 hrs for tadalafil; 24 hrs for sildenafil, vardenafil or avanafil." },
-      { q: "Why is GTN contraindicated with PDE-5 inhibitors?", options: ["It stops working", "Together they can cause life-threatening hypotension", "They cause a rash"], answer: 1,
+      { scope: "ao", q: "Why is GTN contraindicated with PDE-5 inhibitors?", options: ["It stops working", "Together they can cause life-threatening hypotension", "They cause a rash"], answer: 1,
         why: "Concurrent use can lead to life-threatening hypotension (CPP-001-AO principle)." },
-      { q: "After GTN, how often do you check vital signs?", options: ["Every 3 to 5 minutes", "Every 15 minutes", "Only at handover"], answer: 0,
+      { scope: "ao", q: "After GTN, how often do you check vital signs?", options: ["Every 3 to 5 minutes", "Every 15 minutes", "Only at handover"], answer: 0,
         why: "Monitor vital signs every 3 to 5 mins." },
-      { q: "After two doses, the SBP is now 96. What now?", options: ["Give another dose", "Consult the EOC Clinician: the vital signs are outside the limits", "Lie the patient flat and carry on"], answer: 1,
+      { scope: "ao", q: "After two doses, the SBP is now 96. What now?", options: ["Give another dose", "Consult the EOC Clinician: the vital signs are outside the limits", "Lie the patient flat and carry on"], answer: 1,
         why: "Repeat GTN only if vital signs remain within the limits. Consult EOC Clinician any time vital signs fall outside them." },
-      { q: "Using a GTN spray, what do you do first?", options: ["Spray it into the patient's mouth straight away", "Test spray into the air, away from yourself, the patient and others", "Shake it and spray on the tongue"], answer: 1,
-        why: "CPPRO-009: test spray into the air, away from self, the patient and others, then spray under the lifted tongue." }
+      { scope: "ao", q: "Using a GTN spray, what do you do first?", options: ["Spray it into the patient's mouth straight away", "Test spray into the air, away from yourself, the patient and others", "Shake it and spray on the tongue"], answer: 1,
+        why: "CPPRO-009: test spray into the air, away from self, the patient and others, then spray under the lifted tongue." },
+      { scope: "ar", q: "Can an AR crew give GTN for ACPO?", options: ["Yes, if SBP is over 100", "No: it is not at AR level", "Only the patient's own spray"], answer: 1,
+        why: "GTN for ACPO is listed in the SAAS Clinical app for AOs (on consult) and above, not ARs." },
+      { scope: "ar", q: "At AR level, what treats ACPO?", options: ["Posture, oxygen, clinical support and the EOC Clinician consult", "GTN and fluids", "Lying flat and waiting"], answer: 0,
+        why: "ACPO is best treated by attention to oxygenation and posture (CPP-001-AO principle). CPP-025-AR: oxygen, consider clinical support, consult the EOC Clinician." },
+      { scope: "ar", q: "Before transporting a patient with ACPO, an AR crew must:", options: ["Just go", "Consult the EOC Clinician", "Give GTN"], answer: 1,
+        why: "CPP-025-AR: clinical consultation with the EOC Clinician is required prior to transport of any patient, excluding inter-hospital transfers." },
+      { scope: "ar", q: "Why ask about Viagra or Cialis if you can't give GTN?", options: ["You don't need to", "The paramedics or AOs who may give GTN need to know: with GTN they can cause life-threatening hypotension", "For the PCR only"], answer: 1,
+        why: "GTN is contraindicated with PDE-5 inhibitors because concurrent use can cause life-threatening hypotension (CPP-001-AO principle). Clinical support will need the answer and the time." }
     ] } }] },
 
-    { title: "Practical: the GTN call", optional: true, collapsed: true, chip: "Optional", blocks: [
+    { scope: "ar", title: "Practical: posture, oxygen and the call", optional: true, collapsed: true, chip: "Optional", blocks: [
+      { text: "Optional. Do this in pairs, at the station, in your own time. The lead instructor can swap in a different activity." },
+      { steps: [
+        { t: "Position and oxygen", text: "Sit your partner up and fit the non-rebreather mask. Say why posture matters." },
+        { t: "Ask the PDE-5 question", text: "Practise asking by name, kindly and privately: \"Have you taken Viagra, Cialis, Levitra or similar in the last two days?\"" },
+        { t: "Make the call", text: "Role-play the EOC Clinician consult: SBP, HR, SpO2 on oxygen, the PDE-5 answer, clinical support requested, and what you need." }
+      ] },
+      { note: "Suggested activities written for training. Check them with your lead instructor." }
+    ] },
+
+    { scope: "ao", title: "Practical: the GTN call", optional: true, collapsed: true, chip: "Optional", blocks: [
       { text: "Optional. Do this in pairs, at the station, in your own time. The lead instructor can swap in a different activity." },
       { box: { title: "What you need", items: ["A training GTN spray or placebo tablets", "A non-rebreather mask", "The SAAS Clinical app", "A blank PCR or notepad"] } },
       { steps: [
@@ -171,5 +216,26 @@ var M = window.MODULE = {
       { text: "The Resus Room is a UK emergency medicine podcast. Its \"Acute Heart Failure; Roadside to Resus\" episode (July 2017, about 40 minutes) covers acute heart failure from the roadside to the emergency department. Optional listening. It reflects UK practice from 2017, so where it differs from CPP-001-AO, follow the protocol." },
       { links: [{ label: "Open the Resus Room acute heart failure episode", href: "https://theresusroom.libsyn.com/acute-heart-failure-roadside-to-resus" }] }
     ] }
-  ]
+  ],
+
+  /* ---------- Short Ambulance Responder version (no AR ACPO protocol): these keys replace the AO ones ---------- */
+  ar: {
+    subtitle: "Ambulance Responder microlearning",
+    headline: "Sit them up, oxygen, clinical support and the EOC Clinician",
+    lead: "Acute cardiogenic pulmonary oedema (ACPO) is best treated with oxygen and posture. There is no AR ACPO protocol and no GTN for ACPO at AR level, so this version covers what an AR does from the basic care protocol: posture, oxygen, clinical support and the EOC Clinician consult.",
+    minutes: 12,
+    protocol: { code: "CPP-025-AR", name: "Basic Care and Life Support - AR", version: "v2.0 (4 January 2019)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-001-AO"],
+    footerNotes: ["There is no AR ACPO protocol. GTN for ACPO is listed in the SAAS Clinical app for AOs (on consult) and above, not ARs. This version follows CPP-025-AR Basic Care and Life Support - AR (2019), with the principle from CPP-001-AO.",
+      "The points marked DSY and the practical were written for training: check them with your lead instructor."],
+    session: {
+      intro: "For a team-led session with Ambulance Responders. Allow about 15 minutes. Everyone works through the page on their own device, then discusses together.",
+      steps: [
+        { t: "Watch the intro video", time: "3 min", text: "It follows the AO protocol. Read the box under it for what changes for an AR." },
+        { t: "What an AR does", time: "4 min", text: "Read the boxes together. Ask: what will you tell the EOC Clinician?" },
+        { t: "Knowledge check", time: "4 min", text: "Everyone does it alone. Discuss any question people got wrong." },
+        { t: "Optional practical", time: "4 min", text: "Pairs: posture, the mask and the EOC Clinician call." }
+      ]
+    }
+  }
 };

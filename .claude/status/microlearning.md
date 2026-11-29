@@ -362,3 +362,10 @@ consult in place of transport), spinal (CPP-018-AR v3.0: no ibuprofen, fentanyl,
 panel and two AR quiz questions) and MVA baseline (CPP-064-AR v1.0, same obs and triggers; CPP-025-AR oxygen; no AR
 chest trauma protocol; the checker names the AR codes). Each has an AR box under the video. Shared fix: on AR pages,
 a PCR card shows only for the page's own topic. Live (PR #407, merged 29 Nov 2026); AR lessons added in Supabase.
+
+Short AR versions (29 Nov 2026, owner chose modules, walk-throughs and PCR jobs): sepsis, ACPO, headache, nausea and
+vomiting have no AR protocol, so each AR page follows CPP-025-AR Basic Care (clinical support, the consult before
+transport), with the recognition points from the AO protocol. The SAAS Clinical app lists ceftriaxone, GTN for ACPO and
+ondansetron for AOs and above, not ARs; NEWS2 (CTL-062) is shown as part of the AO sepsis protocol. Headache AR uses
+FAST (CPP-039-AR) and CPP-036-AR pain relief; its red flag checker has an AR version (scoped tool block). Sepsis AR has
+its own checker, key points and quiz. On a branch, not merged.
