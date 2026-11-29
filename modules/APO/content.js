@@ -15,7 +15,7 @@ window.MODULE = {
   draft: false,
   title: "Acute Cardiogenic Pulmonary Oedema - AO",
   subtitle: "Walk-through scenario: 2-person volunteer AO crew",
-  headline: "Kevin, 72: woke at 2am gasping and can't lie down",
+  headline: "Kevin, 72: woke at 0215 gasping and can't lie down",
   lead: "A night-time ACPO call for a two-person volunteer AO crew, with eight break points for discussion, skills practice and decisions: posture, high-flow oxygen, clinical support, the PDE-5 question, and GTN on EOC Clinician advice. Use the Facilitator version to run it as a group, or send the Student version to work through on a phone.",
   minutes: 70,
 

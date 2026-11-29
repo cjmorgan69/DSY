@@ -4,7 +4,7 @@ const HER = C.who({ wife: "her", husband: "his", partner: "their" });
 C.run({
   slug: "acpo-ao", src: "modules/APO/content.js",
   swaps: [
-    ["Kevin, 72: woke at 2am gasping and can't lie down", "{{patient}}, {{age}}: woke at {{t-32}} gasping and can't lie down"],
+    ["Kevin, 72: woke at 0215 gasping and can't lie down", "{{patient}}, {{age}}: woke at {{t-32}} gasping and can't lie down"],
     ["A 72 year old man with heart failure, atrial fibrillation and a past heart attack wakes at 0215 gasping for breath. His wife calls at 0247. You're a two-person volunteer crew in a small Eyre Peninsula township, about 30 minutes from the nearest hospital.",
      "A {{age}} year old man with heart failure, atrial fibrillation and a past heart attack wakes at {{t-32}} gasping for breath. His wife calls at {{t+0}}. You're a two-person volunteer crew in {{#town}}{{town}}, {{/town}}a small Eyre Peninsula township, about {{transport}} minutes from {{hospital|the nearest hospital}}."],
     ["\"Nearest hospital: about 30 minutes\"", "\"{{hospital|Nearest hospital}}: about {{transport}} minutes\""],
