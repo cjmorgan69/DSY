@@ -70,4 +70,4 @@ Overdose job `overdose` (28 Nov 2026): Dorothy, 74, Cowell township, 1040 (CW81)
 the night). Customiser link via `link('overdose', 'overdose-ao', ...)`. Live (PR #402, merged 28 Nov 2026).
 
 Cardiac arrest job `cardiac-arrest` (29 Nov 2026): Ross, 66, Streaky Bay bowls club, 1411 (SB81), bystander CPR and the
-club AED; the expected text covers the three endings. Customiser link via `link('cardiac-arrest', 'cardiac-arrest-ao', ...)`. On a branch, not merged (29 Nov 2026).
+club AED; the expected text covers the three endings. Customiser link via `link('cardiac-arrest', 'cardiac-arrest-ao', ...)`. Live (PR #410, merged 29 Nov 2026).

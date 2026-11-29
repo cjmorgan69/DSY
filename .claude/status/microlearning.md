@@ -377,4 +377,4 @@ export is blank and no version is shown), CPP-028-AR v2.0 (4 Jan 2019), CTL-021 
 V2.0, CTL-024 Kit Dump, CPPRO-020 i-gel v1.1. Owner (29 Nov 2026): ARs use the i-gel (an AR course skill). CPR shown at the
 level of the protocol steps. AED checker (rhythm, minutes, ACD, hypothermia, touching), team-positions tile row, 18 quiz
 questions, two-minute-cycles practical, Resus Room "Cardiac Arrest, Start With The End In Mind" (May 2024). Intro video:
-Lee, two takes, 1:19. On a branch, not merged (29 Nov 2026).
+Lee, two takes, 1:19. Live (PR #410, merged 29 Nov 2026).

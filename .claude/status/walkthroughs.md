@@ -252,4 +252,4 @@ module.js ending filter; links in the Overview keep mode and scope): A the Regio
 after the ISBAR); B no support, consult, resuscitation ceased on the EOC Clinician's advice, the family; C ROSC at 1429, a
 second Streaky Bay crew drives, Streaky Bay Hospital. Paramedics from Ceduna about 50 minutes (owner). AR: CPP-028-AR,
 i-gel kept (owner); whether ARs ventilate without pausing once the i-gel is in is flagged for the lead instructor. MDT
-`cardiac-arrest`, PCR `ross`/`rossAR` (ending C), stations, deck, customiser `cardiac-arrest-ao` (unpublished until the merge). On a branch, not merged (29 Nov 2026).
+`cardiac-arrest`, PCR `ross`/`rossAR` (ending C), stations, deck, customiser `cardiac-arrest-ao` (published). Live (PR #410, merged 29 Nov 2026).

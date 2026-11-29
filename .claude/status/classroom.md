@@ -119,4 +119,4 @@ next week `/stations/overdose/`, feedback `t=overdose`. Live (PR #402, merged 28
 
 `/classroom/cardiac-arrest/` (29 Nov 2026): copy of the overdose deck; video and key points from the module, Ross's job
 from Dispatch to the consult, a "Choose the ending" slide, then all three endings, MDT shots (SB81), PCR `ross`, stations
-next week `/stations/cardiac-arrest/`, feedback `t=cardiac-arrest`. On a branch, not merged (29 Nov 2026).
+next week `/stations/cardiac-arrest/`, feedback `t=cardiac-arrest`. Live (PR #410, merged 29 Nov 2026).

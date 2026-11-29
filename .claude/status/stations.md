@@ -165,4 +165,4 @@ handover (AO and AR cards). AR boxes throughout. DSY-written cards and lines (ow
 ## Cardiac arrest (adult)
 
 `/stations/cardiac-arrest/` (29 Nov 2026): 1 take over and keep compressions good, 2 the AED, 3 BVM 30:2 and the i-gel,
-4 lead, consult, and what comes next. AO and AR. On a branch, not merged (29 Nov 2026).
+4 lead, consult, and what comes next. AO and AR. Live (PR #410, merged 29 Nov 2026).

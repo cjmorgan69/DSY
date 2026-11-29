@@ -104,4 +104,4 @@ PCR jobs `helenAR`, `ianAR`, `kevinAR`, `robertAR` (29 Nov 2026): AR versions fr
 ondansetron, GTN or ceftriaxone; the consult and the RV or cancellation as in each story). Live (PR #409, merged 29 Nov 2026).
 
 PCR jobs `ross` and `rossAR` (29 Nov 2026): Ross's cardiac arrest, ending C (ROSC 1429, transport with a second crew);
-the AR job opens the walk-through with `?scope=ar&mode=student&ending=c`. On a branch, not merged (29 Nov 2026).
+the AR job opens the walk-through with `?scope=ar&mode=student&ending=c`. Live (PR #410, merged 29 Nov 2026).
