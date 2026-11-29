@@ -239,7 +239,8 @@ window.MODULE = {
           "Leave her sitting in the Raizer and wait for it to pass" ], answer: 1,
           why: "CPP-045-AO: a medical cause of the fall, or a need for further management or investigation, means transport. CPPRO-001 lists postural hypotension and a recent change in medication as precautions, and asks for reassessment once sitting." }]
       } },
-      { text: "0708. Lowered most of the way back with her head on the pillow, Mavis feels better. BP 126/76, pulse 86.", muted: true }
+      { text: "0708. Lowered most of the way back with her head on the pillow, Mavis feels better. BP 126/76, pulse 86.", muted: true },
+      { scope: "ar", text: "0710. AR2 consults the EOC Clinician: the long lie, no injury, the dizziness and BP drop on sitting up, the new perindopril dose, and the obs. In the scenario, the EOC Clinician says: \"That's a possible medical cause of the fall. Cummins Hospital is 5 minutes away: transport her there and let them know. You don't need the paramedics: I'll cancel clinical support.\" (CPP-045-AR: consult the EOC Clinician regarding treatment and transport.)", muted: true }
     ] },
 
     { title: "Skin, warmth and the move", blocks: [
@@ -313,5 +314,20 @@ window.MODULE = {
       { box: { title: "4. Drowsy", text: "She opens her eyes to voice but drifts off, GCS 13. Not fully conscious and able to give feedback: don't use the Raizer. The mobility assessment isn't suitable with significant cognitive impairment (CPPRO-001). Check the BGL, consult the EOC Clinician, and transport." } },
       { box: { title: "5. No Raizer, or a tiny bathroom", text: "The Raizer is at another job, or the seat won't fit beside her. Plan the move with the aids named in CPPRO-001 (slide sheet, Hovermat, compact carry chair) and request support if you need more people or equipment (CPP-045-AO)." } }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-045-AR Falls - AR v1.0): owner chose transport, clinical support cancelled ---------- */
+  ar: {
+    replace: [["Transport if the patient has (CPP-045-AO)", "Consult the EOC Clinician regarding treatment and transport if the patient has (CPP-045-AR)"],
+      ["means transport", "means a consult with the EOC Clinician regarding treatment and transport"],
+      ["which is why she was transported (CPP-045-AO)", "which is why the EOC Clinician advised transport (CPP-045-AR)"],
+      ["a patient who has taken anticoagulants is transported, even with no injury found", "a patient who has taken anticoagulants needs a consult with the EOC Clinician regarding treatment and transport, even with no injury found"],
+      ["transport list", "consult list"], ["plan transport: a possible medical cause", "plan the consult and transport: a possible medical cause"],
+      ["CPP-045-AO", "CPP-045-AR"], ["CPP-004-AO", "CPP-025-AR"], ["CPP-013-AO", "CPP-036-AR"], ["CPP-063-AO", "CPP-064-AR"],
+      ["Ambulance Officer", "Ambulance Responder"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"]],
+    title: "Falls - AR",
+    subtitle: "Walk-through scenario: 2-person volunteer AR crew",
+    protocol: { code: "CPP-045-AR", name: "Falls - AR", version: "v1.0 (29 December 2016)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-045-AO"]
+  }
 };

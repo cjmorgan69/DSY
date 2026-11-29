@@ -3,7 +3,10 @@
    Referral v1.1 (16 June 2022); CTL-010 Pressure Injury Screening Tool (Braden); CPPRO-001 Patient Mobility Assessment,
    CPPRO-002 Falls Risk Screening and CPPRO-003 Pressure Injury Prevention (all v1.1, review date Dec 2019, now passed).
    Country SA referral pathway only (Eyre Peninsula crews), as the DSY lead instructor asked. Nothing clinical here goes
-   beyond those documents. */
+   beyond those documents.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-045-AR Falls - AR v1.0 (29 December 2016): the same
+   care; where the AO protocol says transport, the AR protocol says consult the EOC Clinician regarding treatment and
+   transport (owner approved the list of AR changes). */
 var FROP_FALLS = [{ value: "0", label: "0: none" }, { value: "1", label: "1: one fall" }, { value: "2", label: "2: two falls" }, { value: "3", label: "3: three or more" }];
 var FROP_ADL = [{ value: "0", label: "0: none (completely independent)" }, { value: "1", label: "1: supervision only" }, { value: "2", label: "2: some assistance required" }, { value: "3", label: "3: completely dependent" }];
 var FROP_BAL = [{ value: "0", label: "0: no unsteadiness observed" }, { value: "1", label: "1: minimally unsteady" }, { value: "2", label: "2: moderately unsteady (needs supervision)" }, { value: "3", label: "3: severely unsteady (constant hands-on help)" }, { value: "x", label: "Can't walk because of a new injury" }];
@@ -43,6 +46,7 @@ var M = window.MODULE = {
   panels: [
     { title: "Introduction", open: true, blocks: [
       { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Falls: what AOs need to know" } },
+      { scope: "ar", box: { title: "Watching as an Ambulance Responder", tone: "warn", text: "The video follows the AO protocol (CPP-045-AO). The AR protocol (CPP-045-AR) has the same assessment, mobility check, lifting plan, falls screen and pressure injury screen. Where the AO protocol says transport, the AR protocol says consult the EOC Clinician regarding treatment and transport. Pain relief follows CPP-036-AR." } },
       { text: "A fall is an event which results in a person coming to rest inadvertently on the ground or floor or other lower level. A fall may or may not result in injury." },
       { text: "Apart from medical causes such as syncope or dizziness, many things contribute to a fall: cognitive impairment, medications, declining balance and mobility, continence problems, feet and footwear, vision and the environment." },
       { text: "You are often the first health care professional in a person's home. It is a chance to see how they are managing and to spot risks for further falls. A fall is itself a strong risk factor for future falls and fall injuries." },
@@ -57,7 +61,14 @@ var M = window.MODULE = {
         { t: "Lifting plan", text: "Work out the right lifting plan for the patient and crew. Request support if you need extra equipment or resources." },
         { t: "Full assessment", text: "Once the patient is safe and comfortable, complete a comprehensive clinical assessment." }
       ] } },
-      { box: { title: "Transport if the patient has", tone: "warn", check: { q: "Mrs K slipped on her mat, has no injury, feels well, and takes apixaban for AF. Can she stay home?", a: "No. A patient who has taken anticoagulants is on the transport list in CPP-045-AO." }, items: [
+      { scope: "ar", box: { title: "Consult the EOC Clinician regarding treatment and transport if the patient has", tone: "warn", items: [
+        "A medical cause of the fall",
+        "Associated injuries",
+        "Other clinical or social concerns",
+        "A need for further management or investigation",
+        "Taken anticoagulants"
+      ], note: "CPP-045-AR. The EOC Clinician may advise transport and cancel clinical support, transport and RV with clinical support en route, or monitoring until clinical support arrives." } },
+      { scope: "ao", box: { title: "Transport if the patient has", tone: "warn", check: { q: "Mrs K slipped on her mat, has no injury, feels well, and takes apixaban for AF. Can she stay home?", a: "No. A patient who has taken anticoagulants is on the transport list in CPP-045-AO." }, items: [
         "A medical cause of the fall",
         "Associated injuries",
         "Other clinical or social concerns",
@@ -68,7 +79,8 @@ var M = window.MODULE = {
         { t: "Falls screen", text: "For normally ambulant patients, complete the FROP falls screen. Document the outcome on the PCR." },
         { t: "Refer", text: "Low risk (score 0 to 3): consider a non-urgent falls referral. High risk (4 to 9): urgent falls referral." },
         { t: "Long lie?", text: "On the ground more than 1 hour after the fall: complete a pressure injury screen." },
-        { t: "Non-ambulant at home?", text: "If there aren't adequate resources or support to manage a non-ambulant patient safely at home, transport to hospital." }
+        { scope: "ao", t: "Non-ambulant at home?", text: "If there aren't adequate resources or support to manage a non-ambulant patient safely at home, transport to hospital." },
+        { scope: "ar", t: "Non-ambulant at home?", text: "If there aren't adequate resources or support to manage a non-ambulant patient safely at home, consult the EOC Clinician regarding treatment and transport." }
       ] } },
       { box: { title: "Any patient you don't transport", items: [
         "Consult the EOC Clinician",
@@ -286,5 +298,16 @@ var M = window.MODULE = {
       { text: "The Resus Room is a UK emergency medicine podcast. Its \"Neck of Femur Fractures; Roadside to Resus\" episode (March 2023, about 64 minutes) covers hip fractures in frail patients from the roadside to the emergency department. Optional listening. It reflects UK practice, so where it differs from SAAS protocols, follow the protocol." },
       { links: [{ label: "Open the Resus Room hip fracture episode", href: "https://theresusroom.libsyn.com/neck-of-femur-fractures-roadside-to-resus" }] }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-045-AR Falls - AR v1.0): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [["CPP-045-AO", "CPP-045-AR"], ["CPP-013-AO", "CPP-036-AR"], ["CPP-004-AO", "CPP-025-AR"]],
+    subtitle: "Ambulance Responder microlearning",
+    lead: "Falls are one of the most common jobs for country crews. This version covers the AR falls protocol: assessment, the mobility check before any lift, when to consult the EOC Clinician about treatment and transport, the FROP falls screen, Country Referral Unit referrals, and the pressure injury check after a long lie.",
+    protocol: { code: "CPP-045-AR", name: "Falls - AR", version: "v1.0 (29 December 2016)", exported: "31 August 2026",
+      also: [{ code: "CTL-003", name: "Falls Risk Screening and Referral", version: "v1.1 (16 June 2022)" },
+             { code: "CTL-010", name: "Pressure Injury Screening Tool", version: "" }] },
+    relatedCodes: ["CPP-045-AO"]
+  }
 };

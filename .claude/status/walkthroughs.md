@@ -227,3 +227,12 @@ clinical support cancelled (owner chose). AR ISBAR, variation 2 for ARs. PCR `jo
 (md5 checked). Refusal AR version (Sam, 28 Nov 2026): `/modules/refusal-ao/?scope=ar`. "Consent can't be gained" in place
 of the invalid/valid pathways; the EOC Clinician decides; VIRCA headings on the call; AMA form as the EOC Clinician
 advises (owner chose). PCR `samAR`. Customiser `refusal-ao` updated (md5 checked). Live (PR #406, merged 28 Nov 2026).
+
+Smaller AR versions (28 Nov 2026, owner chose modules and walk-throughs): David (`/modules/anaphylaxis/?scope=ar`,
+CPP-022-AR: EOC consult about transport, transport and RV about 15 min out), Mavis (`/modules/falls-ao/?scope=ar`,
+CPP-045-AR: consult list, EOC Clinician at a+32: Cummins Hospital, clinical support cancelled), Daniel
+(`/modules/burns/?scope=ar`, CPP-027-AR: no ibuprofen, transport and RV), Neil (`/modules/spinal-ao/?scope=ar`,
+CPP-018-AR: no ibuprofen, ketamine or ondansetron; clinical support requested, then Tumby Bay Hospital with clinical
+support cancelled; AR pain break point and vomiting variation), Jason (`/modules/mva-ao/?scope=ar`, CPP-064-AR and
+CPP-025-AR: oxygen by mask, no AR chest trauma protocol, transport and RV as before). PCR `danielAR`, `neilAR`. Customiser
+templates updated except spinal (none). On a branch, not merged.

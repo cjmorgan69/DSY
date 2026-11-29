@@ -51,3 +51,7 @@ paramedic time, town and age; 0 differences at defaults; md5 checked).
 
 `dementia-ao` and `refusal-ao` updated 28 Nov 2026 with the AR versions of Jo-Anne's and Sam's walk-throughs (new dementia
 swaps for the AR text; 0 differences at defaults; md5 checked; both rows already published).
+
+`anaphylaxis-ao`, `falls-ao`, `burns-ao` and `mva-ao` updated 28 Nov 2026 with the AR versions of David's, Mavis's,
+Daniel's and Jason's walk-throughs (falls: new swaps for the AR consult time and hospital; 0 differences at defaults; md5
+checked; all four rows already published). Spinal still has no template.

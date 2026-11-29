@@ -355,3 +355,10 @@ Refusal AR version (28 Nov 2026): `/microlearning/refusal/?scope=ar` on CPP-058-
 be gained, request clinical support or consult the EOC Clinician. Owner: ARs use VIRCA to describe capacity on the call,
 and complete the AMA form as the EOC Clinician advises. Three-pathway panel scoped AO; AR checker path; 4 AR quiz
 questions. Live (PR #406, merged 28 Nov 2026).
+
+Smaller AR versions (28 Nov 2026): anaphylaxis (CPP-022-AR v2.0), falls (CPP-045-AR v1.0: consult the EOC Clinician
+regarding treatment and transport in place of the transport list), burns (CPP-027-AR v3.0: no ibuprofen or opioids,
+consult in place of transport), spinal (CPP-018-AR v3.0: no ibuprofen, fentanyl, ketamine or ondansetron; AR nausea
+panel and two AR quiz questions) and MVA baseline (CPP-064-AR v1.0, same obs and triggers; CPP-025-AR oxygen; no AR
+chest trauma protocol; the checker names the AR codes). Each has an AR box under the video. Shared fix: on AR pages,
+a PCR card shows only for the page's own topic. On a branch, not merged.

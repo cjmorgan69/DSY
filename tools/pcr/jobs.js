@@ -1432,6 +1432,60 @@ window.PCR_JOBS = {
     ],
     marks: [['front', 50, 12, 'B 3%', 10]]
   },
+  danielAR: {
+    label: 'Daniel, 42: burns (AR)',
+    short: 'Daniel (AR)',
+    walk: '/modules/burns/?scope=ar',
+    walkStudent: '/modules/burns/?scope=ar&mode=student',
+    // The Ambulance Responder version of Daniel (CPP-027-AR): the same job; the EOC Clinician consult before transport
+    // advises transport towards the hospital and RV with the paramedic crew. Paracetamol and methoxyflurane only (CPP-036-AR).
+    // From /modules/burns/. Times 1902 (EOC call), 1903 (cover), 1904 (paracetamol) and 1905 (Penthrox) are DSY's.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Facial flash burn ~3% (red, early blistering), suspected airway burn.',
+      recommendation: 'SUSPECTED AIRWAY BURN. EOC Clinician consulted 1902: transport and RV with the paramedic crew en route, to Tumby Bay Hospital. Burn forehead, cheeks, nose, upper lip ~3%, singed eyebrows + beard. ~15 min running water. Voice clear throughout. Paracetamol 1 g + Penthrox: pain 8 to 5/10. Temp 36.1: keep warm. Needs close airway monitoring. Handed over 1935.',
+      ecg: 'Sinus tachycardia, then sinus rhythm.'
+    },
+    sections: {
+      pc: 'Facial flash burn from igniting diesel ~1840. Singed eyebrows + beard.',
+      phx: 'Nil.',
+      medn: 'Nil regular. Nil paracetamol or anti-inflammatories today.',
+      hx: 'Pouring diesel on a fire pit ~1840, it went "whoosh". Turned away, brief exposure to his face. Friends started cooling with a hose straight away (~15 min by our arrival). Last ate lunchtime. Friend called SAAS.',
+      oa: '42M sitting upright in a plastic chair in a backyard, eyes closed, in pain, friend running a hose over his face. Face red with early blistering, eyebrows + front of beard singed. Talking. Fire pit smouldering 8 m away, open 20 L diesel drum beside it.',
+      cns: 'A on AVPU, GCS 15, oriented, recalls events.',
+      skin: 'Burn forehead, both cheeks, nose + upper lip: red, early blistering, painful. ~3% (CTL-050). Rest of skin cool after cooling.',
+      cvs: 'Pulse 108 regular. BP 148/92. Nil blood loss.',
+      resp: 'RR 20, nil resp distress. Voice clear, nil hoarseness, stridor or wheeze. Nil singed nasal hair, nil soot around nose or mouth. SpO2 97% RA.',
+      pain: 'Facial burn, 8/10. 5/10 after paracetamol + Penthrox.',
+      survey: 'Head/neck: burns as above, singed eyebrows + beard. Chest/back, abdo, hips/pelvis, limbs: nil burns, NAD.',
+      care: 'Diesel moved away from the fire. Facial burns + singed eyebrows = suspected airway burn: airway first, cooling stopped at ~15 min to move. Clinical support requested, EOC Clinician consulted re treatment + transport: transport and RV. Hose stopped (~15 min total), cling wrap over the burn, nose + mouth clear, never round the head. Blanket, out of the wind.\nParacetamol 1 g. Penthrox 3 mL, pt holds it. Walked to the ambulance with help, sitting upright. Voice checked often en route: clear. Paramedics met on the highway.'
+    },
+    tips: {
+      survey: 'A flash burn is trauma: check the rest of the body for burns and write that you did.',
+      resp: 'For a suspected airway burn, the airway signs you looked for and didn\'t find are as important as the ones you found.',
+      care: 'Record the total cooling time: the hospital needs it.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'B (burn) over the face on the front figure: forehead, cheeks, nose and upper lip, ~3%.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1859', rr: 20, o2: 'RA', spo2: 97, bp: '148/92', hr: 108, temp: 36.3, gcs: 15, evm: [4, 5, 6], pain: 8, bgl: 6.4 },
+      { time: '1920', rr: 18, o2: 'RA', spo2: 98, bp: '138/86', hr: 94, temp: 36.1, pain: 5 }
+    ],
+    drugs: [
+      ['1857', 'Cooling (friends, hose) ~15 min'],
+      ['1902', 'EOC Clinician + clin support'],
+      ['1903', 'Cling wrap cover, blanket'],
+      ['1904', 'Paracetamol', '1000', 'mg', 'Oral'],
+      ['1905', 'Methoxyflurane', '3', 'mL', 'Inhaler'],
+      ['1908', 'To ambulance, upright'],
+      ['1935', 'Handover Tumby Bay Hosp']
+    ],
+    marks: [['front', 50, 12, 'B 3%', 10]]
+  },
 
   neil: {
     label: 'Neil, 67: spinal precautions (AO)',
@@ -1482,6 +1536,61 @@ window.PCR_JOBS = {
       ['1452', 'Methoxyflurane', '3', 'mL', 'Inhaler'],
       ['1500', 'Mod. towel roll, stretcher'],
       ['1506', 'EOC Clinician consult'],
+      ['1512', 'Handover Tumby Bay Hosp']
+    ],
+    marks: [['back', 54, 10, 'S', 7], ['front', 60, 110, 'P', 6]]
+  },
+  neilAR: {
+    label: 'Neil, 67: spinal precautions (AR)',
+    short: 'Neil (AR)',
+    walk: '/modules/spinal-ao/?scope=ar',
+    walkStudent: '/modules/spinal-ao/?scope=ar&mode=student',
+    // The Ambulance Responder version of Neil (CPP-018-AR): no ondansetron, ibuprofen or ketamine at AR level; clinical
+    // support requested en route, then the EOC Clinician advises transport to Tumby Bay Hospital and cancels it.
+    // From /modules/spinal-ao/. Time 1500 (towel roll) is DSY's; the rest are the walk-through's.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Head injury with LOC (~2 min), amnesia, GCS 14. L hip injury, ?#NOF. C-spine NOT cleared.',
+      recommendation: 'EOC Clinician consulted 1506: transport to Tumby Bay Hospital, clinical support cancelled. Hospital notified. Ladder fall ~1415 onto decking, head strike, LOC ~2 min, walked inside by family. GCS 14 (V4) throughout. Modified towel roll, nil collar (head injury), "C-spine NOT clear" sticker. Ibuprofen at 1230. Paracetamol, Penthrox 1452: pain 8 to 4/10. Nauseated, nil vomiting. May need transfer to Port Lincoln. Handed over 1512.',
+      ecg: 'Sinus rhythm.'
+    },
+    sections: {
+      pc: 'Fall from ladder ~1415 onto decking, head strike, LOC ~2 min. L hip pain. Confused, amnesic.',
+      phx: 'Reflux, high cholesterol. Nil previous neck or back problems.',
+      medn: 'Pantoprazole, atorvastatin. Ibuprofen x2 at ~1230 (knees). Nil blood thinners.',
+      hx: 'Cleaning gutters, chest at gutter height. Ladder slid sideways, fell onto timber decking, landed on L side, hit back of head. Didn\'t move or answer ~2 min (wife), then groggy. Wife + neighbour helped him up and walked him ~10 m inside. Can\'t remember the fall. Nil alcohol. Wife called SAAS.',
+      oa: '67M sitting on a kitchen chair leaning on the table, holding his L hip. Ladder on the decking outside. Asks "What happened? Did I fall?" and asks again a minute later. Wife + neighbour present.',
+      cns: 'GCS 14 (E4 V4 M6), confused, repeating questions, amnesic for the fall. PEARL. Moves + feels all 4 limbs, nil tingling or numbness.',
+      skin: 'Warm, normal colour.',
+      cvs: 'Pulse 88 regular. BP 148/86. Nil bleeding.',
+      resp: 'RR 18, nil resp distress. SpO2 96% RA.',
+      pain: 'L hip, 8/10, worse with any movement, won\'t move the leg. Denies neck + back pain (unreliable: GCS 14, distracting injury). 5/10 then 4/10 after meds.',
+      survey: 'Head: swelling back of head R, nil bleeding. Neck: denies pain (not relied on). Chest/back, abdo: NAD. Hips/pelvis: very tender L hip, won\'t move leg. Limbs: CSM normal x4.',
+      care: 'Asked to stay still, manual head stabilisation sitting at the table. Spinal precautions: fall over 1 m, head strike, distracting injury, GCS 14, over 65. No collar (head injury, ?raised ICP). Clinical support requested. 1452 paracetamol 1 g, Penthrox. Nauseated: suction ready.\nControlled move onto the stretcher, head in line, modified towel roll, tape over a combine, "C-spine NOT clear" sticker. Limbs rechecked: normal. EOC Clinician 1506: Tumby Bay Hospital, clinical support cancelled.'
+    },
+    tips: {
+      survey: 'Trauma: the secondary survey goes in.',
+      care: 'CPP-018-AR asks you to record your spinal immobilisation decisions and the technique: write the risk factors and why no collar.',
+      pain: 'Write that he denies neck pain AND why you didn\'t rely on it.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Not a falls-risk job: a fall from a ladder, not a ground-level fall. Leave blank.',
+      body: 'Back figure: S (swelling) on the back of the head, right side. Front figure: P (pain) at the left hip.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1506.'
+    },
+    ticks: ['medsHanded', 'consult'],
+    obs: [
+      { time: '1438', rr: 18, o2: 'RA', spo2: 96, bp: '148/86', hr: 88, temp: 36.6, gcs: 14, evm: [4, 4, 6], pupils: ['+', '+'], pain: 8, bgl: 6.2 },
+      { time: '1504', rr: 16, o2: 'RA', spo2: 97, bp: '142/84', hr: 80, gcs: 14, evm: [4, 4, 6], pain: 4 },
+      { time: '1512', rr: 18, o2: 'RA', spo2: 96, bp: '146/88', hr: 84, gcs: 14, evm: [4, 4, 6], pain: 4 }
+    ],
+    drugs: [
+      ['1430', 'Manual head stabilisation'],
+      ['1452', 'Paracetamol', '1000', 'mg', 'Oral'],
+      ['1452', 'Methoxyflurane', '3', 'mL', 'Inhaler'],
+      ['1500', 'Mod. towel roll, stretcher'],
+      ['1506', 'EOC consult, clin support cxl'],
       ['1512', 'Handover Tumby Bay Hosp']
     ],
     marks: [['back', 54, 10, 'S', 7], ['front', 60, 110, 'P', 6]]

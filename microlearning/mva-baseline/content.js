@@ -9,7 +9,10 @@
    CPP-158-AO Chest Trauma - AO v1.0 (30 May 2023). CPPRO-045 SAM Pelvic Sling II v1.0 (Jan 2025, review Jan 2028).
    CPPRO-004 Arterial Tourniquet Application v1.1 (review date Aug 2018 has passed). CTL-054 ISBAR.
    The compensated-shock wording (pulse and breathing climb, BP holds then falls) is DSY's, from the Khan Academy
-   video; the owner approved it for the intro video. The checker's zone limits are CTL-070's adult chart. */
+   video; the owner approved it for the intro video. The checker's zone limits are CTL-070's adult chart.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-064-AR Prolonged Care - AR v1.0 (15 Jan 2026, the same
+   obs and escalation wording), CPP-025-AR Basic Care v2.0, CPP-024-AR Amputation and Haemorrhage v2.0, CPP-018-AR v3.0
+   and CPP-036-AR. There is no AR chest trauma protocol: the AR page says so and points to basic care and the consult. */
 
 /* RDR chart zones (CTL-070, adult). 0 white, 1 yellow, 2 red, 3 purple. */
 var MB_ZONE = ["white", "yellow", "red", "purple"];
@@ -93,6 +96,7 @@ var M = window.MODULE = {
   panels: [
     { title: "Introduction", open: true, blocks: [
       { video: { src: "intro.mp4?v=2", poster: "intro-poster.jpg?v=2", title: "Baseline obs at a high-speed MVA" } },
+      { scope: "ar", box: { title: "Watching as an Ambulance Responder", tone: "warn", text: "The video quotes the AO protocols. The obs, the RDR chart zones and the escalation triggers are the same for ARs (CPP-064-AR Prolonged Care - AR). The care at the crash follows the AR protocols (CPP-025-AR, CPP-024-AR, CPP-018-AR), and you consult the EOC Clinician before any transport." } },
       { text: "A car has left the highway at speed. Your patient is talking and the first set of obs looks okay. Are they okay? One set can't tell you. A seriously injured patient can look stable for a while, and the change shows up as a trend across several sets." },
       { text: "That's why the first complete set matters so much. It's your baseline. Every later set is compared with it, and the trend is what tells you when to escalate, where the patient should go, and what to hand over." }
     ] },
@@ -254,6 +258,10 @@ var M = window.MODULE = {
             note = "The BP is still in the white zone while the pulse or breathing is climbing. That's the pattern the shock video describes: don't be reassured by the BP alone (DSY).";
           if (better.length && !esc) note = (note ? note + " " : "") + "Improved since the baseline: " + better.join(", ") + ". That's a response to treatment you can only see because you took a baseline.";
 
+          if (window.MODULE_SCOPE === "ar") {
+            var arSw = function (s) { return s.split("CPP-063-AO").join("CPP-064-AR").split("CPP-004-AO").join("CPP-025-AR"); };
+            alerts = alerts.map(arSw); actions = actions.map(arSw);
+          }
           var tone = esc ? "no" : (colour.length || l1b.length) ? "warn" : "good";
           var headline = esc ? "Escalate care" : l1b.length ? "Major Trauma Tool Level 1" : colour.length ? "Watch closely: obs more often" : "All in the white zone";
           if (worse.length && !esc) why.push("Worse than the baseline: " + worse.join("; "));
@@ -274,7 +282,8 @@ var M = window.MODULE = {
       { box: { title: "Primary phase (CPP-004-AO)", tiles: true, steps: [
         { t: "Scene", text: "Make it safe: evacuate, remove dangers, or get help from other emergency services." },
         { t: "Airway", text: "Stabilise the C-spine if required. Open and keep the airway clear." },
-        { t: "Breathing", text: "Supplemental oxygen, or BVM ventilation if needed. Major trauma: high-flow oxygen (CPP-158-AO)." },
+        { scope: "ao", t: "Breathing", text: "Supplemental oxygen, or BVM ventilation if needed. Major trauma: high-flow oxygen (CPP-158-AO)." },
+        { scope: "ar", t: "Breathing", text: "Supplemental oxygen by face mask or non-rebreather mask, or IPPV with a bag-valve-mask as required (CPP-025-AR)." },
         { t: "Circulation", text: "Posture and haemorrhage control." },
         { t: "Disability", text: "AVPU: alert, verbal, pain, unresponsive." },
         { t: "Exposure", text: "Expose to find life-threatening injuries such as bleeding. Then protect from the environment." }
@@ -297,12 +306,20 @@ var M = window.MODULE = {
         "Don't transport on a long board. Where possible, replace a semi-rigid collar for transport with another technique",
         "Paralysis, tingling, weakness, numbness or hypotension: request clinical support, vacuum mattress if available"
       ] } },
-      { box: { title: "Chest (CPP-158-AO)", items: [
+      { scope: "ar", box: { title: "Chest", items: [
+        "There is no AR chest trauma protocol (CPP-158-AO is for AOs). Look, listen and feel, and reassess for evolving injuries (DSY)",
+        "Severe breathing difficulty, or signs of shock after a chest injury: request clinical support and consult the EOC Clinician (CPP-025-AR)"
+      ] } },
+      { scope: "ao", box: { title: "Chest (CPP-158-AO)", items: [
         "Look, listen and feel. Reassess for evolving injuries",
         "Tension pneumothorax signs include severe respiratory distress, reduced or absent breath sounds on one side, asymmetrical chest movement, and signs of shock such as tachycardia and hypotension. Seek clinical support immediately",
         "Major trauma: haemorrhage control, temperature management, minimise movement, rapid transport, delaying only for meaningful interventions"
       ] } },
-      { box: { title: "Pain (CPP-013-AO)", items: [
+      { scope: "ar", box: { title: "Pain (CPP-036-AR)", items: [
+        "Pain control where required and possible as per CPP-036-AR: paracetamol and methoxyflurane. The pain module has the detail",
+        "Consider clinical support for patients who may benefit from advanced assessment and treatment (CPP-025-AR)"
+      ] } },
+      { scope: "ao", box: { title: "Pain (CPP-013-AO)", items: [
         "Pain management as per CPP-013-AO. The pain module has the detail",
         "Methoxyflurane may not work well in chest trauma, because it relies on the patient's breathing. Consider clinical support for pain relief (CPP-158-AO)",
         "Record obs and the sedation score before and after any opioid (CPP-063-AO)"
@@ -313,7 +330,8 @@ var M = window.MODULE = {
     { title: "Escalate and hand over", blocks: [
       { box: { title: "Escalate early", items: [
         "Consider clinical support for patients who may benefit from advanced assessment and treatment (CPP-004-AO)",
-        "Consult the EOC Clinician when you need assessment or treatment advice (CPP-004-AO)",
+        { scope: "ao", text: "Consult the EOC Clinician when you need assessment or treatment advice (CPP-004-AO)" },
+        { scope: "ar", text: "Consult the EOC Clinician for assessment or treatment advice, and before any transport: they may advise transport and cancel clinical support, transport and RV with clinical support en route, or monitoring until clinical support arrives (CPP-025-AR)" },
         "The EOC arranges retrieval: you don't contact RFDS or MedSTAR directly (DSY)"
       ] } },
       { box: { title: "Hand over the trend (ISBAR, CTL-054)", items: [
@@ -332,7 +350,7 @@ var M = window.MODULE = {
         { label: "CPP-004-AO Basic Care and Life Support (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Basic%20Care%20and%20Life%20Support%20-%20AO.pdf" },
         { label: "CPP-042-AO Amputation and Haemorrhage (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Amputation%20and%20Haemorrhage%20-%20AO.pdf" },
         { label: "CPP-018-AO Spinal Injury (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Spinal%20Injury%20-%20AO.pdf" },
-        { label: "CPP-158-AO Chest Trauma (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Chest%20Trauma%20-%20AO.pdf" },
+        { scope: "ao", label: "CPP-158-AO Chest Trauma (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Chest%20Trauma%20-%20AO.pdf" },
         { label: "CPPRO-045 SAM Pelvic Sling II (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/files/CPPRO-045%20SAM%20Pelvic%20Sling%20II.pdf" },
         { label: "Classic page: High-Speed MVA Management", href: "/modules/rural-mva/" }
       ] }
@@ -386,5 +404,34 @@ var M = window.MODULE = {
         { label: "Trauma Primary Survey; Roadside to Resus (2023)", href: "https://theresusroom.libsyn.com/trauma-primary-survey-roadside-to-resus" }
       ] }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-064-AR Prolonged Care - AR v1.0): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [
+      ["At the crash: AO care", "At the crash: AR care"], ["These are the AO protocol points", "These are the AR protocol points"],
+      ["CPP-063-AO", "CPP-064-AR"], ["CPP-004-AO", "CPP-025-AR"], ["CPP-042-AO", "CPP-024-AR"], ["CPP-018-AO", "CPP-018-AR"], ["CPP-013-AO", "CPP-036-AR"],
+      ["Prolonged%20Care%20-%20AO.pdf", "Prolonged%20Care%20-%20AR.pdf"], ["Basic%20Care%20and%20Life%20Support%20-%20AO.pdf", "Basic%20Care%20and%20Life%20Support%20-%20AR.pdf"],
+      ["Amputation%20and%20Haemorrhage%20-%20AO.pdf", "Amputation%20and%20Haemorrhage%20-%20AR.pdf"], ["Spinal%20Injury%20-%20AO.pdf", "Spinal%20Injury%20-%20AR.pdf"]
+    ],
+    subtitle: "Ambulance Responder microlearning",
+    lead: "At a high-speed crash the first set of obs often looks fine. This module is about why that first set matters: it's the baseline every later set is compared with. It covers how often to repeat obs (CPP-064-AR), the RDR chart's zones and escalation triggers (CTL-070), the Major Trauma Tool (CTL-042), how shock and the cold show up in the trend, and the AR care around them.",
+    protocol: {
+      code: "CPP-064-AR", name: "Prolonged Care - AR", version: "v1.0 (15 January 2026)", exported: "31 August 2026",
+      also: [
+        { code: "CTL-070", name: "Adult RDR Chart" },
+        { code: "CTL-042", name: "Major Trauma Tool", version: "v1.2 (June 2025)" },
+        { code: "CPP-025-AR", name: "Basic Care and Life Support - AR", version: "v2.0" },
+        { code: "CPP-024-AR", name: "Amputation and Haemorrhage - AR", version: "v2.0" },
+        { code: "CPP-018-AR", name: "Spinal Injury - AR", version: "v3.0" },
+        { code: "CPPRO-045", name: "SAM Pelvic Sling II", version: "v1.0" }
+      ]
+    },
+    relatedCodes: ["CPP-063-AO", "CPP-042-AO", "CPP-018-AO", "CPP-158-AO"],
+    footerNotes: [
+      "CPP-025-AR and CPP-024-AR date from January 2019 and show no review date. CPPRO-004 Arterial Tourniquet Application's review date (August 2018) has passed. Check the SAAS Clinical app for newer versions.",
+      "The adult Major Trauma Tool is for patients 16 and over. Children have their own tool and normal ranges (CTL-042 page 2) and their own RDR charts (CTL-046).",
+      "There is no AR chest trauma protocol. The worked obs, scenarios, practical and the notes marked \"DSY\" were written for training and should be checked by your lead instructor. The shock explanation follows the Khan Academy video; it is not SAAS protocol wording."
+    ]
+  }
 };

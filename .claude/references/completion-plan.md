@@ -38,12 +38,12 @@ Each AR version starts with the AR PDF, read again on the day: AR PDFs were expo
 | Stroke | CPP-039-AR, big | deck? | **done 28 Nov 2026** (module, walk-through, PCR `frankAR`; RV with the paramedics en route) |
 | Dementia (ABD) | CPP-052-AR, big | lesson for stations, PCR `joanne` lesson, deck? | **done 28 Nov 2026** (module, walk-through, PCR `joanneAR`; Cummins Hospital, clinical support cancelled) |
 | Refusal | CPP-058-AR, big | PCR `sam` lesson | **done 28 Nov 2026** (module, walk-through, PCR `samAR`; VIRCA informs the call, AMA form as the EOC Clinician advises) |
-| Anaphylaxis | CPP-022-AR, small | deck? | light |
+| Anaphylaxis | CPP-022-AR, small | deck? | **done 28 Nov 2026** (module, David's walk-through; transport and RV) |
 | Snake bite | CPP-030-AR, small | **done 28 Nov 2026** (stations, deck, lessons; intro video by Lee is on YouTube) | **done** (module, walk-through, PCR `gregAR`) |
-| Falls | small (pain part big) | deck? | light, plus the pain-relief changes |
-| Burns | small (pain part big) | MDT job, deck? | light, plus the pain-relief changes |
-| Spinal precautions | small | MDT job, customiser, deck? | light |
-| Baseline obs at MVA | small (prolonged care, pain) | deck? | light: EOC consult before transport, no NEWS2 re-scoring |
+| Falls | CPP-045-AR, small | deck? | **done 28 Nov 2026** (module, Mavis's walk-through; Cummins Hospital, clinical support cancelled) |
+| Burns | CPP-027-AR, small | MDT job, deck? | **done 28 Nov 2026** (module, Daniel's walk-through, PCR `danielAR`; transport and RV) |
+| Spinal precautions | CPP-018-AR, small | MDT job, customiser, deck? | **done 28 Nov 2026** (module, Neil's walk-through, PCR `neilAR`; Tumby Bay Hospital, clinical support cancelled) |
+| Baseline obs at MVA | CPP-064-AR, small | deck? | **done 28 Nov 2026** (module, Jason's walk-through; transport and RV; no AR chest trauma protocol) |
 | Sepsis | none | lesson for stations, deck? | short "What an AR does" |
 | ACPO | none | none | short |
 | Headache | none | deck? | short |
