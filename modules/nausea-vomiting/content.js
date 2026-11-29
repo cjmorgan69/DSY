@@ -3,7 +3,11 @@
    Clinical actions follow SAAS CPP-047-AO Nausea and Vomiting - AO v2.3 (4 June 2025, exported 31.08.2026); the BGL
    thresholds and glucose steps follow CPP-009-AO Hypoglycaemia - AO v4.1. The 4 mg ODT presentation comes from the
    SAAS Clinical app. Blister handling, "no water needed" and the extra escalation triggers are general teaching. The
-   story, scene, observations, crew roles, timings and EOC Clinician replies are written by DSY for training. */
+   story, scene, observations, crew roles, timings and EOC Clinician replies are written by DSY for training.
+   Short Ambulance Responder version (?scope=ar) added 29 Nov 2026: no AR nausea protocol and no ondansetron at AR level
+   (SAAS Clinical app). The AR story follows CPP-025-AR Basic Care and CPP-031-AR Hypoglycaemia: basic care, clinical
+   support requested, then the EOC Clinician advises transport to Cummins Hospital and cancels clinical support (owner's
+   choice, 29 Nov 2026). */
 window.MODULE = {
   flow: true,
   scenario: true,                     // facilitator / student toggle; break points (see /microlearning/README.md)
@@ -24,16 +28,20 @@ window.MODULE = {
     { title: "Overview", blocks: [
       { text: "A 62 year old woman on a farm 5 km west of Cummins has been vomiting for eight hours and can't keep fluids down. Her husband calls when she nearly faints walking from the bathroom. Cummins Hospital is about 7 minutes away; backup is limited; the EOC Clinician is available by phone." },
       { box: { title: "Learning objectives", items: [
-        "Decide whether an antiemetic is indicated (uncontrolled nausea and vomiting, and/or safe transport)",
-        "Screen the two contraindications and three precautions, and confirm precautions with the patient",
-        "Choose the dose by age and give an ODT correctly",
-        "Consult the EOC Clinician when nausea and vomiting persist or more than one precaution exists",
+        { scope: "ao", text: "Decide whether an antiemetic is indicated (uncontrolled nausea and vomiting, and/or safe transport)" },
+        { scope: "ao", text: "Screen the two contraindications and three precautions, and confirm precautions with the patient" },
+        { scope: "ao", text: "Choose the dose by age and give an ODT correctly" },
+        { scope: "ao", text: "Consult the EOC Clinician when nausea and vomiting persist or more than one precaution exists" },
+        { scope: "ar", text: "Recognise that persistent vomiting can mean significant illness, and look for the cause" },
+        { scope: "ar", text: "Protect the airway and give basic care (CPP-025-AR); know that ondansetron is not at AR level" },
+        { scope: "ar", text: "Consider clinical support, and consult the EOC Clinician regarding treatment and transport (CPP-025-AR)" },
         "Monitor the BGL in a diabetic patient who can't eat, using the hypoglycaemia protocol thresholds",
         "Move a dehydrated patient safely and give an ISBAR handover"
       ] } },
       { box: { title: "Required equipment", items: [
         "Response bag, Corpuls3 (SpO2, NIBP, 4-lead), thermometer, BGL meter, manual BP cuff",
-        "Ondansetron 4 mg ODT (training stock or an empty blister), oral glucose",
+        { scope: "ao", text: "Ondansetron 4 mg ODT (training stock or an empty blister), oral glucose" },
+        { scope: "ar", text: "Oral glucose" },
         "Green carry chair, stretcher, emesis bags, towels, suction",
         "Gloves, eye protection, ePCR tablet"
       ] } },
@@ -48,7 +56,23 @@ window.MODULE = {
       ] } }
     ] },
 
-    { title: "Pre-brief: the AO nausea and vomiting protocol", blocks: [
+    { scope: "ar", title: "Pre-brief: what an AR does", blocks: [
+      { text: "About 10 minutes. Read this together before the scenario. There is no AR nausea and vomiting protocol, and ondansetron is not at AR level: this scenario uses CPP-025-AR Basic Care and Life Support and CPP-031-AR Hypoglycaemia." },
+      { steps: [
+        { t: "Basic care and life support (CPP-025-AR)", text: "Airway first: jaw lift, suction, oropharyngeal airway. Posture for comfort or clinical benefit." },
+        { t: "Secondary phase", text: "Reassurance, posture, body temperature, regular obs and vital signs, cardiac rhythm if possible. Blood glucose, particularly with an altered conscious state." },
+        { t: "Look for the cause", text: "Nausea and vomiting can indicate significant underlying illness (CPP-047-AO principle)." },
+        { t: "Consider clinical support", text: "For a patient who may benefit from advanced assessment and treatment (CPP-025-AR)." },
+        { t: "Consult the EOC Clinician", text: "For treatment advice, and before transport: transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring until clinical support arrives." }
+      ] },
+      { box: { title: "General teaching (not in the protocol)", tone: "warn", items: [
+        "A drowsy patient who is vomiting can't protect her airway well: have suction ready and posture her on her side if needed",
+        "Dizziness on standing, a fast pulse and dry skin after hours of vomiting point to fluid loss",
+        "A diabetic who can't eat needs the BGL watched: below 3.5 mmol/L, follow the hypoglycaemia protocol (CPP-031-AR)"
+      ] } }
+    ] },
+
+    { scope: "ao", title: "Pre-brief: the AO nausea and vomiting protocol", blocks: [
       { text: "About 10 minutes. Read this together before the scenario." },
       { steps: [
         { t: "Universal care" },
@@ -91,7 +115,9 @@ window.MODULE = {
         ],
         teaching: ["Nausea and vomiting can indicate significant underlying illness (CPP-047-AO)", "Her medicines will matter for ondansetron: listen for AF, heart failure, Parkinson's"],
         realJob: "Have a torch for the driveway and the carry chair ready: she'll be unsteady.",
-        decisions: [{ q: "When does CPP-047-AO say to consider an antiemetic?", options: ["Every patient who feels sick", "Uncontrolled nausea and vomiting and/or to facilitate safe transport", "Only if they've vomited more than 10 times"], answer: 1,
+        decisions: [{ scope: "ar", q: "Eight hours of vomiting. What does that tell an AR crew?", options: ["Probably nothing serious", "Nausea and vomiting can indicate significant underlying illness: look for the cause", "Give an antiemetic first"], answer: 1,
+          why: "Nausea and vomiting can indicate significant underlying illness (CPP-047-AO principle). There is no antiemetic at AR level." },
+          { scope: "ao", q: "When does CPP-047-AO say to consider an antiemetic?", options: ["Every patient who feels sick", "Uncontrolled nausea and vomiting and/or to facilitate safe transport", "Only if they've vomited more than 10 times"], answer: 1,
           why: "Consider requirement for antiemetic: uncontrolled nausea and vomiting and/or to facilitate safe transport." }]
       } }
     ] },
@@ -136,7 +162,29 @@ window.MODULE = {
       } }
     ] },
 
-    { title: "Screening for ondansetron", blocks: [
+    { scope: "ar", title: "The cause and the plan", blocks: [
+      { text: "Working diagnosis: likely food poisoning or gastroenteritis, with dehydration. Uncontrolled vomiting, AF on a blood thinner, diabetes, and she needs transport." },
+      { breakpoint: { title: "What can an AR crew do?", type: "Decision making",
+        prompts: ["Can you give an antiemetic?", "What basic care helps her now?", "What worries you in her history?", "Clinical support: yes or no?"],
+        expected: [
+          "No: ondansetron is not at AR level (SAAS Clinical app). There is no AR nausea protocol",
+          "Reassurance, posture for comfort (sitting, or on her side if she's drowsy), a vomit bag, suction ready, keep her warm, obs and BGL (CPP-025-AR)",
+          "AF on apixaban, diabetes on metformin and not eating, dizzy on standing: she may be more unwell than gastro",
+          "Consider clinical support for advanced assessment and treatment (CPP-025-AR). AR2 requests it now (DSY)"
+        ],
+        teaching: ["Ask what she has taken, and whether she kept her tablets down", "Don't let her walk: she nearly fainted"],
+        realJob: "No tablet to give doesn't mean nothing to do. The airway, the obs, the BGL and the call are the treatment.",
+        decisions: [{ q: "Helen is vomiting every few minutes. What does an AR crew give?", options: [
+          "Ondansetron 4 mg ODT",
+          "No antiemetic: basic care, clinical support and the EOC Clinician consult",
+          "Oral glucose to settle her stomach" ], answer: 1,
+          why: "Ondansetron is in CPP-047-AO and listed for AOs and above in the SAAS Clinical app, not ARs. CPP-025-AR: basic care, consider clinical support, consult the EOC Clinician." }],
+        cards: [{ q: "Name the three transport options the EOC Clinician may advise (CPP-025-AR).", a: "Transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring the patient until clinical support arrives." }]
+      } },
+      { text: "2048. AR2 requests clinical support. Helen sits on a chair with a bucket, a towel and suction set up beside her.", muted: true }
+    ] },
+
+    { scope: "ao", title: "Screening for ondansetron", blocks: [
       { text: "Working diagnosis: likely food poisoning or gastroenteritis, with dehydration. Uncontrolled vomiting, and she needs transport." },
       { breakpoint: { title: "Indication, contraindications, precautions", type: "Decision making",
         prompts: ["Is ondansetron indicated?", "Check the contraindications out loud.", "Which precautions does she have?", "Can you give the first dose, or consult first?"],
@@ -160,7 +208,7 @@ window.MODULE = {
       } }
     ] },
 
-    { title: "Giving ondansetron", blocks: [
+    { scope: "ao", title: "Giving ondansetron", blocks: [
       { box: { title: "Ondansetron 4 mg ODT", tiles: true, steps: [
         { t: "Check out loud", text: "Right patient, drug, dose (adult 4 mg), route (ODT), time. Precaution noted: AF." },
         { t: "Dry hands", text: "The tablet dissolves on contact with moisture." },
@@ -184,15 +232,36 @@ window.MODULE = {
     ] },
 
     { title: "Reassessment and the EOC Clinician", blocks: [
-      { table: { title: "Observations", table: { head: ["", "2045", "2100"], rows: [
+      { scope: "ar", table: { title: "Observations", table: { head: ["", "2045", "2100"], rows: [
+        ["HR", "104 irregular", "102 irregular"], ["BP", "108/72", "106/70"], ["SpO2", "97%", "97%"], ["RR", "18", "18"],
+        ["BGL", "4.8", "4.6"], ["Nausea", "8/10", "8/10"], ["Vomiting", "Active", "Twice more"]
+      ] } } },
+      { scope: "ar", box: { title: "The EOC Clinician call (story)", items: [
+        "AR2: \"62 year old female, 8 hours of vomiting, likely food poisoning. AF on metoprolol and apixaban, type 2 diabetes on metformin. Still vomiting, nausea 8 out of 10, dizzy on standing. HR 102 irregular, BP 106/70, BGL 4.6 and drifting. Clinical support requested at 2048. Requesting advice on treatment and transport.\"",
+        "EOC Clinician: \"Cummins Hospital is 7 minutes away, so take her there now and notify them. I'll cancel the clinical support. Keep checking her BGL; if it falls below 3.5, follow the hypoglycaemia protocol. Call me if she gets drowsy.\""
+      ] } },
+      { scope: "ar", breakpoint: { title: "The consult", type: "Decision making",
+        prompts: ["What must the call include?", "Which transport option did the EOC Clinician choose?", "Why watch the BGL?", "What would make you call back?"],
+        expected: [
+          "Who she is, what's happened, her history and medicines, current obs and BGL, that clinical support is requested, and what you need",
+          "Transport and cancellation of clinical support (CPP-025-AR): the hospital is closer than the paramedics",
+          "Diabetic on metformin, not eating, BGL drifting down. Below 3.5: CPP-031-AR",
+          "Drowsiness, new pain, a falling BP, BGL below 3.5"
+        ],
+        teaching: ["Repeat the advice back, and record the time", "Clinical consultation is required before transport (CPP-025-AR)"],
+        realJob: "Have the numbers in front of you before you dial. The call takes two minutes.",
+        decisions: [{ q: "Before an AR crew transports Helen, CPP-025-AR requires:", options: ["Nothing", "A clinical consultation with the EOC Clinician", "A paramedic on scene"], answer: 1,
+          why: "CPP-025-AR: clinical consultation with the EOC Clinician is required prior to transport of any patient, excluding inter-hospital transfers." }]
+      } },
+      { scope: "ao", table: { title: "Observations", table: { head: ["", "2045", "2100"], rows: [
         ["HR", "104 irregular", "98 irregular"], ["BP", "108/72", "110/74"], ["SpO2", "97%", "97%"], ["RR", "18", "16"],
         ["BGL", "4.8", "4.6"], ["Nausea", "8/10", "5/10"], ["Vomiting", "Active", "None for 15 min"]
       ] } } },
-      { box: { title: "The EOC Clinician call (story)", items: [
+      { scope: "ao", box: { title: "The EOC Clinician call (story)", items: [
         "Driver: \"62 year old female, 8 hours of vomiting, likely food poisoning. AF on metoprolol and apixaban, type 2 diabetes on metformin. Ondansetron 4 mg ODT at 2047, AF precaution noted. Vomiting stopped, but nausea still 5 out of 10. HR 98 irregular, BP 110/74, BGL 4.6 and drifting. Requesting advice.\"",
         "EOC Clinician: \"Give a second ondansetron 4 mg ODT. Keep checking her BGL; if it falls below 3.5, follow the hypoglycaemia protocol. Transport to Cummins Hospital and notify them.\""
       ] } },
-      { breakpoint: { title: "Still nauseated: consult", type: "Decision making",
+      { scope: "ao", breakpoint: { title: "Still nauseated: consult", type: "Decision making",
         prompts: ["What does the protocol say now?", "What do you tell the EOC Clinician?", "Why watch the BGL?", "If she'd had two precautions, what would have been different?"],
         expected: [
           "Nausea persists after the first dose: consult the EOC Clinician, who may advise a further 4 mg for adults only",
@@ -206,7 +275,8 @@ window.MODULE = {
           why: "If nausea and/or vomiting persist: consult with the EOC Clinician, who may advise a further dose of ondansetron 4 mg ODT for adults only (CPP-047-AO)." }],
         cards: [{ q: "Can a 10 year old have a second ondansetron dose?", a: "No. Children get a single dose; the further 4 mg the EOC Clinician may advise is for adults only (CPP-047-AO)." }]
       } },
-      { text: "2105: second ondansetron 4 mg ODT, as advised. 2115: HR 92, BP 114/76, BGL 4.5, nausea 2/10, no vomiting.", muted: true }
+      { scope: "ao", text: "2105: second ondansetron 4 mg ODT, as advised. 2115: HR 92, BP 114/76, BGL 4.5, nausea 2/10, no vomiting.", muted: true },
+      { scope: "ar", text: "2105: leaving for Cummins Hospital. 2110: HR 100 irregular, BP 108/72, BGL 4.5, nausea 7/10, vomited once into the bag.", muted: true }
     ] },
 
     { title: "Extrication and transport", blocks: [
@@ -234,7 +304,16 @@ window.MODULE = {
         ["Assessment", "\"Pale and dry, cap refill 3 s. Was HR 104 irregular, BP 108/72, BGL 4.8. AF on the 4-lead, no acute changes. Now HR 92, BP 114/76, BGL 4.5, nausea 2 out of 10, no vomiting.\""],
         ["Recommendation", "\"Ondansetron 4 mg ODT at 2047, AF precaution noted, and a second 4 mg at 2105 on EOC Clinician advice. BGL drifting down and she hasn't eaten: she'll need fluids and BGL monitoring.\""]
       ] } } },
-      { breakpoint: { title: "ISBAR handover", type: "Practical skill",
+      { scope: "ar", breakpoint: { title: "ISBAR handover", type: "Practical skill",
+        prompts: ["Give the handover out loud.", "What did you give, and what couldn't you give?", "Why mention AF and the blood thinner?"],
+        expected: ["Structured and short, with trends", "No antiemetic at AR level; the EOC Clinician consult and its time", "AF on apixaban and diabetes change how the hospital treats her"],
+        teaching: ["Include the trend: \"BGL 4.8 down to 4.5\""],
+        teachingNote: "General teaching, from the scenario.",
+        realJob: "Say plainly what she hasn't had: the hospital needs to know no antiemetic was given.",
+        decisions: [{ q: "What must the hospital hear about treatment?", options: ["Nothing: she had none", "That no antiemetic was given, the obs and BGL trend, and the EOC Clinician's advice", "The road you took"], answer: 1,
+          why: "The receiving team needs to know what was and wasn't given, the trend, and the advice, to plan further treatment." }]
+      } },
+      { scope: "ao", breakpoint: { title: "ISBAR handover", type: "Practical skill",
         prompts: ["Give the handover out loud.", "What do they need to know about the ondansetron?", "Why mention AF?"],
         expected: [
           "Structured and short, with trends",
@@ -250,14 +329,27 @@ window.MODULE = {
     ] },
 
     { title: "Debrief", blocks: [
-      { box: { title: "Reflective questions", items: [
+      { scope: "ar", box: { title: "Reflective questions", items: [
+        "What did you think was causing the vomiting? What else could it have been?",
+        "How did you protect her airway and keep her safe without an antiemetic?",
+        "When did you request clinical support, and why?",
+        "How did you prepare for the EOC Clinician call?",
+        "Why did the BGL matter, and what would you do at 3.3?"
+      ] } },
+      { scope: "ar", box: { title: "Take-home messages", tone: "warn", items: [
+        "Nausea and vomiting can mean significant illness: look for the cause",
+        "No ondansetron at AR level: basic care, the airway, posture, obs and the BGL",
+        "Consider clinical support, and consult the EOC Clinician before transport (CPP-025-AR)",
+        "A diabetic who can't eat: watch the BGL; below 3.5 follow CPP-031-AR"
+      ] } },
+      { scope: "ao", box: { title: "Reflective questions", items: [
         "How did you decide ondansetron was indicated?",
         "Walk through the screening. How quick could you be on a real job?",
         "If Helen also had known low potassium, what would you have done first?",
         "How did you prepare for the EOC Clinician call?",
         "Why did the BGL matter, and what would you do at 3.3?"
       ] } },
-      { box: { title: "Take-home messages", tone: "warn", items: [
+      { scope: "ao", box: { title: "Take-home messages", tone: "warn", items: [
         "Indication first: uncontrolled nausea and vomiting, and/or safe transport",
         "Two contraindications: ondansetron allergy; apomorphine for Parkinson's",
         "Three precautions: one, confirm with the patient; more than one, consult first",
@@ -268,10 +360,38 @@ window.MODULE = {
     ] },
 
     { title: "Scenario variations", optional: true, collapsed: true, chip: "Optional", blocks: [
-      { box: { title: "1. A 4 year old", text: "Gastro in a 4 year old. Ondansetron 2 mg ODT, single dose; no second dose. Parent consent, placing a tablet on a small child's tongue, and watching for dehydration." } },
-      { box: { title: "2. Two precautions", text: "Helen has AF and known low potassium. More than one precaution: consult the EOC Clinician before giving any ondansetron. What will they need to know?" } },
-      { box: { title: "3. Head injury", text: "A 45 year old fell from a ladder, hit his head, and is vomiting. CPP-047-AO: ondansetron may be given before transport after head, spine or eye trauma where vomiting carries a high risk. Also: a headache after head trauma is a red flag (CPP-061-AO); watch the GCS; spinal precautions as needed." } },
-      { box: { title: "4. BGL falls en route", text: "Helen's BGL drops to 3.2 and she's sweaty and confused. CPP-009-AO: if she can safely swallow (a cough is a good indicator), oral glucose up to 15 g. If she can't, or it doesn't work, consult the EOC Clinician, who may advise IM glucagon. Request clinical support as appropriate." } }
+      { scope: "ar", box: { title: "1. She gets drowsy", text: "On the way, Helen becomes drowsy and vomits while lying back. Sit her up or roll her onto her side, suction, and check the airway (CPP-025-AR). Check the BGL. Call the EOC Clinician back straight away." } },
+      { scope: "ar", box: { title: "2. A 4 year old", text: "Gastro in a 4 year old, floppy and dry. No antiemetic at AR level. Basic care, BGL, consider clinical support, and consult the EOC Clinician regarding treatment and transport (CPP-025-AR). Involve the parent." } },
+      { scope: "ar", box: { title: "3. BGL falls en route", text: "Helen's BGL drops to 3.2 and she's sweaty and confused. CPP-031-AR: if she can safely swallow, oral glucose. If she can't, or it doesn't work, consult the EOC Clinician. Glucagon is not in the AR protocol." } },
+      { scope: "ao", box: { title: "1. A 4 year old", text: "Gastro in a 4 year old. Ondansetron 2 mg ODT, single dose; no second dose. Parent consent, placing a tablet on a small child's tongue, and watching for dehydration." } },
+      { scope: "ao", box: { title: "2. Two precautions", text: "Helen has AF and known low potassium. More than one precaution: consult the EOC Clinician before giving any ondansetron. What will they need to know?" } },
+      { scope: "ao", box: { title: "3. Head injury", text: "A 45 year old fell from a ladder, hit his head, and is vomiting. CPP-047-AO: ondansetron may be given before transport after head, spine or eye trauma where vomiting carries a high risk. Also: a headache after head trauma is a red flag (CPP-061-AO); watch the GCS; spinal precautions as needed." } },
+      { scope: "ao", box: { title: "4. BGL falls en route", text: "Helen's BGL drops to 3.2 and she's sweaty and confused. CPP-009-AO: if she can safely swallow (a cough is a good indicator), oral glucose up to 15 g. If she can't, or it doesn't work, consult the EOC Clinician, who may advise IM glucagon. Request clinical support as appropriate." } }
     ] }
-  ]
+  ],
+
+  /* ---------- Short Ambulance Responder version (no AR nausea protocol): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [
+      ["history, screening, ondansetron, decisions", "history, the cause, clinical support, decisions"],
+      ["Response bag, Corpuls3, BGL meter, ondansetron, oral glucose, emesis bags, carry chair", "Response bag, Corpuls3, BGL meter, oral glucose, emesis bags, suction, carry chair"],
+      ["Her medicines will matter for ondansetron: listen for AF, heart failure, Parkinson's", "Her medicines will matter: listen for AF, heart failure, blood thinners and diabetes"],
+      ["\"Second dose of ondansetron\"", "\"Wait for the paramedics\""], ["Second dose of ondansetron", "Wait for the paramedics"],
+      ["Now HR 92, BP 114/76, BGL 4.5, nausea 2 out of 10, no vomiting.", "Now HR 100, BP 108/72, BGL 4.5, nausea 7 out of 10, still vomiting."],
+      ["Ondansetron 4 mg ODT at 2047, AF precaution noted, and a second 4 mg at 2105 on EOC Clinician advice. BGL drifting down and she hasn't eaten: she'll need fluids and BGL monitoring.", "No antiemetic given: not at AR level. EOC Clinician consulted at 2100. BGL drifting down and she hasn't eaten: she'll need fluids, an antiemetic and BGL monitoring."],
+      ["AF is in her history: that's one ondansetron precaution", "AF and a blood thinner are in her history: tell the EOC Clinician"],
+      ["volunteer AO from", "volunteer AR from"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"],
+      ["CPP-009-AO", "CPP-031-AR"], ["CPP-004-AO", "CPP-025-AR"]
+    ],
+    title: "Nausea and Vomiting - AR",
+    subtitle: "Walk-through scenario: 2-person volunteer AR crew",
+    lead: "Persistent vomiting in a woman with AF and diabetes, for a two-person volunteer AR crew. There is no AR nausea protocol and no ondansetron at AR level, so this version is about the airway, finding the cause, the BGL, clinical support and the EOC Clinician consult. Use the Facilitator version to run it as a group, or send the Student version to work through on a phone.",
+    protocol: {
+      code: "CPP-025-AR", name: "Basic Care and Life Support - AR", version: "v2.0 (4 January 2019)", exported: "31 August 2026",
+      also: [{ code: "CPP-031-AR", name: "Hypoglycaemia - AR" }]
+    },
+    relatedCodes: ["CPP-047-AO"],
+    footerNotes: ["This is DSY's training scenario: the patient, story, observations, timings and EOC Clinician replies are fictional. Check it with your lead instructor.",
+      "There is no AR nausea and vomiting protocol. Ondansetron is listed in the SAAS Clinical app for AOs and above, not ARs."]
+  }
 };

@@ -2,7 +2,11 @@
    Sources: SAAS CPP-062-AO Sepsis - AO, version 1.0 (3 December 2025), exported 31.08.2026, and the NEWS2 Adult
    Sepsis Screening Tool CTL-062 v1.1 (4 June 2025). The IM injection technique is from CPPRO-011 Intramuscular
    Injection v1.0 (review date June 2020, now passed). Written for crews who have completed the 2025 sepsis training
-   and carry ceftriaxone, as the DSY lead instructor asked. Nothing clinical here goes beyond those documents. */
+   and carry ceftriaxone, as the DSY lead instructor asked. Nothing clinical here goes beyond those documents.
+   Short Ambulance Responder version (?scope=ar) added 29 Nov 2026 (owner chose): there is no AR sepsis protocol and the
+   SAAS Clinical app lists ceftriaxone for AOs (on consult, meningococcal) and above, not ARs. The AR view follows
+   CPP-025-AR Basic Care and Life Support: recognise, basic care and oxygen, request clinical support, and consult the
+   EOC Clinician regarding treatment and transport. The NEWS2 sepsis screen (CTL-062) belongs to the AO protocol. */
 var M = window.MODULE = {
   flow: true,                         // open sections that fade in, one tile row and a few quick checks (see ../README.md)
   draft: false,
@@ -249,5 +253,134 @@ var M = window.MODULE = {
   },
   furtherLinks: [
     { label: "Khan Academy: Septic shock, diagnosis and treatment (about 8 minutes)", href: "https://www.youtube.com/watch?v=ExJC8AoAczE" }
-  ]
+  ],
+
+  /* ---------- Short Ambulance Responder version (no AR sepsis protocol): these keys replace the AO ones ---------- */
+  ar: {
+    subtitle: "Ambulance Responder microlearning",
+    headline: "Recognise it early, oxygen, clinical support and the EOC Clinician",
+    lead: "Sepsis is life threatening and can be hard to spot. There is no AR sepsis protocol and no ceftriaxone at AR level, so this version covers what an AR does from the basic care protocol: recognising sepsis, oxygen, early clinical support, suspected meningococcal disease, and the EOC Clinician consult.",
+    minutes: 15,
+    protocol: { code: "CPP-025-AR", name: "Basic Care and Life Support - AR", version: "v2.0 (4 January 2019)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-062-AO"],
+    footerNotes: ["There is no AR sepsis protocol. Ceftriaxone is listed in the SAAS Clinical app for AOs (on consult) and above, not ARs. This version follows CPP-025-AR Basic Care and Life Support - AR (2019), with the recognition points from CPP-062-AO.",
+      "Points marked DSY, the checker scenarios and the practical were written for training: check them with your lead instructor."],
+    session: {
+      intro: "For a team-led session with Ambulance Responders. Allow about 20 minutes. Everyone works through the page on their own device, then discusses together.",
+      steps: [
+        { t: "Watch the intro video", time: "3 min", text: "It follows the AO protocol. Read the box under it for what changes for an AR." },
+        { t: "Read the signs", time: "3 min", text: "Read the signs of sepsis aloud, one each." },
+        { t: "Key points", time: "5 min", text: "Take turns reading a box. Stop at the meningococcal box: what do you do, and how fast?" },
+        { t: "Work the scenarios", time: "4 min", text: "Open the sepsis checker. Decide the answer before pressing the button." },
+        { t: "Knowledge check", time: "5 min", text: "Everyone does it alone. Discuss any question people got wrong." }
+      ]
+    },
+    videoNote: { title: "Watching as an Ambulance Responder", tone: "warn",
+      text: "The video follows the AO protocol (CPP-062-AO). There is no AR sepsis protocol: the NEWS2 sepsis screen and IM ceftriaxone are not at AR level. For an AR: recognise the signs, basic care and oxygen (CPP-025-AR), request clinical support early, and consult the EOC Clinician regarding treatment and transport." },
+    intro: [
+      "Sepsis is a life-threatening condition that arises when the body's response to an infection damages its own tissues and organs. Almost any type of infection can lead to it: lungs, abdomen, urinary tract, skin or other parts of the body. Early recognition and urgent treatment can save lives (CPP-062-AO).",
+      "Signs can include one or more of: fast breathing or breathlessness; fever and chills; low body temperature; low or no urine output; a fast or slow heartbeat; nausea and vomiting; diarrhoea; fatigue, confusion or sleepiness; a lot of pain or \"feeling worse than ever\"; headache; a new rash, or discoloured or clammy, sweaty skin (CPP-062-AO).",
+      "Meningococcal disease is an acute bacterial infection that can cause death within hours if it is not recognised and treated. ARs can't give the antibiotic, so recognising it and getting clinical support and the EOC Clinician involved straight away is the treatment you give."
+    ],
+    keyPoints: [
+      { title: "Every patient with a suspected infection (CPP-025-AR)", check: { q: "A febrile patient's SpO2 is 91%. What does an AR do?", a: "Supplemental oxygen by face mask or non-rebreather mask (CPP-025-AR), request clinical support, and consult the EOC Clinician. With chronic lung disease, tell the EOC Clinician straight away." }, steps: [
+        { t: "Wear appropriate PPE", text: "As for any patient (CPP-025-AR principle)." },
+        { t: "Basic care and life support", text: "Airway, breathing, circulation. Ensure adequate oxygenation with supplemental oxygen by face mask, non-rebreather mask, or IPPV with a bag-valve-mask as required." },
+        { t: "Observations and BGL", text: "Regular obs and vital signs. Blood glucose, particularly with an altered conscious state." },
+        { t: "Request clinical support", text: "For advanced assessment and treatment (CPP-025-AR)." },
+        { t: "Consult the EOC Clinician", text: "For treatment advice, and before transport. Chronic lung disease: tell them about the oxygen straight away (DSY, from CPP-062-AO)." }
+      ] },
+      { title: "Signs of shock: no time to waste", tone: "warn", items: [
+        "A low or falling BP, a fast heartbeat, fast breathing, confusion or sleepiness, discoloured or clammy, sweaty skin (signs from CPP-062-AO)",
+        "Request clinical support early, and say \"suspected septic shock\" (DSY, using the CPP-062-AO wording)",
+        "Treatment should not delay extrication or transport. The EOC Clinician may advise transport and an RV with clinical support en route (CPP-062-AO principle; CPP-025-AR options)"
+      ] },
+      { title: "Suspected meningococcal septicaemia", tone: "no", check: { q: "A febrile, confused teenager has no rash. Could it still be meningococcal?", a: "Yes. The rash is a late sign: no rash does not rule it out. Request clinical support and consult the EOC Clinician straight away." }, items: [
+        "Febrile with an altered conscious state, with or without a petechial or purpuric rash (CPP-062-AO)",
+        "The rash starts as a simple spot, becomes red pin-prick spots, then a widespread purple bruise-like rash. It is a late sign: no rash does not rule it out",
+        "Ceftriaxone is not at AR level. Request clinical support and consult the EOC Clinician straight away",
+        "Basic care, oxygen, and get moving as the EOC Clinician advises"
+      ] },
+      { title: "The EOC Clinician's options (CPP-025-AR)", items: [
+        "Transport and cancellation of clinical support",
+        "Transport and RV with clinical support en route",
+        "Monitoring the patient until clinical support arrives",
+        "Clinical consultation with the EOC Clinician is required prior to transport of any patient, excluding inter-hospital transfers"
+      ] },
+      { title: "What an AR does not give or use", tone: "no", items: [
+        "IM ceftriaxone: AOs (on EOC Clinician advice) and above, not ARs (SAAS Clinical app)",
+        "The NEWS2 sepsis screen (CTL-062) is part of the AO sepsis protocol. Give the EOC Clinician your obs and what you see"
+      ] }
+    ],
+    tool: {
+      title: "Sepsis checker",
+      check: { q: "Suspected infection, SBP 86, drowsy. What does an AR crew do?", a: "Basic care and oxygen, request clinical support early (\"suspected septic shock\"), and consult the EOC Clinician regarding treatment and transport. Don't let treatment delay transport." },
+      intro: "Answer the questions to see what an AR does. There is no AR sepsis protocol: the checker follows CPP-025-AR, with the recognition points from CPP-062-AO.",
+      fields: [
+        { id: "infection", type: "yesno", label: "Suspected infection with signs of sepsis?" },
+        { id: "meningo", type: "yesno", label: "Febrile with an altered conscious state (with or without a petechial or purpuric rash)?" },
+        { id: "sbp", type: "number", label: "Systolic blood pressure (mmHg)", step: "1", placeholder: "e.g. 96" },
+        { id: "spo2", type: "number", label: "SpO2 (%)", step: "1", placeholder: "e.g. 93" },
+        { id: "lung", type: "yesno", label: "Suspected or confirmed chronic lung disease?" }
+      ],
+      evaluate: function (v) {
+        if (!v.infection && !v.meningo) return { tone: "", headline: "Sepsis not suspected", why: ["No suspected infection with signs of sepsis"], actions: ["Continue assessment and basic care (CPP-025-AR)", "Consult the EOC Clinician regarding treatment and transport"] };
+        var shock = v.sbp <= 100, why = [], actions = ["Wear appropriate PPE", "Basic care and life support (CPP-025-AR)"];
+        if (v.spo2 < 94) actions.push("SpO2 " + v.spo2 + "%: supplemental oxygen by face mask or non-rebreather mask" + (v.lung ? ", and tell the EOC Clinician about the chronic lung disease straight away" : ""));
+        else actions.push("Supplemental oxygen as required" + (v.lung ? "; chronic lung disease: ask the EOC Clinician about oxygen" : ""));
+        if (v.meningo) { why.push("Febrile with an altered conscious state: suspected meningococcal septicaemia (CPP-062-AO)"); actions.push("Request clinical support now, and consult the EOC Clinician straight away: ceftriaxone is not at AR level"); }
+        if (shock) { why.push("SBP " + v.sbp + " mmHg is 100 or less: signs of septic shock (CPP-062-AO threshold)"); if (!v.meningo) actions.push("Request early clinical support, stating \"suspected septic shock\""); actions.push("Treatment should not delay extrication or transport"); }
+        else if (!v.meningo) { why.push("Suspected sepsis, SBP " + v.sbp + " mmHg"); actions.push("Request clinical support (CPP-025-AR)"); }
+        actions.push("Regular obs; BGL if the conscious state is altered");
+        actions.push("Consult the EOC Clinician regarding treatment and transport: transport and cancellation of clinical support, transport and RV en route, or monitoring until clinical support arrives");
+        return { tone: shock || v.meningo ? "warn" : "good", headline: v.meningo ? "Suspected meningococcal: clinical support and the consult, now" : shock ? "Signs of septic shock: early clinical support and the consult" : "Suspected sepsis: oxygen, clinical support and the consult",
+          why: why, actions: actions, note: "There is no AR sepsis protocol. The words \"suspected sepsis\" and \"suspected septic shock\" come from CPP-062-AO (DSY)." };
+      },
+      disclaimer: "Training aid only. Use the current protocols, the SAAS Clinical app and the EOC Clinician for real patients.",
+      scenariosNote: "Examples written for training. Decide your answer before pressing the button.",
+      scenarios: [
+        { title: "Chest infection, BP holding", text: "Suspected infection, SBP 118, SpO2 91%, no lung disease.", values: { infection: true, meningo: false, sbp: 118, spo2: 91, lung: false } },
+        { title: "Urosepsis, low BP", text: "Suspected infection, SBP 88, SpO2 95%.", values: { infection: true, meningo: false, sbp: 88, spo2: 95, lung: false } },
+        { title: "COPD and fever", text: "Suspected infection, known COPD, SBP 124, SpO2 89%.", values: { infection: true, meningo: false, sbp: 124, spo2: 89, lung: true } },
+        { title: "Meningococcal, adult", text: "Febrile, confused, purple rash. SBP 104, SpO2 95%.", values: { infection: true, meningo: true, sbp: 104, spo2: 95, lung: false } },
+        { title: "Child, no rash", text: "Febrile toddler, hard to rouse, no rash. SBP 102, SpO2 96%.", values: { infection: true, meningo: true, sbp: 102, spo2: 96, lung: false } }
+      ]
+    },
+    referenceTitle: "Recognising sepsis",
+    reference: [
+      { title: "Recognising sepsis in children (CPP-062-AO)", text: "No screening tool exists for children: clinical judgement is the best tool. Use the Paediatric Assessment Triangle, and tell the EOC Clinician what you see." }
+    ],
+    links: [{ label: "SAAS Clinical app", href: "https://clinical.saambulance.sa.gov.au" }],
+    quiz: [
+      { q: "What is sepsis?", options: ["A viral infection of the blood", "The body's response to an infection damaging its own tissues and organs", "A severe allergic reaction"], answer: 1,
+        why: "Sepsis is a life-threatening condition that arises when the body's response to an infection damages its own tissues and organs (CPP-062-AO)." },
+      { q: "Is there an AR sepsis protocol?", options: ["Yes, the same as the AO one", "No: an AR uses basic care (CPP-025-AR), clinical support and the EOC Clinician", "Only for children"], answer: 1,
+        why: "There is no AR sepsis protocol. CPP-025-AR: basic care, consider clinical support, consult the EOC Clinician." },
+      { q: "Can an AR crew give IM ceftriaxone?", options: ["Yes, on EOC Clinician advice", "No: it is not at AR level", "Only for children"], answer: 1,
+        why: "The SAAS Clinical app lists ceftriaxone for AOs (on consult) and above, not ARs." },
+      { q: "A febrile patient is confused and drowsy. Which serious infection must you think of?", options: ["A cold", "Meningococcal septicaemia", "Food poisoning"], answer: 1,
+        why: "Febrile with an altered conscious state, with or without a petechial or purpuric rash, points to suspected meningococcal septicaemia (CPP-062-AO)." },
+      { q: "What does no rash tell you about meningococcal septicaemia?", options: ["It is ruled out", "Nothing: the rash is a late sign and its absence does not exclude it", "It is a viral illness"], answer: 1,
+        why: "The rash is a late sign. Absence of a rash does not exclude meningococcal septicaemia (CPP-062-AO)." },
+      { q: "How does an AR give oxygen to a breathless septic patient?", options: ["Only nasal cannula at 1 L/min", "Supplemental oxygen by face mask, non-rebreather mask, or IPPV with a BVM as required", "No oxygen in sepsis"], answer: 1,
+        why: "CPP-025-AR: ensure adequate oxygenation by providing supplemental oxygen via face mask, non-rebreather mask or IPPV using a bag-valve-mask as required." },
+      { q: "In a patient with signs of septic shock, what must treatment not do?", options: ["Delay extrication or transport", "Include oxygen", "Involve the EOC Clinician"], answer: 0,
+        why: "Treatment should not delay extrication or transport (CPP-062-AO principle). The EOC Clinician may advise an RV with clinical support en route (CPP-025-AR)." },
+      { q: "Before transporting a septic patient, an AR crew must:", options: ["Nothing", "Consult the EOC Clinician", "Wait for a paramedic every time"], answer: 1,
+        why: "CPP-025-AR: clinical consultation with the EOC Clinician is required prior to transport of any patient, excluding inter-hospital transfers." }
+    ],
+    practical: {
+      title: "Practical: recognise and call",
+      intro: "Optional. Do this in pairs, at the station, in your own time. The lead instructor can swap in a different activity.",
+      equipment: ["A non-rebreather mask", "A blank PCR or notepad", "Pictures of a petechial and a purpuric rash (your lead instructor)"],
+      steps: [
+        { t: "Spot the signs", text: "Your partner describes a patient. Name the signs of sepsis you hear." },
+        { t: "Oxygen", text: "Fit the non-rebreather mask and say when you'd use it." },
+        { t: "The rash", text: "Look at the pictures. Say why no rash doesn't rule out meningococcal disease." },
+        { t: "Make the call", text: "Role-play the EOC Clinician consult for a febrile, confused patient: obs, what you see, clinical support requested, and what you need." }
+      ],
+      good: ["Sepsis named early", "Oxygen and clinical support without delay", "The consult made before transport, with the obs ready"],
+      note: "Suggested activities written for training. Check them with your lead instructor."
+    }
+  }
 };

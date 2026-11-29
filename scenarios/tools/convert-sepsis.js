@@ -1,5 +1,6 @@
 // Run with: node scenarios/tools/convert-sepsis.js (writes the JSON files to /tmp/scenario-sepsis/).
 const C = require("./convert.js"), f = C.f;
+const PLR = "{{#backup_from=Port Lincoln}}on the Lincoln Highway{{/backup_from}}{{^backup_from=Port Lincoln}}on the way{{/backup_from}}";
 const HER = C.who({ wife: "her", husband: "his", partner: "their" });
 C.run({
   slug: "sepsis-ao", src: "modules/sepsis/content.js",
@@ -17,6 +18,8 @@ C.run({
     ["Priority transport to Tumby Bay, notify them", "Priority transport to {{hospital_town}}, notify them"],
     ["Paramedic backup is 45 minutes away, so don't wait", "Paramedic backup is {{backup_mins}} minutes away, so don't wait"],
     ["Jean follows in her own car", "Jean follows in " + HER + " own car"],
+    ["Head south towards Port Lincoln: the paramedic crew will meet you on the Lincoln Highway for an RV and take him on to Port Lincoln Hospital.", "Head {{#backup_from=Port Lincoln}}south {{/backup_from}}towards {{backup_from}}: the paramedic crew will meet you " + PLR + " for an RV and take him on to {{backup_from}} Hospital."],
+    ["2215. The paramedic crew meets you on the Lincoln Highway and joins you", "{{a+50}}. The paramedic crew meets you " + PLR + " and joins you"],
     ["Tumby Bay Hospital", "{{hospital_town}} Hospital"],
     ["Ambulance Officer from Tumby Bay. This is Robert Patterson, 71.", "Ambulance Officer from {{station}}. This is {{patient}} Patterson, {{age}}."],
     ["2130", "{{a+5}}"], ["2135", "{{a+10}}"], ["2140", "{{a+15}}"], ["2155", "{{a+30}}"],

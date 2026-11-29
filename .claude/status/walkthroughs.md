@@ -236,3 +236,10 @@ CPP-018-AR: no ibuprofen, ketamine or ondansetron; clinical support requested, t
 support cancelled; AR pain break point and vomiting variation), Jason (`/modules/mva-ao/?scope=ar`, CPP-064-AR and
 CPP-025-AR: oxygen by mask, no AR chest trauma protocol, transport and RV as before). PCR `danielAR`, `neilAR`. Customiser
 templates updated except spinal (none). Live (PR #407, merged 29 Nov 2026); AR lessons added in Supabase.
+
+Short AR versions (29 Nov 2026): Helen (`/modules/nausea-vomiting/?scope=ar`: no antiemetic, clinical support
+requested a+5, EOC Clinician a+17: Cummins Hospital, clinical support cancelled), Ian (`/modules/headache%20-ao/?scope=ar`:
+FAST, paracetamol only, consult a+15: transport and RV, as in the AO story), Kevin (`/modules/APO/?scope=ar`: no GTN, the
+PDE-5 question for the paramedics, consult a+9: transport and RV about 20 min out, handover at the RV), Robert
+(`/modules/sepsis/?scope=ar`: no NEWS2 or ceftriaxone, consult a+10: towards Port Lincoln, RV on the Lincoln Highway,
+DSY's destination). All owner's choices on 29 Nov 2026. Live (PR #409, merged 29 Nov 2026).

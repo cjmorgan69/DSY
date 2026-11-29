@@ -55,3 +55,7 @@ swaps for the AR text; 0 differences at defaults; md5 checked; both rows already
 `anaphylaxis-ao`, `falls-ao`, `burns-ao` and `mva-ao` updated 28 Nov 2026 with the AR versions of David's, Mavis's,
 Daniel's and Jason's walk-throughs (falls: new swaps for the AR consult time and hospital; 0 differences at defaults; md5
 checked; all four rows already published). Spinal still has no template.
+
+`sepsis-ao`, `acpo-ao`, `headache-ao` and `nausea-ao` updated 29 Nov 2026 with the short AR versions (new swaps for
+the AR times and places; 0 differences at defaults; Kevin's headline changed from "2am" to "0215" so the acpo template matches; md5 checked; rows already
+published). `convert-nausea.js` fixed: the walk-through now says "Cummins Hospital", not "Cummins District Hospital".
