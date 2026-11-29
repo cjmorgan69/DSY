@@ -39,3 +39,26 @@ the seizures topic: `/microlearning/seizures/`, `/modules/seizures-ao/` (Josh, 2
   only where a sentence names the AO protocol on purpose), the deck's slide data free of `scope` and `{{`.
 - Everything written by Claude (story, EOC Clinician lines, cards, PCR model cards) is labelled DSY-written and listed
   for the owner's review; any passed review date is said.
+
+## 4. How each piece of work runs (the session routine)
+
+1. **Ask first.** One AskUserQuestion with the choices only the owner can make: the patient (age, sex, place, local
+   surname check), the AR story's EOC Clinician transport option, and any clinical point where the protocol, the app
+   and the owner's rules differ. Say the default in each option.
+2. **Read the status file** for the area (`.claude/status/`), then build on the session branch.
+3. **Topics with no AR protocol** get a short AR version on CPP-025-AR Basic Care (recognise, basic care, oxygen,
+   clinical support, the consult before transport), naming the AO protocol only for recognition points. Check the
+   app's `scope.ar` for every medicine before saying "not at AR level".
+4. **Related links:** an AR page lists its own AO code first in `ar.relatedCodes`; only that topic's PCR card shows.
+5. **Customiser:** after the converter shows 0 differences, look in `/tmp/scenario-<name>/template.json` for leftover
+   fixed times, towns and field defaults in AR text and add swaps. Update Supabase with
+   `update ... set template = $TPL$...$TPL$::jsonb` (fields too if they changed), then select the md5 and compare with
+   `node scenarios/tools/pg-md5.js /tmp/scenario-<name>`.
+6. **PR:** stamp, check, Playwright, notes (status file, completion plan, CLAUDE.md Open work: "on a branch, not
+   merged"), commit with the attribution lines, push, open the PR, list the DSY-written parts for review.
+7. **On "merge it" / "Merg":** merge with `gh api -X PUT repos/cjmorgan69/DSY/pulls/<n>/merge -f merge_method=squash`
+   (if it says conflicts, merge `origin/main` into the branch first; notes files: keep ours). Add the lessons
+   (`where not exists`, select back), wait for the live file to change, then check the live pages in a fresh browser
+   (the sign-in gate is stubbed in the test browser). Correct the notes to "live (PR #n, merged <date>)".
+8. **Restart the branch after a squash merge:** `git checkout -B claude/<branch> origin/main`, then
+   `git merge -s ours origin/claude/<branch>` and a normal push (force push is not allowed).
