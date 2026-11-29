@@ -98,4 +98,4 @@ support cancelled) and Sam (consent can't be gained, then the EOC Clinician acce
 
 PCR jobs `danielAR` and `neilAR` (28 Nov 2026): AR versions of Daniel (EOC Clinician 1902: transport and RV with the
 paramedics, paracetamol and Penthrox) and Neil (no ondansetron; clinical support requested, EOC Clinician 1506: Tumby Bay
-Hospital, clinical support cancelled). On a branch, not merged.
+Hospital, clinical support cancelled). Live (PR #407, merged 29 Nov 2026); AR lessons added in Supabase.

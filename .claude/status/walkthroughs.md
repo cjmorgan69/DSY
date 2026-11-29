@@ -235,4 +235,4 @@ CPP-045-AR: consult list, EOC Clinician at a+32: Cummins Hospital, clinical supp
 CPP-018-AR: no ibuprofen, ketamine or ondansetron; clinical support requested, then Tumby Bay Hospital with clinical
 support cancelled; AR pain break point and vomiting variation), Jason (`/modules/mva-ao/?scope=ar`, CPP-064-AR and
 CPP-025-AR: oxygen by mask, no AR chest trauma protocol, transport and RV as before). PCR `danielAR`, `neilAR`. Customiser
-templates updated except spinal (none). On a branch, not merged.
+templates updated except spinal (none). Live (PR #407, merged 29 Nov 2026); AR lessons added in Supabase.
