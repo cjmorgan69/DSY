@@ -361,4 +361,4 @@ regarding treatment and transport in place of the transport list), burns (CPP-02
 consult in place of transport), spinal (CPP-018-AR v3.0: no ibuprofen, fentanyl, ketamine or ondansetron; AR nausea
 panel and two AR quiz questions) and MVA baseline (CPP-064-AR v1.0, same obs and triggers; CPP-025-AR oxygen; no AR
 chest trauma protocol; the checker names the AR codes). Each has an AR box under the video. Shared fix: on AR pages,
-a PCR card shows only for the page's own topic. On a branch, not merged.
+a PCR card shows only for the page's own topic. Live (PR #407, merged 29 Nov 2026); AR lessons added in Supabase.
