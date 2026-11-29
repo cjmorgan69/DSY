@@ -114,3 +114,9 @@ break points with decision slides, MDT screenshots (KI81, Kimba Hospital), one A
 `/classroom/overdose/` (28 Nov 2026): copy of the amputation deck; video and key points from the module, Dorothy's eight
 break points with decision slides, MDT screenshots (CW81, Cowell Hospital), one AR slide (CPP-025-AR), PCR `dorothy`,
 next week `/stations/overdose/`, feedback `t=overdose`. Live (PR #402, merged 28 Nov 2026).
+
+## Cardiac arrest case night
+
+`/classroom/cardiac-arrest/` (29 Nov 2026): copy of the overdose deck; video and key points from the module, Ross's job
+from Dispatch to the consult, a "Choose the ending" slide, then all three endings, MDT shots (SB81), PCR `ross`, stations
+next week `/stations/cardiac-arrest/`, feedback `t=cardiac-arrest`. On a branch, not merged (29 Nov 2026).

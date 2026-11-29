@@ -946,6 +946,115 @@ window.PCR_JOBS = {
     ],
     marks: []
   },
+  ross: {
+    label: 'Ross, 66: cardiac arrest (AO)',
+    short: 'Ross',
+    walk: '/modules/cardiac-arrest-ao/?ending=c',
+    // From /modules/cardiac-arrest-ao/ ending C (29 Nov 2026): ROSC and transport with a second crew. All times are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Out-of-hospital cardiac arrest, witnessed, bystander CPR + club AED. ROSC 1429 after 3 shocks.',
+      recommendation: 'Transported to Streaky Bay Hospital with a second crew driving, hospital notified (EOC). Witnessed arrest 1408, bystander CPR 1409, 3 shocks (1412 club AED, 1421, 1427), i-gel 1424, ROSC 1429. EOC Clinician consulted 1426 + 1430. GCS 6 to 8, BP 96 to 104. Pads on: re-arrest risk. Ceduna crew to meet at hospital.',
+      ecg: 'Pre-ROSC: AED shock advised x3 (1412 club AED, 1421, 1427), no shock 1425. Post-ROSC: sinus tachycardia on the monitor.'
+    },
+    sections: {
+      pc: 'Witnessed collapse on the bowling green ~1408. Bystander CPR from ~1409. Club AED shock ~1412.',
+      phx: 'Heart condition (per wife, details unknown).',
+      medn: '"Heart tablets" (wife). Nil Advance Care Directive known.',
+      hx: 'Bowling at the Streaky Bay bowls club, collapsed without warning ~1408. Club members started CPR ~1409 and applied the club AED: 1 shock ~1412, CPR continued. Wife Carol on scene. Club member called SAAS.',
+      oa: '66M supine on the bowling green, no signs of life (unresponsive, occasional gasps), bystander CPR in progress, club AED pads on. Wife nearby with the club president.',
+      cns: 'Unresponsive, no signs of life on arrival. ROSC 1429: coughing on the i-gel, moving R arm. 1432 GCS 6 (E1 V1 M4). 1440 GCS 8 (E2 V2 M4).',
+      skin: 'Pale, cool on arrival. Pink after ROSC.',
+      cvs: 'No signs of life on arrival. Post-ROSC pulse 112, BP 96/60, then pulse 104, BP 104/66.',
+      resp: 'Gasping on arrival. BVM 30:2 with O2, i-gel size 4 1424, good chest rise. Post-ROSC RR 10 shallow, assisted as needed; RR 14 at 1440. SpO2 92% then 96% on high-flow O2.',
+      pain: 'Unable to assess (GCS).',
+      survey: '',
+      care: 'Scene safe, bystanders thanked and used for compressions. Took over CPR 1419, 110/min, swapped at each analysis. Clinical support requested. AED: shock 1421, CPR straight back. BVM 30:2 + O2, i-gel size 4 1424 (1st attempt), good chest rise. 1425 no shock. AO1 team leader with the aide-memoire (CTL-021). Nil ACD known.\n1426 EOC Clinician consulted (resus >10 min): continue, 2nd crew paged. 1427 shock. 1429 ROSC: basic care, post-ROSC aide-memoire, ventilation assisted to chest rise, O2. 1430 EOC Clinician: transport to Streaky Bay Hospital. Stretcher, pads left on, 2nd crew drove, both AOs in the back.'
+    },
+    tips: {
+      care: 'Every time goes in: collapse, bystander CPR, each shock (including the club AED), the i-gel, each consult, ROSC. Transcribe the aide-memoire (CTL-021) onto the PCR.',
+      cns: 'Write the GCS as E, V and M after ROSC, with times: the trend matters.',
+      survey: 'Secondary survey after ROSC if time allows (CTL-021); nil injuries found from the collapse.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: a cardiac collapse, not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1426 (resuscitation more than 10 minutes) and 1430 (after ROSC).'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1432', rr: 10, o2: '15', spo2: 92, bp: '96/60', hr: 112, gcs: 6, evm: [1, 1, 4], bgl: 7.8 },
+      { time: '1440', rr: 14, o2: '15', spo2: 96, bp: '104/66', hr: 104, gcs: 8, evm: [2, 2, 4] }
+    ],
+    drugs: [
+      ['1412', 'Club AED: shock (bystanders)'],
+      ['1419', 'Took over CPR, 110/min'],
+      ['1421', 'AED shock'],
+      ['1424', 'i-gel size 4'],
+      ['1426', 'EOC Clinician consult'],
+      ['1427', 'AED shock'],
+      ['1429', 'ROSC'],
+      ['1434', 'Second crew: to Streaky Bay Hosp'],
+      ['1445', 'Handover Streaky Bay Hosp']
+    ],
+    marks: []
+  },
+  rossAR: {
+    label: 'Ross, 66: cardiac arrest (AR)',
+    short: 'Ross (AR)',
+    walk: '/modules/cardiac-arrest-ao/?scope=ar&ending=c',
+    walkStudent: '/modules/cardiac-arrest-ao/?scope=ar&mode=student&ending=c',
+    // The Ambulance Responder version of Ross (CPP-028-AR), ending C: ROSC; the EOC Clinician advises transport with a second crew. ARs use the i-gel (lead instructor, 29 Nov 2026). DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Out-of-hospital cardiac arrest, witnessed, bystander CPR + club AED. ROSC 1429 after 3 shocks.',
+      recommendation: 'EOC Clinician consulted 1426 + 1430: transport to Streaky Bay Hospital with a second crew driving, hospital notified (EOC). Witnessed arrest 1408, bystander CPR 1409, 3 shocks (1412 club AED, 1421, 1427), i-gel 1424, ROSC 1429. GCS 6 to 8, BP 96 to 104. Pads on: re-arrest risk. Ceduna crew to meet at hospital.',
+      ecg: 'Pre-ROSC: AED shock advised x3 (1412 club AED, 1421, 1427), no shock 1425. Post-ROSC: sinus tachycardia on the monitor.'
+    },
+    sections: {
+      pc: 'Witnessed collapse on the bowling green ~1408. Bystander CPR from ~1409. Club AED shock ~1412.',
+      phx: 'Heart condition (per wife, details unknown).',
+      medn: '"Heart tablets" (wife). Nil Advance Care Directive known.',
+      hx: 'Bowling at the Streaky Bay bowls club, collapsed without warning ~1408. Club members started CPR ~1409 and applied the club AED: 1 shock ~1412, CPR continued. Wife Carol on scene. Club member called SAAS.',
+      oa: '66M supine on the bowling green, no signs of life (unresponsive, occasional gasps), bystander CPR in progress, club AED pads on. Wife nearby with the club president.',
+      cns: 'Unresponsive, no signs of life on arrival. ROSC 1429: coughing on the i-gel, moving R arm. 1432 GCS 6 (E1 V1 M4). 1440 GCS 8 (E2 V2 M4).',
+      skin: 'Pale, cool on arrival. Pink after ROSC.',
+      cvs: 'No signs of life on arrival. Post-ROSC pulse 112, BP 96/60, then pulse 104, BP 104/66.',
+      resp: 'Gasping on arrival. BVM 30:2 with O2, i-gel size 4 1424, good chest rise. Post-ROSC RR 10 shallow, assisted as needed; RR 14 at 1440. SpO2 92% then 96% on high-flow O2.',
+      pain: 'Unable to assess (GCS).',
+      survey: '',
+      care: 'Scene safe, bystanders thanked and used for compressions. Took over CPR 1419, 110/min, swapped at each analysis. Clinical support requested. AED: shock 1421, CPR straight back. BVM 30:2 + O2, i-gel size 4 1424 (1st attempt), good chest rise. 1425 no shock. AR1 team leader with the aide-memoire (CTL-021). Nil ACD known.\n1426 EOC Clinician consulted (resus >10 min): continue, 2nd crew paged. 1427 shock. 1429 ROSC: basic care, ventilation assisted to chest rise, O2. 1430 EOC Clinician consulted: transport to Streaky Bay Hospital. Stretcher, pads left on, 2nd crew drove, both ARs in the back.'
+    },
+    tips: {
+      care: 'Every time goes in: collapse, bystander CPR, each shock (including the club AED), the i-gel, each consult, ROSC. Transcribe the aide-memoire (CTL-021) onto the PCR.',
+      cns: 'Write the GCS as E, V and M after ROSC, with times: the trend matters.',
+      survey: 'Secondary survey after ROSC if time allows (CTL-021); nil injuries found from the collapse.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: a cardiac collapse, not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1426 (resuscitation more than 10 minutes) and 1430 (return of signs of life).'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1432', rr: 10, o2: '15', spo2: 92, bp: '96/60', hr: 112, gcs: 6, evm: [1, 1, 4], bgl: 7.8 },
+      { time: '1440', rr: 14, o2: '15', spo2: 96, bp: '104/66', hr: 104, gcs: 8, evm: [2, 2, 4] }
+    ],
+    drugs: [
+      ['1412', 'Club AED: shock (bystanders)'],
+      ['1419', 'Took over CPR, 110/min'],
+      ['1421', 'AED shock'],
+      ['1424', 'i-gel size 4'],
+      ['1426', 'EOC Clinician consult'],
+      ['1427', 'AED shock'],
+      ['1429', 'ROSC'],
+      ['1434', 'Second crew: to Streaky Bay Hosp'],
+      ['1445', 'Handover Streaky Bay Hosp']
+    ],
+    marks: []
+  },
+
+
 
   ron: {
     label: 'Ron, 67: hypoglycaemia (AO)',

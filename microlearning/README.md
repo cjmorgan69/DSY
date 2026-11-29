@@ -118,6 +118,10 @@ Set `scenario: true` for the Facilitator / Student switch at the top (the link k
   of `module.css`). The customiser's preview pages get it too.
 - `{ decision: {...} }` on its own, and `only: "student"` or `only: "facilitator"` on any block.
 
+- Alternative endings: give a panel or block `ending: "a"` ("b", "c"...). With `?ending=b` in the link only that
+  ending shows; without it all show. A `links` block can point at one with `href: "?ending=b"` (`"?ending="` for all):
+  the link keeps the page, mode and scope. First used on `/modules/cardiac-arrest-ao/`.
+
 `shared/related.js` maps a protocol code to every module and scenario built on it. Each page shows the others under
 "Built on the same protocol" (by `protocol.code`, plus any codes in `relatedCodes`). **Add a line there whenever a
 module or scenario is built or converted**, and add the `related.js` script tag to its `index.html`.

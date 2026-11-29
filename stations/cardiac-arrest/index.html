@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="/shared/gate.js?v=20261129s" data-level="stations"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardiac arrest skills stations - DSY Training</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../shared/dsy-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../shared/dsy-favicon-192.png">
+<link rel="apple-touch-icon" href="../../shared/dsy-touch-180.png">
+<meta name="theme-color" content="#1f5b43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../training/theme.css?v=20261129s">
+<style>
+/* Skills stations: a self-run practical night. The pages are drawn from STATIONS below.
+   Routes: #s1 to #s4 one station, #end finish together, #setup instructor sheet, #print everything for printing. */
+.wrap { gap: 1.1rem; }
+.top a { color: inherit; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.card h3 { font-size: 1.1rem; }
+.card.warn { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.card.red { background: color-mix(in srgb, var(--danger) 11%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.card.dsy { border-style: dashed; }
+.src { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.src b { color: var(--brand); font-weight: 700; }
+.door { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-left: 8px solid var(--brand); border-radius: var(--radius); padding: .9rem 1rem; }
+.door .n { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
+  background: var(--brand-soft); color: var(--brand); font-size: 1.15rem; }
+.door.done .n { background: var(--ok); color: #fff; }
+.door div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.door small { color: var(--muted); }
+.door.alt { border-left-color: var(--accent); }
+ol.steps { padding-left: 1.4rem; display: flex; flex-direction: column; gap: .45rem; list-style: decimal; }
+ul.dots { display: flex; flex-direction: column; gap: .35rem; }
+ul.dots li { padding-left: 1.1rem; position: relative; }
+ul.dots li::before { content: "›"; position: absolute; left: 0; font-weight: 800; color: var(--brand); }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+.case .who { font-weight: 700; }
+.case details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.case details[open] summary { margin-bottom: .35rem; }
+.answer { font-size: .95rem; }
+table.t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.t th, table.t td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ticks { display: flex; flex-direction: column; gap: .2rem; }
+.ticks label { display: flex; gap: .65rem; align-items: flex-start; padding: .35rem 0; cursor: pointer; }
+.ticks input { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .15rem; accent-color: var(--brand); }
+.field { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.field input, .field textarea { font-weight: 400; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qr { display: flex; align-items: center; gap: 1rem; }
+.qr .code { flex: none; background: #fff; padding: 6px; border-radius: 6px; }
+.qr .code img, .qr .code canvas { display: block; width: 110px; height: 110px; }
+.foot { font-size: .8rem; color: var(--muted); }
+.pagebreak { display: none; }
+.printonly { display: none; }
+[hidden] { display: none !important; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --brand: #1f5b43; --brand-soft: #e7efe9; color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  .wrap, .stack { display: block; width: 100%; padding: 0; }
+  .wrap > * + *, .stack > * + * { margin-top: .6rem; }
+  .card { display: block; } .card > * + * { margin-top: .4rem; }
+  .noprint { display: none !important; }
+  .printonly { display: block; }
+  .pagebreak { display: block; break-after: page; height: 0; }
+  .case, tr, li, .qr, .ticks label { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .card { padding: .6rem .8rem; gap: .4rem; }
+  .case details summary { display: none; }
+  .answer::before { content: "Answer: "; font-weight: 700; }
+  .ticks label { display: block; padding: .15rem 0; }
+  .ticks label::before { content: "☐"; font-size: 1.1rem; margin-right: .5rem; }
+  .ticks input { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Cardiac arrest (adult) skills stations (AO, with AR boxes). Built 29 Nov 2026 with the cardiac arrest module
+   /microlearning/cardiac-arrest/ and the walk-through /modules/cardiac-arrest-ao/ (Ross, 66, Streaky Bay). Sources:
+   CPP-002-AO Cardiac Arrest (Adult) - AO (SAAS Clinical app, read 29 Nov 2026); CPP-028-AR Cardiac Arrest (Adult) - AR v2.0;
+   CTL-021 Cardiac Arrest and Post-ROSC Aide Memoire V2.0; CTL-024 Cardiac Arrest Kit Dump; CPPRO-020 i-gel Supraglottic
+   Airway v1.1. Owner (29 Nov 2026): ARs use the i-gel (an AR course skill). Patient cards, EOC Clinician lines and
+   how-to-run notes are DSY-written. CPR on manikins only. */
+var SRC = {
+  cpp002: "CPP-002-AO Cardiac Arrest (Adult) - AO",
+  cpp028: "CPP-028-AR Cardiac Arrest (Adult) - AR v2.0",
+  ctl021: "CTL-021 Cardiac Arrest and Post-ROSC Aide Memoire",
+  ctl024: "CTL-024 Cardiac Arrest Kit Dump",
+  c020: "CPPRO-020 i-gel Supraglottic Airway v1.1",
+  lead: "DSY lead instructor",
+  dsy: "DSY-written for practice: check with your instructor"
+};
+
+var STATIONS = [
+{ id: "s1", n: 1, title: "Take over and keep compressions good", mins: 15,
+  goal: "Confirm no signs of life, take over CPR from a bystander with the least pause, and keep compressions good with swaps.",
+  kit: ["A CPR manikin (with feedback if you have one)", "A metronome app set to 110", "A watch or stopwatch", "The patient cards below"],
+  blocks: [
+    { h: "No signs of life", src: ["cpp002", "cpp028"], list: [
+      "Unresponsiveness and absent or abnormal breathing: start CPR",
+      "Start compressions at 110 a minute; confirm cardiac arrest and request clinical support",
+      "Consider Advance Care Directives and the patient's end of life choices"
+    ] },
+    { h: "Good compressions", src: ["cpp002"], list: [
+      "100 to 120 a minute (the protocol says start at 110)",
+      "About 5 cm or a third of the chest depth, with full recoil",
+      "Minimal interruptions; compressions are not interrupted for airway care",
+      "Swap operators, ideally every 2 minutes while the AED is analysing"
+    ] },
+    { h: "Patient cards: CPR or not?", src: ["dsy", "cpp002"], cases: [
+      { who: "A. Ross, 66", text: "Unresponsive on the bowling green, an occasional gasp, a bystander doing compressions.", answer: "No signs of life: gasping is abnormal breathing. Take over CPR with the least pause." },
+      { who: "B. Fainted", text: "Collapsed in the heat, now groaning and breathing normally.", answer: "Signs of life: not a cardiac arrest. Basic care, keep watching." },
+      { who: "C. A tired helper", text: "The bystander's compressions are slow and shallow.", answer: "Coach them (110 a minute, about 5 cm, full recoil) while you set up, then take over at the next 30." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "One person is the bystander doing compressions. The next takes over: kneel opposite, count in, take over on the next compression. Time the pause.",
+      "Do two minutes to the metronome. Your partner watches depth, rate and recoil.",
+      "Swap on the facilitator's \"analysing\" call. Time each pause. Swap roles."
+    ] }
+  ],
+  checks: ["Confirmed no signs of life quickly", "Takeover pause of a second or two", "110 a minute, about 5 cm, full recoil", "Swapped at the analysis call", "Requested clinical support"] },
+
+{ id: "s2", n: 2, title: "The AED", mins: 15,
+  goal: "Use the AED with the shortest hands-off time: analysis, a safe shock, straight back on the chest.",
+  kit: ["A CPR manikin", "An AED trainer with training pads", "A towel and a spray bottle (for the wet chest card)"],
+  blocks: [
+    { h: "The AED (CPP-002-AO, CPP-028-AR)", src: ["cpp002", "cpp028"], steps: [
+      "Apply the AED; stop CPR during analysis as directed by the AED.",
+      "Shock advised: if the scene is safe, deliver the shock.",
+      "After a shock, or no shock advised: immediately recommence CPR, 30:2.",
+      "Continue to follow the instructions of the AED."
+    ] },
+    { h: "Why it matters", src: ["cpp002"], tone: "warn", list: [
+      "Defibrillation of VF and VT (without signs of life) takes precedence over all other procedures other than CPR",
+      "After defibrillation, recommence CPR immediately"
+    ] },
+    { h: "Patient cards: safe to shock?", src: ["dsy"], cases: [
+      { who: "A. Hand on the arm", text: "Shock advised. A bystander still has a hand on Ross's arm.", answer: "Not yet: \"Everyone clear\", check, then shock." },
+      { who: "B. Wet chest", text: "Shock advised. The sprinklers have soaked the green and his shirt.", answer: "Make the scene safe: dry the chest, no one touching, move off pooled water if you can (DSY), then shock." },
+      { who: "C. Club AED already on", text: "The club's AED is on and has given one shock.", answer: "Keep CPR going and keep following that AED for now; note the time of its shock (DSY)." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Compressions running. Place the pads without stopping them.",
+      "On \"analysing\": hands off. On \"shock advised\": \"Everyone clear, oxygen away, shocking.\" Then straight back on the chest.",
+      "Your partner times the hands-off time. Read the cards. Swap."
+    ] }
+  ],
+  checks: ["Pads on without stopping compressions", "Hands off for analysis", "Everyone clear before the shock", "Back on the chest straight after", "Hands-off time a few seconds", "Noted the shock times"] },
+
+{ id: "s3", n: 3, title: "BVM 30:2 and the i-gel", mins: 20,
+  goal: "Ventilate with the BVM at 30:2, then insert an i-gel without stopping compressions for it.",
+  kit: ["An airway manikin", "BVM with reservoir and oxygen tubing", "i-gels size 3, 4 and 5 (training stock), water-based lubricant, Transpore tape", "Suction, OPAs"],
+  blocks: [
+    { h: "Ventilation (CPP-002-AO)", src: ["cpp002"], list: [
+      "Ventilate with the BVM, 30:2. BVM breaths need a short pause in compressions",
+      "When possible, insert a supraglottic airway",
+      "Once it is in there is no need to pause compressions to ventilate; the ratio stays 30:2"
+    ] },
+    { h: "i-gel (CPPRO-020)", src: ["c020"], steps: [
+      "Size by estimated weight: 3 (yellow) 30 to 60 kg, 4 (green) 50 to 90 kg, 5 (orange) 90 kg or more.",
+      "Lubricate the back, sides and front of the cuff without touching the cuff with your hands.",
+      "Sniffing position (neutral if spinal injury is possible). Cuff opening towards the chin.",
+      "Glide along the hard palate with a gentle continuous push to definite resistance. Don't push repeatedly or force it.",
+      "Check adequate rise and fall of the chest and no big leak. If you can't ventilate, take it out straight away.",
+      "Tape cheek to cheek. Re-check after every move. No more than 2 attempts; suction immediately available."
+    ] },
+    { h: "Ambulance Responders", src: ["cpp028", "lead"], tone: "warn", list: [
+      "ARs use the i-gel too: an AR course skill, and CPPRO-020 lists ARs (lead instructor, 29 Nov 2026)",
+      "CPP-028-AR describes BVM ventilation with a short pause in compressions"
+    ] },
+    { h: "Patient cards", src: ["dsy", "c020"], cases: [
+      { who: "A. Ross, about 85 kg", text: "Which i-gel?", answer: "Size 4 (green, 50 to 90 kg)." },
+      { who: "B. No chest rise", text: "The first i-gel is in but the chest doesn't rise.", answer: "Remove it, back to the BVM (with an OPA), one more attempt at most." },
+      { who: "C. He coughs", text: "After a shock he coughs on the i-gel and moves.", answer: "Signs of life: be ready to remove it and go back to basic airway care, suction ready (CPPRO-020)." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Partner does compressions. Ventilate 30:2 with the BVM and oxygen: watch for chest rise.",
+      "Open, check and lubricate the i-gel during compressions. Insert it between breaths, check, tape.",
+      "Carry on with continuous compressions and breaths 30:2 (AO). Swap."
+    ] }
+  ],
+  checks: ["Reservoir bag inflating, visible chest rise", "i-gel sized right", "Prepared during compressions", "Inserted without a long pause", "Checked chest rise and taped cheek to cheek", "Said the 2-attempt limit"] },
+
+{ id: "s4", n: 4, title: "Lead, consult, and what comes next", mins: 20,
+  goal: "Lead a resuscitation with the aide-memoire, make the 10-minute consult, and handle the three endings.",
+  kit: ["The Cardiac Arrest Aide-Memoire (CTL-021), printed both sides", "The Kit Dump picture (CTL-024)", "Two phones for the call", "A manikin for the team positions"],
+  blocks: [
+    { h: "Lead the team", src: ["cpp002", "ctl021", "ctl024"], list: [
+      "When resources allow: an OHCA team leader using the SAAS Cardiac Arrest Aide-Memoire",
+      "Kit dump positions: airway at the head, CPR 1 and CPR 2 either side, drugs, team leader at the feet",
+      "BLS side: team identified, 360 degree access, pads, charge and check times, high performance CPR, metronome on 110, airway, chest rise, BVM reservoir, oxygen reserves, resourcing, family supported"
+    ] },
+    { h: "Consult the EOC Clinician", src: ["cpp002", "cpp028"], tone: "warn", list: [
+      "Resuscitation more than 10 minutes: consult the EOC Clinician",
+      "To cease resuscitation, consult the EOC Clinician for advice",
+      "Return of signs of life: basic care and consult the EOC Clinician (AO: also the post-ROSC side, transport and notify)",
+      "If cardiac arrest re-occurs, recommence the protocol"
+    ] },
+    { h: "Post-ROSC, BLS side (CTL-021)", src: ["ctl021"], list: [
+      "Time of ROSC; ventilate 10 to 12 breaths a minute if appropriate, to a visible chest rise",
+      "Prepare for transport; metronome off; observations; O2 reserves; re-assess the airway; secondary survey; family"
+    ] },
+    { h: "The call (patient cards)", src: ["dsy"], cases: [
+      { who: "A. 1426, still no signs of life", text: "Ross, 66. Collapse 1408, bystander CPR 1409, shocks 1412 and 1421, no shock 1425, i-gel in. No Advance Care Directive known.",
+        answer: "Resuscitation more than 10 minutes: consult. Give the times, the shocks, the airway, and what support is coming.",
+        eoc: "\"Thanks. Keep going. The Ceduna crew is about 50 minutes. Call me back in 10 minutes or sooner if anything changes.\"" },
+      { who: "B. 1436, still no signs of life", text: "28 minutes since the collapse, no shock advised since 1425.",
+        answer: "Consult to cease: the crew does not decide alone.",
+        eoc: "\"You've done everything you can. I'm advising you to cease resuscitation now. Note the time.\"" },
+      { who: "C. 1429, signs of life", text: "He coughs and starts breathing after the third shock.",
+        answer: "Basic care, the post-ROSC side, consult. Pads stay on.",
+        eoc: "\"Good work. Transport to Streaky Bay Hospital. A second crew is coming to drive. I'll let the hospital know.\"" }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Stand in the kit dump positions around the manikin. The leader works down the BLS side out loud.",
+      "Make the call for each card. The facilitator reads the EOC Clinician's reply; repeat it back.",
+      "Card B: practise telling Carol, in plain words, that Ross has died. Swap roles."
+    ] }
+  ],
+  checks: ["A clear leader, positions as per the kit dump", "Aide-memoire worked through out loud", "Consult made with the times and shocks", "Did not stop without the EOC Clinician's advice", "Plain words with the family", "Pads left on after ROSC"] }
+];
+
+var END = { title: "Finish together", mins: 25,
+  steps: [
+    "Run the whole job as one crew with the student walk-through: Ross, 66, the Streaky Bay bowls club. The facilitator picks the ending (A, B or C). ARs use the AR version (the AO / AR switch at the top).",
+    "Then each person does the knowledge check in the microlearning on their own phone.",
+    "Write any questions for the instructor below, then send your record."
+  ] };
+
+var KEY = "dsy-stations-cardiac-arrest";
+
+var state = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+state.ticks = state.ticks || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+var app = document.getElementById("app");
+// QR codes and printed links always point at the live site, so a pack printed from a test copy still works.
+var root = "https://dsytraining.com/";
+var here = root + "stations/cardiac-arrest/";
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function a(text, href, cls) { var x = el("a", cls || "btn small ghost", text); x.href = href; return x; }
+function srcLine(keys) {
+  var p = el("p", "src");
+  keys.forEach(function (k, i) { if (i) p.appendChild(document.createTextNode(" · ")); var b = el(k === "dsy" ? "span" : "b", null, SRC[k]); p.appendChild(b); });
+  return p;
+}
+function header(sub) {
+  var h = el("header", "top"), b = el("a", "brand"); b.href = "#";
+  b.innerHTML = '<div class="brand-icon"><img src="../../microlearning/shared/dsy-logo.png" alt="" width="40" height="40"></div>';
+  var t = el("div"); t.appendChild(el("h1", null, "Cardiac arrest skills stations")); t.appendChild(el("p", null, sub)); b.appendChild(t); h.appendChild(b);
+  return h;
+}
+function qr(box, url) {
+  var c = el("div", "code"); box.appendChild(c);
+  if (window.QRCode) new QRCode(c, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+function done(s) { var t = state.ticks[s.id] || {}; return s.checks.every(function (_, i) { return t[i]; }); }
+
+function block(b) {
+  var c = el("section", "card" + (b.tone ? " " + b.tone : "") + (b.src && b.src.indexOf("dsy") >= 0 ? " dsy" : ""));
+  if (b.h) c.appendChild(el("h3", null, b.h));
+  if (b.text) c.appendChild(el("p", null, b.text));
+  if (b.list) { var u = el("ul", "dots"); b.list.forEach(function (x) { u.appendChild(el("li", null, x)); }); c.appendChild(u); }
+  if (b.steps) { var o = el("ol", "steps"); b.steps.forEach(function (x) { o.appendChild(el("li", null, x)); }); c.appendChild(o); }
+  if (b.table) {
+    var t = el("table", "t"), tr = el("tr"); b.table.head.forEach(function (x) { tr.appendChild(el("th", null, x)); }); t.appendChild(tr);
+    b.table.rows.forEach(function (r) { var row = el("tr"); r.forEach(function (x) { row.appendChild(el("td", null, x)); }); t.appendChild(row); });
+    c.appendChild(t);
+  }
+  if (b.cases) b.cases.forEach(function (k) {
+    var d = el("div", "case"); d.appendChild(el("p", "who", k.who)); if (k.text) d.appendChild(el("p", null, k.text));
+    var det = el("details"); det.appendChild(el("summary", null, "Show the answer"));
+    var inner = el("div"); inner.appendChild(el("p", "answer", k.answer));
+    if (k.eoc) { var e = el("p", "answer"); e.innerHTML = "<b>EOC Clinician (role-play):</b> "; e.appendChild(document.createTextNode(k.eoc)); inner.appendChild(e); }
+    det.appendChild(inner); d.appendChild(det); c.appendChild(d);
+  });
+  if (b.choose) {
+    // pick-one toggle (e.g. CT-6 or Slishman): the choice is kept on this phone; printing shows every option
+    var ch = b.choose; c.appendChild(el("h3", null, ch.h));
+    var row = el("div", "btns noprint"), body = el("div", "stack");
+    function show() {
+      body.innerHTML = "";
+      ch.options.forEach(function (o) { if (PRINT || state[ch.key] === o.value) o.blocks.forEach(function (x) { body.appendChild(block(x)); }); });
+      if (!PRINT && !state[ch.key]) body.appendChild(el("p", "src", "Choose one to see its steps."));
+      row.querySelectorAll("button").forEach(function (x) { x.className = "btn small" + (state[ch.key] === x.value ? "" : " ghost"); });
+    }
+    ch.options.forEach(function (o) {
+      var btn = el("button", "btn small ghost", o.label); btn.type = "button"; btn.value = o.value;
+      btn.addEventListener("click", function () { state[ch.key] = o.value; save(); show(); }); row.appendChild(btn);
+    });
+    c.appendChild(row); c.appendChild(body); show();
+  }
+  if (b.src) c.appendChild(srcLine(b.src));
+  return c;
+}
+
+function stationPage(s, print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Station " + s.n + " of " + STATIONS.length));
+  var head = el("section", "stack");
+  var hq = el("div", "qr");
+  if (print) qr(hq, here + "#" + s.id);
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Station " + s.n + " · about " + s.mins + " minutes"));
+  ht.appendChild(el("h2", null, s.title)); ht.appendChild(el("p", null, s.goal));
+  if (print) ht.appendChild(el("p", "src", "Scan for this station on your phone"));
+  hq.appendChild(ht); head.appendChild(hq); f.appendChild(head);
+  f.appendChild(block({ h: "Kit", list: s.kit }));
+  s.blocks.forEach(function (b) { f.appendChild(block(b)); });
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Partner check"));
+  c.appendChild(el("p", "src", "Your partner ticks each one when they see you do it. Swap and go again."));
+  var box = el("div", "ticks"), t = state.ticks[s.id] = state.ticks[s.id] || {};
+  s.checks.forEach(function (x, i) {
+    var l = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!t[i];
+    cb.addEventListener("change", function () { t[i] = cb.checked; save(); });
+    l.appendChild(cb); l.appendChild(el("span", null, x)); box.appendChild(l);
+  });
+  c.appendChild(box); f.appendChild(c);
+  if (!print) {
+    var nav = el("div", "btns noprint"), i = STATIONS.indexOf(s);
+    nav.appendChild(a("All stations", "#", "btn small ghost"));
+    nav.appendChild(i < STATIONS.length - 1 ? a("Next: station " + (i + 2), "#" + STATIONS[i + 1].id, "btn small") : a("Finish together", "#end", "btn small"));
+    f.appendChild(nav);
+  }
+  return f;
+}
+
+function endPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Finish together"));
+  var head = el("div", "qr"); if (print) qr(head, here + "#end");
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Last · about " + END.mins + " minutes")); ht.appendChild(el("h2", null, END.title));
+  head.appendChild(ht); f.appendChild(head);
+  f.appendChild(block({ steps: END.steps }));
+  var links = el("div", "btns noprint");
+  links.appendChild(a("Student walk-through", "../../modules/cardiac-arrest-ao/?mode=student", "btn small"));
+  links.appendChild(a("Knowledge check (microlearning)", "../../microlearning/cardiac-arrest/", "btn small ghost"));
+  f.appendChild(links);
+  if (print) { f.appendChild(el("p", "printonly src", "Walk-through: " + root + "modules/cardiac-arrest-ao/?mode=student")); return f; }
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Send your record to the instructor"));
+  var nm = el("label", "field", "Names of everyone here"), ni = el("input"); ni.value = state.names || ""; ni.placeholder = "First names";
+  ni.addEventListener("input", function () { state.names = ni.value; save(); }); nm.appendChild(ni); c.appendChild(nm);
+  var qq = el("label", "field", "Questions or anything that didn't work"), qt = el("textarea"); qt.rows = 3; qt.value = state.q || "";
+  qt.addEventListener("input", function () { state.q = qt.value; save(); }); qq.appendChild(qt); c.appendChild(qq);
+  var b = el("button", "btn", "Share the record"); b.type = "button"; var msg = el("p", "src");
+  b.addEventListener("click", function () {
+    var lines = ["DSY cardiac arrest skills stations, " + new Date().toLocaleDateString("en-AU"), "Crew: " + (state.names || "(no names)")];
+    STATIONS.forEach(function (s) {
+      var t = state.ticks[s.id] || {}, n = s.checks.filter(function (_, i) { return t[i]; }).length;
+      lines.push("Station " + s.n + " " + s.title + ": " + n + " of " + s.checks.length + " ticked");
+      s.checks.forEach(function (x, i) { if (!t[i]) lines.push("  not ticked: " + x); });
+    });
+    if (state.q) lines.push("Questions: " + state.q);
+    var text = lines.join("\n");
+    if (navigator.share) { navigator.share({ title: "Cardiac arrest skills stations", text: text }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { msg.textContent = "Copied. Paste it into a message to your instructor."; }, function () { msg.textContent = text; });
+  });
+  c.appendChild(b); c.appendChild(msg);
+  var r = el("button", "btn small ghost", "Clear the ticks for the next group"); r.type = "button";
+  r.addEventListener("click", function () { if (confirm("Clear all ticks, names and questions on this phone?")) { state = { ticks: {} }; save(); go(); } });
+  c.appendChild(r);
+  f.appendChild(c);
+  return f;
+}
+
+function setupPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Instructor setup"));
+  f.appendChild(el("h2", null, "Instructor setup sheet"));
+  f.appendChild(block({ h: "The night at a glance", table: { head: ["Time", "What"], rows: [
+    ["Before", "Everyone does the microlearning \"Cardiac arrest (adult)\" (about 20 min). Send the link a few days ahead. ARs use the AR version."],
+    ["0:00", "Safety: CPR and the i-gel on manikins only, AED trainers only. Split into pairs or threes."],
+    ["0:05", "Rotate through stations 1 to 4 (about 15 to 20 min each). Partners tick the checks on the phone."],
+    ["about 1:25", "Finish together: the student walk-through as one crew, then the knowledge check."],
+    ["End", "Share the record with the instructor. Pack up and reset."]
+  ] } }));
+  var kit = el("section", "card"); kit.appendChild(el("h3", null, "Kit by station"));
+  STATIONS.forEach(function (s) { kit.appendChild(el("p", null, s.n + ". " + s.title)); var u = el("ul", "dots"); s.kit.forEach(function (x) { u.appendChild(el("li", null, x)); }); kit.appendChild(u); });
+  f.appendChild(kit);
+  f.appendChild(block({ h: "Set up", src: ["dsy"], steps: [
+    "Tape each station's printed page (with its QR code) at the station, or print one pack per pair.",
+    "Station 1: a CPR manikin and a metronome app set to 110.",
+    "Station 2: an AED trainer with training pads (never a live AED), a towel and a spray bottle.",
+    "Station 3: an airway manikin, BVM with reservoir and oxygen tubing, training i-gels 3, 4 and 5, lubricant, tape, suction and OPAs.",
+    "Station 4: the aide-memoire (CTL-021) printed both sides, the kit dump picture (CTL-024), a manikin and two phones.",
+    "Leave this page open on one phone so the group can find the finish."
+  ] }));
+  f.appendChild(block({ h: "Pack up and reset", src: ["dsy"], list: [
+    "Manikin faces and airways cleaned as your station does; AED trainer pads back on their liner.",
+    "Training i-gels back in their labelled training box.",
+    "Suction cleaned and on charge; oxygen off.",
+    "On the phone used for ticks: Finish together > Clear the ticks for the next group."
+  ] }));
+  var q = el("section", "card"); q.appendChild(el("h3", null, "Station links"));
+  var row = el("div", "stack");
+  STATIONS.concat([{ id: "end", n: "", title: END.title }]).forEach(function (s) {
+    var x = el("div", "qr"); qr(x, here + "#" + s.id); var t = el("div"); t.appendChild(el("b", null, (s.n ? "Station " + s.n + ": " : "") + s.title));
+    t.appendChild(el("p", "src", here + "#" + s.id)); x.appendChild(t); row.appendChild(x);
+  });
+  q.appendChild(row); f.appendChild(q);
+  return f;
+}
+
+function home() {
+  var f = document.createDocumentFragment();
+  f.appendChild(header("A practical night you can run as a team"));
+  var i = el("section", "stack");
+  i.appendChild(el("p", null, "Four stations to practise the hands-on parts of a cardiac arrest job, then one full job together. Ambulance Responders do every station: the AR boxes say what changes. Work in pairs or threes. At each station, read the page, practise, and have your partner tick the checks."));
+  var pre = el("div", "card warn"); pre.appendChild(el("h3", null, "Before you start"));
+  pre.appendChild(el("p", null, "Everyone does the microlearning \"Cardiac arrest (adult)\" first (about 20 minutes)."));
+  var pb = el("div", "btns"); pb.appendChild(a("Open the microlearning", "../../microlearning/cardiac-arrest/", "btn small")); pre.appendChild(pb);
+  i.appendChild(pre); f.appendChild(i);
+  var list = el("nav", "stack");
+  STATIONS.forEach(function (s) {
+    var d = a("", "#" + s.id, "door" + (done(s) ? " done" : "")); d.appendChild(el("span", "n", done(s) ? "✓" : String(s.n)));
+    var t = el("div"); t.appendChild(el("b", null, s.title)); t.appendChild(el("small", null, "About " + s.mins + " minutes")); d.appendChild(t); list.appendChild(d);
+  });
+  var e = a("", "#end", "door alt"); e.appendChild(el("span", "n", "★")); var et = el("div"); et.appendChild(el("b", null, END.title));
+  et.appendChild(el("small", null, "Full job, knowledge check, send your record")); e.appendChild(et); list.appendChild(e);
+  f.appendChild(list);
+  var ins = el("div", "btns"); ins.appendChild(a("Instructor setup sheet", "#setup")); ins.appendChild(a("Print all pages or save as PDF", "#print"));
+  f.appendChild(ins);
+  f.appendChild(el("p", "foot", "Steps come from " + [SRC.cpp014, SRC.cpp037, SRC.c010, SRC.c011, SRC.c025, SRC.cpp025, SRC.app].join(", ") +
+    ". The review date of CPPRO-025 (2022) has passed: check the SAAS Clinical app for a newer version. Co-Phenylcaine for the NPA follows the DSY lead instructor. Dashed boxes are DSY-written for practice. Training resource only: it does not replace the SAAS protocols or advice from the EOC Clinician."));
+  return f;
+}
+
+function printAll() {
+  var f = document.createDocumentFragment();
+  var bar = el("div", "btns noprint"); var pb = el("button", "btn", "Print or save as PDF"); pb.type = "button"; pb.onclick = function () { window.print(); };
+  bar.appendChild(pb); bar.appendChild(a("Back", "#")); f.appendChild(bar);
+  f.appendChild(header("Instructor setup")); f.appendChild(setupPage(true)); f.appendChild(el("div", "pagebreak"));
+  STATIONS.forEach(function (s) { f.appendChild(header("Station " + s.n)); f.appendChild(stationPage(s, true)); f.appendChild(el("div", "pagebreak")); });
+  f.appendChild(header("Finish together")); f.appendChild(endPage(true));
+  return f;
+}
+
+var PRINT = false;
+function go() {
+  var h = location.hash.slice(1); PRINT = h === "print"; var s = STATIONS.filter(function (x) { return x.id === h; })[0];
+  app.innerHTML = "";
+  app.appendChild(s ? stationPage(s) : h === "end" ? endPage() : h === "setup" ? setupPage() : h === "print" ? printAll() : home());
+  if (h === "print") app.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+go();
+</script>
+</body>
+</html>

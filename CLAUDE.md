@@ -95,6 +95,8 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
   CPP-004-AO lists face mask, NRB or IPPV; where a protocol says high-flow oxygen, the mask it names is used.
   ACPO GTN stays consult-first.
 - SAM Pelvic Sling (CPPRO-045) and the CT-6 traction splint (CPPRO-028): ARs may use both (owner, 29 Nov 2026).
+- i-gel (CPPRO-020) in cardiac arrest: ARs use it too (owner, 29 Nov 2026: an AR course skill; CPPRO-020 lists ARs in its
+  application, though CPP-028-AR does not mention an SGA).
 - Eyre Peninsula call signs (owner, 11 Nov 2026): XX81 for jobs between 0800 and 1800, XX181 between 1800 and 0800
   (Tumby Bay TB81 / TB181, Cleve CL81 / CL181, Port Neill PT181 at night). Use them in MDT screenshots and jobs.
   Team letters (owner, 16 Nov 2026): TB Tumby Bay, CU Cummins, PT Port Neill, CF Coffin Bay, CL Cleve, CW Cowell,
@@ -202,7 +204,11 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Narcotic overdose topic (28 Nov 2026), AO and a short AR version (no AR protocol; owner's choice): module + video,
   walk-through (Dorothy, 74, prescribed opioids, Cowell), MDT, PCR `dorothy`/`dorothyAR`, customiser `overdose-ao`
   (published), stations, case-night deck. Live (PR #402, merged 28 Nov 2026); eight lessons added in Supabase.
-- Next new topic: owner to pick from the completion plan (cardiac arrest, pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
+- Cardiac arrest (adult) topic (29 Nov 2026), AO and AR, every part: module + video, walk-through (Ross, 66, bystander CPR
+  at the Streaky Bay bowls club) with three endings (`?ending=a|b|c`: Dave arrives / ceased / ROSC and transport), MDT,
+  PCR `ross`/`rossAR`, customiser `cardiac-arrest-ao` (unpublished until the merge), stations, case-night deck.
+  On a branch, not merged.
+- Next new topic: owner to pick from the completion plan (children's cardiac arrest, pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.
 - Planned: a request portal (`/request/`) with an inbox panel on the dashboard; the Supabase roster (see `rosters.md`; stages 1 to 6 done by 18 Nov 2026 (database, people, emails, new roster page on the Summer Bay test roster, import rehearsal, dashboards); all 12 teams on the new roster: Lower Eyre and Central Eyre since 18 Nov 2026, West Coast since 19 Nov 2026 (stage 7); stage 8 tidy up done 28 Nov 2026 (Apps Scripts archived, sheets view-only): the move is complete).

@@ -59,3 +59,10 @@ checked; all four rows already published). Spinal still has no template.
 `sepsis-ao`, `acpo-ao`, `headache-ao` and `nausea-ao` updated 29 Nov 2026 with the short AR versions (new swaps for
 the AR times and places; 0 differences at defaults; Kevin's headline changed from "2am" to "0215" so the acpo template matches; md5 checked; rows already
 published). `convert-nausea.js` fixed: the walk-through now says "Cummins Hospital", not "Cummins District Hospital".
+
+## Cardiac arrest (adult)
+
+`cardiac-arrest-ao` (29 Nov 2026): 13 fields (Ross stays a man, Carol his wife; town, station, call sign, hospital,
+transport, where the paramedics come from and how far (at least 40 minutes), page 12:00 to 17:30; the drive stays 8 minutes
+so every time follows the page). Dave keeps his name. All three endings and the AR version are in the template. Converter
+`scenarios/tools/convert-cardiac-arrest.js` (0 differences); row inserted unpublished, md5s checked. On a branch, not merged (29 Nov 2026).

@@ -369,3 +369,12 @@ transport), with the recognition points from the AO protocol. The SAAS Clinical 
 ondansetron for AOs and above, not ARs; NEWS2 (CTL-062) is shown as part of the AO sepsis protocol. Headache AR uses
 FAST (CPP-039-AR) and CPP-036-AR pain relief; its red flag checker has an AR version (scoped tool block). Sepsis AR has
 its own checker, key points and quiz. Live (PR #409, merged 29 Nov 2026).
+
+## Cardiac arrest, adult (AO and AR, 29 Nov 2026)
+
+`/microlearning/cardiac-arrest/`: sources CPP-002-AO (read in the SAAS Clinical app from the owner's screenshots: the PDF
+export is blank and no version is shown), CPP-028-AR v2.0 (4 Jan 2019), CTL-021 Cardiac Arrest and Post-ROSC Aide Memoire
+V2.0, CTL-024 Kit Dump, CPPRO-020 i-gel v1.1. Owner (29 Nov 2026): ARs use the i-gel (an AR course skill). CPR shown at the
+level of the protocol steps. AED checker (rhythm, minutes, ACD, hypothermia, touching), team-positions tile row, 18 quiz
+questions, two-minute-cycles practical, Resus Room "Cardiac Arrest, Start With The End In Mind" (May 2024). Intro video:
+Lee, two takes, 1:19. On a branch, not merged (29 Nov 2026).

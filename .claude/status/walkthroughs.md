@@ -243,3 +243,13 @@ FAST, paracetamol only, consult a+15: transport and RV, as in the AO story), Kev
 PDE-5 question for the paramedics, consult a+9: transport and RV about 20 min out, handover at the RV), Robert
 (`/modules/sepsis/?scope=ar`: no NEWS2 or ceftriaxone, consult a+10: towards Port Lincoln, RV on the Lincoln Highway,
 DSY's destination). All owner's choices on 29 Nov 2026. Live (PR #409, merged 29 Nov 2026).
+
+## Cardiac arrest, adult (Ross, 66, 29 Nov 2026)
+
+`/modules/cardiac-arrest-ao/`: new, AO and AR in one file. Bystander CPR at the Streaky Bay bowls club (owner), SB81,
+collapse 1408, page 1411, arrival 1419. The first half is common; then three endings, picked with `?ending=a|b|c` (the
+module.js ending filter; links in the Overview keep mode and scope): A the Regional Team Leader, Dave, arrives (open-ended
+after the ISBAR); B no support, consult, resuscitation ceased on the EOC Clinician's advice, the family; C ROSC at 1429, a
+second Streaky Bay crew drives, Streaky Bay Hospital. Paramedics from Ceduna about 50 minutes (owner). AR: CPP-028-AR,
+i-gel kept (owner); whether ARs ventilate without pausing once the i-gel is in is flagged for the lead instructor. MDT
+`cardiac-arrest`, PCR `ross`/`rossAR` (ending C), stations, deck, customiser `cardiac-arrest-ao` (unpublished until the merge). On a branch, not merged (29 Nov 2026).
