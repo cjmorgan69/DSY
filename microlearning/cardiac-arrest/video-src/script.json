@@ -1,0 +1,49 @@
+{
+ "_note": "Narration script for the AO adult cardiac arrest module (CPP-002-AO, read in the SAAS Clinical app 29 Nov 2026). Lee voice on eleven_v4, [calmly] prefix, short conversational sentences, recorded as two takes (scenes 1 to 4, then 5 to 8). The prompt spells AED and EOC as letters, i-gel as eye-gel, aide-memoire as aid-mem-wah and ROSC as rosk; captions use the text here.",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Cardiac arrest in adults.",
+    "What every Ambulance Officer needs to know."
+  ] },
+  { "head": "No signs of life", "sentences": [
+    "No signs of life means two things.",
+    "They're unresponsive.",
+    "And their breathing is absent, or abnormal.",
+    "Gasping counts as abnormal."
+  ] },
+  { "head": "Compressions", "sentences": [
+    "Start compressions straight away, at 110 a minute.",
+    "About five centimetres deep. Let the chest come all the way back up.",
+    "Confirm the arrest, and request clinical support.",
+    "And keep the pauses short."
+  ] },
+  { "head": "The AED", "sentences": [
+    "Get the AED on.",
+    "Hands off while it analyses.",
+    "Shock advised? If it's safe, shock.",
+    "Then straight back on the chest."
+  ] },
+  { "head": "Breaths and the airway", "sentences": [
+    "Thirty compressions, two breaths, with the bag-valve-mask.",
+    "When you can, put in an i-gel.",
+    "Then you don't need to pause for the breaths.",
+    "And swap compressors every two minutes, while the AED analyses."
+  ] },
+  { "head": "Lead the team", "sentences": [
+    "Someone needs to lead.",
+    "Use the SAAS cardiac arrest aide-memoire.",
+    "And say the plan out loud, so things happen at the same time."
+  ] },
+  { "head": "Ten minutes", "sentences": [
+    "More than ten minutes? Consult the EOC Clinician.",
+    "And only stop on their advice.",
+    "Think about an advance care directive, too."
+  ] },
+  { "head": "Signs of life", "sentences": [
+    "If signs of life come back, it's basic care.",
+    "Use the post-ROSC side of the aide-memoire, and consult the EOC Clinician.",
+    "If they arrest again, start again.",
+    "Now, try the cardiac arrest checker on this page."
+  ] }
+ ]
+}

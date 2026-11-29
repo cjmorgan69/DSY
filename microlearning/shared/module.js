@@ -38,6 +38,19 @@
     })(M);
   }
   window.MODULE_SCOPE = SCOPE;
+  /* Endings: a walk-through can offer alternative endings (panels or blocks with ending: "a", "b"...). With ?ending=b in
+     the link only that ending shows; without it every ending shows, each under its own heading. A links block can point at an ending with href "?ending=b" ("?ending=" for all of them). */
+  var ENDING = (location.search.match(/[?&]ending=([a-z])\b/) || [])[1] || null;
+  if (ENDING) (function cut(o) {
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (Array.isArray(v)) {
+        o[k] = v.filter(function (x) { return !(x && typeof x === "object" && x.ending && x.ending !== ENDING); });
+        o[k].forEach(function (x) { if (x && typeof x === "object") cut(x); });
+      } else if (v && typeof v === "object") cut(v);
+    });
+  })(M);
+  window.MODULE_ENDING = ENDING;
   function withScope(href) {   // carry the AR choice on to related pages (pages without an AR version ignore it)
     if (SCOPE !== "ar" || !href || /^https?:/.test(href)) return href;
     var h = href.split("#"); return h[0] + (h[0].indexOf("?") < 0 ? "?" : "&") + "scope=ar" + (h[1] ? "#" + h[1] : "");
@@ -49,7 +62,14 @@
   function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
   function list(items, cls) { var ul = el("ul", cls || "points"); items.forEach(function (t) { ul.appendChild(el("li", null, t)); }); return ul; }
   function para(text, cls) { return el("p", cls || null, text); }
-  function link(label, href, cls) { var a = el("a", cls || "link", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
+  function link(label, href, cls) {
+    var a = el("a", cls || "link", label);
+    if (/^\?ending=/.test(href || "")) {   // "?ending=b" (or "?ending=" for all): this page, same mode and scope, that ending
+      var q = location.search.replace(/[?&]ending=[a-z]\b/, "").replace(/^&/, "?"), e = href.slice(8);
+      a.href = location.pathname + (e ? (q ? q + "&" : "?") + "ending=" + e : q) + location.hash; return a;
+    }
+    a.href = href; a.target = "_blank"; a.rel = "noopener"; return a;
+  }
   function isAudio(u) { return /\.(mp3|m4a|wav|ogg)(\?|$)/i.test(u); }
   function isVideoFile(u) { return /\.(mp4|webm)(\?|$)/i.test(u); }
   function logo() { var d = el("div", "brand-icon"), i = el("img"); i.src = new URL(M.logo || "dsy-logo.png", document.currentScript ? document.currentScript.src : location.href).href; i.alt = "DSY Training"; i.width = 40; i.height = 40; d.appendChild(i); return d; }

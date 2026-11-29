@@ -9,6 +9,8 @@
    group: id in DSY_GROUPS (the category tiles on Run a session)
    module may be left out when a topic has only stations (the hub pages then show it as not made yet) */
 window.DSY_TOPICS = [
+  { id:'cardiac-arrest', group:'heart', title:'Cardiac arrest (adult)', protocol:'CPP-002-AO', patient:'Ross, 66: collapsed on the green at the Streaky Bay bowls club',
+    module:'cardiac-arrest', walk:'/modules/cardiac-arrest-ao/', mdt:'cardiac-arrest', custom:'cardiac-arrest-ao', stations:'/stations/cardiac-arrest/', pcr:'ross', slides:'/classroom/cardiac-arrest/' },
   { id:'chest-pain', group:'heart', title:'Chest pain', protocol:'CPP-007-AO', patient:'Graham, 62: chest pain not settling with his own GTN',
     module:'chest-pain', walk:'/modules/chest-pain/', mdt:'chest-pain', custom:'chest-pain-ao', stations:'/stations/chest-pain-acpo/', pcr:'graham', slides:'/classroom/chest-pain/' },
   { id:'asthma', group:'heart', title:'Asthma', protocol:'CPP-050-AO', patient:'Karen, 45: more severe asthma at 2 am',
@@ -70,7 +72,7 @@ window.DSY_GROUPS = [
    Move one into DSY_TOPICS (with its group) when its module or scenario is made.
    Full list of the 34 AO protocols: .claude/references/ao-protocols.md */
 window.DSY_PLANNED = [
-  { group:'heart', title:'Cardiac arrest (adult and children)', protocol:'CPP-002-AO, CPP-043-AO, CPP-020-AO' },
+  { group:'heart', title:'Cardiac arrest (children)', protocol:'CPP-043-AO, CPP-020-AO' },
   { group:'trauma', title:'Chest trauma', protocol:'CPP-158-AO' },
   { group:'medical', title:'Hypothermia (severe and unresponsive)', protocol:'CPP-019-AO' },
   { group:'medical', title:'Button battery ingestion', protocol:'CPP-065-AO' },

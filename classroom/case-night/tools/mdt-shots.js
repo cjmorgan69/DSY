@@ -34,7 +34,10 @@ const SHOTS = {
     toEnroute: 1, toRemarks: 7, toScene: 7, onScene: 17, transport: 20 },
   // Dorothy: page 1040 (day, so CW81), Enroute 1041, remark 1043, scene 1046, mobile 1105, Cowell Hospital 1110.
   'overdose': { job: 'overdose', start: '10:39:50', callsign: 'CW81', hospital: 'COWELL HOSPITAL',
-    toEnroute: 1, toRemarks: 2, toScene: 3, onScene: 19, transport: 5 }
+    toEnroute: 1, toRemarks: 2, toScene: 3, onScene: 19, transport: 5 },
+  // Ross: page 1411 (day, so SB81), Enroute 1412, remark 1412, scene 1419, mobile 1434 (ending C), Streaky Bay Hospital 1440.
+  'cardiac-arrest': { job: 'cardiac-arrest', start: '14:10:50', callsign: 'SB81', hospital: 'STREAKY BAY HOSPITAL',
+    toEnroute: 1, toRemarks: 1, toScene: 7, onScene: 15, transport: 6 }
 };
 const deck = process.argv[2], S = SHOTS[deck];
 if (!S) { console.log('Usage: node mdt-shots.js ' + Object.keys(SHOTS).join('|')); process.exit(1); }

@@ -161,3 +161,8 @@ cards) and the handover. AR boxes where the AR protocol differs. DSY-written car
 `/stations/overdose/` (28 Nov 2026): 1 which path (breathing, gag and cough, pulse cards), 2 the airway and IPPV (one- and
 two-person BVM), 3 IM naloxone with water on a pad (AO; CPPRO-010, 011), 4 the call, the medicines and patches, and the
 handover (AO and AR cards). AR boxes throughout. DSY-written cards and lines (owner approved, 28 Nov 2026). Live (PR #402, merged 28 Nov 2026).
+
+## Cardiac arrest (adult)
+
+`/stations/cardiac-arrest/` (29 Nov 2026): 1 take over and keep compressions good, 2 the AED, 3 BVM 30:2 and the i-gel,
+4 lead, consult, and what comes next. AO and AR. On a branch, not merged (29 Nov 2026).

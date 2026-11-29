@@ -59,7 +59,7 @@ In the suggested order from `ao-protocols.md`. Each one: the full AO set, then i
 
 | # | Topic | AO protocol | AR | Notes |
 |---|---|---|---|---|
-| 1 | Cardiac arrest | CPP-002/043/020-AO | small (AED, CPR, OPA only, consult at 10 min and to stop) | owner said no CPR detail in scenarios: decide scope (question 3). AO PDFs export blank: read in the app. Old page `/modules/cardiac-arrest/` |
+| 1 | Cardiac arrest | CPP-002/043/020-AO | ADULT BUILT 29 Nov 2026 (AO and AR, every part, three endings; on a branch, not merged); children (CPP-043-AO) and non-initiation (CPP-020-AO) still to do. | small (AED, CPR, OPA only, consult at 10 min and to stop) | owner said no CPR detail in scenarios: decide scope (question 3). AO PDFs export blank: read in the app. Old page `/modules/cardiac-arrest/` |
 | 2 | Pregnancy and birth | CPP-059-AO | small (PPH and destination by consult) | old `/modules/childbirth/`; pairs with `/tools/obstetric/` |
 | 3 | Postpartum haemorrhage | CPP-053-AO | none (AR consults) | fundus procedure CPPRO-023 |
 | 4 | Newborn care | CPP-012-AO | big (NeoHelp/TransWarmer on consult, no i-gel, no SpO2) | AR BGL "≥ 2.5" looks like a typo: ask SAAS |
@@ -89,5 +89,5 @@ In the suggested order from `ao-protocols.md`. Each one: the full AO set, then i
 1. Topics with no AR protocol (sepsis, ACPO, headache, nausea, and later overdose, chest trauma, PPH): a short
    "What an AR does" version, or leave them AO only with a note?
 2. Which topics get a case-night deck (13 clinical topics have none)?
-3. Cardiac arrest: what may the scenario show, given "no CPR detail in scenarios"?
+3. Cardiac arrest: what may the scenario show, given "no CPR detail in scenarios"? (Adult built at the level of the protocol steps, 29 Nov 2026: owner to confirm.)
 4. Should the AR version be on the walk-through for small-difference topics, or the module only?
