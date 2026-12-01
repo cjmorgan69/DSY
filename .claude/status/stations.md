@@ -176,4 +176,4 @@ for CPP-040-AR. Live (PR #411, merged 1 Dec 2026).
 ## Cardiac arrest (children)
 
 `/stations/cardiac-arrest-paeds/` (1 Dec 2026): 1 breaths that work, 2 CPR 30:2 and the AED on a child, 3 the i-gel in a
-child (AR box), 4 the early call and CPR on the move. On a branch, not merged (1 Dec 2026).
+child (AR box), 4 the early call and CPR on the move. Live (PR #412, merged 1 Dec 2026).

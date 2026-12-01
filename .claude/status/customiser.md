@@ -79,4 +79,4 @@ md5s checked, published after the merge. Live (PR #411, merged 1 Dec 2026).
 `cardiac-arrest-paeds-ao` (1 Dec 2026): 11 fields (Archie stays a 2 year old boy, age fixed; mother, lifeguard, town with a
 pool, station, call sign, hospital about 3 minutes away, paramedic base, page 10:00 to 18:30; the drive stays 5 minutes).
 All three endings and the AR version are in the template. Converter `scenarios/tools/convert-cardiac-arrest-paeds.js`
-(0 differences); row inserted unpublished, md5s checked. On a branch, not merged (1 Dec 2026).
+(0 differences); row inserted, md5s checked, published after the merge. Live (PR #412, merged 1 Dec 2026).

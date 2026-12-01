@@ -110,4 +110,4 @@ PCR jobs `keith` and `keithAR` (1 Dec 2026): Keith, 79, ending A (obvious signs 
 transported): findings with times, consult 0709, SAPOL 0735, no declaration of life extinct by the crew. Live (PR #411, merged 1 Dec 2026).
 
 PCR jobs `archie` and `archieAR` (1 Dec 2026): Archie, 2, drowning at the Cummins pool, ending A (signs of life 1523,
-Cummins Hospital 1529). On a branch, not merged (1 Dec 2026).
+Cummins Hospital 1529). Live (PR #412, merged 1 Dec 2026).
