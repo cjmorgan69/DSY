@@ -386,4 +386,4 @@ CTL-067, CTL-059. Owner (1 Dec 2026): AO crews consult the EOC Clinician when CP
 extinct; SAPOL process (request, take over, GP, funeral director). Four key-point groups, one tile row (what happens
 next), a start-CPR-or-not checker (rigor with lightning, drowning or hypothermia gives a caution result), 15 quiz questions,
 practical "the words", Resus Room "End of Life Care; Roadside to Resus" (Sep 2023). Intro video: Lee, two takes
-(37.8 s + 41.0 s), 1:19. On a branch, not merged (1 Dec 2026).
+(37.8 s + 41.0 s), 1:19. Live (PR #411, merged 1 Dec 2026).

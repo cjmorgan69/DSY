@@ -59,7 +59,7 @@ In the suggested order from `ao-protocols.md`. Each one: the full AO set, then i
 
 | # | Topic | AO protocol | AR | Notes |
 |---|---|---|---|---|
-| 1 | Cardiac arrest | CPP-002/043/020-AO | ADULT BUILT 29 Nov 2026 (AO and AR, every part, three endings; live, PR #410); non-initiation (CPP-020-AO) BUILT 1 Dec 2026 (AO and AR, every part; on a branch, not merged); children (CPP-043-AO) still to do. | small (AED, CPR, OPA only, consult at 10 min and to stop) | owner said no CPR detail in scenarios: decide scope (question 3). AO PDFs export blank: read in the app. Old page `/modules/cardiac-arrest/` |
+| 1 | Cardiac arrest | CPP-002/043/020-AO | ADULT BUILT 29 Nov 2026 (AO and AR, every part, three endings; live, PR #410); non-initiation (CPP-020-AO) BUILT 1 Dec 2026 (AO and AR, every part; live, PR #411); children (CPP-043-AO) still to do. | small (AED, CPR, OPA only, consult at 10 min and to stop) | owner said no CPR detail in scenarios: decide scope (question 3). AO PDFs export blank: read in the app. Old page `/modules/cardiac-arrest/` |
 | 2 | Pregnancy and birth | CPP-059-AO | small (PPH and destination by consult) | old `/modules/childbirth/`; pairs with `/tools/obstetric/` |
 | 3 | Postpartum haemorrhage | CPP-053-AO | none (AR consults) | fundus procedure CPPRO-023 |
 | 4 | Newborn care | CPP-012-AO | big (NeoHelp/TransWarmer on consult, no i-gel, no SpO2) | AR BGL "≥ 2.5" looks like a typo: ask SAAS |

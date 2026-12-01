@@ -269,4 +269,4 @@ Life Extinct (Statement for PCR), CTL-067 Consent. Owner (1 Dec 2026):
 - Built: `/modules/not-starting-cpr-ao/`, AO and AR in one file. Keith, 79, wife Joan (surname Marlowe in the MDT and
   PCR: owner to check), WU181, page 0659, arrival 0704. Common panels after the endings: telling Joan, SAPOL and the
   record. Ending C: CPR from 0705, no shock advised, consult 0715, ceased on advice 0720 (DSY). MDT `not-starting-cpr`,
-  PCR `keith`/`keithAR` (ending A), stations, deck, customiser `not-starting-cpr-ao` (unpublished until the merge). On a branch, not merged (1 Dec 2026).
+  PCR `keith`/`keithAR` (ending A), stations, deck, customiser `not-starting-cpr-ao` (published). Live (PR #411, merged 1 Dec 2026).
