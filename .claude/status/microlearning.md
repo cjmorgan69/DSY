@@ -395,4 +395,4 @@ practical "the words", Resus Room "End of Life Care; Roadside to Resus" (Sep 202
 breaths (unlike adults); early EOC Clinician advice; generally continue to hospital. Checker (signs of life, age, AED,
 chest rise, consulted yet), one tile row, 16 quiz questions, practical "breaths that work", Resus Room "Paediatric
 Arrest; Roadside to Resus" (May 2018). Intro video: Lee, two takes (31.8 s + 43.8 s), 1:16. No i-gel for ARs in children (owner, 1 Dec
-2026): the AR pages use the OPA and BVM. On a branch, not merged (1 Dec 2026).
+2026): the AR pages use the OPA and BVM. Live (PR #412, merged 1 Dec 2026).
