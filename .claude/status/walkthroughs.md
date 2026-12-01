@@ -314,3 +314,13 @@ hours), partner Ben, no known complications.
   direction (story), baby needs stimulation. C: frank breech, all-fours, parent effort only. APGARs, EBL, EOC replies DSY.
   "ARs likewise" for no manoeuvres unless directed is DSY. MDT `pregnancy`, PCR `emma`/`emmaAR` (ending A), stations,
   deck (shared builder), customiser `pregnancy-birth-ao` (published). Live (PR #414, merged 2 Dec 2026).
+
+## Newborn care and resuscitation (owner's choices, 2 Dec 2026; build in progress)
+
+Sources: CPP-012-AO Newborn Care and Resuscitation - AO v8.0 (22 Jan 2025), CPP-035-AR v3.0 (22 Jan 2025), CTL-128
+(newborn side), CTL-061 APGAR, CTL-119 Neonatal Resus Flowchart. AR differences: no MRSOPA lock-valve or i-gel steps,
+consult the EOC Clinician when breathing is still ineffective, NeoHelp/TransWarmer via consult, transport on EOC advice
+to the closest ED; its BGL line reads "consult if the BGL is >= 2.5 mmol/L" (probably a typo for <=; flag to owner).
+Owner (2 Dec 2026): the crew is there for the birth and the baby is born flat; 39 weeks (term); south of Arno Bay,
+Port Neill crew (PT). DSY plan: three endings by the baby's response (A breathes after ventilation corrections;
+B HR 60 to 100, IPPV with oxygen, then improves; C HR < 60, CPR 3:1 and urgent transport).
