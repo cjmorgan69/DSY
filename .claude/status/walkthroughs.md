@@ -271,7 +271,7 @@ Life Extinct (Statement for PCR), CTL-067 Consent. Owner (1 Dec 2026):
   record. Ending C: CPR from 0705, no shock advised, consult 0715, ceased on advice 0720 (DSY). MDT `not-starting-cpr`,
   PCR `keith`/`keithAR` (ending A), stations, deck, customiser `not-starting-cpr-ao` (published). Live (PR #411, merged 1 Dec 2026).
 
-## Children's cardiac arrest (owner's choices, 1 Dec 2026; waiting for the AO protocol)
+## Children's cardiac arrest (owner's choices, 1 Dec 2026; build in progress)
 
 Sources so far: CPP-043-AR Cardiac Arrest (Paediatric) - AR v1.0 (4 Jan 2019, read; basic care incl. OPA, 30:2, AED
 with anterior/posterior pads, early EOC Clinician advice during CPR, generally continue to hospital, consult to cease).
@@ -283,3 +283,15 @@ Changed by the owner (1 Dec 2026): the job is at the Cummins swimming pool (a to
 distance from the hospital; the focus is the initial treatment and good CPR en route if that is the outcome. Proposed
 endings (DSY, for the owner to confirm): A signs of life after good breaths, transport; B no signs of life, transport
 under CPR; C signs of life, then re-arrest in the ambulance, CPR en route.
+CPP-043-AO read from the owner's app screenshots (1 Dec 2026; no version shown): basic care incl. OPA; no signs of life:
+CPR 30:2, request clinical support, AED (consider anterior/posterior pads), seek early EOC Clinician advice during CPR;
+shock if safe; after: recommence CPR, when possible insert an SGA, follow the AED or EOC Clinician; return of signs of
+life: stop CPR, basic care, consult, transport and notify; re-arrest: recommence. Principle: neonates 2 h to 28 days,
+infants to 1 year, children 1 to 14; most arrests are respiratory first (effective ventilation essential); compressions
+100 to 120, a third of chest depth; AEDs: adult pads reasonable under 8 if no paediatric mode, anterior/posterior on small
+children; a pause for ventilation with basic airway AND once an SGA is in (unlike adults); leadership; early clinical
+support and consult essential; generally continue to hospital; consult to cease. AR (CPP-043-AR v1.0): the same minus
+the SGA and "transport and notify" ("if not already done, consult"). CPPRO-020 sizes: 2 (grey) 10 to 25 kg, 1 (pink)
+2 to 5 kg (no 1.5 or 2.5 listed). Endings agreed (owner, "Ok yes"): A signs of life after good breaths, transport; B
+transport under CPR; C signs of life, then re-arrest in the ambulance.
+
