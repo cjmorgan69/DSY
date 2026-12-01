@@ -28,7 +28,7 @@ window.MODULE = {
 
   panels: [
     { title: "Overview", blocks: [
-      { text: "Just before 4 am, a 29 year old woman, 39 weeks pregnant with her second baby, is in strong labour at home on a farm about 20 km from Elliston. Her partner rings 000. Her birth is booked at Port Lincoln Hospital, about 2 hours away. You are a two-person volunteer crew paged from home in Elliston, about 15 minutes away." },
+      { text: "In the early hours, a 29 year old woman, 39 weeks pregnant with her second baby, is in strong labour at home on a farm about 20 km from Elliston. Her partner rings 000. Her birth is booked at Port Lincoln Hospital, about 2 hours away. You are a two-person volunteer crew paged from home in Elliston, about 15 minutes away." },
       { box: { title: "Learning objectives", items: [
         "Take a focused obstetric history and decide whether birth is imminent (CTL-128)",
         "Consult the EOC Clinician, request clinical support, and set up the maternity kit and newborn resuscitation equipment",
@@ -117,7 +117,7 @@ window.MODULE = {
         ],
         teaching: ["Obs between contractions, on the pregnancy RDR chart (CTL-065)", "Let her stay in the position she has chosen"],
         realJob: "Kneel down to her level. 'Hi Emma, I'm [name]. You're doing really well. Can I have a look when the next one comes?'",
-        decisions: [{ q: "Birth looks imminent. What does CPP-059-AO say?", options: ["Load and go to Port Lincoln", "Remain on scene", "Wait for the paramedics before doing anything"], answer: 1,
+        decisions: [{ q: "Birth looks imminent. What does CPP-059-AO say?", options: ["Load and go to Port Lincoln Hospital", "Remain on scene", "Wait for the paramedics before doing anything"], answer: 1,
           why: "If birth is not imminent, prioritise transport & notification. If birth is imminent remain on scene (CPP-059-AO)." }]
       } },
       { table: { title: "Emma's obs (between contractions)", table: { head: ["", "0413"], rows: [
@@ -128,7 +128,7 @@ window.MODULE = {
     { title: "The consult and setting up", blocks: [
       { text: "0414. AO2 calls the EOC Clinician while AO1 stays with Emma and Ben lays out towels by the heater." },
       { box: { title: "The EOC Clinician call (story)", items: [
-        "AO2: \"29 year old, 39 weeks plus 2, second baby, no complications, one baby. Waters broke 0330, clear. Contractions every 2 minutes, urge to push. Obs normal on the pregnancy chart. We're 2 hours from Port Lincoln, where she's booked. Birth looks imminent; we're staying.\"",
+        "AO2: \"29 year old, 39 weeks plus 2, second baby, no complications, one baby. Waters broke 0330, clear. Contractions every 2 minutes, urge to push. Obs normal on the pregnancy chart. We're 2 hours from Port Lincoln Hospital, where she's booked. Birth looks imminent; we're staying.\"",
         "The EOC Clinician (story): \"Agreed, stay. Clinical support is a long way off, so I'll stay on the line and I have the Perinatal Advice Line ready. I'm letting MedSTAR Kids know. Call me when the head is born, or straight away if anything isn't normal.\""
       ] } },
       { breakpoint: { title: "Ready for the birth", type: "Practical skill",
