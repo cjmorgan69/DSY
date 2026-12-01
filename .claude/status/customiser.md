@@ -66,3 +66,10 @@ published). `convert-nausea.js` fixed: the walk-through now says "Cummins Hospit
 transport, where the paramedics come from and how far (at least 40 minutes), page 12:00 to 17:30; the drive stays 8 minutes
 so every time follows the page). Dave keeps his name. All three endings and the AR version are in the template. Converter
 `scenarios/tools/convert-cardiac-arrest.js` (0 differences); row inserted, md5s checked, published after the merge. Live (PR #410, merged 29 Nov 2026).
+
+## Not starting CPR
+
+`not-starting-cpr-ao` (1 Dec 2026): 9 fields (Keith stays a man, Joan his wife; town, station, call sign, page 05:30 to
+09:30; the drive stays 5 minutes so every time follows the page; "2215 last night" fixed). All three endings and the AR
+version are in the template. Converter `scenarios/tools/convert-not-starting-cpr.js` (0 differences); row inserted
+unpublished, md5s checked. On a branch, not merged (1 Dec 2026).

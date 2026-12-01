@@ -254,7 +254,7 @@ second Streaky Bay crew drives, Streaky Bay Hospital. Paramedics from Ceduna abo
 i-gel kept (owner); whether ARs ventilate without pausing once the i-gel is in is flagged for the lead instructor. MDT
 `cardiac-arrest`, PCR `ross`/`rossAR` (ending C), stations, deck, customiser `cardiac-arrest-ao` (published). Live (PR #410, merged 29 Nov 2026).
 
-## Not starting CPR (owner's choices, 1 Dec 2026; build in progress)
+## Not starting CPR (Keith, 79, Wudinna, 1 Dec 2026)
 
 Sources: CPP-020-AO Non-Initiation of CPR v3.0 (8 Dec 2016, no review date shown; very old), CPP-040-AR v2.0 (4 Jan
 2019: same list, plus "If CPR not initiated consult EOC clinician for advice"), CPG-068-P v2.1, CTL-059 Declaration of
@@ -266,3 +266,7 @@ Life Extinct (Statement for PCR), CTL-067 Consent. Owner (1 Dec 2026):
   records what was found and the advice. AR consults as CPP-040-AR says.
 - After: the crew requests SAPOL attendance; SAPOL take over the scene after speaking with the crew; SAPOL contact the
   GP to see whether a cause of death will be given, then organise the funeral director with the family.
+- Built: `/modules/not-starting-cpr-ao/`, AO and AR in one file. Keith, 79, wife Joan (surname Marlowe in the MDT and
+  PCR: owner to check), WU181, page 0659, arrival 0704. Common panels after the endings: telling Joan, SAPOL and the
+  record. Ending C: CPR from 0705, no shock advised, consult 0715, ceased on advice 0720 (DSY). MDT `not-starting-cpr`,
+  PCR `keith`/`keithAR` (ending A), stations, deck, customiser `not-starting-cpr-ao` (unpublished until the merge). On a branch, not merged (1 Dec 2026).

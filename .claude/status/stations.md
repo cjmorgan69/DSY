@@ -166,3 +166,9 @@ handover (AO and AR cards). AR boxes throughout. DSY-written cards and lines (ow
 
 `/stations/cardiac-arrest/` (29 Nov 2026): 1 take over and keep compressions good, 2 the AED, 3 BVM 30:2 and the i-gel,
 4 lead, consult, and what comes next. AO and AR. Live (PR #410, merged 29 Nov 2026).
+
+## Not starting CPR
+
+`/stations/not-starting-cpr/` (1 Dec 2026): 1 the first look (obvious signs of death), 2 the patient's wishes (ACD,
+CTL-067), 3 in doubt: start, from a bed (the 30-minute situation exactly), 4 the consult, the family and SAPOL. AR box
+for CPP-040-AR. On a branch, not merged (1 Dec 2026).

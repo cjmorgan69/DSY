@@ -25,6 +25,9 @@ const SHOTS = {
   // Josh: page 2140 (night, so CL181), Enroute 2141, remarks 2150, scene 2153, Mobile 2210, Cleve Hospital 2230.
   'seizures': { job: 'seizures', start: '21:39:50', callsign: 'CL181', hospital: 'CLEVE HOSPITAL',
     toEnroute: 1, toRemarks: 9, toScene: 3, onScene: 17, transport: 20 },
+  // Keith: page 0659 (night until 0800, so WU181), Enroute 0700, remark 0701, scene 0704, cleared from scene 0745 (no transport).
+  'not-starting-cpr': { job: 'not-starting-cpr', start: '06:58:50', callsign: 'WU181', clearFromScene: true,
+    toEnroute: 1, toRemarks: 1, toScene: 3, onScene: 41 },
   // Sam: page 0948 (day, so TB81), Enroute 0949, scene 0955, cleared from scene 1052 (not transported): press and
   // hold MOBILE for 2 seconds goes straight to Clear (owner, 26 Nov 2026).
   'refusal': { job: 'refusal', start: '09:47:50', callsign: 'TB81', clearFromScene: true,

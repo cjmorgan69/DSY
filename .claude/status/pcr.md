@@ -105,3 +105,6 @@ ondansetron, GTN or ceftriaxone; the consult and the RV or cancellation as in ea
 
 PCR jobs `ross` and `rossAR` (29 Nov 2026): Ross's cardiac arrest, ending C (ROSC 1429, transport with a second crew);
 the AR job opens the walk-through with `?scope=ar&mode=student&ending=c`. Live (PR #410, merged 29 Nov 2026).
+
+PCR jobs `keith` and `keithAR` (1 Dec 2026): Keith, 79, ending A (obvious signs of death, not resuscitated, not
+transported): findings with times, consult 0709, SAPOL 0735, no declaration of life extinct by the crew. On a branch, not merged (1 Dec 2026).

@@ -120,3 +120,9 @@ next week `/stations/overdose/`, feedback `t=overdose`. Live (PR #402, merged 28
 `/classroom/cardiac-arrest/` (29 Nov 2026): copy of the overdose deck; video and key points from the module, Ross's job
 from Dispatch to the consult, a "Choose the ending" slide, then all three endings, MDT shots (SB81), PCR `ross`, stations
 next week `/stations/cardiac-arrest/`, feedback `t=cardiac-arrest`. Live (PR #410, merged 29 Nov 2026).
+
+## Not starting CPR case night
+
+`/classroom/not-starting-cpr/` (1 Dec 2026): copy of the cardiac arrest deck; video and key points from the module, Keith's
+job with a "Choose the ending" slide and all three endings, then telling Joan and SAPOL; MDT shots (WU181, hold MOBILE to
+clear), PCR `keith`, stations next week, feedback `t=not-starting-cpr`. On a branch, not merged (1 Dec 2026).
