@@ -300,3 +300,11 @@ transport under CPR; C signs of life, then re-arrest in the ambulance.
   CPR with the lifeguard in the back (DSY). C: re-arrest 1528, pull over, then drive on (DSY). No i-gel for ARs in children
   (owner, 1 Dec 2026): the AR story uses the OPA and BVM. MDT `cardiac-arrest-paeds`, PCR `archie`/`archieAR` (ending A), stations, deck, customiser
   `cardiac-arrest-paeds-ao` (published). Live (PR #412, merged 1 Dec 2026).
+
+## Pregnancy and birth (owner's choices, 1 Dec 2026; build in progress)
+
+Sources: CPP-059-AO Pregnancy and Birth - AO v1.0 (22 Jan 2025), CPP-060-AR, CTL-128 Obstetric aide-memoire, CTL-065
+Pregnancy RDR chart, CTL-061 APGAR, CPP-012-AO / CPP-035-AR Newborn Care (for after the birth). Owner (1 Dec 2026):
+imminent birth at home, then three endings (A uncomplicated birth, placenta, transport; B shoulder dystocia; C breech);
+near Elliston (EL crew), booked at Port Lincoln about 2 hours away; Emma, 29, 39 weeks, second baby (first labour 6
+hours), partner Ben, no known complications.
