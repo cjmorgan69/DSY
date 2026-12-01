@@ -1263,6 +1263,110 @@ window.PCR_JOBS = {
     marks: []
   },
 
+  emma: {
+    label: 'Emma, 29: imminent birth (AO)',
+    short: 'Emma',
+    walk: '/modules/pregnancy-birth-ao/?ending=a',
+    // From /modules/pregnancy-birth-ao/ ending A (1 Dec 2026): an uncomplicated birth on scene near Elliston, placenta, transport to Port Lincoln. This is Emma's card; the newborn gets her own (see the tip). All times are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Imminent birth at home, 39+2 weeks, G2 P1. Uncomplicated vaginal birth 0427 (live female). Placenta 0446, physiological.',
+      recommendation: 'Transport mother and newborn to Port Lincoln Hospital (booked birthing hospital) as advised by EOC Clinician; notified. Birth 0427, APGAR 8 and 9, cord clamped and cut after > 1 min. Placenta 0446 complete in bag. EBL ~250 mL, fundus checks and pads monitored. Obs within pregnancy RDR ranges. Watch for PPH.',
+      ecg: 'Not indicated.'
+    },
+    sections: {
+      pc: 'Strong labour, urge to push, 39+2 weeks, 2nd baby.',
+      phx: 'G2 P1. Previous labour 6 hours, vaginal birth. No complications this pregnancy (orange book). Singleton.',
+      medn: 'Pregnancy vitamins only (DSY). Nil known allergies.',
+      hx: 'Contractions from ~0200, every 2 min and strong by 0400. Waters broke ~0330, clear. Fetal movements normal today. Booked at Port Lincoln Hospital (~2 h). Partner Ben called 000.',
+      oa: '29F on hands and knees on lounge room floor, contracting, urge to push and to open bowels. Partner present. Orange book on table.',
+      cns: 'Alert, GCS 15, coping with contractions.',
+      skin: 'Warm, pink.',
+      cvs: 'HR 96, BP 118/72 between contractions (pregnancy RDR chart).',
+      resp: 'RR 20, SpO2 99% RA.',
+      pain: 'Labour pain, coping; no analgesia given (birth imminent).',
+      survey: '',
+      care: '0410 on scene. History (CTL-128): G2P1, 39+2/40, singleton, waters 0330 clear, contractions q2 min, urge to push. VPA with consent during contraction. Birth imminent: remained on scene.\n0414 EOC Clinician consulted: stay; clinical support/MedSTAR Kids notified. Maternity kit + newborn resus kit set up, room and towels warmed.\n0424 crowning, warm combine perineal guarding, panting encouraged. 0426 head born. 0427 shoulders and body with next contraction: live female, cried immediately. Dried, skin-to-skin, beanie, warm blankets. APGAR 8 (1 min), 9 (5 min).\n0429 cord clamped x3 (10/15/20 cm), cut between 2 furthest from newborn. VPA: nil significant tear, minimal bleeding.\n0446 placenta delivered (gush that stopped, cord lengthening), maternal effort + gravity only; bagged. EBL ~250 mL. Encouraged to void.\nTransported semi-recumbent with newborn, ambulance warmed, as per EOC Clinician; receiving facility notified.'
+    },
+    tips: {
+      care: 'Every time goes in: waters, the head, the birth, the cord, the placenta, each consult. The newborn has her own PCR (time of birth, APGAR at 1 and 5 min, temperature every 15 min, CPP-012-AO).',
+      phx: 'G and P, gestation, number of fetuses, complications, the orange book: the CTL-128 history.',
+      pain: 'In labour: pain relief as per the pain protocol (no opiates or ketamine). Say what was offered and why.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark (perineal findings go in the care notes).',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 0414 and after the birth.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '0413', rr: 20, o2: 'RA', spo2: 99, bp: '118/72', hr: 96, temp: 36.9, gcs: 15, evm: [4, 5, 6] },
+      { time: '0450', rr: 18, o2: 'RA', spo2: 99, bp: '112/70', hr: 92, gcs: 15, evm: [4, 5, 6] }
+    ],
+    drugs: [
+      ['0330', 'Waters broke (clear)'],
+      ['0410', 'On scene: birth imminent'],
+      ['0414', 'EOC Clinician consult'],
+      ['0426', 'Head born'],
+      ['0427', 'Birth: live female, cried'],
+      ['0429', 'Cord clamped and cut'],
+      ['0446', 'Placenta (EBL ~250 mL)']
+    ],
+    marks: []
+  },
+  emmaAR: {
+    label: 'Emma, 29: imminent birth (AR)',
+    short: 'Emma (AR)',
+    walk: '/modules/pregnancy-birth-ao/?scope=ar&ending=a',
+    walkStudent: '/modules/pregnancy-birth-ao/?scope=ar&mode=student&ending=a',
+    // From /modules/pregnancy-birth-ao/ ending A (1 Dec 2026): an uncomplicated birth on scene near Elliston, placenta, transport to Port Lincoln. This is Emma's card; the newborn gets her own (see the tip). All times are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Imminent birth at home, 39+2 weeks, G2 P1. Uncomplicated vaginal birth 0427 (live female). Placenta 0446, physiological.',
+      recommendation: 'Transport mother and newborn to Port Lincoln Hospital (booked birthing hospital) as advised by EOC Clinician; notified. Birth 0427, APGAR 8 and 9, cord clamped and cut after > 1 min. Placenta 0446 complete in bag. EBL ~250 mL, fundus checks and pads monitored. Obs within pregnancy RDR ranges. Watch for PPH.',
+      ecg: 'Not indicated.'
+    },
+    sections: {
+      pc: 'Strong labour, urge to push, 39+2 weeks, 2nd baby.',
+      phx: 'G2 P1. Previous labour 6 hours, vaginal birth. No complications this pregnancy (orange book). Singleton.',
+      medn: 'Pregnancy vitamins only (DSY). Nil known allergies.',
+      hx: 'Contractions from ~0200, every 2 min and strong by 0400. Waters broke ~0330, clear. Fetal movements normal today. Booked at Port Lincoln Hospital (~2 h). Partner Ben called 000.',
+      oa: '29F on hands and knees on lounge room floor, contracting, urge to push and to open bowels. Partner present. Orange book on table.',
+      cns: 'Alert, GCS 15, coping with contractions.',
+      skin: 'Warm, pink.',
+      cvs: 'HR 96, BP 118/72 between contractions (pregnancy RDR chart).',
+      resp: 'RR 20, SpO2 99% RA.',
+      pain: 'Labour pain, coping; no analgesia given (birth imminent).',
+      survey: '',
+      care: '0410 on scene. History (CTL-128): G2P1, 39+2/40, singleton, waters 0330 clear, contractions q2 min, urge to push. VPA with consent during contraction. Birth imminent: remained on scene.\n0414 EOC Clinician consulted: stay; clinical support/MedSTAR Kids notified. Maternity kit + newborn resus kit set up, room and towels warmed.\n0424 crowning, warm combine perineal guarding, panting encouraged. 0426 head born. 0427 shoulders and body with next contraction: live female, cried immediately. Dried, skin-to-skin, beanie, warm blankets. APGAR 8 (1 min), 9 (5 min).\n0429 cord clamped x3 (10/15/20 cm), cut between 2 furthest from newborn. VPA: nil significant tear, minimal bleeding.\n0446 placenta delivered (gush that stopped, cord lengthening), maternal effort + gravity only; bagged. EBL ~250 mL. Encouraged to void.\nTransported semi-recumbent with newborn, ambulance warmed, as per EOC Clinician; receiving facility notified.'
+    },
+    tips: {
+      care: 'Every time goes in: waters, the head, the birth, the cord, the placenta, each consult. The newborn has her own PCR (time of birth, APGAR at 1 and 5 min, temperature every 15 min, CPP-035-AR).',
+      phx: 'G and P, gestation, number of fetuses, complications, the orange book: the CTL-128 history.',
+      pain: 'In labour: pain relief as per the pain protocol. Say what was offered and why.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark (perineal findings go in the care notes).',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 0414 and after the birth.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '0413', rr: 20, o2: 'RA', spo2: 99, bp: '118/72', hr: 96, temp: 36.9, gcs: 15, evm: [4, 5, 6] },
+      { time: '0450', rr: 18, o2: 'RA', spo2: 99, bp: '112/70', hr: 92, gcs: 15, evm: [4, 5, 6] }
+    ],
+    drugs: [
+      ['0330', 'Waters broke (clear)'],
+      ['0410', 'On scene: birth imminent'],
+      ['0414', 'EOC Clinician consult'],
+      ['0426', 'Head born'],
+      ['0427', 'Birth: live female, cried'],
+      ['0429', 'Cord clamped and cut'],
+      ['0446', 'Placenta (EBL ~250 mL)']
+    ],
+    marks: []
+  },
+
   ron: {
     label: 'Ron, 67: hypoglycaemia (AO)',
     short: 'Ron',

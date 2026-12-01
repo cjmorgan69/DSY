@@ -200,7 +200,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   AR versions of the module and Greg's walk-through, AR PCR job `gregAR`; shared fix for story text on AR pages.
   Live (PR #391, merged 28 Nov 2026); the five lessons added in Supabase, Envenomation lesson link tidied.
 - Stations still to build: pain. The sepsis stations are not a lesson yet.
-- No MDT job yet: burns, spinal. No customiser yet: spinal.
+- MDT jobs for burns and spinal added (1 Dec 2026; on a branch, not merged). No customiser yet: spinal.
 - Seizures topic (28 Nov 2026), the first built AO and AR from the start with every part: module + video, walk-through
   (Josh, 27), MDT, PCR `josh`/`joshAR`, customiser `seizures-ao` (published), stations, case-night deck.
   Live (PR #398, merged 28 Nov 2026); eight lessons added in Supabase. Standard for every new topic from now on: `.claude/references/new-topic-recipe.md`.
@@ -224,8 +224,11 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   Live (PR #412, merged 1 Dec 2026); eight lessons added in Supabase.
 - Case-night decks for the 12 topics that had none (anaphylaxis, stroke, hypoglycaemia, sepsis, pain, headache, nausea,
   falls, burns, MVA baseline, spinal, dementia), 1 Dec 2026, on one shared builder `classroom/case-night/auto-build.js`
-  (see `classroom.md`). Every topic now has a deck. On a branch, not merged.
-- Next new topic: owner to pick from the completion plan (pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
+  (see `classroom.md`). Every topic now has a deck. Live (PR #413, merged 1 Dec 2026); 12 lessons added.
+- Pregnancy and birth topic (2 Dec 2026), AO and AR, every part: module + video, walk-through (Emma, 29, near Elliston)
+  with three endings (uncomplicated / shoulder dystocia / breech), MDT, PCR `emma`/`emmaAR`, customiser
+  `pregnancy-birth-ao` (unpublished until the merge), stations, case-night deck. On a branch, not merged.
+- Next new topic: owner to pick from the completion plan (PPH, newborn care ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.
 - Planned: a request portal (`/request/`) with an inbox panel on the dashboard; the Supabase roster (see `rosters.md`; stages 1 to 6 done by 18 Nov 2026 (database, people, emails, new roster page on the Summer Bay test roster, import rehearsal, dashboards); all 12 teams on the new roster: Lower Eyre and Central Eyre since 18 Nov 2026, West Coast since 19 Nov 2026 (stage 7); stage 8 tidy up done 28 Nov 2026 (Apps Scripts archived, sheets view-only): the move is complete).

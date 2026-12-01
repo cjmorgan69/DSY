@@ -9,6 +9,8 @@
    group: id in DSY_GROUPS (the category tiles on Run a session)
    module may be left out when a topic has only stations (the hub pages then show it as not made yet) */
 window.DSY_TOPICS = [
+  { id:'pregnancy-birth', group:'birth', title:'Pregnancy and birth', protocol:'CPP-059-AO', patient:'Emma, 29: 39 weeks, second baby, needing to push near Elliston',
+    module:'pregnancy-birth', walk:'/modules/pregnancy-birth-ao/', mdt:'pregnancy', custom:'pregnancy-birth-ao', stations:'/stations/pregnancy-birth/', pcr:'emma', slides:'/classroom/pregnancy-birth/' },
   { id:'cardiac-arrest', group:'heart', title:'Cardiac arrest (adult)', protocol:'CPP-002-AO', patient:'Ross, 66: collapsed on the green at the Streaky Bay bowls club',
     module:'cardiac-arrest', walk:'/modules/cardiac-arrest-ao/', mdt:'cardiac-arrest', custom:'cardiac-arrest-ao', stations:'/stations/cardiac-arrest/', pcr:'ross', slides:'/classroom/cardiac-arrest/' },
   { id:'cardiac-arrest-paeds', group:'heart', title:'Cardiac arrest (children)', protocol:'CPP-043-AO', patient:'Archie, 2: pulled from the toddler pool at the Cummins swimming pool',
@@ -40,11 +42,11 @@ window.DSY_TOPICS = [
   { id:'falls', group:'trauma', title:'Falls', protocol:'CPP-045-AO', patient:'Mavis, 81: a long lie on the bathroom floor, Cummins',
     module:'falls', walk:'/modules/falls-ao/', mdt:'falls', custom:'falls-ao', stations:'/stations/falls/', pcr:'mavis', slides:'/classroom/falls/' },
   { id:'burns', group:'trauma', title:'Burns', protocol:'CPP-006-AO', patient:'Daniel, 42: diesel flash burn to the face',
-    module:'burns', walk:'/modules/burns/', custom:'burns-ao', stations:'/stations/burns/', pcr:'daniel', slides:'/classroom/burns/' },
+    module:'burns', walk:'/modules/burns/', mdt:'burns', custom:'burns-ao', stations:'/stations/burns/', pcr:'daniel', slides:'/classroom/burns/' },
   { id:'mva-baseline', group:'trauma', title:'Baseline obs at a high-speed MVA', protocol:'CPP-063-AO', patient:'Jason, 34: rollover near Cummins, walking and "fine"',
     module:'mva-baseline', walk:'/modules/mva-ao/', mdt:'mva', custom:'mva-ao', stations:'/stations/mva/', pcr:'jason', slides:'/classroom/mva-baseline/' },
   { id:'spinal', group:'trauma', title:'Spinal precautions', protocol:'CPP-018-AO', patient:'Neil, 67: ladder fall, walked to the kitchen table',
-    module:'spinal', walk:'/modules/spinal-ao/', stations:'/stations/spinal/', pcr:'neil', slides:'/classroom/spinal/' },
+    module:'spinal', walk:'/modules/spinal-ao/', mdt:'spinal', stations:'/stations/spinal/', pcr:'neil', slides:'/classroom/spinal/' },
   { id:'dementia', group:'brain', title:'Dementia and changed behaviours', protocol:'CPP-017-AO', patient:'Jo-Anne, 84: doesn\'t recognise her husband tonight',
     module:'dementia', walk:'/modules/dementia-ao/', mdt:'dementia', custom:'dementia-ao', stations:'/stations/dementia/', pcr:'joanne', slides:'/classroom/dementia/' },
   { id:'bushfire', group:'safety', title:'Bushfire and burnover', protocol:'PRO-239', patient:'Crew safety on a fire day, and the burnover drill',
@@ -79,7 +81,6 @@ window.DSY_PLANNED = [
   { group:'trauma', title:'Chest trauma', protocol:'CPP-158-AO' },
   { group:'medical', title:'Hypothermia (severe and unresponsive)', protocol:'CPP-019-AO' },
   { group:'medical', title:'Button battery ingestion', protocol:'CPP-065-AO' },
-  { group:'birth', title:'Pregnancy and birth', protocol:'CPP-059-AO' },
   { group:'birth', title:'Primary postpartum haemorrhage', protocol:'CPP-053-AO' },
   { group:'birth', title:'Newborn care and resuscitation', protocol:'CPP-012-AO' },
   { group:'decisions', title:'Treat and refer', protocol:'CPP-055-AO' },

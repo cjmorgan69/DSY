@@ -177,3 +177,9 @@ for CPP-040-AR. Live (PR #411, merged 1 Dec 2026).
 
 `/stations/cardiac-arrest-paeds/` (1 Dec 2026): 1 breaths that work, 2 CPR 30:2 and the AED on a child, 3 the i-gel in a
 child (AR box), 4 the early call and CPR on the move. Live (PR #412, merged 1 Dec 2026).
+
+## Pregnancy and birth
+
+`/stations/pregnancy-birth/` (2 Dec 2026): 1 is it imminent (history and set-up), 2 the birth, 3 after the birth (baby,
+cord, placenta, bleeding), 4 when it isn't normal (breech, cord prolapse, shoulder dystocia; manoeuvres only when
+directed). On a branch, not merged (2 Dec 2026).

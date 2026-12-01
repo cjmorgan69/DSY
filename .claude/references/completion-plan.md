@@ -91,3 +91,5 @@ In the suggested order from `ao-protocols.md`. Each one: the full AO set, then i
 2. Which topics get a case-night deck (13 clinical topics have none)?
 3. Cardiac arrest: what may the scenario show, given "no CPR detail in scenarios"? (Adult built at the level of the protocol steps, 29 Nov 2026: owner to confirm.)
 4. Should the AR version be on the walk-through for small-difference topics, or the module only?
+
+Pregnancy and birth (CPP-059-AO) BUILT 2 Dec 2026, AO and AR, every part (on a branch, not merged).
