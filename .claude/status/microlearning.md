@@ -404,3 +404,12 @@ Arrest; Roadside to Resus" (May 2018). Intro video: Lee, two takes (31.8 s + 43.
 principles, imminent signs as the tile row, second stage, warning signs, third stage, transport; AO/AR scoped where the
 protocols differ: pain protocol, PPH, transport options), birth checker, 17 quiz questions, practical "a calm birth",
 Resus Room "Maternal Emergencies; Roadside to Resus" (Mar 2021). Intro video: Lee, two takes (43.0 s + 43.2 s), 1:27. Live (PR #414, merged 2 Dec 2026).
+
+## Newborn care and resuscitation (AO and AR, 2 Dec 2026)
+
+`/microlearning/newborn-care/`: sources CPP-012-AO v8.0 (22 Jan 2025), CPP-035-AR v3.0, CTL-061 APGAR, CTL-128 (newborn
+side). Key points (routine care, the first 30 seconds, MRSOPA tile row for AO / mask-head-mouth-suction-consult for AR,
+the heart rate box, trend and transport), checker (breathing, chest rise, HR, seconds, temperature), APGAR and SpO2
+reference, 19 quiz questions, practical "breaths that move the chest", Resus Room "Newborn Life Support; Roadside to
+Resus" (Apr 2021). AR footer flags the CPP-035-AR BGL ">= 2.5" line (probably a typo). Intro video: Lee, two takes,
+1:24. On a branch, not merged.

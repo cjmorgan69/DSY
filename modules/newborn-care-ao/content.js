@@ -140,7 +140,7 @@ window.MODULE = {
       } },
       { text: "2159. A green plug of mucus at his mouth: AO1 suctions the mouth, then the nose, and refits a smaller mask with a firmer seal. Now the chest rises with each breath. 2159:20: one minute of ventilation: AO2 adds 100% oxygen at 10 L/min.", muted: true },
       { box: { title: "The EOC Clinician call (story)", items: [
-        "AO2 at 2159: \"Term baby born at 2158, born flat, meconium in the waters. We're ventilating, chest rising now, oxygen on. Mum is well. We're 35 minutes from Cleve. We need help.\"",
+        "AO2 at 2159: \"Term baby born at 2158, born flat, meconium in the waters. We're ventilating, chest rising now, oxygen on. Mum is well. We're 35 minutes from Cleve Hospital. We need help.\"",
         "The EOC Clinician (story): \"I'm getting the MedSTAR paediatric retrieval consultant on the line now. Tell me his heart rate as soon as you have it.\""
       ] } }
     ] },
@@ -159,7 +159,7 @@ window.MODULE = {
         teaching: ["A rising heart rate is the best sign that it's working (CPP-012-AO)", "Persistent cyanosis with a good heart rate: oxygen 10 L/min via tubing near the nose and mouth"],
         realJob: "The cry is the sound everyone has been waiting for. Keep your hands near him anyway."
       } },
-      { text: "2215. Temperature 36.6 in the NeoHelp suit; BGL 3.2. The EOC Clinician (story), with MedSTAR Kids: \"He's stable. Transport both of them to Port Lincoln, her booked hospital, ambulance warm. I'll notify them.\"", muted: true }
+      { text: "2215. Temperature 36.6 in the NeoHelp suit; BGL 3.2. The EOC Clinician (story), with MedSTAR Kids: \"He's stable. Transport both of them to Port Lincoln Hospital, her booked hospital, ambulance warm. I'll notify them.\"", muted: true }
     ] },
 
     /* ---------- Ending B: heart rate 60 to 100 ---------- */
@@ -197,9 +197,9 @@ window.MODULE = {
         decisions: [{ q: "HR 50 with good chest rise. What does CPP-012-AO say?", options: ["Keep ventilating only", "Commence CPR 3:1 with 100% oxygen", "Give oxygen near the face"], answer: 1,
           why: "HR < 60: commence CPR, 3:1 (compressions to ventilation), 2 thumbs, hands encircling chest, lower third sternum; pause for ventilations; 100% oxygen (10 L/min) (CPP-012-AO)." }]
       } },
-      { text: "2201. After a minute of CPR, HR 70: compressions stop, IPPV with oxygen continues. 2203: HR 120, he gasps. The EOC Clinician (story), with MedSTAR Kids: \"Well done. He's unstable: go now to Cleve Hospital, keep ventilating as he needs, keep him warm. MedSTAR Kids is coming to Cleve.\"", muted: true },
+      { text: "2201. After a minute of CPR, HR 70: compressions stop, IPPV with oxygen continues. 2203: HR 120, he gasps. The EOC Clinician (story), with MedSTAR Kids: \"Well done. He's unstable: go now to Cleve Hospital, keep ventilating as he needs, keep him warm. MedSTAR Kids is coming to Cleve Hospital.\"", muted: true },
       { breakpoint: { title: "Urgent transport", type: "Decision making",
-        prompts: ["Who goes in the back, and who drives?", "How do you keep him warm?", "What about Lucy?", "What do you hand over at Cleve?"],
+        prompts: ["Who goes in the back, and who drives?", "How do you keep him warm?", "What about Lucy?", "What do you hand over at Cleve Hospital?"],
         expected: [
           "AO1 with the baby (breaths and heart rate); AO2 drives; Lucy and Mark travel too if it is safe (DSY: discuss with the EOC Clinician)",
           "NeoHelp suit and TransWarmer (lined); ambulance warmed to 25 degrees; temperature every 15 minutes (CPP-012-AO)",

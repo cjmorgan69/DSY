@@ -183,3 +183,9 @@ child (AR box), 4 the early call and CPR on the move. Live (PR #412, merged 1 De
 `/stations/pregnancy-birth/` (2 Dec 2026): 1 is it imminent (history and set-up), 2 the birth, 3 after the birth (baby,
 cord, placenta, bleeding), 4 when it isn't normal (breech, cord prolapse, shoulder dystocia; manoeuvres only when
 directed). Live (PR #414, merged 2 Dec 2026).
+
+## Newborn care
+
+`/stations/newborn-care/` (2 Dec 2026): 1 ready before the birth and the first 30 seconds, 2 breaths that move the chest
+(MRSOPA; AR box), 3 the heart rate decides (CPR 3:1), 4 warm, checked and on the way (NeoHelp, TransWarmer, APGAR, BGL,
+where to; AR box). On a branch, not merged.
