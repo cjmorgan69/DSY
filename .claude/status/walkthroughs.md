@@ -253,3 +253,16 @@ after the ISBAR); B no support, consult, resuscitation ceased on the EOC Clinici
 second Streaky Bay crew drives, Streaky Bay Hospital. Paramedics from Ceduna about 50 minutes (owner). AR: CPP-028-AR,
 i-gel kept (owner); whether ARs ventilate without pausing once the i-gel is in is flagged for the lead instructor. MDT
 `cardiac-arrest`, PCR `ross`/`rossAR` (ending C), stations, deck, customiser `cardiac-arrest-ao` (published). Live (PR #410, merged 29 Nov 2026).
+
+## Not starting CPR (owner's choices, 1 Dec 2026; build in progress)
+
+Sources: CPP-020-AO Non-Initiation of CPR v3.0 (8 Dec 2016, no review date shown; very old), CPP-040-AR v2.0 (4 Jan
+2019: same list, plus "If CPR not initiated consult EOC clinician for advice"), CPG-068-P v2.1, CTL-059 Declaration of
+Life Extinct (Statement for PCR), CTL-067 Consent. Owner (1 Dec 2026):
+- One call, three endings (`?ending=a|b|c`): A obvious signs of death (rigor, lividity); B a valid ACD / the family
+  states his wishes; C doubt, so CPR starts (the cardiac arrest protocol).
+- Wudinna, morning (WU81); found in the morning by his wife, who sleeps in a separate room.
+- AO crew consults the EOC Clinician; the AO does NOT declare life extinct (no CTL-059 statement by the AO). The PCR
+  records what was found and the advice. AR consults as CPP-040-AR says.
+- After: the crew requests SAPOL attendance; SAPOL take over the scene after speaking with the crew; SAPOL contact the
+  GP to see whether a cause of death will be given, then organise the funeral director with the family.
