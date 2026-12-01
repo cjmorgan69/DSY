@@ -1,0 +1,45 @@
+{
+ "_note": "Narration script for the AO pregnancy and birth module (CPP-059-AO v1.0, CTL-128). Lee voice on eleven_v4, [calmly] prefix, short conversational sentences, recorded as two takes (scenes 1 to 4, then 5 to 8). The prompt spells EOC as letters and 'perineum' as 'perry-nee-um'; captions use the text here.",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Pregnancy and birth.",
+    "What every Ambulance Officer needs to know."
+  ] },
+  { "head": "Hands off", "sentences": [
+    "Most births need very little from us.",
+    "Be calm, warm, and ready.",
+    "Give privacy, ask consent, and let them follow their own instincts."
+  ] },
+  { "head": "Is it imminent?", "sentences": [
+    "Look for crowning, stronger and closer contractions, an urge to push, and a bulging perineum.",
+    "Not imminent? Transport, lying on the left side or semi-reclined.",
+    "Imminent? Stay, set up the maternity kit, and call the EOC Clinician."
+  ] },
+  { "head": "The birth", "sentences": [
+    "As the head crowns, a warm combine on the perineum.",
+    "Encourage panting.",
+    "Note the time the head is born, then wait for the next contraction.",
+    "Support the baby. Never pull."
+  ] },
+  { "head": "Sixty seconds", "sentences": [
+    "The shoulders should come with the next contraction, or within sixty seconds.",
+    "If they don't, call it: suspected shoulder dystocia.",
+    "Get help, and only do the manoeuvres if the EOC Clinician directs you."
+  ] },
+  { "head": "Not a head?", "sentences": [
+    "Something that isn't a head? Think breech, and help them onto all fours.",
+    "A cord at the opening? Knee to chest, and go.",
+    "Both need the aide-memoire and the EOC Clinician."
+  ] },
+  { "head": "After the birth", "sentences": [
+    "Skin to skin, dry, and warm.",
+    "Wait more than a minute before you clamp the cord.",
+    "The placenta comes on its own, with gravity. Never pull it."
+  ] },
+  { "head": "Watch the bleeding", "sentences": [
+    "More than five hundred mils, or a steady trickle, is a haemorrhage.",
+    "Keep checking the obs, and get help early.",
+    "Now, try the birth checker on this page."
+  ] }
+ ]
+}
