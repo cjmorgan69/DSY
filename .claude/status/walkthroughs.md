@@ -279,3 +279,7 @@ CPP-043-AO exports blank: asked the owner for app screenshots (1 Dec 2026). Owne
 farm dam by a parent who starts CPR; farm near Cummins, summer afternoon, CU81, Cummins Hospital about 15 minutes; three
 endings like Ross (A signs of life after good breaths, transport; B transport under CPR; C clinical support meets the
 crew on the way).
+Changed by the owner (1 Dec 2026): the job is at the Cummins swimming pool (a toddler, 2, drowning), only a short
+distance from the hospital; the focus is the initial treatment and good CPR en route if that is the outcome. Proposed
+endings (DSY, for the owner to confirm): A signs of life after good breaths, transport; B no signs of life, transport
+under CPR; C signs of life, then re-arrest in the ambulance, CPR en route.
