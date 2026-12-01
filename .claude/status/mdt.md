@@ -73,4 +73,7 @@ Cardiac arrest job `cardiac-arrest` (29 Nov 2026): Ross, 66, Streaky Bay bowls c
 club AED; the expected text covers the three endings. Customiser link via `link('cardiac-arrest', 'cardiac-arrest-ao', ...)`. Live (PR #410, merged 29 Nov 2026).
 
 Not starting CPR job `not-starting-cpr` (1 Dec 2026): Keith, 79, Wudinna, 0659 (WU181), wife found him in bed; the
-expected text covers the three endings (no transport, SAPOL). Customiser link via `link('not-starting-cpr', ...)`. On a branch, not merged (1 Dec 2026).
+expected text covers the three endings (no transport, SAPOL). Customiser link via `link('not-starting-cpr', ...)`. Live (PR #411, merged 1 Dec 2026).
+
+Children's cardiac arrest job `cardiac-arrest-paeds` (1 Dec 2026): Archie, 2, Cummins swimming pool, 1512 (CU81),
+lifeguard CPR and the pool AED; Cummins Hospital about 3 minutes. Customiser link via `link('cardiac-arrest-paeds', ...)`. On a branch, not merged (1 Dec 2026).

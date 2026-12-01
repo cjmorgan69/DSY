@@ -16,10 +16,10 @@ settings or play files you leave in the container: send files with the file tool
 - `/microlearning/shared/` - `module.js`, `module.css`, `landing.js`, `related.js` (pages on the same protocol link to
   each other), `dsy-logo.png`. `/training/theme.css` is the shared colour and type theme.
 - `/microlearning/tools/video/` - the narrated intro-video pipeline (`make.sh`, `align.py`, `render.js`, `voice.json`).
-- `/modules/` - walk-through scenarios. 20 are rebuilt (16 converted plus the new refusal, seizures, amputation, overdose and cardiac arrest ones; 29 Nov 2026) on the microlearning template with facilitator and student
+- `/modules/` - walk-through scenarios. 21 are rebuilt (16 converted plus the new refusal, seizures, amputation, overdose, cardiac arrest and not-starting-CPR ones; 1 Dec 2026) on the microlearning template with facilitator and student
   versions (their `index.html` loads `microlearning/shared/module.js`); the rest are the old standalone style.
 - `/scenarios/` - trial scenario customiser: pick a walk-through and change its local details (names, places, times).
-  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 20 templates (every rebuilt walk-through except spinal), all published (29 Nov 2026).
+  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 21 templates (every rebuilt walk-through except spinal), all published (1 Dec 2026).
 - `/training/` - the training-session app (Supabase). `/teams/`, `/region/` - team and region pages. A session can
   have several lessons (`sessions.lesson_ids`, in order; a trigger keeps `lesson_id` = the first one).
 - `/userguides/` - user guides: home, Team Leaders (`leaders/`, source for the dashboard's Ask DSY helper), rosters, MDT.
@@ -99,7 +99,10 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
   consult line; CPP-040-AR does) and do not declare life extinct. Then the crew requests SAPOL; SAPOL take over the scene,
   contact the GP about a cause of death and organise the funeral director with the family.
 - i-gel (CPPRO-020) in cardiac arrest: ARs use it too (owner, 29 Nov 2026: an AR course skill; CPPRO-020 lists ARs in its
-  application, though CPP-028-AR does not mention an SGA).
+  application, though CPP-028-AR does not mention an SGA). Adults only: NO i-gel for ARs in children (owner, 1 Dec 2026;
+  CPP-043-AR has basic care including an OPA and BVM breaths).
+- CPP-043-AO (children's cardiac arrest) exports blank: read from the owner's app screenshots (1 Dec 2026). In children a
+  pause for breaths is still needed once an SGA is in (unlike adults).
 - Eyre Peninsula call signs (owner, 11 Nov 2026): XX81 for jobs between 0800 and 1800, XX181 between 1800 and 0800
   (Tumby Bay TB81 / TB181, Cleve CL81 / CL181, Port Neill PT181 at night). Use them in MDT screenshots and jobs.
   Team letters (owner, 16 Nov 2026): TB Tumby Bay, CU Cummins, PT Port Neill, CF Coffin Bay, CL Cleve, CW Cowell,
@@ -213,9 +216,13 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   Live (PR #410, merged 29 Nov 2026); eight lessons added in Supabase.
 - Not starting CPR topic (1 Dec 2026), AO and AR, every part: module + video, walk-through (Keith, 79, found in bed by his
   wife in Wudinna) with three endings (obvious death / ACD / CPR started), MDT, PCR `keith`/`keithAR`, customiser
-  `not-starting-cpr-ao` (unpublished until the merge), stations, case-night deck. AOs consult and do not declare life
-  extinct; SAPOL take over (owner). On a branch, not merged.
-- Next new topic: owner to pick from the completion plan (children's cardiac arrest, pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
+  `not-starting-cpr-ao` (published), stations, case-night deck. AOs consult and do not declare life
+  extinct; SAPOL take over (owner). Live (PR #411, merged 1 Dec 2026); eight lessons added in Supabase.
+- Children's cardiac arrest topic (1 Dec 2026), AO and AR, every part: module + video, walk-through (Archie, 2, drowning
+  at the Cummins swimming pool) with three endings (signs of life / transport under CPR / re-arrest en route), MDT, PCR
+  `archie`/`archieAR`, customiser `cardiac-arrest-paeds-ao` (unpublished until the merge), stations, case-night deck.
+  On a branch, not merged.
+- Next new topic: owner to pick from the completion plan (pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.
 - Planned: a request portal (`/request/`) with an inbox panel on the dashboard; the Supabase roster (see `rosters.md`; stages 1 to 6 done by 18 Nov 2026 (database, people, emails, new roster page on the Summer Bay test roster, import rehearsal, dashboards); all 12 teams on the new roster: Lower Eyre and Central Eyre since 18 Nov 2026, West Coast since 19 Nov 2026 (stage 7); stage 8 tidy up done 28 Nov 2026 (Apps Scripts archived, sheets view-only): the move is complete).

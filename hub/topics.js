@@ -11,6 +11,8 @@
 window.DSY_TOPICS = [
   { id:'cardiac-arrest', group:'heart', title:'Cardiac arrest (adult)', protocol:'CPP-002-AO', patient:'Ross, 66: collapsed on the green at the Streaky Bay bowls club',
     module:'cardiac-arrest', walk:'/modules/cardiac-arrest-ao/', mdt:'cardiac-arrest', custom:'cardiac-arrest-ao', stations:'/stations/cardiac-arrest/', pcr:'ross', slides:'/classroom/cardiac-arrest/' },
+  { id:'cardiac-arrest-paeds', group:'heart', title:'Cardiac arrest (children)', protocol:'CPP-043-AO', patient:'Archie, 2: pulled from the toddler pool at the Cummins swimming pool',
+    module:'cardiac-arrest-paeds', walk:'/modules/cardiac-arrest-paeds-ao/', mdt:'cardiac-arrest-paeds', custom:'cardiac-arrest-paeds-ao', stations:'/stations/cardiac-arrest-paeds/', pcr:'archie', slides:'/classroom/cardiac-arrest-paeds/' },
   { id:'not-starting-cpr', group:'heart', title:'Not starting CPR', protocol:'CPP-020-AO', patient:'Keith, 79: found unresponsive in bed by his wife, Wudinna',
     module:'not-starting-cpr', walk:'/modules/not-starting-cpr-ao/', mdt:'not-starting-cpr', custom:'not-starting-cpr-ao', stations:'/stations/not-starting-cpr/', pcr:'keith', slides:'/classroom/not-starting-cpr/' },
   { id:'chest-pain', group:'heart', title:'Chest pain', protocol:'CPP-007-AO', patient:'Graham, 62: chest pain not settling with his own GTN',
@@ -74,7 +76,6 @@ window.DSY_GROUPS = [
    Move one into DSY_TOPICS (with its group) when its module or scenario is made.
    Full list of the 34 AO protocols: .claude/references/ao-protocols.md */
 window.DSY_PLANNED = [
-  { group:'heart', title:'Cardiac arrest (children)', protocol:'CPP-043-AO' },
   { group:'trauma', title:'Chest trauma', protocol:'CPP-158-AO' },
   { group:'medical', title:'Hypothermia (severe and unresponsive)', protocol:'CPP-019-AO' },
   { group:'medical', title:'Button battery ingestion', protocol:'CPP-065-AO' },

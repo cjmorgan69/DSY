@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="/shared/gate.js?v=20261201g" data-level="stations"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Children's cardiac arrest skills stations - DSY Training</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../shared/dsy-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../shared/dsy-favicon-192.png">
+<link rel="apple-touch-icon" href="../../shared/dsy-touch-180.png">
+<meta name="theme-color" content="#1f5b43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../training/theme.css?v=20261201g">
+<style>
+/* Skills stations: a self-run practical night. The pages are drawn from STATIONS below.
+   Routes: #s1 to #s4 one station, #end finish together, #setup instructor sheet, #print everything for printing. */
+.wrap { gap: 1.1rem; }
+.top a { color: inherit; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.card h3 { font-size: 1.1rem; }
+.card.warn { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.card.red { background: color-mix(in srgb, var(--danger) 11%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.card.dsy { border-style: dashed; }
+.src { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.src b { color: var(--brand); font-weight: 700; }
+.door { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-left: 8px solid var(--brand); border-radius: var(--radius); padding: .9rem 1rem; }
+.door .n { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
+  background: var(--brand-soft); color: var(--brand); font-size: 1.15rem; }
+.door.done .n { background: var(--ok); color: #fff; }
+.door div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.door small { color: var(--muted); }
+.door.alt { border-left-color: var(--accent); }
+ol.steps { padding-left: 1.4rem; display: flex; flex-direction: column; gap: .45rem; list-style: decimal; }
+ul.dots { display: flex; flex-direction: column; gap: .35rem; }
+ul.dots li { padding-left: 1.1rem; position: relative; }
+ul.dots li::before { content: "›"; position: absolute; left: 0; font-weight: 800; color: var(--brand); }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+.case .who { font-weight: 700; }
+.case details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.case details[open] summary { margin-bottom: .35rem; }
+.answer { font-size: .95rem; }
+table.t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.t th, table.t td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ticks { display: flex; flex-direction: column; gap: .2rem; }
+.ticks label { display: flex; gap: .65rem; align-items: flex-start; padding: .35rem 0; cursor: pointer; }
+.ticks input { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .15rem; accent-color: var(--brand); }
+.field { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.field input, .field textarea { font-weight: 400; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qr { display: flex; align-items: center; gap: 1rem; }
+.qr .code { flex: none; background: #fff; padding: 6px; border-radius: 6px; }
+.qr .code img, .qr .code canvas { display: block; width: 110px; height: 110px; }
+.foot { font-size: .8rem; color: var(--muted); }
+.pagebreak { display: none; }
+.printonly { display: none; }
+[hidden] { display: none !important; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --brand: #1f5b43; --brand-soft: #e7efe9; color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  .wrap, .stack { display: block; width: 100%; padding: 0; }
+  .wrap > * + *, .stack > * + * { margin-top: .6rem; }
+  .card { display: block; } .card > * + * { margin-top: .4rem; }
+  .noprint { display: none !important; }
+  .printonly { display: block; }
+  .pagebreak { display: block; break-after: page; height: 0; }
+  .case, tr, li, .qr, .ticks label { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .card { padding: .6rem .8rem; gap: .4rem; }
+  .case details summary { display: none; }
+  .answer::before { content: "Answer: "; font-weight: 700; }
+  .ticks label { display: block; padding: .15rem 0; }
+  .ticks label::before { content: "☐"; font-size: 1.1rem; margin-right: .5rem; }
+  .ticks input { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Children's cardiac arrest skills stations (AO, with AR boxes). Built 1 Dec 2026 with the module
+   /microlearning/cardiac-arrest-paeds/ and the walk-through /modules/cardiac-arrest-paeds-ao/ (Archie, 2, the Cummins pool).
+   Sources: CPP-043-AO Cardiac Arrest (Paediatric) - AO (SAAS Clinical app screenshots, 1 Dec 2026); CPP-043-AR v1.0;
+   CPPRO-020 i-gel Supraglottic Airway v1.1. Owner (1 Dec 2026): no i-gel for ARs in children. Patient cards, EOC Clinician lines and how-to-run notes are DSY-written. CPR on manikins only. */
+var SRC = {
+  cpp043: "CPP-043-AO Cardiac Arrest (Paediatric) - AO",
+  cpp043r: "CPP-043-AR Cardiac Arrest (Paediatric) - AR v1.0",
+  c020: "CPPRO-020 i-gel Supraglottic Airway v1.1",
+  lead: "DSY lead instructor",
+  dsy: "DSY-written for practice: check with your instructor"
+};
+
+var STATIONS = [
+{ id: "s1", n: 1, title: "Breaths that work", mins: 15,
+  goal: "Get the chest rising with every breath on a child: the right mask, the seal, the head position, suction and an OPA.",
+  kit: ["A toddler or child manikin (an infant one too, if you have it)", "Child BVM with masks in several sizes, oxygen tubing", "Suction and OPAs", "A cup of water (for the 'drowning' card)"],
+  blocks: [
+    { h: "Why breaths first", src: ["cpp043"], list: [
+      "Most children's cardiac arrests are initially respiratory arrests which progress to cardiac arrest",
+      "It is essential to ensure effective ventilation during CPR",
+      "Basic care including an OPA"
+    ] },
+    { h: "Patient cards: is it working?", src: ["dsy"], cases: [
+      { who: "A. No chest rise", text: "You squeeze the bag and the chest doesn't move.", answer: "Re-position the head, check the mask covers the mouth and nose, two hands on the mask, suction, an OPA. Watch again (DSY)." },
+      { who: "B. Water in the mouth", text: "Pulled from the pool, water bubbling at the lips.", answer: "Suction the mouth; roll briefly to drain only if the airway is blocked; then breaths (DSY)." },
+      { who: "C. A tiny face", text: "The adult mask covers his eyes.", answer: "Change to a child mask that covers the mouth and nose only (DSY)." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Pick the mask by fitting it to the manikin's face. Seal with two hands if you can; your partner squeezes the bag.",
+      "Give 2 breaths and watch for chest rise. Fix one thing at a time until it rises every time.",
+      "Swap. Try with one hand on the mask, then size an OPA and try again."
+    ] }
+  ],
+  checks: ["Mask covers mouth and nose only", "Chest rises with each breath", "Fixed a failed breath (head, seal, suction, OPA)", "OPA sized and inserted", "Oxygen attached"] },
+
+{ id: "s2", n: 2, title: "CPR 30:2 and the AED on a child", mins: 15,
+  goal: "CPR 30:2 at about a third of the chest depth, and the AED pads front and back on a small child.",
+  kit: ["A toddler manikin", "An AED trainer with adult training pads", "A metronome app at 110", "A watch"],
+  blocks: [
+    { h: "CPR (CPP-043-AO)", src: ["cpp043", "cpp043r"], list: [
+      "Start CPR: 30 compressions to 2 ventilations; request clinical support",
+      "100 to 120 a minute, about a third of the chest depth, full recoil, minimal interruptions",
+      "Swap operators to keep compressions good, ideally every 2 minutes"
+    ] },
+    { h: "The AED in children", src: ["cpp043"], tone: "warn", list: [
+      "Defibrillation is rarely required in children",
+      "Standard adult AEDs and pads suit children older than 8",
+      "Under 8, with no paediatric mode or pads, it is still reasonable to use adult pads and energy",
+      "Use anterior/posterior (front and back) pad placement on small children. After a shock, CPR straight away"
+    ] },
+    { h: "Patient cards", src: ["dsy", "cpp043"], cases: [
+      { who: "A. Pads side by side", text: "The pool AED's adult pads are almost touching on a toddler's chest.", answer: "Move them: one front, one back (anterior/posterior)." },
+      { who: "B. A 10 year old", text: "Collapsed at football. Shock advised.", answer: "Adult pads suit children over 8. If the scene is safe, shock, then CPR straight away." },
+      { who: "C. No children's pads", text: "Your AED has no paediatric pads or mode. The child is 4.", answer: "Still reasonable to use the adult pads and energy setting; front and back." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Two minutes of 30:2 on the toddler manikin to the metronome. Your partner watches depth (a third of the chest) and recoil.",
+      "Place the pads front and back without a long pause: roll the child with the back pad, then the front.",
+      "On 'analysing': hands off. Then straight back on. Swap."
+    ] }
+  ],
+  checks: ["30:2 with short pauses for breaths", "About a third of the chest depth, full recoil", "Pads front and back", "Hands off for analysis only", "Clinical support requested"] },
+
+{ id: "s3", n: 3, title: "The i-gel in a child", mins: 15,
+  goal: "Size and insert an i-gel in a child, and keep pausing compressions for the breaths.",
+  kit: ["A child airway manikin", "Training i-gels size 1, 2 and 3, lubricant, tape", "BVM and suction"],
+  blocks: [
+    { h: "When and which (CPP-043-AO, CPPRO-020)", src: ["cpp043", "c020"], list: [
+      "After a shock, or no shock advised: when possible, insert an SGA",
+      "Size by weight: size 2 (grey) 10 to 25 kg; size 1 (pink) 2 to 5 kg; size 3 (yellow) 30 to 60 kg",
+      "Unconscious, no gag reflex. No more than 2 attempts. Remove it if the child gags"
+    ] },
+    { h: "Children: still pause", src: ["cpp043"], tone: "warn", list: [
+      "A pause in compressions is required before ventilation, with basic airway care AND once an SGA is in",
+      "This is different from adults: do not compress through the breaths"
+    ] },
+    { h: "Ambulance Responders", src: ["cpp043r", "lead"], tone: "warn", list: [
+      "No i-gel for ARs in children (lead instructor, 1 Dec 2026): CPP-043-AR does not include an SGA",
+      "ARs: basic care including an OPA, BVM breaths with a short pause. Use this station to practise the BVM and OPA"
+    ] },
+    { h: "Patient cards", src: ["dsy", "c020"], cases: [
+      { who: "A. Archie, about 12 kg", text: "Which i-gel?", answer: "Size 2 (grey, 10 to 25 kg)." },
+      { who: "B. He gags", text: "After good breaths he gags and coughs on the i-gel.", answer: "Signs of life: remove it, back to basic airway care, suction ready." },
+      { who: "C. A 9 kg baby", text: "Size 1 is 2 to 5 kg and size 2 is 10 to 25 kg.", answer: "Neither fits well: good BVM breaths with an OPA; ask the EOC Clinician (DSY)." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Partner does 30:2 on the manikin. Size, check and lubricate the i-gel during compressions.",
+      "Insert it during a pause, check chest rise, tape it.",
+      "Carry on with 30:2, pausing for each pair of breaths. Swap."
+    ] }
+  ],
+  checks: ["Sized by weight", "Prepared during compressions", "Checked chest rise and taped", "Kept pausing for the breaths", "Said the 2-attempt limit"] },
+
+{ id: "s4", n: 4, title: "The early call and CPR on the move", mins: 20,
+  goal: "Make the early call to the EOC Clinician, move a child under CPR to the ambulance, and keep CPR good on the way.",
+  kit: ["A toddler manikin and a stretcher (or a mattress on a trolley)", "Two phones", "An AED trainer"],
+  blocks: [
+    { h: "The call, and continuing to hospital", src: ["cpp043"], list: [
+      "Seek early advice from the EOC Clinician while CPR is in progress. Early clinical support and consult are essential",
+      "If paediatric resuscitation is commenced, it should generally be continued to hospital",
+      "To cease resuscitation, consult the EOC Clinician for advice"
+    ] },
+    { h: "Signs of life, and re-arrest", src: ["cpp043", "cpp043r"], list: [
+      "AO: stop CPR; basic care; consult the EOC Clinician; transport and notify the receiving facility",
+      "AR: cease CPR; basic care; if not already done, consult the EOC Clinician",
+      "If cardiac arrest re-occurs, recommence the protocol. Keep the pads on"
+    ] },
+    { h: "The call (patient cards)", src: ["dsy"], cases: [
+      { who: "A. 4 minutes in", text: "Archie, 2, drowning, lifeguard CPR, no shock advised twice, i-gel in, chest rising.",
+        answer: "Call now, during CPR: age, weight, cause, times, AED, airway, how far the hospital is.",
+        eoc: "\"Keep the CPR and breaths going. I'm letting the hospital know. Call me at the next analysis.\"" },
+      { who: "B. Still no signs of life", text: "10 minutes, good breaths, no shocks.",
+        answer: "Continue to hospital under CPR.",
+        eoc: "\"Transport under CPR: the hospital is ready for you.\"" },
+      { who: "C. He re-arrests on the way", text: "Signs of life came back; now he stops breathing in the ambulance.",
+        answer: "'Pull over, he's arrested.' Recommence the protocol: breaths, 30:2, the AED with the pads still on (DSY: pull over).",
+        eoc: "\"Drive on when you can: the hospital is 2 minutes away and ready.\"" }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Make call A; the facilitator reads the reply. Repeat it back.",
+      "Plan the move out loud, then move the manikin onto the stretcher with the shortest pause. Carry on 30:2 on the stretcher.",
+      "Card C: one person alone does 30:2 on the stretcher while the other 'drives'. Then swap."
+    ] }
+  ],
+  checks: ["Early call made during CPR", "Times and the airway in the call", "Move planned out loud, short pause", "Good 30:2 on the stretcher", "Re-arrest: called it, recommenced the protocol"] }
+];
+
+var END = { title: "Finish together", mins: 25,
+  steps: [
+    "Run the whole job as one crew with the student walk-through: Archie, 2, the Cummins swimming pool. The facilitator picks the ending (A, B or C). ARs use the AR version (the AO / AR switch at the top).",
+    "Then each person does the knowledge check in the microlearning on their own phone.",
+    "Write any questions for the instructor below, then send your record."
+  ] };
+
+var KEY = "dsy-stations-cardiac-arrest-paeds";
+
+var state = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+state.ticks = state.ticks || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+var app = document.getElementById("app");
+// QR codes and printed links always point at the live site, so a pack printed from a test copy still works.
+var root = "https://dsytraining.com/";
+var here = root + "stations/cardiac-arrest-paeds/";
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function a(text, href, cls) { var x = el("a", cls || "btn small ghost", text); x.href = href; return x; }
+function srcLine(keys) {
+  var p = el("p", "src");
+  keys.forEach(function (k, i) { if (i) p.appendChild(document.createTextNode(" · ")); var b = el(k === "dsy" ? "span" : "b", null, SRC[k]); p.appendChild(b); });
+  return p;
+}
+function header(sub) {
+  var h = el("header", "top"), b = el("a", "brand"); b.href = "#";
+  b.innerHTML = '<div class="brand-icon"><img src="../../microlearning/shared/dsy-logo.png" alt="" width="40" height="40"></div>';
+  var t = el("div"); t.appendChild(el("h1", null, "Children's cardiac arrest skills stations")); t.appendChild(el("p", null, sub)); b.appendChild(t); h.appendChild(b);
+  return h;
+}
+function qr(box, url) {
+  var c = el("div", "code"); box.appendChild(c);
+  if (window.QRCode) new QRCode(c, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+function done(s) { var t = state.ticks[s.id] || {}; return s.checks.every(function (_, i) { return t[i]; }); }
+
+function block(b) {
+  var c = el("section", "card" + (b.tone ? " " + b.tone : "") + (b.src && b.src.indexOf("dsy") >= 0 ? " dsy" : ""));
+  if (b.h) c.appendChild(el("h3", null, b.h));
+  if (b.text) c.appendChild(el("p", null, b.text));
+  if (b.list) { var u = el("ul", "dots"); b.list.forEach(function (x) { u.appendChild(el("li", null, x)); }); c.appendChild(u); }
+  if (b.steps) { var o = el("ol", "steps"); b.steps.forEach(function (x) { o.appendChild(el("li", null, x)); }); c.appendChild(o); }
+  if (b.table) {
+    var t = el("table", "t"), tr = el("tr"); b.table.head.forEach(function (x) { tr.appendChild(el("th", null, x)); }); t.appendChild(tr);
+    b.table.rows.forEach(function (r) { var row = el("tr"); r.forEach(function (x) { row.appendChild(el("td", null, x)); }); t.appendChild(row); });
+    c.appendChild(t);
+  }
+  if (b.cases) b.cases.forEach(function (k) {
+    var d = el("div", "case"); d.appendChild(el("p", "who", k.who)); if (k.text) d.appendChild(el("p", null, k.text));
+    var det = el("details"); det.appendChild(el("summary", null, "Show the answer"));
+    var inner = el("div"); inner.appendChild(el("p", "answer", k.answer));
+    if (k.eoc) { var e = el("p", "answer"); e.innerHTML = "<b>EOC Clinician (role-play):</b> "; e.appendChild(document.createTextNode(k.eoc)); inner.appendChild(e); }
+    det.appendChild(inner); d.appendChild(det); c.appendChild(d);
+  });
+  if (b.choose) {
+    // pick-one toggle (e.g. CT-6 or Slishman): the choice is kept on this phone; printing shows every option
+    var ch = b.choose; c.appendChild(el("h3", null, ch.h));
+    var row = el("div", "btns noprint"), body = el("div", "stack");
+    function show() {
+      body.innerHTML = "";
+      ch.options.forEach(function (o) { if (PRINT || state[ch.key] === o.value) o.blocks.forEach(function (x) { body.appendChild(block(x)); }); });
+      if (!PRINT && !state[ch.key]) body.appendChild(el("p", "src", "Choose one to see its steps."));
+      row.querySelectorAll("button").forEach(function (x) { x.className = "btn small" + (state[ch.key] === x.value ? "" : " ghost"); });
+    }
+    ch.options.forEach(function (o) {
+      var btn = el("button", "btn small ghost", o.label); btn.type = "button"; btn.value = o.value;
+      btn.addEventListener("click", function () { state[ch.key] = o.value; save(); show(); }); row.appendChild(btn);
+    });
+    c.appendChild(row); c.appendChild(body); show();
+  }
+  if (b.src) c.appendChild(srcLine(b.src));
+  return c;
+}
+
+function stationPage(s, print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Station " + s.n + " of " + STATIONS.length));
+  var head = el("section", "stack");
+  var hq = el("div", "qr");
+  if (print) qr(hq, here + "#" + s.id);
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Station " + s.n + " · about " + s.mins + " minutes"));
+  ht.appendChild(el("h2", null, s.title)); ht.appendChild(el("p", null, s.goal));
+  if (print) ht.appendChild(el("p", "src", "Scan for this station on your phone"));
+  hq.appendChild(ht); head.appendChild(hq); f.appendChild(head);
+  f.appendChild(block({ h: "Kit", list: s.kit }));
+  s.blocks.forEach(function (b) { f.appendChild(block(b)); });
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Partner check"));
+  c.appendChild(el("p", "src", "Your partner ticks each one when they see you do it. Swap and go again."));
+  var box = el("div", "ticks"), t = state.ticks[s.id] = state.ticks[s.id] || {};
+  s.checks.forEach(function (x, i) {
+    var l = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!t[i];
+    cb.addEventListener("change", function () { t[i] = cb.checked; save(); });
+    l.appendChild(cb); l.appendChild(el("span", null, x)); box.appendChild(l);
+  });
+  c.appendChild(box); f.appendChild(c);
+  if (!print) {
+    var nav = el("div", "btns noprint"), i = STATIONS.indexOf(s);
+    nav.appendChild(a("All stations", "#", "btn small ghost"));
+    nav.appendChild(i < STATIONS.length - 1 ? a("Next: station " + (i + 2), "#" + STATIONS[i + 1].id, "btn small") : a("Finish together", "#end", "btn small"));
+    f.appendChild(nav);
+  }
+  return f;
+}
+
+function endPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Finish together"));
+  var head = el("div", "qr"); if (print) qr(head, here + "#end");
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Last · about " + END.mins + " minutes")); ht.appendChild(el("h2", null, END.title));
+  head.appendChild(ht); f.appendChild(head);
+  f.appendChild(block({ steps: END.steps }));
+  var links = el("div", "btns noprint");
+  links.appendChild(a("Student walk-through", "../../modules/cardiac-arrest-paeds-ao/?mode=student", "btn small"));
+  links.appendChild(a("Knowledge check (microlearning)", "../../microlearning/cardiac-arrest-paeds/", "btn small ghost"));
+  f.appendChild(links);
+  if (print) { f.appendChild(el("p", "printonly src", "Walk-through: " + root + "modules/cardiac-arrest-paeds-ao/?mode=student")); return f; }
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Send your record to the instructor"));
+  var nm = el("label", "field", "Names of everyone here"), ni = el("input"); ni.value = state.names || ""; ni.placeholder = "First names";
+  ni.addEventListener("input", function () { state.names = ni.value; save(); }); nm.appendChild(ni); c.appendChild(nm);
+  var qq = el("label", "field", "Questions or anything that didn't work"), qt = el("textarea"); qt.rows = 3; qt.value = state.q || "";
+  qt.addEventListener("input", function () { state.q = qt.value; save(); }); qq.appendChild(qt); c.appendChild(qq);
+  var b = el("button", "btn", "Share the record"); b.type = "button"; var msg = el("p", "src");
+  b.addEventListener("click", function () {
+    var lines = ["DSY children's cardiac arrest skills stations, " + new Date().toLocaleDateString("en-AU"), "Crew: " + (state.names || "(no names)")];
+    STATIONS.forEach(function (s) {
+      var t = state.ticks[s.id] || {}, n = s.checks.filter(function (_, i) { return t[i]; }).length;
+      lines.push("Station " + s.n + " " + s.title + ": " + n + " of " + s.checks.length + " ticked");
+      s.checks.forEach(function (x, i) { if (!t[i]) lines.push("  not ticked: " + x); });
+    });
+    if (state.q) lines.push("Questions: " + state.q);
+    var text = lines.join("\n");
+    if (navigator.share) { navigator.share({ title: "Children's cardiac arrest skills stations", text: text }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { msg.textContent = "Copied. Paste it into a message to your instructor."; }, function () { msg.textContent = text; });
+  });
+  c.appendChild(b); c.appendChild(msg);
+  var r = el("button", "btn small ghost", "Clear the ticks for the next group"); r.type = "button";
+  r.addEventListener("click", function () { if (confirm("Clear all ticks, names and questions on this phone?")) { state = { ticks: {} }; save(); go(); } });
+  c.appendChild(r);
+  f.appendChild(c);
+  return f;
+}
+
+function setupPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Instructor setup"));
+  f.appendChild(el("h2", null, "Instructor setup sheet"));
+  f.appendChild(block({ h: "The night at a glance", table: { head: ["Time", "What"], rows: [
+    ["Before", "Everyone does the microlearning \"Cardiac arrest (children)\" (about 20 min). Send the link a few days ahead. ARs use the AR version."],
+    ["0:00", "Safety: CPR and the i-gel on manikins only, AED trainers only. Jobs with children can stir up memories: say so at the start, and let people step out. Split into pairs or threes."],
+    ["0:05", "Rotate through stations 1 to 4 (about 15 to 20 min each). Partners tick the checks on the phone."],
+    ["about 1:25", "Finish together: the student walk-through as one crew, then the knowledge check."],
+    ["End", "Share the record with the instructor. Pack up and reset."]
+  ] } }));
+  var kit = el("section", "card"); kit.appendChild(el("h3", null, "Kit by station"));
+  STATIONS.forEach(function (s) { kit.appendChild(el("p", null, s.n + ". " + s.title)); var u = el("ul", "dots"); s.kit.forEach(function (x) { u.appendChild(el("li", null, x)); }); kit.appendChild(u); });
+  f.appendChild(kit);
+  f.appendChild(block({ h: "Set up", src: ["dsy"], steps: [
+    "Tape each station's printed page (with its QR code) at the station, or print one pack per pair.",
+    "Station 1: a toddler or child manikin, child BVM with several mask sizes, oxygen tubing, suction, OPAs.",
+    "Station 2: a toddler manikin, an AED trainer with training pads (never a live AED), a metronome app.",
+    "Station 3: a child airway manikin, training i-gels 1, 2 and 3, lubricant, tape, BVM and suction.",
+    "Station 4: a toddler manikin on a stretcher or trolley, two phones, an AED trainer.",
+    "Leave this page open on one phone so the group can find the finish."
+  ] }));
+  f.appendChild(block({ h: "Pack up and reset", src: ["dsy"], list: [
+    "Manikin faces and airways cleaned as your station does; AED trainer pads back on their liner.",
+    "Training i-gels back in their labelled training box.",
+    "Suction cleaned and on charge; oxygen off.",
+    "A quick check-in with the group: jobs with children can be hard.",
+    "On the phone used for ticks: Finish together > Clear the ticks for the next group."
+  ] }));
+  var q = el("section", "card"); q.appendChild(el("h3", null, "Station links"));
+  var row = el("div", "stack");
+  STATIONS.concat([{ id: "end", n: "", title: END.title }]).forEach(function (s) {
+    var x = el("div", "qr"); qr(x, here + "#" + s.id); var t = el("div"); t.appendChild(el("b", null, (s.n ? "Station " + s.n + ": " : "") + s.title));
+    t.appendChild(el("p", "src", here + "#" + s.id)); x.appendChild(t); row.appendChild(x);
+  });
+  q.appendChild(row); f.appendChild(q);
+  return f;
+}
+
+function home() {
+  var f = document.createDocumentFragment();
+  f.appendChild(header("A practical night you can run as a team"));
+  var i = el("section", "stack");
+  i.appendChild(el("p", null, "Four stations to practise the hands-on parts of a child's cardiac arrest, then one full job together. Ambulance Responders do every station: the AR boxes say what changes. Work in pairs or threes. At each station, read the page, practise, and have your partner tick the checks."));
+  var pre = el("div", "card warn"); pre.appendChild(el("h3", null, "Before you start"));
+  pre.appendChild(el("p", null, "Everyone does the microlearning \"Cardiac arrest (children)\" first (about 20 minutes)."));
+  var pb = el("div", "btns"); pb.appendChild(a("Open the microlearning", "../../microlearning/cardiac-arrest-paeds/", "btn small")); pre.appendChild(pb);
+  i.appendChild(pre); f.appendChild(i);
+  var list = el("nav", "stack");
+  STATIONS.forEach(function (s) {
+    var d = a("", "#" + s.id, "door" + (done(s) ? " done" : "")); d.appendChild(el("span", "n", done(s) ? "✓" : String(s.n)));
+    var t = el("div"); t.appendChild(el("b", null, s.title)); t.appendChild(el("small", null, "About " + s.mins + " minutes")); d.appendChild(t); list.appendChild(d);
+  });
+  var e = a("", "#end", "door alt"); e.appendChild(el("span", "n", "★")); var et = el("div"); et.appendChild(el("b", null, END.title));
+  et.appendChild(el("small", null, "Full job, knowledge check, send your record")); e.appendChild(et); list.appendChild(e);
+  f.appendChild(list);
+  var ins = el("div", "btns"); ins.appendChild(a("Instructor setup sheet", "#setup")); ins.appendChild(a("Print all pages or save as PDF", "#print"));
+  f.appendChild(ins);
+  f.appendChild(el("p", "foot", "Steps come from " + [SRC.cpp014, SRC.cpp037, SRC.c010, SRC.c011, SRC.c025, SRC.cpp025, SRC.app].join(", ") +
+    ". The review date of CPPRO-025 (2022) has passed: check the SAAS Clinical app for a newer version. Co-Phenylcaine for the NPA follows the DSY lead instructor. Dashed boxes are DSY-written for practice. Training resource only: it does not replace the SAAS protocols or advice from the EOC Clinician."));
+  return f;
+}
+
+function printAll() {
+  var f = document.createDocumentFragment();
+  var bar = el("div", "btns noprint"); var pb = el("button", "btn", "Print or save as PDF"); pb.type = "button"; pb.onclick = function () { window.print(); };
+  bar.appendChild(pb); bar.appendChild(a("Back", "#")); f.appendChild(bar);
+  f.appendChild(header("Instructor setup")); f.appendChild(setupPage(true)); f.appendChild(el("div", "pagebreak"));
+  STATIONS.forEach(function (s) { f.appendChild(header("Station " + s.n)); f.appendChild(stationPage(s, true)); f.appendChild(el("div", "pagebreak")); });
+  f.appendChild(header("Finish together")); f.appendChild(endPage(true));
+  return f;
+}
+
+var PRINT = false;
+function go() {
+  var h = location.hash.slice(1); PRINT = h === "print"; var s = STATIONS.filter(function (x) { return x.id === h; })[0];
+  app.innerHTML = "";
+  app.appendChild(s ? stationPage(s) : h === "end" ? endPage() : h === "setup" ? setupPage() : h === "print" ? printAll() : home());
+  if (h === "print") app.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+go();
+</script>
+</body>
+</html>

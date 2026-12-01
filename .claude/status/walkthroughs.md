@@ -269,4 +269,34 @@ Life Extinct (Statement for PCR), CTL-067 Consent. Owner (1 Dec 2026):
 - Built: `/modules/not-starting-cpr-ao/`, AO and AR in one file. Keith, 79, wife Joan (surname Marlowe in the MDT and
   PCR: owner to check), WU181, page 0659, arrival 0704. Common panels after the endings: telling Joan, SAPOL and the
   record. Ending C: CPR from 0705, no shock advised, consult 0715, ceased on advice 0720 (DSY). MDT `not-starting-cpr`,
-  PCR `keith`/`keithAR` (ending A), stations, deck, customiser `not-starting-cpr-ao` (unpublished until the merge). On a branch, not merged (1 Dec 2026).
+  PCR `keith`/`keithAR` (ending A), stations, deck, customiser `not-starting-cpr-ao` (published). Live (PR #411, merged 1 Dec 2026).
+
+## Children's cardiac arrest (Archie, 2, the Cummins pool, 1 Dec 2026)
+
+Sources so far: CPP-043-AR Cardiac Arrest (Paediatric) - AR v1.0 (4 Jan 2019, read; basic care incl. OPA, 30:2, AED
+with anterior/posterior pads, early EOC Clinician advice during CPR, generally continue to hospital, consult to cease).
+CPP-043-AO exports blank: asked the owner for app screenshots (1 Dec 2026). Owner's choices: a toddler, 2, pulled from a
+farm dam by a parent who starts CPR; farm near Cummins, summer afternoon, CU81, Cummins Hospital about 15 minutes; three
+endings like Ross (A signs of life after good breaths, transport; B transport under CPR; C clinical support meets the
+crew on the way).
+Changed by the owner (1 Dec 2026): the job is at the Cummins swimming pool (a toddler, 2, drowning), only a short
+distance from the hospital; the focus is the initial treatment and good CPR en route if that is the outcome. Proposed
+endings (DSY, for the owner to confirm): A signs of life after good breaths, transport; B no signs of life, transport
+under CPR; C signs of life, then re-arrest in the ambulance, CPR en route.
+CPP-043-AO read from the owner's app screenshots (1 Dec 2026; no version shown): basic care incl. OPA; no signs of life:
+CPR 30:2, request clinical support, AED (consider anterior/posterior pads), seek early EOC Clinician advice during CPR;
+shock if safe; after: recommence CPR, when possible insert an SGA, follow the AED or EOC Clinician; return of signs of
+life: stop CPR, basic care, consult, transport and notify; re-arrest: recommence. Principle: neonates 2 h to 28 days,
+infants to 1 year, children 1 to 14; most arrests are respiratory first (effective ventilation essential); compressions
+100 to 120, a third of chest depth; AEDs: adult pads reasonable under 8 if no paediatric mode, anterior/posterior on small
+children; a pause for ventilation with basic airway AND once an SGA is in (unlike adults); leadership; early clinical
+support and consult essential; generally continue to hospital; consult to cease. AR (CPP-043-AR v1.0): the same minus
+the SGA and "transport and notify" ("if not already done, consult"). CPPRO-020 sizes: 2 (grey) 10 to 25 kg, 1 (pink)
+2 to 5 kg (no 1.5 or 2.5 listed). Endings agreed (owner, "Ok yes"): A signs of life after good breaths, transport; B
+transport under CPR; C signs of life, then re-arrest in the ambulance.
+- Built: `/modules/cardiac-arrest-paeds-ao/`, AO and AR in one file. Archie, 2 (about 12 kg), mother Jess, lifeguard Mia,
+  17 (surname Westbrook in the MDT and PCR: owner to check). Found 1510, page 1512 CU81, arrival 1517, pads moved
+  front/back 1519, i-gel size 2 1520, early call 1521. A: signs of life 1523, Cummins Hospital 1529. B: transport under
+  CPR with the lifeguard in the back (DSY). C: re-arrest 1528, pull over, then drive on (DSY). No i-gel for ARs in children
+  (owner, 1 Dec 2026): the AR story uses the OPA and BVM. MDT `cardiac-arrest-paeds`, PCR `archie`/`archieAR` (ending A), stations, deck, customiser
+  `cardiac-arrest-paeds-ao` (unpublished until the merge). On a branch, not merged (1 Dec 2026).

@@ -125,4 +125,10 @@ next week `/stations/cardiac-arrest/`, feedback `t=cardiac-arrest`. Live (PR #41
 
 `/classroom/not-starting-cpr/` (1 Dec 2026): copy of the cardiac arrest deck; video and key points from the module, Keith's
 job with a "Choose the ending" slide and all three endings, then telling Joan and SAPOL; MDT shots (WU181, hold MOBILE to
-clear), PCR `keith`, stations next week, feedback `t=not-starting-cpr`. On a branch, not merged (1 Dec 2026).
+clear), PCR `keith`, stations next week, feedback `t=not-starting-cpr`. Live (PR #411, merged 1 Dec 2026).
+
+## Children's cardiac arrest case night
+
+`/classroom/cardiac-arrest-paeds/` (1 Dec 2026): copy of the adult cardiac arrest deck; video and key points from the
+module, Archie's job with a "Choose the ending" slide and all three endings, MDT shots (CU81, Cummins Hospital), PCR
+`archie`, stations next week, feedback `t=cardiac-arrest-paeds`. DECK_NAME is in double quotes (it has an apostrophe). On a branch, not merged (1 Dec 2026).

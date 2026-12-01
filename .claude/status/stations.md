@@ -171,4 +171,9 @@ handover (AO and AR cards). AR boxes throughout. DSY-written cards and lines (ow
 
 `/stations/not-starting-cpr/` (1 Dec 2026): 1 the first look (obvious signs of death), 2 the patient's wishes (ACD,
 CTL-067), 3 in doubt: start, from a bed (the 30-minute situation exactly), 4 the consult, the family and SAPOL. AR box
-for CPP-040-AR. On a branch, not merged (1 Dec 2026).
+for CPP-040-AR. Live (PR #411, merged 1 Dec 2026).
+
+## Cardiac arrest (children)
+
+`/stations/cardiac-arrest-paeds/` (1 Dec 2026): 1 breaths that work, 2 CPR 30:2 and the AED on a child, 3 the i-gel in a
+child (AR box), 4 the early call and CPR on the move. On a branch, not merged (1 Dec 2026).

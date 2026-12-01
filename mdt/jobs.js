@@ -201,7 +201,14 @@ window.MDT_JOBS = [
     note:'79M ? CARDIAC ARREST - FOUND IN BED', patient:'MARLOWE, KEITH', age:'79Y', weight:'', caller:'WIFE (JOAN)',
     unitLoc:'WUDINNA AMBULANCE STATION',
     remarks:'FOUND UNRESPONSIVE IN BED BY WIFE ABOUT 0655\nNOT BREATHING - CALLER SAYS HE IS COLD\nCALLER NOT DOING CPR\nBACK BEDROOM - FRONT DOOR OPEN\n+2 WIFE ASKING IF SHE SHOULD CALL THEIR DAUGHTER',
-    expected:'Depends on the ending: A, obvious signs of death; B, ACD refusing CPR; C, CPR started then ceased on EOC Clinician advice. No transport: SAPOL attend (scenario)' }
+    expected:'Depends on the ending: A, obvious signs of death; B, ACD refusing CPR; C, CPR started then ceased on EOC Clinician advice. No transport: SAPOL attend (scenario)' },
+  // Children's cardiac arrest (1 Dec 2026): Archie, 2, pulled from the toddler pool at the Cummins swimming pool at 1510, CU81.
+  { id:'cardiac-arrest-paeds', label:'Cardiac arrest (child): Archie, 2 (Cummins, 1512)', scenario:'/modules/cardiac-arrest-paeds-ao/',
+    priority:'1', startTime:'15:12', typeName:'Drowning / cardiac arrest', town:'Cummins', street:'SWIMMING POOL',
+    note:'2M ? DROWNING - NOT BREATHING', patient:'WESTBROOK, ARCHIE', age:'2Y', weight:'', caller:'POOL MANAGER',
+    unitLoc:'CUMMINS AMBULANCE STATION',
+    remarks:'PULLED FROM TODDLER POOL ABOUT 1510\nLIFEGUARD DOING CPR\nPOOL AED ON THE WAY\nMOTHER (JESS) ON SCENE\n+1 AED APPLIED - NO SHOCK ADVISED - CPR CONTINUING',
+    expected:'CUMMINS HOSPITAL, about 3 minutes: A, signs of life, transport and notify; B, transport under CPR; C, signs of life then re-arrest en route (scenario)' }
 ];
 
 /* Links from the scenario customiser (Supabase public.scenarios) for the jobs that have no custom() of their own.
@@ -261,6 +268,8 @@ window.MDT_JOBS = [
     v => 'Not transported: valid refusal against advice (scenario). Clear from scene (hold MOBILE 2 s); ' + U(v.hospital || 'Tumby Bay Hospital') + ' if he changes his mind');
   link('amputation', 'amputation-ao', { patient:'Tom', age:'46', partner:'wife', partner_name:'Kate', town:'Kimba', station:'Kimba', hospital_town:'Kimba', response:'15', transport:'20', dispatch:'15:30' },
     v => U(v.hospital_town || 'Kimba') + ' HOSPITAL, as the EOC Clinician advised');
+  link('cardiac-arrest-paeds', 'cardiac-arrest-paeds-ao', { patient:'Archie', age:'2', partner_name:'Jess', town:'Cummins', station:'Cummins', hospital_town:'Cummins', response:'5', transport:'3', dispatch:'15:12' },
+    v => U(v.hospital_town || 'Cummins') + ' HOSPITAL: transport and notify; under CPR if no signs of life');
   link('not-starting-cpr', 'not-starting-cpr-ao', { patient:'Keith', age:'79', partner:'wife', partner_name:'Joan', town:'Wudinna', station:'Wudinna', response:'5', dispatch:'06:59' },
     v => 'Depends on the ending: no transport; SAPOL attend (' + U(v.town || 'Wudinna') + ')');
   link('cardiac-arrest', 'cardiac-arrest-ao', { patient:'Ross', age:'66', partner:'wife', partner_name:'Carol', town:'Streaky Bay', station:'Streaky Bay', hospital_town:'Streaky Bay', response:'8', transport:'5', dispatch:'14:11' },

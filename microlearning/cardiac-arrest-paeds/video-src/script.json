@@ -1,0 +1,45 @@
+{
+ "_note": "Narration script for the AO children's cardiac arrest module (CPP-043-AO, read from the owner's app screenshots 1 Dec 2026). Lee voice on eleven_v4, [calmly] prefix, short conversational sentences, recorded as two takes (scenes 1 to 4, then 5 to 8). The prompt spells CPR, AED, OPA and EOC as letters and i-gel as eye-gel; captions use the text here.",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Cardiac arrest in children.",
+    "What every Ambulance Officer needs to know."
+  ] },
+  { "head": "Who, and when", "sentences": [
+    "This protocol covers newborns, infants, and children up to fourteen.",
+    "No signs of life means unresponsive, with breathing that's absent or ineffective."
+  ] },
+  { "head": "Breaths first", "sentences": [
+    "Most children's arrests start with the breathing.",
+    "So the breaths have to work.",
+    "Watch the chest rise, every time."
+  ] },
+  { "head": "CPR 30:2", "sentences": [
+    "Thirty compressions, two breaths.",
+    "About a third of the chest depth, a hundred to a hundred and twenty a minute.",
+    "And request clinical support."
+  ] },
+  { "head": "The AED", "sentences": [
+    "Get the AED on.",
+    "On a small child, one pad on the front, one on the back.",
+    "No children's pads? Adult pads are still reasonable.",
+    "Shocks are rarely needed. But if one's advised, and it's safe, shock."
+  ] },
+  { "head": "The airway", "sentences": [
+    "Basic care includes an OPA.",
+    "When you can, put in an i-gel.",
+    "But in children, keep pausing for the breaths."
+  ] },
+  { "head": "Early advice", "sentences": [
+    "Call the EOC Clinician early, while CPR is going.",
+    "Once you've started, a child's resuscitation generally continues to hospital.",
+    "And you only stop on their advice."
+  ] },
+  { "head": "Signs of life", "sentences": [
+    "If signs of life return, stop CPR and give basic care.",
+    "Consult, then transport and notify the hospital.",
+    "If they arrest again, start again.",
+    "Now, try the checker on this page."
+  ] }
+ ]
+}

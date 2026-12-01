@@ -1156,6 +1156,113 @@ window.PCR_JOBS = {
     marks: []
   },
 
+  archie: {
+    label: 'Archie, 2: cardiac arrest, drowning (AO)',
+    short: 'Archie',
+    walk: '/modules/cardiac-arrest-paeds-ao/?ending=a',
+    // From /modules/cardiac-arrest-paeds-ao/ ending A (1 Dec 2026): drowning at the Cummins pool, lifeguard CPR, no shocks, i-gel, signs of life 1523, Cummins Hospital 1529. All times are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Paediatric cardiac arrest, drowning (toddler pool). Lifeguard CPR. No shocks advised. Signs of life 1523 after effective ventilation.',
+      recommendation: 'Transported to Cummins Hospital (3 min), hospital notified via EOC. Found ~1510, lifeguard CPR from ~1510, our CPR 1517, AED no shock x3 (pads moved ant/post 1519), i-gel size 2 1520 (removed 1523: gagging), signs of life 1523. EOC Clinician consulted 1521 + 1524. GCS 6 to 9, SpO2 86 to 95% on O2. Pads left on: re-arrest risk. Port Lincoln paramedics paged.',
+      ecg: 'AED: no shock advised 1513 (pool AED), 1519, 1521. Pads moved to anterior/posterior 1519.'
+    },
+    sections: {
+      pc: 'Pulled from the toddler pool at the Cummins swimming pool ~1510, no signs of life. Lifeguard CPR from ~1510.',
+      phx: 'Nil (mother).',
+      medn: 'Nil. NKDA.',
+      hx: 'Pt (2, ~12 kg est.) slipped into the toddler pool while mother helped his sister. Found face down by lifeguard ~1510 (time under water unknown, a few minutes at most per mother). Lifeguard (Mia, 17) started CPR with mouth-to-mouth; pool manager called 000 and applied pool AED: no shock advised. Mother Jess on scene.',
+      oa: '2M supine on pool concourse, wet, cyanosed, no signs of life. Lifeguard CPR in progress, pool AED on with adult pads both on the anterior chest.',
+      cns: 'Unresponsive, no signs of life on arrival. Signs of life 1523: gagging on i-gel, coughing water, moving arms, breathing. 1524 GCS 6 (E1 V2 M3). 1529 GCS 9 (E2 V3 M4).',
+      skin: 'Cyanosed, cold, wet on arrival. 1529 pale, cool, dried and wrapped.',
+      cvs: 'No signs of life on arrival. 1524 HR 150. 1529 HR 138.',
+      resp: 'Gasping only on arrival: suctioned (water), OPA, BVM + O2 with good chest rise, CPR 30:2. i-gel size 2 1520, good chest rise, paused compressions for breaths. 1523 i-gel removed (gagging), suction, O2. 1524 RR 12 shallow, SpO2 86% on high-flow O2. 1529 RR 24, SpO2 95%.',
+      pain: 'Unable to assess.',
+      survey: '',
+      care: '1517 on scene. AO2 took over compressions from lifeguard (she stayed to swap), AO1 airway: suction, OPA, BVM + O2, chest rise confirmed, CPR 30:2, about 1/3 chest depth. Clinical support requested.\n1519 AED pads moved to anterior/posterior (adult pads, no paediatric pads: reasonable per CPP-043-AO). No shock advised. 1520 i-gel size 2, 1st attempt, good chest rise.\n1521 EOC Clinician consulted early (CPR in progress): continue, hospital notified, Port Lincoln paged.\n1523 signs of life: stop CPR, basic care, EOC Clinician consulted, transport and notify. i-gel removed (gagging), lateral, suction, high-flow O2, kept warm. 1524 EOC Clinician: transport now.\n1526 mobile, AO1 in back, pads left on, mother in front. 1529 Cummins Hospital, ISBAR handover.'
+    },
+    tips: {
+      care: 'Every time goes in: found, CPR started (by whom), our arrival, each AED analysis and where the pads went, the i-gel (and when it came out), each consult, signs of life.',
+      resp: 'In a drowning, the breaths are the treatment: say how you knew they worked (chest rise).',
+      cns: 'Write the GCS as E, V and M with times: the trend matters. Use the paediatric verbal score as your service does.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: a drowning, not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1521 (early, during CPR) and 1524 (signs of life).'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1524', rr: 12, o2: '15', spo2: 86, hr: 150, gcs: 6, evm: [1, 2, 3] },
+      { time: '1529', rr: 24, o2: '15', spo2: 95, hr: 138, gcs: 9, evm: [2, 3, 4] }
+    ],
+    drugs: [
+      ['1510', 'Found, lifeguard CPR'],
+      ['1513', 'Pool AED: no shock'],
+      ['1517', 'Took over CPR, BVM + O2'],
+      ['1519', 'Pads ant/post; no shock'],
+      ['1520', 'i-gel size 2'],
+      ['1521', 'EOC Clinician consult'],
+      ['1523', 'Signs of life; i-gel out'],
+      ['1526', 'Mobile to Cummins Hosp'],
+      ['1529', 'Handover Cummins Hosp']
+    ],
+    marks: []
+  },
+  archieAR: {
+    label: 'Archie, 2: cardiac arrest, drowning (AR)',
+    short: 'Archie (AR)',
+    walk: '/modules/cardiac-arrest-paeds-ao/?scope=ar&ending=a',
+    walkStudent: '/modules/cardiac-arrest-paeds-ao/?scope=ar&mode=student&ending=a',
+    // From /modules/cardiac-arrest-paeds-ao/ ending A (1 Dec 2026): drowning at the Cummins pool, lifeguard CPR, no shocks, BVM + OPA, signs of life 1523, Cummins Hospital 1529. All times are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Paediatric cardiac arrest, drowning (toddler pool). Lifeguard CPR. No shocks advised. Signs of life 1523 after effective ventilation.',
+      recommendation: 'Transported to Cummins Hospital (3 min), hospital notified via EOC. Found ~1510, lifeguard CPR from ~1510, our CPR 1517, AED no shock x3 (pads moved ant/post 1519), BVM + OPA with good chest rise, signs of life 1523 (OPA removed: gagging). EOC Clinician consulted 1521 + 1524. GCS 6 to 9, SpO2 86 to 95% on O2. Pads left on: re-arrest risk. Port Lincoln paramedics paged.',
+      ecg: 'AED: no shock advised 1513 (pool AED), 1519, 1521. Pads moved to anterior/posterior 1519.'
+    },
+    sections: {
+      pc: 'Pulled from the toddler pool at the Cummins swimming pool ~1510, no signs of life. Lifeguard CPR from ~1510.',
+      phx: 'Nil (mother).',
+      medn: 'Nil. NKDA.',
+      hx: 'Pt (2, ~12 kg est.) slipped into the toddler pool while mother helped his sister. Found face down by lifeguard ~1510 (time under water unknown, a few minutes at most per mother). Lifeguard (Mia, 17) started CPR with mouth-to-mouth; pool manager called 000 and applied pool AED: no shock advised. Mother Jess on scene.',
+      oa: '2M supine on pool concourse, wet, cyanosed, no signs of life. Lifeguard CPR in progress, pool AED on with adult pads both on the anterior chest.',
+      cns: 'Unresponsive, no signs of life on arrival. Signs of life 1523: gagging on OPA, coughing water, moving arms, breathing. 1524 GCS 6 (E1 V2 M3). 1529 GCS 9 (E2 V3 M4).',
+      skin: 'Cyanosed, cold, wet on arrival. 1529 pale, cool, dried and wrapped.',
+      cvs: 'No signs of life on arrival. 1524 HR 150. 1529 HR 138.',
+      resp: 'Gasping only on arrival: suctioned (water), OPA, BVM + O2 with good chest rise, CPR 30:2, short pause for each pair of breaths. 1523 OPA removed (gagging), suction, O2. 1524 RR 12 shallow, SpO2 86% on high-flow O2. 1529 RR 24, SpO2 95%.',
+      pain: 'Unable to assess.',
+      survey: '',
+      care: '1517 on scene. AR2 took over compressions from lifeguard (she stayed to swap), AR1 airway: suction, OPA, BVM + O2, chest rise confirmed, CPR 30:2, about 1/3 chest depth. Clinical support requested.\n1519 AED pads moved to anterior/posterior (adult pads, no paediatric pads: reasonable per CPP-043-AR). No shock advised. BVM + OPA, good chest rise (no i-gel for ARs in children).\n1521 EOC Clinician consulted early (CPR in progress): continue, hospital notified, Port Lincoln paged.\n1523 signs of life: cease CPR, basic care, EOC Clinician consulted (advised transport). OPA removed (gagging), lateral, suction, high-flow O2, kept warm. 1524 EOC Clinician: transport now.\n1526 mobile, AR1 in back, pads left on, mother in front. 1529 Cummins Hospital, ISBAR handover.'
+    },
+    tips: {
+      care: 'Every time goes in: found, CPR started (by whom), our arrival, each AED analysis and where the pads went, the airway (OPA, BVM), each consult, signs of life.',
+      resp: 'In a drowning, the breaths are the treatment: say how you knew they worked (chest rise).',
+      cns: 'Write the GCS as E, V and M with times: the trend matters. Use the paediatric verbal score as your service does.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: a drowning, not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted at 1521 (early, during CPR) and 1524 (signs of life).'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1524', rr: 12, o2: '15', spo2: 86, hr: 150, gcs: 6, evm: [1, 2, 3] },
+      { time: '1529', rr: 24, o2: '15', spo2: 95, hr: 138, gcs: 9, evm: [2, 3, 4] }
+    ],
+    drugs: [
+      ['1510', 'Found, lifeguard CPR'],
+      ['1513', 'Pool AED: no shock'],
+      ['1517', 'Took over CPR, BVM + O2'],
+      ['1519', 'Pads ant/post; no shock'],
+      ['1521', 'EOC Clinician consult'],
+      ['1523', 'Signs of life; OPA out'],
+      ['1526', 'Mobile to Cummins Hosp'],
+      ['1529', 'Handover Cummins Hosp']
+    ],
+    marks: []
+  },
+
   ron: {
     label: 'Ron, 67: hypoglycaemia (AO)',
     short: 'Ron',
