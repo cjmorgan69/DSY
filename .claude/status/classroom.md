@@ -143,4 +143,4 @@ captions and times, PCR job and points, stations list); the manifest loads the m
 AO version only, and gives the usual five parts. MDT shots via `mdt-shots.js <topic id>` (onScene and transport minutes
 are DSY estimates); burns and spinal have no MDT job, so no MDT slides. Pain has no stations, so no stations slide. The
 AR slide is generic (switch to AR, follow the AR protocol). Use the shared builder for future decks too.
-On a branch, not merged (1 Dec 2026).
+Live (PR #413, merged 1 Dec 2026); 12 lessons added in Supabase.
