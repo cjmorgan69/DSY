@@ -27,7 +27,7 @@ the seizures topic: `/microlearning/seizures/`, `/modules/seizures-ao/` (Josh, 2
 | PCR jobs | `tools/pcr/jobs.js` | AO job and `<name>AR` job (with `walkStudent`). `related.js` line with `arHref`, `arTitle`, `arText`. |
 | Customiser template | `scenarios/tools/convert-<name>.js`, Supabase `public.scenarios` | Run the converter until "differences with default values: 0"; insert the row with `published` false, check both md5s; publish after the merge. |
 | Skills stations | `stations/<name>/` | Copy the latest stations page; four stations plus "Finish together"; AR boxes where the AR protocol differs; setup and print pages. |
-| Case-night deck | `classroom/<name>/` | Copy the nearest deck; `build.js` must drop `scope: "ar"` items (the `ao()` helper); MDT screenshots via `classroom/case-night/tools/mdt-shots.js <name>`; feedback slide `t=<topic id>`. |
+| Case-night deck | `classroom/<name>/` (or the shared builder: `data/build.js` sets `window.DECK_CFG`, see the anaphylaxis deck) | Copy the nearest deck; `build.js` must drop `scope: "ar"` items (the `ao()` helper); MDT screenshots via `classroom/case-night/tools/mdt-shots.js <name>`; feedback slide `t=<topic id>`. |
 | Wiring | `hub/topics.js` (move from `DSY_PLANNED`), `related.js`, a card on `/ao/` | `node .claude/tools/check.js` lists anything missing. |
 | Lessons | Supabase `public.lessons` after the merge | Module, AR module, walk-through, AR walk-through, stations, deck, PCR, AR PCR. |
 

@@ -132,3 +132,15 @@ clear), PCR `keith`, stations next week, feedback `t=not-starting-cpr`. Live (PR
 `/classroom/cardiac-arrest-paeds/` (1 Dec 2026): copy of the adult cardiac arrest deck; video and key points from the
 module, Archie's job with a "Choose the ending" slide and all three endings, MDT shots (CU81, Cummins Hospital), PCR
 `archie`, stations next week, feedback `t=cardiac-arrest-paeds`. DECK_NAME is in double quotes (it has an apostrophe). Live (PR #412, merged 1 Dec 2026).
+
+## Twelve more case nights, one shared builder (1 Dec 2026)
+
+Owner noticed decks still to do. Built for anaphylaxis, stroke, hypoglycaemia, sepsis, pain, headache, nausea, falls,
+burns, MVA baseline, spinal and dementia: `/classroom/<topic id>/`. They use the shared builder
+`/classroom/case-night/auto-build.js`: each deck's `data/build.js` only sets `window.DECK_CFG` (title, patient, MDT
+captions and times, PCR job and points, stations list); the manifest loads the module (`DECK_ML`), the walk-through
+(`DECK_WT`), the settings and the builder. It reads both module layouts (shorthand keys and the older panels), keeps the
+AO version only, and gives the usual five parts. MDT shots via `mdt-shots.js <topic id>` (onScene and transport minutes
+are DSY estimates); burns and spinal have no MDT job, so no MDT slides. Pain has no stations, so no stations slide. The
+AR slide is generic (switch to AR, follow the AR protocol). Use the shared builder for future decks too.
+On a branch, not merged (1 Dec 2026).

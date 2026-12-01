@@ -222,6 +222,9 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   at the Cummins swimming pool) with three endings (signs of life / transport under CPR / re-arrest en route), MDT, PCR
   `archie`/`archieAR`, customiser `cardiac-arrest-paeds-ao` (published), stations, case-night deck.
   Live (PR #412, merged 1 Dec 2026); eight lessons added in Supabase.
+- Case-night decks for the 12 topics that had none (anaphylaxis, stroke, hypoglycaemia, sepsis, pain, headache, nausea,
+  falls, burns, MVA baseline, spinal, dementia), 1 Dec 2026, on one shared builder `classroom/case-night/auto-build.js`
+  (see `classroom.md`). Every topic now has a deck. On a branch, not merged.
 - Next new topic: owner to pick from the completion plan (pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.

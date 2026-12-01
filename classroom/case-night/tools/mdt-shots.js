@@ -6,6 +6,17 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const SHOTS = {
+  // Decks built with the shared builder (1 Dec 2026); times follow each walk-through (onScene and transport are DSY estimates).
+  'anaphylaxis': { job: 'anaphylaxis', start: '14:29:50', callsign: 'CW81', hospital: 'COWELL HOSPITAL', toEnroute: 1, toRemarks: 8, toScene: 3, onScene: 13, transport: 25 },
+  'stroke': { job: 'stroke', start: '10:59:50', callsign: 'CF81', hospital: 'PORT LINCOLN HOSPITAL', toEnroute: 1, toRemarks: 3, toScene: 8, onScene: 18, transport: 35 },
+  'hypoglycaemia': { job: 'hypo', start: '17:14:50', callsign: 'CU81', hospital: 'CUMMINS HOSPITAL', toEnroute: 1, toRemarks: 3, toScene: 6, onScene: 19, transport: 10 },
+  'sepsis': { job: 'sepsis', start: '21:14:50', callsign: 'TB181', hospital: 'TUMBY BAY HOSPITAL', toEnroute: 1, toRemarks: 4, toScene: 5, onScene: 30, transport: 15 },
+  'pain': { job: 'pain', start: '18:44:50', callsign: 'CU181', hospital: 'CUMMINS HOSPITAL', toEnroute: 1, toRemarks: 4, toScene: 5, onScene: 55, transport: 20 },
+  'headache': { job: 'headache', start: '14:22:50', callsign: 'CF81', hospital: 'PORT LINCOLN HOSPITAL', toEnroute: 1, toRemarks: 2, toScene: 5, onScene: 14, transport: 35 },
+  'nausea': { job: 'nausea', start: '20:34:50', callsign: 'CU181', hospital: 'CUMMINS HOSPITAL', toEnroute: 1, toRemarks: 2, toScene: 5, onScene: 17, transport: 7 },
+  'falls': { job: 'falls', start: '06:29:50', callsign: 'CU181', hospital: 'CUMMINS HOSPITAL', toEnroute: 1, toRemarks: 3, toScene: 4, onScene: 30, transport: 5 },
+  'mva-baseline': { job: 'mva', start: '17:29:50', callsign: 'CU81', hospital: 'PORT LINCOLN HOSPITAL', toEnroute: 1, toRemarks: 4, toScene: 7, onScene: 44, transport: 50 },
+  'dementia': { job: 'dementia', start: '18:39:50', callsign: 'CU181', hospital: 'CUMMINS HOSPITAL', toEnroute: 1, toRemarks: 4, toScene: 7, onScene: 43, transport: 15 },
   // Call signs (owner, 11 Nov 2026): Eyre Peninsula units are XX81 for jobs between 0800 and 1800 and XX181 between
   // 1800 and 0800 (Tumby Bay TB81 / TB181, Cleve CL81 / CL181, Port Neill PT181 at night).
   // Graham: page 2115 (night, so CL181), Enroute 2116, scene 2132, Mobile 2150, Cleve Hospital 2210.

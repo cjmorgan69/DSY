@@ -1,0 +1,4 @@
+// Spinal precautions case night: the settings for the shared builder /classroom/case-night/auto-build.js (DSY-written, owner
+// to review). The slides themselves are built from /microlearning/spinal/content.js and /modules/spinal-ao/content.js
+// when the deck opens. The last slide is the feedback QR (/feedback/?t=spinal).
+window.DECK_CFG = { id: "spinal", module: "spinal", title: "Spinal precautions", patient: "Neil, 67", place: "Tumby Bay", job: "a fall from a ladder, and he has already walked to the kitchen table", mdt: null, pcr: { job: "neil", name: "Neil", arJob: "neilAR", points: ["The red flags you checked","The technique you chose, and why"] }, stations: { url: "/stations/spinal/", title: "Spinal precautions skills stations", items: ["Find the red flags","Stop the movement, hold the head","The modified towel roll","Vacuum mattress and the log roll","Pain and nausea"] } };
