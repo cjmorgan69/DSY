@@ -301,10 +301,16 @@ transport under CPR; C signs of life, then re-arrest in the ambulance.
   (owner, 1 Dec 2026): the AR story uses the OPA and BVM. MDT `cardiac-arrest-paeds`, PCR `archie`/`archieAR` (ending A), stations, deck, customiser
   `cardiac-arrest-paeds-ao` (published). Live (PR #412, merged 1 Dec 2026).
 
-## Pregnancy and birth (owner's choices, 1 Dec 2026; build in progress)
+## Pregnancy and birth (Emma, 29, near Elliston, 1 Dec 2026)
 
 Sources: CPP-059-AO Pregnancy and Birth - AO v1.0 (22 Jan 2025), CPP-060-AR, CTL-128 Obstetric aide-memoire, CTL-065
 Pregnancy RDR chart, CTL-061 APGAR, CPP-012-AO / CPP-035-AR Newborn Care (for after the birth). Owner (1 Dec 2026):
 imminent birth at home, then three endings (A uncomplicated birth, placenta, transport; B shoulder dystocia; C breech);
 near Elliston (EL crew), booked at Port Lincoln about 2 hours away; Emma, 29, 39 weeks, second baby (first labour 6
 hours), partner Ben, no known complications.
+- Built: `/modules/pregnancy-birth-ao/`, AO and AR in one file. Emma, 29, G2P1, 39+2 weeks, partner Ben (surname Whitfield
+  in the MDT: owner to check), farmhouse 20 km from Elliston, EL181, page 0355, arrival 0410, consult 0414. A: head 0426,
+  birth 0427, cord 0429, placenta 0446. B: shoulder dystocia declared at 60 s, McRoberts and suprapubic pressure on EOC
+  direction (story), baby needs stimulation. C: frank breech, all-fours, parent effort only. APGARs, EBL, EOC replies DSY.
+  "ARs likewise" for no manoeuvres unless directed is DSY. MDT `pregnancy`, PCR `emma`/`emmaAR` (ending A), stations,
+  deck (shared builder), customiser `pregnancy-birth-ao` (unpublished until the merge). On a branch, not merged (2 Dec 2026).

@@ -111,3 +111,6 @@ transported): findings with times, consult 0709, SAPOL 0735, no declaration of l
 
 PCR jobs `archie` and `archieAR` (1 Dec 2026): Archie, 2, drowning at the Cummins pool, ending A (signs of life 1523,
 Cummins Hospital 1529). Live (PR #412, merged 1 Dec 2026).
+
+PCR jobs `emma` and `emmaAR` (2 Dec 2026): Emma, 29, ending A (birth 0427, placenta 0446, EBL about 250 mL); the
+tip says the newborn has her own PCR. On a branch, not merged (2 Dec 2026).

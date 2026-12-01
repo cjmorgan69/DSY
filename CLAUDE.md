@@ -225,7 +225,10 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Case-night decks for the 12 topics that had none (anaphylaxis, stroke, hypoglycaemia, sepsis, pain, headache, nausea,
   falls, burns, MVA baseline, spinal, dementia), 1 Dec 2026, on one shared builder `classroom/case-night/auto-build.js`
   (see `classroom.md`). Every topic now has a deck. Live (PR #413, merged 1 Dec 2026); 12 lessons added.
-- Next new topic: owner to pick from the completion plan (pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
+- Pregnancy and birth topic (2 Dec 2026), AO and AR, every part: module + video, walk-through (Emma, 29, near Elliston)
+  with three endings (uncomplicated / shoulder dystocia / breech), MDT, PCR `emma`/`emmaAR`, customiser
+  `pregnancy-birth-ao` (unpublished until the merge), stations, case-night deck. On a branch, not merged.
+- Next new topic: owner to pick from the completion plan (PPH, newborn care ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.
 - Planned: a request portal (`/request/`) with an inbox panel on the dashboard; the Supabase roster (see `rosters.md`; stages 1 to 6 done by 18 Nov 2026 (database, people, emails, new roster page on the Summer Bay test roster, import rehearsal, dashboards); all 12 teams on the new roster: Lower Eyre and Central Eyre since 18 Nov 2026, West Coast since 19 Nov 2026 (stage 7); stage 8 tidy up done 28 Nov 2026 (Apps Scripts archived, sheets view-only): the move is complete).

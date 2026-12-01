@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="/shared/gate.js?v=20261202e" data-level="stations"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pregnancy and birth skills stations - DSY Training</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../shared/dsy-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../shared/dsy-favicon-192.png">
+<link rel="apple-touch-icon" href="../../shared/dsy-touch-180.png">
+<meta name="theme-color" content="#1f5b43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../training/theme.css?v=20261202e">
+<style>
+/* Skills stations: a self-run practical night. The pages are drawn from STATIONS below.
+   Routes: #s1 to #s4 one station, #end finish together, #setup instructor sheet, #print everything for printing. */
+.wrap { gap: 1.1rem; }
+.top a { color: inherit; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.card h3 { font-size: 1.1rem; }
+.card.warn { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.card.red { background: color-mix(in srgb, var(--danger) 11%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.card.dsy { border-style: dashed; }
+.src { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.src b { color: var(--brand); font-weight: 700; }
+.door { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-left: 8px solid var(--brand); border-radius: var(--radius); padding: .9rem 1rem; }
+.door .n { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
+  background: var(--brand-soft); color: var(--brand); font-size: 1.15rem; }
+.door.done .n { background: var(--ok); color: #fff; }
+.door div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.door small { color: var(--muted); }
+.door.alt { border-left-color: var(--accent); }
+ol.steps { padding-left: 1.4rem; display: flex; flex-direction: column; gap: .45rem; list-style: decimal; }
+ul.dots { display: flex; flex-direction: column; gap: .35rem; }
+ul.dots li { padding-left: 1.1rem; position: relative; }
+ul.dots li::before { content: "›"; position: absolute; left: 0; font-weight: 800; color: var(--brand); }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+.case .who { font-weight: 700; }
+.case details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.case details[open] summary { margin-bottom: .35rem; }
+.answer { font-size: .95rem; }
+table.t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.t th, table.t td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ticks { display: flex; flex-direction: column; gap: .2rem; }
+.ticks label { display: flex; gap: .65rem; align-items: flex-start; padding: .35rem 0; cursor: pointer; }
+.ticks input { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .15rem; accent-color: var(--brand); }
+.field { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.field input, .field textarea { font-weight: 400; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qr { display: flex; align-items: center; gap: 1rem; }
+.qr .code { flex: none; background: #fff; padding: 6px; border-radius: 6px; }
+.qr .code img, .qr .code canvas { display: block; width: 110px; height: 110px; }
+.foot { font-size: .8rem; color: var(--muted); }
+.pagebreak { display: none; }
+.printonly { display: none; }
+[hidden] { display: none !important; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --brand: #1f5b43; --brand-soft: #e7efe9; color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  .wrap, .stack { display: block; width: 100%; padding: 0; }
+  .wrap > * + *, .stack > * + * { margin-top: .6rem; }
+  .card { display: block; } .card > * + * { margin-top: .4rem; }
+  .noprint { display: none !important; }
+  .printonly { display: block; }
+  .pagebreak { display: block; break-after: page; height: 0; }
+  .case, tr, li, .qr, .ticks label { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .card { padding: .6rem .8rem; gap: .4rem; }
+  .case details summary { display: none; }
+  .answer::before { content: "Answer: "; font-weight: 700; }
+  .ticks label { display: block; padding: .15rem 0; }
+  .ticks label::before { content: "☐"; font-size: 1.1rem; margin-right: .5rem; }
+  .ticks input { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Pregnancy and birth skills stations (AO, with AR boxes). Built 1 Dec 2026 with the module /microlearning/pregnancy-birth/
+   and the walk-through /modules/pregnancy-birth-ao/ (Emma, 29, near Elliston). Sources: CPP-059-AO Pregnancy and Birth - AO
+   v1.0 (22 Jan 2025); CPP-060-AR; CTL-128 Obstetric Aide-memoire v1.0 (the reverse as on /tools/obstetric/); CTL-065
+   Pregnancy RDR Chart; CTL-061 APGAR; CPP-012-AO / CPP-035-AR Newborn Care. Patient cards, EOC Clinician lines and
+   how-to-run notes are DSY-written. Manikins only. */
+var SRC = {
+  cpp059: "CPP-059-AO Pregnancy and Birth - AO v1.0",
+  cpp060: "CPP-060-AR Pregnancy and Birth - AR",
+  ctl128: "CTL-128 Obstetric Aide-memoire v1.0",
+  cpp012: "CPP-012-AO Newborn Care and Resuscitation - AO",
+  ctl061: "CTL-061 APGAR Assessment",
+  dsy: "DSY-written for practice: check with your instructor"
+};
+
+var STATIONS = [
+{ id: "s1", n: 1, title: "Is it imminent? History and set-up", mins: 15,
+  goal: "Take the CTL-128 history, decide whether birth is imminent, and set up the maternity kit and newborn kit in two minutes.",
+  kit: ["A maternity kit (or a training one), towels, blankets, a beanie", "Newborn resuscitation kit and suction", "A printed CTL-128 front side and the Pregnancy RDR chart (CTL-065)", "A watch"],
+  blocks: [
+    { h: "The history (CTL-128)", src: ["ctl128"], list: [
+      "G and P, gestation, number of fetuses, the orange book, antenatal care and where",
+      "Complications in this or previous pregnancies; fetal wellbeing (movements, position, placental location)",
+      "Contractions: timing and strength"
+    ] },
+    { h: "Imminent or not (CPP-059-AO, CTL-128)", src: ["cpp059", "ctl128"], tone: "warn", list: [
+      "Signs: crowning; contractions stronger and more frequent; urge to push or open the bowels; bulging perineum; transition",
+      "Not imminent: prioritise transport and notification, semi-recumbent or left lateral (more than 30 degrees)",
+      "Imminent: remain on scene; consult the EOC Clinician; request on-scene clinical support; prepare the maternity kit and newborn resuscitation equipment close by"
+    ] },
+    { h: "Patient cards: stay or go?", src: ["dsy", "cpp059"], cases: [
+      { who: "A. Emma, 39 weeks", text: "Second baby, contractions every 2 minutes, urge to push.", answer: "Imminent: stay, set up, consult, request support." },
+      { who: "B. First baby", text: "38 weeks, contractions every 7 minutes, talking between them.", answer: "Not imminent: transport, left lateral or semi-recumbent, notify." },
+      { who: "C. 33 weeks", text: "Strong contractions, urge to push.", answer: "Under 37 weeks: consult, request clinical support and activate MedSTAR Kids, prepare for newborn resuscitation." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "One person is the 'partner' with the patient card. The other takes the CTL-128 history in under 2 minutes.",
+      "Decide: imminent or not, and say why.",
+      "If imminent: lay out the maternity kit and newborn kit while your partner times you. Swap."
+    ] }
+  ],
+  checks: ["CTL-128 history covered", "Decision with a reason", "Consult and clinical support named", "Kit laid out close to the patient", "Warmth thought of early"] },
+
+{ id: "s2", n: 2, title: "The birth", mins: 20,
+  goal: "Support a hands-off birth on a manikin: perineal guarding, the head, waiting for the shoulders, supporting the body.",
+  kit: ["A birthing manikin (or a doll, a towel and a pelvis model)", "Combines and a bowl of warm water", "Gloves, eye protection", "A watch"],
+  blocks: [
+    { h: "Second stage (CPP-059-AO)", src: ["cpp059"], steps: [
+      "Encourage their chosen birth position.",
+      "A warm (or dry) combine on the perineum once crowning starts; replace it to keep it warm.",
+      "As the head crowns: consider gentle pressure with the flat tips of at least two fingers. Under 37 weeks: no pressure at any stage.",
+      "Encourage panting; their own urge to push.",
+      "Note the time of the head; wait for the next contraction; shoulders with it, or within 60 seconds.",
+      "Support the birth of the body. Do not pull. Note the time of birth."
+    ] },
+    { h: "Patient cards", src: ["dsy", "cpp059"], cases: [
+      { who: "A. She wants to push lying on her side", text: "Is that OK?", answer: "Yes: encourage the position they choose." },
+      { who: "B. The head is out", text: "The shoulders haven't come yet. 20 seconds have passed.", answer: "Wait for the next contraction. The 60 seconds isn't up. Don't pull." },
+      { who: "C. Born in the sac", text: "The baby is born inside intact membranes.", answer: "PPE on; await full delivery, then gently break the sac with your fingers (en caul)." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "One person works the manikin as the 'birthing parent'. The other guards the perineum and supports the birth, talking the whole time.",
+      "Your partner calls out the times and watches your hands: no pulling.",
+      "Swap."
+    ] }
+  ],
+  checks: ["Consent and privacy", "Warm combine at crowning", "'Pant, pant' at the head", "Time of the head and the birth called", "No pulling"] },
+
+{ id: "s3", n: 3, title: "After the birth: baby, cord, placenta, bleeding", mins: 20,
+  goal: "The first minutes for the newborn and the birthing parent: warmth, APGAR, the cord, the placenta and watching for bleeding.",
+  kit: ["A newborn manikin, warm towels, a beanie", "Three cord clamps and scissors (training)", "A zip-lock bag", "The APGAR card (CTL-061)"],
+  blocks: [
+    { h: "The newborn (CPP-012-AO)", src: ["cpp012", "ctl061"], list: [
+      "Breathing effectively or crying: document the time of birth, dry and keep warm, remove wet blankets, APGAR at 1 and 5 minutes",
+      "Skin-to-skin where appropriate; a beanie; temperature (axilla) every 15 minutes",
+      "Not breathing effectively or crying: stimulate, keep warm, open the airway, up to 30 seconds; then ventilate as per the protocol"
+    ] },
+    { h: "The cord and the placenta (CPP-059-AO)", src: ["cpp059"], list: [
+      "No immediate concerns: delay cord cutting more than 1 minute",
+      "Clamp in 3 places: 10, 15 and 20 cm from the newborn. Cut between the 2 clamps furthest from the newborn",
+      "Placenta: birthing parent effort and gravity only, usually within 60 minutes. Encourage them to void. Bag it for the hospital"
+    ] },
+    { h: "Bleeding (CTL-128)", src: ["ctl128", "cpp060"], tone: "warn", list: [
+      "More than 500 mL, a continual trickle, or abnormal obs without external blood: postpartum haemorrhage",
+      "AO: CPP-053-AO, consult, request clinical support. AR: consult the EOC Clinician and request clinical support (CPP-060-AR)"
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Birth the newborn manikin onto a warm towel: time, dry, skin-to-skin, beanie.",
+      "Score the APGAR at '1 minute' from the facilitator's card. Count past a minute, then clamp and cut.",
+      "The facilitator gives signs of placental separation, then a bleeding card. Say what you do. Swap."
+    ] }
+  ],
+  checks: ["Time of birth noted", "Dry, warm, skin-to-skin, beanie", "APGAR at 1 minute", "Clamps at 10, 15, 20 cm; cut in the right place", "Placenta by effort and gravity", "Bleeding limits said"] },
+
+{ id: "s4", n: 4, title: "When it isn't normal", mins: 20,
+  goal: "Recognise breech, cord prolapse and shoulder dystocia, say the CTL-128 steps, and know who directs the manoeuvres.",
+  kit: ["A birthing manikin and a mat", "Printed CTL-128 reverse side (or the DSY obstetric companion on a phone)", "Two phones for the call", "A stopwatch"],
+  blocks: [
+    { h: "Breech and cord (CPP-059-AO, CTL-128)", src: ["cpp059", "ctl128"], list: [
+      "Not a head: suspect breech. All-fours; urgent clinical support and MedSTAR Kids; birthing parent effort only; consult",
+      "Cord visible: suspect cord prolapse. Knee-chest; extricate and urgently transport in exaggerated Sims position; minimise cord stimulus; consult"
+    ] },
+    { h: "Shoulder dystocia (CTL-128)", src: ["ctl128"], tone: "warn", steps: [
+      "Shoulders not born within 60 seconds of the head: declare 'suspected shoulder dystocia'.",
+      "Note the time of the head; request immediate clinical support and MedSTAR Kids; consult the EOC Clinician.",
+      "A timekeeper announces 30-second intervals; discourage active pushing; prepare for newborn resuscitation.",
+      "AOs must not perform manoeuvres unless directed by an EOC Clinician (ARs likewise, DSY).",
+      "As directed: McRoberts; add suprapubic pressure; add gentle rocking; all-fours (always support the head)."
+    ] },
+    { h: "The call (patient cards)", src: ["dsy"], cases: [
+      { who: "A. No shoulders", text: "Head born at 0426, it's now 0427:10.", answer: "Declare it, call, time it, stop pushing, prepare the newborn kit.",
+        eoc: "\"Start McRoberts: flat on her back, thighs to her tummy. Thirty seconds, then tell me.\"" },
+      { who: "B. Buttocks", text: "A breech at the opening, two hours from hospital.", answer: "All-fours, her effort only, urgent support, consult.",
+        eoc: "\"Hands off the baby, her effort only. I've notified MedSTAR Kids.\"" },
+      { who: "C. A loop of cord", text: "Cord visible at the opening, 37 weeks.", answer: "Knee-chest, then extricate and go in exaggerated Sims position.",
+        eoc: "\"Go now. I'll notify the hospital and MedSTAR Kids.\"" }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Read a card. Say the position, then put your 'patient' (a willing colleague, clothed, on a mat) into it.",
+      "Card A: make the call; the facilitator reads the reply; run McRoberts for 30 seconds on the timer.",
+      "Swap."
+    ] }
+  ],
+  checks: ["Breech: all-fours", "Cord: knee-chest, then Sims for transport", "Shoulder dystocia declared at 60 seconds", "Manoeuvres only when directed", "Timekeeper announcing 30 seconds", "Newborn kit ready"] }
+];
+
+var END = { title: "Finish together", mins: 25,
+  steps: [
+    "Run the whole job as one crew with the student walk-through: Emma, 29, near Elliston. The facilitator picks the ending (A, B or C). ARs use the AR version (the AO / AR switch at the top).",
+    "Then each person does the knowledge check in the microlearning on their own phone.",
+    "Write any questions for the instructor below, then send your record."
+  ] };
+
+var KEY = "dsy-stations-pregnancy-birth";
+
+var state = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+state.ticks = state.ticks || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+var app = document.getElementById("app");
+// QR codes and printed links always point at the live site, so a pack printed from a test copy still works.
+var root = "https://dsytraining.com/";
+var here = root + "stations/pregnancy-birth/";
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function a(text, href, cls) { var x = el("a", cls || "btn small ghost", text); x.href = href; return x; }
+function srcLine(keys) {
+  var p = el("p", "src");
+  keys.forEach(function (k, i) { if (i) p.appendChild(document.createTextNode(" · ")); var b = el(k === "dsy" ? "span" : "b", null, SRC[k]); p.appendChild(b); });
+  return p;
+}
+function header(sub) {
+  var h = el("header", "top"), b = el("a", "brand"); b.href = "#";
+  b.innerHTML = '<div class="brand-icon"><img src="../../microlearning/shared/dsy-logo.png" alt="" width="40" height="40"></div>';
+  var t = el("div"); t.appendChild(el("h1", null, "Pregnancy and birth skills stations")); t.appendChild(el("p", null, sub)); b.appendChild(t); h.appendChild(b);
+  return h;
+}
+function qr(box, url) {
+  var c = el("div", "code"); box.appendChild(c);
+  if (window.QRCode) new QRCode(c, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+function done(s) { var t = state.ticks[s.id] || {}; return s.checks.every(function (_, i) { return t[i]; }); }
+
+function block(b) {
+  var c = el("section", "card" + (b.tone ? " " + b.tone : "") + (b.src && b.src.indexOf("dsy") >= 0 ? " dsy" : ""));
+  if (b.h) c.appendChild(el("h3", null, b.h));
+  if (b.text) c.appendChild(el("p", null, b.text));
+  if (b.list) { var u = el("ul", "dots"); b.list.forEach(function (x) { u.appendChild(el("li", null, x)); }); c.appendChild(u); }
+  if (b.steps) { var o = el("ol", "steps"); b.steps.forEach(function (x) { o.appendChild(el("li", null, x)); }); c.appendChild(o); }
+  if (b.table) {
+    var t = el("table", "t"), tr = el("tr"); b.table.head.forEach(function (x) { tr.appendChild(el("th", null, x)); }); t.appendChild(tr);
+    b.table.rows.forEach(function (r) { var row = el("tr"); r.forEach(function (x) { row.appendChild(el("td", null, x)); }); t.appendChild(row); });
+    c.appendChild(t);
+  }
+  if (b.cases) b.cases.forEach(function (k) {
+    var d = el("div", "case"); d.appendChild(el("p", "who", k.who)); if (k.text) d.appendChild(el("p", null, k.text));
+    var det = el("details"); det.appendChild(el("summary", null, "Show the answer"));
+    var inner = el("div"); inner.appendChild(el("p", "answer", k.answer));
+    if (k.eoc) { var e = el("p", "answer"); e.innerHTML = "<b>EOC Clinician (role-play):</b> "; e.appendChild(document.createTextNode(k.eoc)); inner.appendChild(e); }
+    det.appendChild(inner); d.appendChild(det); c.appendChild(d);
+  });
+  if (b.choose) {
+    // pick-one toggle (e.g. CT-6 or Slishman): the choice is kept on this phone; printing shows every option
+    var ch = b.choose; c.appendChild(el("h3", null, ch.h));
+    var row = el("div", "btns noprint"), body = el("div", "stack");
+    function show() {
+      body.innerHTML = "";
+      ch.options.forEach(function (o) { if (PRINT || state[ch.key] === o.value) o.blocks.forEach(function (x) { body.appendChild(block(x)); }); });
+      if (!PRINT && !state[ch.key]) body.appendChild(el("p", "src", "Choose one to see its steps."));
+      row.querySelectorAll("button").forEach(function (x) { x.className = "btn small" + (state[ch.key] === x.value ? "" : " ghost"); });
+    }
+    ch.options.forEach(function (o) {
+      var btn = el("button", "btn small ghost", o.label); btn.type = "button"; btn.value = o.value;
+      btn.addEventListener("click", function () { state[ch.key] = o.value; save(); show(); }); row.appendChild(btn);
+    });
+    c.appendChild(row); c.appendChild(body); show();
+  }
+  if (b.src) c.appendChild(srcLine(b.src));
+  return c;
+}
+
+function stationPage(s, print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Station " + s.n + " of " + STATIONS.length));
+  var head = el("section", "stack");
+  var hq = el("div", "qr");
+  if (print) qr(hq, here + "#" + s.id);
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Station " + s.n + " · about " + s.mins + " minutes"));
+  ht.appendChild(el("h2", null, s.title)); ht.appendChild(el("p", null, s.goal));
+  if (print) ht.appendChild(el("p", "src", "Scan for this station on your phone"));
+  hq.appendChild(ht); head.appendChild(hq); f.appendChild(head);
+  f.appendChild(block({ h: "Kit", list: s.kit }));
+  s.blocks.forEach(function (b) { f.appendChild(block(b)); });
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Partner check"));
+  c.appendChild(el("p", "src", "Your partner ticks each one when they see you do it. Swap and go again."));
+  var box = el("div", "ticks"), t = state.ticks[s.id] = state.ticks[s.id] || {};
+  s.checks.forEach(function (x, i) {
+    var l = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!t[i];
+    cb.addEventListener("change", function () { t[i] = cb.checked; save(); });
+    l.appendChild(cb); l.appendChild(el("span", null, x)); box.appendChild(l);
+  });
+  c.appendChild(box); f.appendChild(c);
+  if (!print) {
+    var nav = el("div", "btns noprint"), i = STATIONS.indexOf(s);
+    nav.appendChild(a("All stations", "#", "btn small ghost"));
+    nav.appendChild(i < STATIONS.length - 1 ? a("Next: station " + (i + 2), "#" + STATIONS[i + 1].id, "btn small") : a("Finish together", "#end", "btn small"));
+    f.appendChild(nav);
+  }
+  return f;
+}
+
+function endPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Finish together"));
+  var head = el("div", "qr"); if (print) qr(head, here + "#end");
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Last · about " + END.mins + " minutes")); ht.appendChild(el("h2", null, END.title));
+  head.appendChild(ht); f.appendChild(head);
+  f.appendChild(block({ steps: END.steps }));
+  var links = el("div", "btns noprint");
+  links.appendChild(a("Student walk-through", "../../modules/pregnancy-birth-ao/?mode=student", "btn small"));
+  links.appendChild(a("Knowledge check (microlearning)", "../../microlearning/pregnancy-birth/", "btn small ghost"));
+  f.appendChild(links);
+  if (print) { f.appendChild(el("p", "printonly src", "Walk-through: " + root + "modules/pregnancy-birth-ao/?mode=student")); return f; }
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Send your record to the instructor"));
+  var nm = el("label", "field", "Names of everyone here"), ni = el("input"); ni.value = state.names || ""; ni.placeholder = "First names";
+  ni.addEventListener("input", function () { state.names = ni.value; save(); }); nm.appendChild(ni); c.appendChild(nm);
+  var qq = el("label", "field", "Questions or anything that didn't work"), qt = el("textarea"); qt.rows = 3; qt.value = state.q || "";
+  qt.addEventListener("input", function () { state.q = qt.value; save(); }); qq.appendChild(qt); c.appendChild(qq);
+  var b = el("button", "btn", "Share the record"); b.type = "button"; var msg = el("p", "src");
+  b.addEventListener("click", function () {
+    var lines = ["DSY pregnancy and birth skills stations, " + new Date().toLocaleDateString("en-AU"), "Crew: " + (state.names || "(no names)")];
+    STATIONS.forEach(function (s) {
+      var t = state.ticks[s.id] || {}, n = s.checks.filter(function (_, i) { return t[i]; }).length;
+      lines.push("Station " + s.n + " " + s.title + ": " + n + " of " + s.checks.length + " ticked");
+      s.checks.forEach(function (x, i) { if (!t[i]) lines.push("  not ticked: " + x); });
+    });
+    if (state.q) lines.push("Questions: " + state.q);
+    var text = lines.join("\n");
+    if (navigator.share) { navigator.share({ title: "Pregnancy and birth skills stations", text: text }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { msg.textContent = "Copied. Paste it into a message to your instructor."; }, function () { msg.textContent = text; });
+  });
+  c.appendChild(b); c.appendChild(msg);
+  var r = el("button", "btn small ghost", "Clear the ticks for the next group"); r.type = "button";
+  r.addEventListener("click", function () { if (confirm("Clear all ticks, names and questions on this phone?")) { state = { ticks: {} }; save(); go(); } });
+  c.appendChild(r);
+  f.appendChild(c);
+  return f;
+}
+
+function setupPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Instructor setup"));
+  f.appendChild(el("h2", null, "Instructor setup sheet"));
+  f.appendChild(block({ h: "The night at a glance", table: { head: ["Time", "What"], rows: [
+    ["Before", "Everyone does the microlearning \"Pregnancy and birth\" (about 20 min). Send the link a few days ahead. ARs use the AR version."],
+    ["0:00", "Safety: manikins only; positions practised clothed, on a mat, with willing colleagues. Births can stir up personal memories: say so at the start, and let people step out. Split into pairs or threes."],
+    ["0:05", "Rotate through stations 1 to 4 (about 15 to 20 min each). Partners tick the checks on the phone."],
+    ["about 1:25", "Finish together: the student walk-through as one crew, then the knowledge check."],
+    ["End", "Share the record with the instructor. Pack up and reset."]
+  ] } }));
+  var kit = el("section", "card"); kit.appendChild(el("h3", null, "Kit by station"));
+  STATIONS.forEach(function (s) { kit.appendChild(el("p", null, s.n + ". " + s.title)); var u = el("ul", "dots"); s.kit.forEach(function (x) { u.appendChild(el("li", null, x)); }); kit.appendChild(u); });
+  f.appendChild(kit);
+  f.appendChild(block({ h: "Set up", src: ["dsy"], steps: [
+    "Tape each station's printed page (with its QR code) at the station, or print one pack per pair.",
+    "Station 1: a maternity kit, towels, blankets, the newborn kit, printed CTL-128 (front) and CTL-065.",
+    "Station 2: a birthing manikin (or a doll, towel and pelvis model), combines, warm water, gloves.",
+    "Station 3: a newborn manikin, warm towels, beanie, training cord clamps and scissors, a zip-lock bag, the APGAR card.",
+    "Station 4: a mat, printed CTL-128 (reverse) or the obstetric companion on a phone, two phones, a stopwatch.",
+    "Leave this page open on one phone so the group can find the finish."
+  ] }));
+  f.appendChild(block({ h: "Pack up and reset", src: ["dsy"], list: [
+    "Manikins cleaned as your station does; training clamps back in their box.",
+    "Maternity kit items that were opened: replace before the kit goes back on the truck.",
+    "A quick check-in with the group: births can bring up personal stories.",
+    "On the phone used for ticks: Finish together > Clear the ticks for the next group."
+  ] }));
+  var q = el("section", "card"); q.appendChild(el("h3", null, "Station links"));
+  var row = el("div", "stack");
+  STATIONS.concat([{ id: "end", n: "", title: END.title }]).forEach(function (s) {
+    var x = el("div", "qr"); qr(x, here + "#" + s.id); var t = el("div"); t.appendChild(el("b", null, (s.n ? "Station " + s.n + ": " : "") + s.title));
+    t.appendChild(el("p", "src", here + "#" + s.id)); x.appendChild(t); row.appendChild(x);
+  });
+  q.appendChild(row); f.appendChild(q);
+  return f;
+}
+
+function home() {
+  var f = document.createDocumentFragment();
+  f.appendChild(header("A practical night you can run as a team"));
+  var i = el("section", "stack");
+  i.appendChild(el("p", null, "Four stations to practise the hands-on parts of a birth, then one full job together. Ambulance Responders do every station: the AR boxes say what changes. Work in pairs or threes. At each station, read the page, practise, and have your partner tick the checks."));
+  var pre = el("div", "card warn"); pre.appendChild(el("h3", null, "Before you start"));
+  pre.appendChild(el("p", null, "Everyone does the microlearning \"Pregnancy and birth\" first (about 20 minutes)."));
+  var pb = el("div", "btns"); pb.appendChild(a("Open the microlearning", "../../microlearning/pregnancy-birth/", "btn small")); pre.appendChild(pb);
+  i.appendChild(pre); f.appendChild(i);
+  var list = el("nav", "stack");
+  STATIONS.forEach(function (s) {
+    var d = a("", "#" + s.id, "door" + (done(s) ? " done" : "")); d.appendChild(el("span", "n", done(s) ? "✓" : String(s.n)));
+    var t = el("div"); t.appendChild(el("b", null, s.title)); t.appendChild(el("small", null, "About " + s.mins + " minutes")); d.appendChild(t); list.appendChild(d);
+  });
+  var e = a("", "#end", "door alt"); e.appendChild(el("span", "n", "★")); var et = el("div"); et.appendChild(el("b", null, END.title));
+  et.appendChild(el("small", null, "Full job, knowledge check, send your record")); e.appendChild(et); list.appendChild(e);
+  f.appendChild(list);
+  var ins = el("div", "btns"); ins.appendChild(a("Instructor setup sheet", "#setup")); ins.appendChild(a("Print all pages or save as PDF", "#print"));
+  f.appendChild(ins);
+  f.appendChild(el("p", "foot", "Steps come from " + [SRC.cpp014, SRC.cpp037, SRC.c010, SRC.c011, SRC.c025, SRC.cpp025, SRC.app].join(", ") +
+    ". The review date of CPPRO-025 (2022) has passed: check the SAAS Clinical app for a newer version. Co-Phenylcaine for the NPA follows the DSY lead instructor. Dashed boxes are DSY-written for practice. Training resource only: it does not replace the SAAS protocols or advice from the EOC Clinician."));
+  return f;
+}
+
+function printAll() {
+  var f = document.createDocumentFragment();
+  var bar = el("div", "btns noprint"); var pb = el("button", "btn", "Print or save as PDF"); pb.type = "button"; pb.onclick = function () { window.print(); };
+  bar.appendChild(pb); bar.appendChild(a("Back", "#")); f.appendChild(bar);
+  f.appendChild(header("Instructor setup")); f.appendChild(setupPage(true)); f.appendChild(el("div", "pagebreak"));
+  STATIONS.forEach(function (s) { f.appendChild(header("Station " + s.n)); f.appendChild(stationPage(s, true)); f.appendChild(el("div", "pagebreak")); });
+  f.appendChild(header("Finish together")); f.appendChild(endPage(true));
+  return f;
+}
+
+var PRINT = false;
+function go() {
+  var h = location.hash.slice(1); PRINT = h === "print"; var s = STATIONS.filter(function (x) { return x.id === h; })[0];
+  app.innerHTML = "";
+  app.appendChild(s ? stationPage(s) : h === "end" ? endPage() : h === "setup" ? setupPage() : h === "print" ? printAll() : home());
+  if (h === "print") app.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+go();
+</script>
+</body>
+</html>

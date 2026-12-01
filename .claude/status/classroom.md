@@ -144,3 +144,6 @@ AO version only, and gives the usual five parts. MDT shots via `mdt-shots.js <to
 are DSY estimates); burns and spinal have no MDT job, so no MDT slides. Pain has no stations, so no stations slide. The
 AR slide is generic (switch to AR, follow the AR protocol). Use the shared builder for future decks too.
 Live (PR #413, merged 1 Dec 2026); 12 lessons added in Supabase.
+
+Pregnancy and birth deck `/classroom/pregnancy-birth/` (2 Dec 2026), on the shared builder, with MDT shots (EL181).
+On a branch, not merged (2 Dec 2026).

@@ -396,3 +396,11 @@ breaths (unlike adults); early EOC Clinician advice; generally continue to hospi
 chest rise, consulted yet), one tile row, 16 quiz questions, practical "breaths that work", Resus Room "Paediatric
 Arrest; Roadside to Resus" (May 2018). Intro video: Lee, two takes (31.8 s + 43.8 s), 1:16. No i-gel for ARs in children (owner, 1 Dec
 2026): the AR pages use the OPA and BVM. Live (PR #412, merged 1 Dec 2026).
+
+## Pregnancy and birth (AO and AR, 2 Dec 2026)
+
+`/microlearning/pregnancy-birth/`: sources CPP-059-AO v1.0 (22 Jan 2025), CPP-060-AR, CTL-128 v1.0 (reverse as on
+/tools/obstetric/), CTL-065, CPP-013-AO (no opiates or ketamine in labour), CPP-012-AO / CPP-035-AR. Key points (general
+principles, imminent signs as the tile row, second stage, warning signs, third stage, transport; AO/AR scoped where the
+protocols differ: pain protocol, PPH, transport options), birth checker, 17 quiz questions, practical "a calm birth",
+Resus Room "Maternal Emergencies; Roadside to Resus" (Mar 2021). Intro video: Lee, two takes (43.0 s + 43.2 s), 1:27. On a branch, not merged (2 Dec 2026).
