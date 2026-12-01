@@ -2,8 +2,8 @@
    layout lives in ../shared/module.js. Sources: SAAS CPP-043-AO Cardiac Arrest (Paediatric) - AO, read from the owner's
    SAAS Clinical app screenshots (1 Dec 2026: the exported PDF is blank and the app shows no version number);
    CPP-043-AR Cardiac Arrest (Paediatric) - AR v1.0 (4 January 2019), exported 31.08.2026; CPPRO-020 i-gel Supraglottic
-   Airway v1.1 (28 April 2020: size 2 grey 10 to 25 kg, size 1 pink 2 to 5 kg). Owner (29 Nov 2026): ARs use the i-gel
-   in cardiac arrest (an AR course skill); applied here to children too, for the owner to confirm. Built 1 Dec 2026, AO
+   Airway v1.1 (28 April 2020: size 2 grey 10 to 25 kg, size 1 pink 2 to 5 kg). Owner (1 Dec 2026): no i-gel for ARs in
+   children (the adult AR i-gel rule does not apply). Built 1 Dec 2026, AO
    and AR from the start. Nothing clinical here goes beyond those documents; points marked DSY are training notes for
    the owner's review. */
 window.MODULE = {
@@ -27,7 +27,7 @@ window.MODULE = {
     intro: "For a team-led session. Allow about 25 minutes. Everyone works through the page on their own device, then discusses together.",
     steps: [
       { t: "Watch the intro video", time: "3 min", text: "Then read the key points together, taking turns to read one box each." },
-      { t: "The kit", time: "5 min", text: "Find the child BVM mask sizes, the size 2 i-gel and the AED pads in your own kit. Where would the pads go on a toddler?" },
+      { t: "The kit", time: "5 min", text: "Find the child BVM mask sizes, the OPAs and the AED pads in your own kit (AOs: the size 2 i-gel too). Where would the pads go on a toddler?" },
       { t: "Work the scenarios", time: "7 min", text: "Open the checker. Decide the answer as a group before pressing the button." },
       { t: "Knowledge check", time: "5 min", text: "Everyone does it alone. Discuss any question people got wrong." },
       { t: "Optional practical", time: "5 min", text: "On a child manikin: 30:2 with a child BVM, then front and back pads." }
@@ -63,9 +63,9 @@ window.MODULE = {
       "Unlike adults, keep pausing compressions for the breaths once the SGA is in. The ratio stays 30:2"
     ] },
     { scope: "ar", title: "The airway", tone: "warn", items: [
-      "Basic care including an OPA (CPP-043-AR). BVM breaths need a short pause in compressions; 30:2",
-      "The i-gel (CPPRO-020): ARs use it in cardiac arrest (lead instructor, 29 Nov 2026: an AR course skill). CPP-043-AR does not mention an SGA: check with your lead instructor for children",
-      "If an i-gel is in, still pause for the breaths (the AO children's protocol says so)"
+      "Basic care including an OPA (CPP-043-AR)",
+      "BVM breaths need a short pause in compressions; 30:2",
+      "No i-gel for ARs in children (lead instructor, 1 Dec 2026): CPP-043-AR does not include an SGA"
     ] },
     { title: "The AED in children", items: [
       "Defibrillation is rarely needed in children",
@@ -133,7 +133,7 @@ window.MODULE = {
       }
       if (v.aed !== "notyet") {
         if (!AR) acts.push("When possible, insert an SGA (i-gel by weight: size 2 for 10 to 25 kg). Keep pausing compressions for the breaths");
-        else acts.push("BVM breaths with a short pause; the i-gel if you use it in cardiac arrest (check with your lead instructor for children)");
+        else acts.push("BVM breaths with a short pause and an OPA (no i-gel for ARs in children)");
         acts.push("Continue to follow the instructions of the AED or the EOC Clinician");
       }
       if (!v.advice) { acts.push("Seek early advice from the EOC Clinician while CPR is in progress"); tone = "no"; if (v.aed === "noshock") head = "CPR 30:2, and call the EOC Clinician now"; }
@@ -153,7 +153,7 @@ window.MODULE = {
 
   referenceTitle: "Children's kit and the record",
   reference: [
-    { title: "i-gel sizes for children (CPPRO-020)", items: [
+    { scope: "ao", title: "i-gel sizes for children (CPPRO-020)", items: [
       "Size 2 (grey): 10 to 25 kg. Size 1 (pink): 2 to 5 kg",
       "Size 3 (yellow): 30 to 60 kg, for older children",
       "Unconscious with no gag reflex. No more than 2 attempts, then basic airway manoeuvres and an OPA. Suction ready",
@@ -219,7 +219,7 @@ window.MODULE = {
       { t: "The seal", text: "Pick the mask that covers the mouth and nose. Two hands on the mask if you can; watch the chest rise with each breath." },
       { t: "30:2", text: "Two minutes of 30:2 with a short pause for each pair of breaths. Partner counts the hands-off time." },
       { t: "The pads", text: "Place AED trainer pads front and back on the manikin without stopping compressions for long." },
-      { t: "The i-gel (AO)", text: "Size it, insert it, and keep pausing for the breaths." }
+      { scope: "ao", t: "The i-gel (AO)", text: "Size it, insert it, and keep pausing for the breaths." }
     ],
     good: ["Chest rise with every breath", "30:2 with short pauses", "Front and back pads", "The EOC Clinician called early"],
     note: "Suggested activities written for training. Never do compressions or insert an airway on a person. Check them with your lead instructor."
@@ -241,12 +241,12 @@ window.MODULE = {
     subtitle: "Ambulance Responder microlearning",
     lead: "Most children's cardiac arrests start as a breathing problem, so good breaths matter as much as good compressions. This version covers the Ambulance Responder protocol for neonates, infants and children up to 14: no signs of life, CPR 30:2, the AED and pad placement, the early EOC Clinician consult, return of signs of life, and why a child's resuscitation generally continues to hospital.",
     protocol: { code: "CPP-043-AR", name: "Cardiac Arrest (Paediatric) - AR", version: "1.0 (4 January 2019)", exported: "31 August 2026",
-      also: [{ code: "CPPRO-020", name: "i-gel Supraglottic Airway", version: "v1.1 (28 April 2020)" }] },
+      also: [] },
     relatedCodes: ["CPP-043-AO", "CPP-002-AO"],
-    footerNotes: ["CPP-043-AR v1.0 dates from January 2019 and shows no review date. It does not mention an SGA; the i-gel for ARs follows the lead instructor's rule for cardiac arrest (29 Nov 2026), to be confirmed for children.",
+    footerNotes: ["CPP-043-AR v1.0 dates from January 2019 and shows no review date. It does not include an SGA: no i-gel for ARs in children (lead instructor, 1 Dec 2026).",
       "The worked scenarios, the practical and the points marked DSY were written for training: check them with your lead instructor."],
     videoNote: { title: "Watching as an Ambulance Responder", tone: "warn",
-      text: "The video follows the AO protocol (CPP-043-AO). The AR protocol (CPP-043-AR) is the same for CPR 30:2, the AED, the pads and the early consult. It does not mention an SGA, and when signs of life return it says: cease CPR, basic care, and consult the EOC Clinician if not already done." }
+      text: "The video follows the AO protocol (CPP-043-AO). The AR protocol (CPP-043-AR) is the same for CPR 30:2, the AED, the pads and the early consult. It does not include an SGA (no i-gel for ARs in children), and when signs of life return it says: cease CPR, basic care, and consult the EOC Clinician if not already done." }
   }
 };
 

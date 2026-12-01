@@ -99,7 +99,8 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
   consult line; CPP-040-AR does) and do not declare life extinct. Then the crew requests SAPOL; SAPOL take over the scene,
   contact the GP about a cause of death and organise the funeral director with the family.
 - i-gel (CPPRO-020) in cardiac arrest: ARs use it too (owner, 29 Nov 2026: an AR course skill; CPPRO-020 lists ARs in its
-  application, though CPP-028-AR does not mention an SGA). Applied to children (CPP-043-AR) too: owner to confirm.
+  application, though CPP-028-AR does not mention an SGA). Adults only: NO i-gel for ARs in children (owner, 1 Dec 2026;
+  CPP-043-AR has basic care including an OPA and BVM breaths).
 - CPP-043-AO (children's cardiac arrest) exports blank: read from the owner's app screenshots (1 Dec 2026). In children a
   pause for breaths is still needed once an SGA is in (unlike adults).
 - Eyre Peninsula call signs (owner, 11 Nov 2026): XX81 for jobs between 0800 and 1800, XX181 between 1800 and 0800

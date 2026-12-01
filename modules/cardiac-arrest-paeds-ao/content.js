@@ -5,8 +5,7 @@
    shown), CPP-043-AR v1.0 (4 January 2019) and CPPRO-020 i-gel Supraglottic Airway v1.1. Owner's choices (1 Dec 2026): a
    toddler, 2, drowning at the Cummins swimming pool, a short distance from the hospital; the focus is the initial
    treatment and good CPR en route; three endings (A signs of life after good breaths, transport; B transport under CPR;
-   C signs of life, then re-arrest in the ambulance). ARs use the i-gel in cardiac arrest (owner, 29 Nov 2026; to be
-   confirmed for children). The story, people, observations, timings, crew arrangements and EOC Clinician replies are a
+   C signs of life, then re-arrest in the ambulance). No i-gel for ARs in children (owner, 1 Dec 2026). The story, people, observations, timings, crew arrangements and EOC Clinician replies are a
    new training scenario written by DSY. */
 window.MODULE = {
   flow: true,
@@ -270,11 +269,30 @@ window.MODULE = {
       ["Return of signs of life: stop CPR; basic care; consult EOC Clinician; transport and notify receiving facility. If arrest re-occurs, recommence protocol (CPP-043-AO).", "CPP-043-AR: return of signs of life: cease CPR; basic care; if not already done, consult EOC Clinician; if cardiac arrest re-occurs, recommence protocol."],
       ["Signs of life return. What does CPP-043-AO list?", "Signs of life return. What does CPP-043-AR list?"],
       ["Signs of life: stop CPR, basic care, consult, transport and notify. Re-arrest: start again", "Signs of life: cease CPR, basic care, consult the EOC Clinician. Re-arrest: start again"],
-      ["Immediately recommence CPR. When possible insert an SGA. Continue to follow the instructions of the AED or the EOC Clinician.", "Immediately recommence CPR. Continue to follow the instructions of the AED or the EOC Clinician. (ARs: the i-gel as an AR course skill, lead instructor; CPP-043-AR does not mention an SGA.)"],
-      ["After a shock or no shock advised: when possible insert an SGA. About 12 kg: size 2 (grey, 10 to 25 kg). Still pause compressions for the breaths (CPPRO-020, CPP-043-AO)", "CPP-043-AR does not mention an SGA. ARs use the i-gel in cardiac arrest (lead instructor, 29 Nov 2026; to be confirmed for children). About 12 kg: size 2 (grey, 10 to 25 kg). Still pause compressions for the breaths (CPPRO-020; the AO children's protocol)"],
-      ["A pause in compressions is required before ventilation for both basic airway management and once an advanced airway device (supraglottic airway) has been inserted (CPP-043-AO).", "The AO children's protocol says a pause in compressions is required before ventilation for both basic airway management and once a supraglottic airway has been inserted. CPP-043-AR describes BVM breaths with a short pause."],
-      ["Insert an i-gel when possible, and keep pausing compressions for the breaths (CPPRO-020, CPP-043-AO)", "If you use the i-gel (an AR course skill), keep pausing compressions for the breaths (CPPRO-020)"],
-      ["Signs of life: stop CPR, basic care, consult, transport and notify. Or keep CPR good in a moving ambulance (the ending the facilitator chooses)", "Signs of life: cease CPR, basic care, consult. Or keep CPR good in a moving ambulance (the ending the facilitator chooses)"],
+      ["Immediately recommence CPR. When possible insert an SGA. Continue to follow the instructions of the AED or the EOC Clinician.", "Immediately recommence CPR. Continue to follow the instructions of the AED or the EOC Clinician."],
+      ["When does the i-gel go in, what size, and what changes?", "Which airway adjuncts do you use, and how do you give the breaths?"],
+      ["After a shock or no shock advised: when possible insert an SGA. About 12 kg: size 2 (grey, 10 to 25 kg). Still pause compressions for the breaths (CPPRO-020, CPP-043-AO)", "Basic care including an OPA, BVM breaths with a short pause in compressions, 30:2 (CPP-043-AR). No i-gel for ARs in children (lead instructor, 1 Dec 2026)"],
+      ["The i-gel is in. Do you now compress continuously through the breaths?", "You are giving BVM breaths. Do you compress through them?"],
+      ["No: in children, pause compressions for the breaths, even with an SGA", "No: pause compressions for the breaths"],
+      ["A pause in compressions is required before ventilation for both basic airway management and once an advanced airway device (supraglottic airway) has been inserted (CPP-043-AO).", "Ventilation via the bag-valve-mask during CPR requires a short pause in compressions. Paediatric CPR is 30 compressions followed by 2 ventilations (CPP-043-AR)."],
+      ["Insert an i-gel when possible, and keep pausing compressions for the breaths (CPPRO-020, CPP-043-AO)", "BVM breaths with an OPA, pausing compressions for each pair of breaths (CPP-043-AR). No i-gel for ARs in children"],
+      ["A pause in compressions is needed for the breaths, with basic airway care and once an SGA is in", "BVM breaths need a short pause in compressions"],
+      ["Pads, the i-gel and the call", "Pads, the airway and the call"],
+      ["OPAs, a size 2 i-gel (training stock) and lubricant", "OPAs"],
+      ["OPAs, a size 2 i-gel (10 to 25 kg, CPPRO-020), the AED with pads", "OPAs, the AED with pads"],
+      ["i-gel size 2 in; good chest rise.", "OPA in, good chest rise with the BVM."],
+      ["i-gel in, good chest rise, CPR 30:2.", "OPA in, good chest rise with the BVM, CPR 30:2."],
+      ["gags on the i-gel, coughs up water and moves his arms", "gags on the OPA, coughs up water and moves his arms"],
+      ["What do you do with the i-gel?", "What do you do with the OPA?"],
+      ["He is gagging on it: remove it and go back to basic airway care, suction ready (CPPRO-020)", "He is gagging on the OPA: remove it, basic airway care, suction ready"],
+      ["A: CPR, no shocks, i-gel, signs of life", "A: CPR, no shocks, BVM and OPA, signs of life"],
+      ["each AED analysis, the i-gel 1520, signs of life 1523", "each AED analysis, signs of life 1523"],
+      ["each analysis (no shocks), the i-gel 1520, the calls", "each analysis (no shocks), the calls"],
+      ["Hand over the airway with the i-gel in place and the chest rising", "Hand over the airway: BVM and OPA, the chest rising"],
+      ["gags on the i-gel, coughs up water and starts breathing. The crew stops CPR, removes the i-gel,", "gags on the OPA, coughs up water and starts breathing. The crew stops CPR, removes the OPA,"],
+      ["How did the i-gel go? Did you keep pausing for the breaths?", "How did the BVM and OPA go? Did you pause for the breaths?"],
+      ["i-gel by weight, and keep pausing for the breaths", "BVM and OPA, a short pause for the breaths (no i-gel for ARs in children)"],
+      ["Which mask, which i-gel (size 1 is 2 to 5 kg: too small), which pads? (CPPRO-020, CPP-043-AO)", "Which mask, which OPA, which pads? (CPP-043-AO)"],
       ["Ambulance Officer", "Ambulance Responder"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"], ["AO protocol", "AR protocol"],
       ["CPP-043-AO", "CPP-043-AR"], ["CPP-002-AO", "CPP-028-AR"]
     ],
@@ -282,11 +300,10 @@ window.MODULE = {
     subtitle: "Walk-through scenario: 2-person volunteer AR crew",
     lead: "A toddler pulled from the water at the town pool, with a lifeguard doing CPR, for a two-person volunteer AR crew. The first half is the same every time: taking over, breaths that work, the AED and the early consult. Then the facilitator picks one of three endings: signs of life and transport, transport under CPR, or signs of life and then a re-arrest on the way. Use the Facilitator version to run it as a group, or send the Student version to work through on a phone.",
     protocol: {
-      code: "CPP-043-AR", name: "Cardiac Arrest (Paediatric) - AR", version: "1.0 (4 January 2019)", exported: "31 August 2026",
-      also: [{ code: "CPPRO-020", name: "i-gel Supraglottic Airway", version: "v1.1 (28 April 2020)" }]
+      code: "CPP-043-AR", name: "Cardiac Arrest (Paediatric) - AR", version: "1.0 (4 January 2019)", exported: "31 August 2026"
     },
     relatedCodes: ["CPP-043-AO", "CPP-002-AO"],
     footerNotes: ["This is a new training scenario written by DSY: the patient, story, observations, timings, crew arrangements and EOC Clinician replies are fictional. Check it with your lead instructor.",
-      "CPP-043-AR v1.0 dates from January 2019 and shows no review date. It does not mention an SGA: the i-gel follows the lead instructor's rule for ARs in cardiac arrest (29 Nov 2026), to be confirmed for children."]
+      "CPP-043-AR v1.0 dates from January 2019 and shows no review date. No i-gel for ARs in children (lead instructor, 1 Dec 2026): basic care including an OPA, and BVM breaths."]
   }
 };

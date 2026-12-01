@@ -297,6 +297,6 @@ transport under CPR; C signs of life, then re-arrest in the ambulance.
 - Built: `/modules/cardiac-arrest-paeds-ao/`, AO and AR in one file. Archie, 2 (about 12 kg), mother Jess, lifeguard Mia,
   17 (surname Westbrook in the MDT and PCR: owner to check). Found 1510, page 1512 CU81, arrival 1517, pads moved
   front/back 1519, i-gel size 2 1520, early call 1521. A: signs of life 1523, Cummins Hospital 1529. B: transport under
-  CPR with the lifeguard in the back (DSY). C: re-arrest 1528, pull over, then drive on (DSY). ARs: the i-gel kept, flagged
-  for the owner. MDT `cardiac-arrest-paeds`, PCR `archie`/`archieAR` (ending A), stations, deck, customiser
+  CPR with the lifeguard in the back (DSY). C: re-arrest 1528, pull over, then drive on (DSY). No i-gel for ARs in children
+  (owner, 1 Dec 2026): the AR story uses the OPA and BVM. MDT `cardiac-arrest-paeds`, PCR `archie`/`archieAR` (ending A), stations, deck, customiser
   `cardiac-arrest-paeds-ao` (unpublished until the merge). On a branch, not merged (1 Dec 2026).

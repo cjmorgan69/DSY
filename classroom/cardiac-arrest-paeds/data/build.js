@@ -78,9 +78,9 @@
   ]);
   if (AR) protoSlides.push({ type: 'bullets', kicker: 'Ambulance Responders (' + AR.protocol.code + ')', title: 'If you are an AR', points: [
       'The same: basic care including an OPA, CPR 30:2, the AED with front and back pads, early advice from the EOC Clinician',
-      'CPP-043-AR does not mention an SGA. ARs use the i-gel in cardiac arrest (lead instructor); for children, check with your lead instructor',
+      'No i-gel for ARs in children (lead instructor, 1 Dec 2026): CPP-043-AR does not include an SGA. BVM breaths and an OPA',
       'Signs of life: cease CPR, basic care, and consult the EOC Clinician if not already done'],
-    notes: { time: 1, tip: 'From CPP-043-AR v1.0 and the lead instructor (i-gel, 29 Nov 2026). The module and the walk-through both have an AR version (AO / AR switch at the top).' } });
+    notes: { time: 1, tip: 'From CPP-043-AR v1.0 and the lead instructor (no i-gel for ARs in children, 1 Dec 2026). The module and the walk-through both have an AR version (AO / AR switch at the top).' } });
   DRIVE_SECTIONS.push({ id: 'protocol', name: 'Part 2', title: 'The protocol', audience: 'Volunteer Ambulance Officers', slides: protoSlides });
 
   /* ---------- Part 3: The job (walk-through break points, MDT screenshots) ---------- */
