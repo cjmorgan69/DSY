@@ -1,0 +1,44 @@
+{
+ "_note": "Narration script for the AO newborn care and resuscitation module (CPP-012-AO v8.0). Lee voice on eleven_v4, [calmly] prefix, short conversational sentences, recorded as two takes (scenes 1 to 4, then 5 to 8). The prompt spells APGAR as 'app-gar', EOC as letters and MRSOPA as 'M R S O P A'; captions use the text here.",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Newborn care and resuscitation.",
+    "What every Ambulance Officer needs to know."
+  ] },
+  { "head": "Most babies", "sentences": [
+    "Most newborns breathe or cry within thirty seconds.",
+    "Note the time of birth. Dry them, keep them warm, and skin to skin.",
+    "APGAR at one and five minutes, and a temperature every fifteen."
+  ] },
+  { "head": "Warmth", "sentences": [
+    "Babies lose heat fast.",
+    "A warm room, warm blankets, and a beanie.",
+    "Aim for thirty six and a half to thirty seven and a half degrees."
+  ] },
+  { "head": "The first thirty seconds", "sentences": [
+    "Not breathing or crying? Stimulate, keep warm, and open the airway.",
+    "If they're white, floppy and not breathing after ten seconds, stop rubbing.",
+    "Start breathing for them."
+  ] },
+  { "head": "Breaths", "sentences": [
+    "On their back, head neutral.",
+    "Forty to sixty breaths a minute, with room air.",
+    "Watch the chest rise. That's what matters most."
+  ] },
+  { "head": "MRSOPA", "sentences": [
+    "Chest not rising? Work through MRSOPA.",
+    "Mask, reposition, suction if needed, open the mouth, a little more pressure, and an airway.",
+    "After sixty seconds of breaths, add oxygen."
+  ] },
+  { "head": "The heart rate", "sentences": [
+    "Feel the base of the cord, or listen.",
+    "Between sixty and a hundred, keep breathing for them, with oxygen.",
+    "Below sixty, start CPR. Three compressions, one breath, with two thumbs."
+  ] },
+  { "head": "Get help early", "sentences": [
+    "These jobs are rare. Call the EOC Clinician early.",
+    "A rising heart rate tells you it's working.",
+    "Now, try the newborn checker on this page."
+  ] }
+ ]
+}
