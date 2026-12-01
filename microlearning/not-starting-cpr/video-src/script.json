@@ -1,0 +1,46 @@
+{
+ "_note": "Narration script for the AO not-starting-CPR module (CPP-020-AO v3.0, with the lead instructor's consult and SAPOL process, 1 Dec 2026). Lee voice on eleven_v4, [calmly] prefix, short conversational sentences, recorded as two takes (scenes 1 to 4, then 5 to 8). The prompt spells CPR, EOC and GP as letters; captions use the text here.",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Not starting CPR.",
+    "When resuscitation may not be the right thing to do."
+  ] },
+  { "head": "The principle", "sentences": [
+    "Some patients in cardiac arrest shouldn't be resuscitated.",
+    "Especially when the death is obvious, or can't be reversed.",
+    "And we respect a patient's end of life wishes."
+  ] },
+  { "head": "Their wishes", "sentences": [
+    "An advance care directive that says no resuscitation.",
+    "Or the patient has made their wishes known.",
+    "Or someone who can consent for them tells you."
+  ] },
+  { "head": "Obvious signs of death", "sentences": [
+    "Rigor mortis.",
+    "Clear, unmistakable lividity, where the blood has pooled.",
+    "Or injuries no one could survive.",
+    "Take care with rigor after lightning, drowning or hypothermia."
+  ] },
+  { "head": "A long arrest, no CPR", "sentences": [
+    "No pulse, not breathing, fixed dilated pupils.",
+    "Unresponsive for more than thirty minutes.",
+    "And no CPR before you got there."
+  ] },
+  { "head": "Safety and triage", "sentences": [
+    "If CPR would put your crew at serious risk, it may not be appropriate.",
+    "The same if triage at a big incident needs you elsewhere."
+  ] },
+  { "head": "The consult", "sentences": [
+    "Not starting? Consult the EOC Clinician.",
+    "You don't declare life extinct.",
+    "Write down what you found, the times, and the advice.",
+    "And if you're in doubt, start CPR."
+  ] },
+  { "head": "Afterwards", "sentences": [
+    "Ask for the police to attend.",
+    "They'll take over, contact the GP, and arrange the funeral director with the family.",
+    "Look after the family until they arrive.",
+    "Now, try the checker on this page."
+  ] }
+ ]
+}
