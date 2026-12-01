@@ -29,7 +29,7 @@ window.MODULE = {
 
   panels: [
     { title: "Overview", blocks: [
-      { text: "Just before 7 am, a 79 year old man's wife finds him unresponsive in his bed in Wudinna. They sleep in separate rooms. You are a two-person volunteer crew paged from home in Wudinna, about 5 minutes away." },
+      { text: "Early one morning, a 79 year old man's wife finds him unresponsive in his bed in Wudinna. They sleep in separate rooms. You are a two-person volunteer crew paged from home in Wudinna, about 5 minutes away." },
       { box: { title: "Learning objectives", items: [
         "Confirm cardiac arrest and decide quickly whether CPR should start",
         "Name the situations where CPR may not be appropriate (CPP-020-AO): the patient's wishes, obvious signs of death, no signs of life for more than 30 minutes with no CPR, resourcing and safety",
@@ -47,7 +47,7 @@ window.MODULE = {
       { box: { title: "Timing and resources", items: [
         "Pre-brief about 10 minutes; walk-through 35 to 40 minutes; debrief 15 minutes",
         "Paramedic support: a long way off. The EOC Clinician is available by phone",
-        "Wudinna police: request through the EOC"
+        "Police (SAPOL): request through the EOC"
       ] } },
       { box: { title: "Crew roles", items: [
         "Clinician (AO1): the assessment, the decision, the EOC Clinician call",
@@ -106,7 +106,7 @@ window.MODULE = {
     ] },
 
     { title: "On arrival: the first look", blocks: [
-      { text: "0704. Joan, 76, meets you at the door in her dressing gown. \"He's in the back bedroom. We sleep apart because of his snoring. I took him his cup of tea and he wouldn't wake up.\" Keith lies on his back in bed. He does not respond to voice or pain. He is not breathing and has no carotid pulse." },
+      { text: "0704. Joan meets you at the door in her dressing gown. \"He's in the back bedroom. We sleep apart because of his snoring. I took him his cup of tea and he wouldn't wake up.\" Keith lies on his back in bed. He does not respond to voice or pain. He is not breathing and has no carotid pulse." },
       { breakpoint: { title: "Arrest, and the questions", type: "Decision making",
         prompts: ["What have you found so far?", "What do you look for before you decide about CPR?", "What do you ask Joan?", "How long can this take?"],
         expected: [
@@ -124,7 +124,7 @@ window.MODULE = {
 
     /* ---------- Ending A: obvious signs of death ---------- */
     { ending: "a", title: "Ending A: obvious signs of death", blocks: [
-      { text: "Joan: \"He went to bed about quarter past ten last night. He was fine.\" Keith's skin is cold. His jaw and elbows are stiff. With AO2's help you gently roll him: his back and the backs of his arms are a deep purple-red where the blood has pooled. Pupils fixed and dilated. No one has done CPR." },
+      { text: "Joan: \"He went to bed about 2215 last night. He was fine.\" Keith's skin is cold. His jaw and elbows are stiff. With AO2's help you gently roll him: his back and the backs of his arms are a deep purple-red where the blood has pooled. Pupils fixed and dilated. No one has done CPR." },
       { breakpoint: { title: "Is this an obvious death?", type: "Decision making",
         prompts: ["Which situations in CPP-020-AO do you have?", "Is there any reason for caution?", "Do you start CPR?", "What do you do next?"],
         expected: [
@@ -139,14 +139,14 @@ window.MODULE = {
           why: "Obvious signs of death: rigor mortis is present; clear and unmistakable dependent lividity (CPP-020-AO)." }]
       } },
       { box: { title: "The EOC Clinician call (story)", items: [
-        "AO1: \"79 year old male, found in bed by his wife at 0655, last seen well at 2215. On our arrival at 0704: unresponsive, apnoeic, pulseless, pupils fixed and dilated, cold, rigor in the jaw and elbows, clear dependent lividity on the back. No CPR started. No ACD known. Requesting advice, and SAPOL to attend.\"",
-        "The EOC Clinician (story): \"Thank you. I agree: obvious signs of death, no resuscitation. I'll ask for Wudinna police. Please stay with his wife until they arrive, and record your findings.\""
+        "AO1 at 0709: \"79 year old male, found in bed by his wife at 0655, last seen well at 2215. On our arrival at 0704: unresponsive, apnoeic, pulseless, pupils fixed and dilated, cold, rigor in the jaw and elbows, clear dependent lividity on the back. No CPR started. No ACD known. Requesting advice, and SAPOL to attend.\"",
+        "The EOC Clinician (story): \"Thank you. I agree: obvious signs of death, no resuscitation. I'll ask for the police. Please stay with his wife until they arrive, and record your findings.\""
       ] } }
     ] },
 
     /* ---------- Ending B: an Advance Care Directive ---------- */
     { ending: "b", title: "Ending B: his wishes", blocks: [
-      { text: "Joan: \"He's got lung cancer. The palliative care nurse comes on Tuesdays. I heard him coughing at about six, then it went quiet.\" Keith is warm. No stiffness, no lividity. She hands you a folder from the kitchen: his Advance Care Directive. It appoints Joan as his Substitute Decision-Maker and says, in his words, that he does not want CPR or to go to hospital to die." },
+      { text: "Joan: \"He's got lung cancer. The palliative care nurse comes on Tuesdays. I heard him coughing at about 0600, then it went quiet.\" Keith is warm. No stiffness, no lividity. She hands you a folder from the kitchen: his Advance Care Directive. It appoints Joan as his Substitute Decision-Maker and says, in his words, that he does not want CPR or to go to hospital to die." },
       { breakpoint: { title: "The Advance Care Directive", type: "Decision making",
         prompts: ["Which situation in CPP-020-AO is this?", "What do you check in the document?", "What is Joan's role?", "What if you were unsure it was his, or that it applied?"],
         expected: [
@@ -162,14 +162,14 @@ window.MODULE = {
         cards: [{ q: "Who can make the patient's wishes known, other than the patient?", a: "A person able to provide consent: a substitute decision maker, prescribed relative or person responsible (CPP-020-AO, CTL-067)." }]
       } },
       { box: { title: "The EOC Clinician call (story)", items: [
-        "AO1: \"79 year old male with lung cancer under palliative care, found in bed by his wife at 0655, coughing heard at about 0600. On our arrival at 0704: unresponsive, apnoeic, pulseless, warm, no rigor or lividity. He has a signed ACD refusing CPR; his wife is his SDM. No CPR started. Requesting advice, and SAPOL to attend.\"",
+        "AO1 at 0709: \"79 year old male with lung cancer under palliative care, found in bed by his wife at 0655, coughing heard at about 0600. On our arrival at 0704: unresponsive, apnoeic, pulseless, warm, no rigor or lividity. He has a signed ACD refusing CPR; his wife is his SDM. No CPR started. Requesting advice, and SAPOL to attend.\"",
         "The EOC Clinician (story): \"Thank you. You've done the right thing respecting his directive. I'll ask for the police. Please stay with Joan, and keep the directive with him.\""
       ] } }
     ] },
 
     /* ---------- Ending C: in doubt, CPR starts ---------- */
     { ending: "c", title: "Ending C: no reason not to start", blocks: [
-      { text: "Joan: \"He got up to the toilet at half past six. I heard him go back to bed.\" Keith is warm. No stiffness, no lividity, no injuries. He takes tablets for his heart. Joan knows of no directive: \"We never talked about it.\"" },
+      { text: "Joan: \"He got up to the toilet at about 0630. I heard him go back to bed.\" Keith is warm. No stiffness, no lividity, no injuries. He takes tablets for his heart. Joan knows of no directive: \"We never talked about it.\"" },
       { breakpoint: { title: "Start CPR", type: "Practical skill",
         prompts: ["Is any situation in CPP-020-AO present?", "What do you do, and how fast?", "Where do you do it?", "Who looks after Joan?"],
         expected: [
@@ -218,7 +218,7 @@ window.MODULE = {
     ] },
 
     { title: "SAPOL and the record", blocks: [
-      { text: "A Wudinna police officer arrives. Joan's daughter is on her way from Kyancutta." },
+      { text: "A police officer arrives. Joan's daughter is on her way." },
       { breakpoint: { title: "Handing over to SAPOL", type: "Decision making",
         prompts: ["What do you tell the officer?", "What happens next, and who does it?", "When can you leave?", "What goes in the PCR?"],
         expected: [

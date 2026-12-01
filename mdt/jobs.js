@@ -194,7 +194,14 @@ window.MDT_JOBS = [
     note:'66M CARDIAC ARREST - CPR IN PROGRESS', patient:'HALVERSON, ROSS', age:'66Y', weight:'', caller:'CLUB MEMBER',
     unitLoc:'STREAKY BAY AMBULANCE STATION',
     remarks:'COLLAPSED WHILE BOWLING ABOUT 1408\nNOT BREATHING PROPERLY - BYSTANDER CPR IN PROGRESS\nCLUB AED ON THE WAY\nWIFE (CAROL) ON SCENE\n+1 CLUB AED HAS GIVEN 1 SHOCK - CPR CONTINUING',
-    expected:'Depends on the ending the facilitator chose: A, the Regional Team Leader arrives; B, resuscitation ceased on EOC Clinician advice; C, STREAKY BAY HOSPITAL (5 minutes) with a second crew (scenario)' }
+    expected:'Depends on the ending the facilitator chose: A, the Regional Team Leader arrives; B, resuscitation ceased on EOC Clinician advice; C, STREAKY BAY HOSPITAL (5 minutes) with a second crew (scenario)' },
+  // Not starting CPR (1 Dec 2026): Keith, 79, found unresponsive in bed by his wife Joan at 0655, Wudinna, WU181.
+  { id:'not-starting-cpr', label:'Not starting CPR: Keith, 79 (Wudinna, 0659)', scenario:'/modules/not-starting-cpr-ao/',
+    priority:'1', startTime:'06:59', typeName:'? Cardiac arrest', town:'Wudinna', street:'HOUSE IN TOWNSHIP',
+    note:'79M ? CARDIAC ARREST - FOUND IN BED', patient:'MARLOWE, KEITH', age:'79Y', weight:'', caller:'WIFE (JOAN)',
+    unitLoc:'WUDINNA AMBULANCE STATION',
+    remarks:'FOUND UNRESPONSIVE IN BED BY WIFE ABOUT 0655\nNOT BREATHING - CALLER SAYS HE IS COLD\nCALLER NOT DOING CPR\nBACK BEDROOM - FRONT DOOR OPEN\n+2 WIFE ASKING IF SHE SHOULD CALL THEIR DAUGHTER',
+    expected:'Depends on the ending: A, obvious signs of death; B, ACD refusing CPR; C, CPR started then ceased on EOC Clinician advice. No transport: SAPOL attend (scenario)' }
 ];
 
 /* Links from the scenario customiser (Supabase public.scenarios) for the jobs that have no custom() of their own.
@@ -254,6 +261,8 @@ window.MDT_JOBS = [
     v => 'Not transported: valid refusal against advice (scenario). Clear from scene (hold MOBILE 2 s); ' + U(v.hospital || 'Tumby Bay Hospital') + ' if he changes his mind');
   link('amputation', 'amputation-ao', { patient:'Tom', age:'46', partner:'wife', partner_name:'Kate', town:'Kimba', station:'Kimba', hospital_town:'Kimba', response:'15', transport:'20', dispatch:'15:30' },
     v => U(v.hospital_town || 'Kimba') + ' HOSPITAL, as the EOC Clinician advised');
+  link('not-starting-cpr', 'not-starting-cpr-ao', { patient:'Keith', age:'79', partner:'wife', partner_name:'Joan', town:'Wudinna', station:'Wudinna', response:'5', dispatch:'06:59' },
+    v => 'Depends on the ending: no transport; SAPOL attend (' + U(v.town || 'Wudinna') + ')');
   link('cardiac-arrest', 'cardiac-arrest-ao', { patient:'Ross', age:'66', partner:'wife', partner_name:'Carol', town:'Streaky Bay', station:'Streaky Bay', hospital_town:'Streaky Bay', response:'8', transport:'5', dispatch:'14:11' },
     v => 'Depends on the ending: A, clinical support arrives; B, resuscitation ceased on EOC Clinician advice; C, ' + U(v.hospital_town || 'Streaky Bay') + ' HOSPITAL with a second crew');
   link('overdose', 'overdose-ao', { patient:'Dorothy', age:'74', partner:'husband', partner_name:'Bill', town:'Cowell', station:'Cowell', hospital_town:'Cowell', response:'6', transport:'5', dispatch:'10:40' },
