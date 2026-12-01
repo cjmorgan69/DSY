@@ -16,10 +16,10 @@ settings or play files you leave in the container: send files with the file tool
 - `/microlearning/shared/` - `module.js`, `module.css`, `landing.js`, `related.js` (pages on the same protocol link to
   each other), `dsy-logo.png`. `/training/theme.css` is the shared colour and type theme.
 - `/microlearning/tools/video/` - the narrated intro-video pipeline (`make.sh`, `align.py`, `render.js`, `voice.json`).
-- `/modules/` - walk-through scenarios. 22 are rebuilt (16 converted plus the new refusal, seizures, amputation, overdose, cardiac arrest, not-starting-CPR and children's cardiac arrest ones; 1 Dec 2026) on the microlearning template with facilitator and student
+- `/modules/` - walk-through scenarios. 23 are rebuilt (16 converted plus the new refusal, seizures, amputation, overdose, cardiac arrest, not-starting-CPR, children's cardiac arrest and pregnancy and birth ones; 2 Dec 2026) on the microlearning template with facilitator and student
   versions (their `index.html` loads `microlearning/shared/module.js`); the rest are the old standalone style.
 - `/scenarios/` - trial scenario customiser: pick a walk-through and change its local details (names, places, times).
-  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 22 templates (every rebuilt walk-through except spinal), all published (1 Dec 2026).
+  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 23 templates (every rebuilt walk-through except spinal), all published (2 Dec 2026).
 - `/training/` - the training-session app (Supabase). `/teams/`, `/region/` - team and region pages. A session can
   have several lessons (`sessions.lesson_ids`, in order; a trigger keeps `lesson_id` = the first one).
 - `/userguides/` - user guides: home, Team Leaders (`leaders/`, source for the dashboard's Ask DSY helper), rosters, MDT.
@@ -200,7 +200,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   AR versions of the module and Greg's walk-through, AR PCR job `gregAR`; shared fix for story text on AR pages.
   Live (PR #391, merged 28 Nov 2026); the five lessons added in Supabase, Envenomation lesson link tidied.
 - Stations still to build: pain. The sepsis stations are not a lesson yet.
-- MDT jobs for burns and spinal added (1 Dec 2026; on a branch, not merged). No customiser yet: spinal.
+- MDT jobs for burns and spinal added (live, PR #414, merged 2 Dec 2026). No customiser yet: spinal.
 - Seizures topic (28 Nov 2026), the first built AO and AR from the start with every part: module + video, walk-through
   (Josh, 27), MDT, PCR `josh`/`joshAR`, customiser `seizures-ao` (published), stations, case-night deck.
   Live (PR #398, merged 28 Nov 2026); eight lessons added in Supabase. Standard for every new topic from now on: `.claude/references/new-topic-recipe.md`.
@@ -227,7 +227,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   (see `classroom.md`). Every topic now has a deck. Live (PR #413, merged 1 Dec 2026); 12 lessons added.
 - Pregnancy and birth topic (2 Dec 2026), AO and AR, every part: module + video, walk-through (Emma, 29, near Elliston)
   with three endings (uncomplicated / shoulder dystocia / breech), MDT, PCR `emma`/`emmaAR`, customiser
-  `pregnancy-birth-ao` (unpublished until the merge), stations, case-night deck. On a branch, not merged.
+  `pregnancy-birth-ao` (published), stations, case-night deck. Live (PR #414, merged 2 Dec 2026); eight lessons added.
 - Next new topic: owner to pick from the completion plan (PPH, newborn care ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.

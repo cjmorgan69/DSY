@@ -182,4 +182,4 @@ child (AR box), 4 the early call and CPR on the move. Live (PR #412, merged 1 De
 
 `/stations/pregnancy-birth/` (2 Dec 2026): 1 is it imminent (history and set-up), 2 the birth, 3 after the birth (baby,
 cord, placenta, bleeding), 4 when it isn't normal (breech, cord prolapse, shoulder dystocia; manoeuvres only when
-directed). On a branch, not merged (2 Dec 2026).
+directed). Live (PR #414, merged 2 Dec 2026).

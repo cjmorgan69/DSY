@@ -313,4 +313,4 @@ hours), partner Ben, no known complications.
   birth 0427, cord 0429, placenta 0446. B: shoulder dystocia declared at 60 s, McRoberts and suprapubic pressure on EOC
   direction (story), baby needs stimulation. C: frank breech, all-fours, parent effort only. APGARs, EBL, EOC replies DSY.
   "ARs likewise" for no manoeuvres unless directed is DSY. MDT `pregnancy`, PCR `emma`/`emmaAR` (ending A), stations,
-  deck (shared builder), customiser `pregnancy-birth-ao` (unpublished until the merge). On a branch, not merged (2 Dec 2026).
+  deck (shared builder), customiser `pregnancy-birth-ao` (published). Live (PR #414, merged 2 Dec 2026).

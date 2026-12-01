@@ -146,4 +146,4 @@ AR slide is generic (switch to AR, follow the AR protocol). Use the shared build
 Live (PR #413, merged 1 Dec 2026); 12 lessons added in Supabase.
 
 Pregnancy and birth deck `/classroom/pregnancy-birth/` (2 Dec 2026), on the shared builder, with MDT shots (EL181).
-On a branch, not merged (2 Dec 2026).
+Live (PR #414, merged 2 Dec 2026).
