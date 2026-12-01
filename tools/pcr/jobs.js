@@ -1367,6 +1367,112 @@ window.PCR_JOBS = {
     marks: []
   },
 
+  newborn: {
+    label: 'Baby Ashdown, newborn: born flat (AO)',
+    short: 'Baby Ashdown',
+    walk: '/modules/newborn-care-ao/?ending=b',
+    // From /modules/newborn-care-ao/ ending B (2 Dec 2026): term baby born flat south of Arno Bay at 2158, ventilated, HR 80 then 110, breathing by 2201, transport to Cleve. This is the baby's card; Lucy (the mother) has her own PCR. All times and findings are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Newborn, term (39 weeks), born 2158 not breathing: newborn resuscitation (ventilation, then IPPV with 100% O2). Meconium-stained liquor. Breathing and crying from 2201.',
+      recommendation: 'Transported with mother to Cleve Hospital as advised by EOC Clinician and MedSTAR Kids; hospital notified. Born 2158 apnoeic, floppy. IPPV from 2158:20 (room air), chest rise after suction (meconium) 2159, O2 100% from 2159:20. HR 80 (2159:40) to 110 (2200:30). Own breathing 2201. APGAR 2 (1 min), 7 (5 min). Temp and BGL as below. Watch breathing, temperature and BGL.',
+      ecg: 'Not indicated.'
+    },
+    sections: {
+      pc: 'Newborn born 2158 at home, not breathing, floppy.',
+      phx: 'Term (39 weeks) 3rd baby; uncomplicated pregnancy (mother). Waters broke ~2135, meconium stained.',
+      medn: 'Nil.',
+      hx: 'Mother Lucy (31) in fast labour, crew on scene 2155. Head then body born 2158 with consecutive contractions. Born blue, floppy, apnoeic, no cry.',
+      oa: 'Male newborn, blue and floppy, apnoeic, meconium at the mouth. Cool lounge room.',
+      cns: 'Floppy, no response at birth. 2201 grimace, crying, moving all limbs.',
+      skin: 'Blue at birth. 2203 pink centrally, hands and feet blue.',
+      cvs: '2159:40 HR 80 (stethoscope). 2200:30 HR 110. 2205 HR 140.',
+      resp: 'Apnoeic at birth. IPPV 40-60/min. 2201 own breaths, crying. 2205 RR 50, regular. SpO2 (right hand) 82% at 2201.',
+      pain: 'Not applicable.',
+      survey: '',
+      care: '2158 born, apnoeic, white/floppy at 10 s: stimulation stopped, IPPV room air 40-60/min, head neutral, towel under shoulders. NeoHelp suit on, TransWarmer (lined) under.\n2159 chest not rising: MRSOPA: mouth then nose suctioned (meconium), smaller mask refitted with firmer seal: chest rise.\n2159:20 100% O2 10 L/min (after 60 s). 2159 clinical support requested; EOC Clinician + MedSTAR Kids.\n2159:40 HR 80: IPPV with 100% O2 continued. 2200:30 HR 110. 2201 gasping then own breathing and crying; IPPV stopped. APGAR 2 (1 min), 7 (5 min).\n2215 temp 36.6 axilla, BGL 3.2.\n2220 mobile to Cleve Hospital with mother, ambulance warmed to 25 degrees; receiving facility notified.'
+    },
+    tips: {
+      care: 'Every time goes in: birth, 10 s, start of breaths, chest rise, oxygen at 60 s, each heart rate, own breathing, APGAR at 1 and 5 min, temperature every 15 min (CPP-012-AO).',
+      resp: 'Say how you knew the breaths worked: chest rise, then a rising heart rate.',
+      skin: 'Hands and feet can stay blue for a while after birth; write central colour separately.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician (and MedSTAR Kids) consulted from 2159.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '2200', o2: '10', hr: 80 },
+      { time: '2205', rr: 50, o2: '10', hr: 140 },
+      { time: '2215', rr: 48, o2: 'RA', hr: 136, temp: 36.6 }
+    ],
+    drugs: [
+      ['2158', 'Born: apnoeic, floppy'],
+      ['2158', 'IPPV room air'],
+      ['2159', 'Suction (meconium); chest rise'],
+      ['2159', 'O2 100% 10 L/min'],
+      ['2200', 'HR 80 to 110'],
+      ['2201', 'Own breathing, crying'],
+      ['2215', 'Temp 36.6, BGL 3.2']
+    ],
+    marks: []
+  },
+  newbornAR: {
+    label: 'Baby Ashdown, newborn: born flat (AR)',
+    short: 'Baby Ashdown (AR)',
+    walk: '/modules/newborn-care-ao/?scope=ar&ending=b',
+    walkStudent: '/modules/newborn-care-ao/?scope=ar&mode=student&ending=b',
+    // From /modules/newborn-care-ao/ ending B (2 Dec 2026): term baby born flat south of Arno Bay at 2158, ventilated, HR 80 then 110, breathing by 2201, transport to Cleve. This is the baby's card; Lucy (the mother) has her own PCR. All times and findings are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Newborn, term (39 weeks), born 2158 not breathing: newborn resuscitation (ventilation, then IPPV with 100% O2). Meconium-stained liquor. Breathing and crying from 2201.',
+      recommendation: 'Transported with mother to Cleve Hospital as advised by EOC Clinician and MedSTAR Kids; hospital notified. Born 2158 apnoeic, floppy. IPPV from 2158:20 (room air), chest rise after suction (meconium) 2159, O2 100% from 2159:20. HR 80 (2159:40) to 110 (2200:30). Own breathing 2201. APGAR 2 (1 min), 7 (5 min). Temp and BGL as below. Watch breathing, temperature and BGL.',
+      ecg: 'Not indicated.'
+    },
+    sections: {
+      pc: 'Newborn born 2158 at home, not breathing, floppy.',
+      phx: 'Term (39 weeks) 3rd baby; uncomplicated pregnancy (mother). Waters broke ~2135, meconium stained.',
+      medn: 'Nil.',
+      hx: 'Mother Lucy (31) in fast labour, crew on scene 2155. Head then body born 2158 with consecutive contractions. Born blue, floppy, apnoeic, no cry.',
+      oa: 'Male newborn, blue and floppy, apnoeic, meconium at the mouth. Cool lounge room.',
+      cns: 'Floppy, no response at birth. 2201 grimace, crying, moving all limbs.',
+      skin: 'Blue at birth. 2203 pink centrally, hands and feet blue.',
+      cvs: '2159:40 HR 80 (stethoscope). 2200:30 HR 110. 2205 HR 140.',
+      resp: 'Apnoeic at birth. IPPV 40-60/min. 2201 own breaths, crying. 2205 RR 50, regular.',
+      pain: 'Not applicable.',
+      survey: '',
+      care: '2158 born, apnoeic, white/floppy at 10 s: stimulation stopped, IPPV room air 40-60/min, head neutral, towel under shoulders. NeoHelp suit and TransWarmer (lined) as advised by EOC Clinician.\n2159 chest not rising: Mask seal and head position checked, mouth and nose suctioned (meconium), smaller mask refitted: chest rise. EOC Clinician consulted (breathing still ineffective).\n2159:20 100% O2 10 L/min (after 60 s). 2159 clinical support requested; EOC Clinician + MedSTAR Kids.\n2159:40 HR 80: IPPV with 100% O2 continued. 2200:30 HR 110. 2201 gasping then own breathing and crying; IPPV stopped. APGAR 2 (1 min), 7 (5 min).\n2215 temp 36.6 axilla, BGL 3.2.\n2220 mobile to Cleve Hospital with mother, ambulance warmed to 25 degrees; receiving facility notified.'
+    },
+    tips: {
+      care: 'Every time goes in: birth, 10 s, start of breaths, chest rise, oxygen at 60 s, each heart rate, own breathing, APGAR at 1 and 5 min, temperature every 15 min (CPP-035-AR).',
+      resp: 'Say how you knew the breaths worked: chest rise, then a rising heart rate.',
+      skin: 'Hands and feet can stay blue for a while after birth; write central colour separately.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician (and MedSTAR Kids) consulted from 2159.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '2200', o2: '10', hr: 80 },
+      { time: '2205', rr: 50, o2: '10', hr: 140 },
+      { time: '2215', rr: 48, o2: 'RA', hr: 136, temp: 36.6 }
+    ],
+    drugs: [
+      ['2158', 'Born: apnoeic, floppy'],
+      ['2158', 'IPPV room air'],
+      ['2159', 'Suction (meconium); chest rise'],
+      ['2159', 'O2 100% 10 L/min'],
+      ['2200', 'HR 80 to 110'],
+      ['2201', 'Own breathing, crying'],
+      ['2215', 'Temp 36.6, BGL 3.2']
+    ],
+    marks: []
+  },
+
   ron: {
     label: 'Ron, 67: hypoglycaemia (AO)',
     short: 'Ron',

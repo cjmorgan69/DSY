@@ -80,7 +80,9 @@ lifeguard CPR and the pool AED; Cummins Hospital about 3 minutes. Customiser lin
 
 Burns job `burns` and spinal job `spinal` (1 Dec 2026): Daniel, 42, Port Neill, 1845 (PT181), to Tumby Bay Hospital;
 Neil, 67, Tumby Bay, 1426 (TB81), to Tumby Bay Hospital. Burns has a customiser link (`burns-ao`); spinal has no
-customiser yet. Their case-night decks now show the MDT screens. On a branch, not merged (1 Dec 2026).
+customiser yet. Their case-night decks now show the MDT screens. Live (PR #414, merged 2 Dec 2026).
 
 Pregnancy job `pregnancy` (2 Dec 2026): Emma, 29, 39 weeks, farmhouse near Elliston, 0355 (EL181), booked at Port
-Lincoln Hospital. Customiser link via `link('pregnancy', ...)`. On a branch, not merged (2 Dec 2026).
+Lincoln Hospital. Customiser link via `link('pregnancy', ...)`. Live (PR #414, merged 2 Dec 2026).
+Newborn job `newborn` (2 Dec 2026): Lucy, 31, 39 weeks, third baby, farmhouse south of Arno Bay, 2140 (PT181);
+the baby is born flat after the crew arrives. Customiser link via `link('newborn', ...)`. On a branch, not merged.

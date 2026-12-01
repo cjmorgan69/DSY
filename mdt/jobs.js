@@ -229,7 +229,15 @@ window.MDT_JOBS = [
     note:'29F 39 WEEKS - LABOUR - URGE TO PUSH', patient:'WHITFIELD, EMMA', age:'29Y', weight:'', caller:'PARTNER (BEN)',
     unitLoc:'ELLISTON AMBULANCE STATION',
     remarks:'39 WEEKS PREGNANT - 2ND BABY - NO PROBLEMS THIS PREGNANCY\nCONTRACTIONS ABOUT 2 MIN APART - SAYS SHE NEEDS TO PUSH\nWATERS BROKE ABOUT 0330 - CLEAR\nBIRTH BOOKED AT PORT LINCOLN HOSPITAL\n+3 PARTNER: SHE IS ON HANDS AND KNEES IN THE LOUNGE ROOM - PORCH LIGHT ON',
-    expected:'Birth on scene; then PORT LINCOLN HOSPITAL (booked), about 2 hours, as the EOC Clinician and MedSTAR Kids advise (scenario)' }
+    expected:'Birth on scene; then PORT LINCOLN HOSPITAL (booked), about 2 hours, as the EOC Clinician and MedSTAR Kids advise (scenario)' },
+  // Newborn care (2 Dec 2026): Lucy, 31, 39 weeks, third baby, fast labour at a farmhouse south of Arno Bay, 2140 (PT181).
+  // The baby is born flat after the crew arrives (walk-through endings A, B, C).
+  { id:'newborn', label:'Newborn care: Lucy, 31, and her baby (south of Arno Bay, 2140)', scenario:'/modules/newborn-care-ao/',
+    priority:'1', startTime:'21:40', typeName:'Labour / imminent birth', town:'Arno Bay', street:'FARMHOUSE - COAST ROAD SOUTH OF TOWN',
+    note:'31F 39 WEEKS - 3RD BABY - FAST LABOUR', patient:'ASHDOWN, LUCY', age:'31Y', weight:'', caller:'PARTNER (MARK)',
+    unitLoc:'PORT NEILL AMBULANCE STATION',
+    remarks:'39 WEEKS PREGNANT - 3RD BABY - PREVIOUS BIRTHS FAST\nCONTRACTIONS EVERY 2 MIN\nBIRTH BOOKED AT PORT LINCOLN HOSPITAL\nCLINICAL SUPPORT REQUESTED\n+3 PARTNER: WATERS HAVE BROKEN - HE SAYS THEY LOOK A BIT GREEN',
+    expected:'Birth on scene; baby needs resuscitation. Then CLEVE HOSPITAL (closest ED) or PORT LINCOLN HOSPITAL, depending on the ending, as the EOC Clinician and MedSTAR Kids advise (scenario)' }
 ];
 
 /* Links from the scenario customiser (Supabase public.scenarios) for the jobs that have no custom() of their own.
@@ -291,6 +299,8 @@ window.MDT_JOBS = [
     v => U(v.hospital_town || 'Kimba') + ' HOSPITAL, as the EOC Clinician advised');
   link('pregnancy', 'pregnancy-birth-ao', { patient:'Emma', age:'29', partner:'partner', partner_name:'Ben', town:'Elliston', station:'Elliston', hospital_town:'Port Lincoln', response:'15', transport:'120', dispatch:'03:55' },
     v => 'Birth on scene; then ' + U(v.hospital_town || 'Port Lincoln') + ' HOSPITAL (booked) as the EOC Clinician advises');
+  link('newborn', 'newborn-care-ao', { patient:'Lucy', age:'31', partner:'partner', partner_name:'Mark', town:'Arno Bay', station:'Port Neill', hospital_town:'Cleve', response:'15', transport:'35', dispatch:'21:40' },
+    v => 'Birth on scene; then ' + U(v.hospital_town || 'Cleve') + ' HOSPITAL (closest ED) if unstable, as the EOC Clinician advises');
   link('burns', 'burns-ao', { patient:'Daniel', age:'42', town:'Port Neill', station:'Port Neill', hospital_town:'Tumby Bay', response:'12', transport:'25', dispatch:'18:45' },
     v => U(v.hospital_town || 'Tumby Bay') + ' HOSPITAL: airway watch; paramedic crew meets you on the way');
   link('cardiac-arrest-paeds', 'cardiac-arrest-paeds-ao', { patient:'Archie', age:'2', partner_name:'Jess', town:'Cummins', station:'Cummins', hospital_town:'Cummins', response:'5', transport:'3', dispatch:'15:12' },

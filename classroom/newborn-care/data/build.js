@@ -1,0 +1,8 @@
+// Newborn care case night: the settings for the shared builder /classroom/case-night/auto-build.js (DSY-written,
+// owner to review). The slides themselves are built from /microlearning/newborn-care/content.js and
+// /modules/newborn-care-ao/content.js when the deck opens. The last slide is the feedback QR (/feedback/?t=newborn-care).
+window.DECK_CFG = { id: "newborn-care", module: "newborn-care", title: "Newborn care", patient: "Lucy, 31, and her baby", place: "south of Arno Bay", job: "a fast birth at a farmhouse, and a baby born flat", videoLength: "1.5 min",
+  prep: "Have a newborn manikin, a newborn BVM with masks, suction and a stethoscope out for the practical break points, and a stopwatch. A baby who doesn't breathe can bring up personal memories: say so at the start.",
+  mdt: { page: "2140", summary: "Priority 1, labour, south of Arno Bay", remarks: ["39 weeks, third baby, previous births fast", "Contractions every 2 minutes", "Waters have broken: a bit green"], remarksAsk: "Third baby, fast labours, green waters: what do you get ready?", scene: "2155", hospital: "Cleve Hospital (closest ED) or Port Lincoln Hospital, depending on the ending", mobileBefore: /^Debrief/ },
+  pcr: { job: "newborn", name: "the baby", arJob: "newbornAR", points: ["Every time: birth, 10 s, breaths, chest rise, oxygen at 60 s, each heart rate", "APGAR at 1 and 5 minutes; temperature every 15 minutes"] },
+  stations: { url: "/stations/newborn-care/", title: "Newborn care skills stations", items: ["Ready before the birth, and the first 30 seconds", "Breaths that move the chest", "The heart rate decides", "Warm, checked and on the way"] } };

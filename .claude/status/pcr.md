@@ -113,4 +113,7 @@ PCR jobs `archie` and `archieAR` (1 Dec 2026): Archie, 2, drowning at the Cummin
 Cummins Hospital 1529). Live (PR #412, merged 1 Dec 2026).
 
 PCR jobs `emma` and `emmaAR` (2 Dec 2026): Emma, 29, ending A (birth 0427, placenta 0446, EBL about 250 mL); the
-tip says the newborn has her own PCR. On a branch, not merged (2 Dec 2026).
+tip says the newborn has her own PCR. Live (PR #414, merged 2 Dec 2026).
+
+PCR jobs `newborn` and `newbornAR` (2 Dec 2026): the baby's card from the newborn walk-through, ending B (born 2158 flat,
+IPPV, HR 80 to 110, breathing 2201, APGAR 2 and 7, Cleve Hospital). On a branch, not merged.
