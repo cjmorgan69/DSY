@@ -16,10 +16,10 @@ settings or play files you leave in the container: send files with the file tool
 - `/microlearning/shared/` - `module.js`, `module.css`, `landing.js`, `related.js` (pages on the same protocol link to
   each other), `dsy-logo.png`. `/training/theme.css` is the shared colour and type theme.
 - `/microlearning/tools/video/` - the narrated intro-video pipeline (`make.sh`, `align.py`, `render.js`, `voice.json`).
-- `/modules/` - walk-through scenarios. 19 are rebuilt (16 converted plus the new refusal, seizures, amputation and overdose ones; 28 Nov 2026) on the microlearning template with facilitator and student
+- `/modules/` - walk-through scenarios. 20 are rebuilt (16 converted plus the new refusal, seizures, amputation, overdose and cardiac arrest ones; 29 Nov 2026) on the microlearning template with facilitator and student
   versions (their `index.html` loads `microlearning/shared/module.js`); the rest are the old standalone style.
 - `/scenarios/` - trial scenario customiser: pick a walk-through and change its local details (names, places, times).
-  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 19 templates (every rebuilt walk-through except spinal), all published (28 Nov 2026).
+  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 20 templates (every rebuilt walk-through except spinal), all published (29 Nov 2026).
 - `/training/` - the training-session app (Supabase). `/teams/`, `/region/` - team and region pages. A session can
   have several lessons (`sessions.lesson_ids`, in order; a trigger keeps `lesson_id` = the first one).
 - `/userguides/` - user guides: home, Team Leaders (`leaders/`, source for the dashboard's Ask DSY helper), rosters, MDT.
@@ -95,6 +95,9 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
   CPP-004-AO lists face mask, NRB or IPPV; where a protocol says high-flow oxygen, the mask it names is used.
   ACPO GTN stays consult-first.
 - SAM Pelvic Sling (CPPRO-045) and the CT-6 traction splint (CPPRO-028): ARs may use both (owner, 29 Nov 2026).
+- Not starting CPR (owner, 1 Dec 2026): AO crews consult the EOC Clinician when CPR is not started (CPP-020-AO has no
+  consult line; CPP-040-AR does) and do not declare life extinct. Then the crew requests SAPOL; SAPOL take over the scene,
+  contact the GP about a cause of death and organise the funeral director with the family.
 - i-gel (CPPRO-020) in cardiac arrest: ARs use it too (owner, 29 Nov 2026: an AR course skill; CPPRO-020 lists ARs in its
   application, though CPP-028-AR does not mention an SGA).
 - Eyre Peninsula call signs (owner, 11 Nov 2026): XX81 for jobs between 0800 and 1800, XX181 between 1800 and 0800
@@ -206,8 +209,12 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   (published), stations, case-night deck. Live (PR #402, merged 28 Nov 2026); eight lessons added in Supabase.
 - Cardiac arrest (adult) topic (29 Nov 2026), AO and AR, every part: module + video, walk-through (Ross, 66, bystander CPR
   at the Streaky Bay bowls club) with three endings (`?ending=a|b|c`: Dave arrives / ceased / ROSC and transport), MDT,
-  PCR `ross`/`rossAR`, customiser `cardiac-arrest-ao` (unpublished until the merge), stations, case-night deck.
-  On a branch, not merged.
+  PCR `ross`/`rossAR`, customiser `cardiac-arrest-ao` (published), stations, case-night deck.
+  Live (PR #410, merged 29 Nov 2026); eight lessons added in Supabase.
+- Not starting CPR topic (1 Dec 2026), AO and AR, every part: module + video, walk-through (Keith, 79, found in bed by his
+  wife in Wudinna) with three endings (obvious death / ACD / CPR started), MDT, PCR `keith`/`keithAR`, customiser
+  `not-starting-cpr-ao` (unpublished until the merge), stations, case-night deck. AOs consult and do not declare life
+  extinct; SAPOL take over (owner). On a branch, not merged.
 - Next new topic: owner to pick from the completion plan (children's cardiac arrest, pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.

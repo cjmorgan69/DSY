@@ -377,4 +377,13 @@ export is blank and no version is shown), CPP-028-AR v2.0 (4 Jan 2019), CTL-021 
 V2.0, CTL-024 Kit Dump, CPPRO-020 i-gel v1.1. Owner (29 Nov 2026): ARs use the i-gel (an AR course skill). CPR shown at the
 level of the protocol steps. AED checker (rhythm, minutes, ACD, hypothermia, touching), team-positions tile row, 18 quiz
 questions, two-minute-cycles practical, Resus Room "Cardiac Arrest, Start With The End In Mind" (May 2024). Intro video:
-Lee, two takes, 1:19. On a branch, not merged (29 Nov 2026).
+Lee, two takes, 1:19. Live (PR #410, merged 29 Nov 2026).
+
+## Not starting CPR (AO and AR, 1 Dec 2026)
+
+`/microlearning/not-starting-cpr/`: sources CPP-020-AO v3.0 (8 Dec 2016, no review date), CPP-040-AR v2.0 (4 Jan 2019),
+CTL-067, CTL-059. Owner (1 Dec 2026): AO crews consult the EOC Clinician when CPR is not started and do not declare life
+extinct; SAPOL process (request, take over, GP, funeral director). Four key-point groups, one tile row (what happens
+next), a start-CPR-or-not checker (rigor with lightning, drowning or hypothermia gives a caution result), 15 quiz questions,
+practical "the words", Resus Room "End of Life Care; Roadside to Resus" (Sep 2023). Intro video: Lee, two takes
+(37.8 s + 41.0 s), 1:19. On a branch, not merged (1 Dec 2026).

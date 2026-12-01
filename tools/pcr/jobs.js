@@ -1056,6 +1056,106 @@ window.PCR_JOBS = {
 
 
 
+  keith: {
+    label: 'Keith, 79: not starting CPR (AO)',
+    short: 'Keith',
+    walk: '/modules/not-starting-cpr-ao/?ending=a',
+    // From /modules/not-starting-cpr-ao/ ending A (1 Dec 2026): obvious signs of death, CPR not started, EOC Clinician consulted, SAPOL attend. The crew does not declare life extinct (lead instructor). All times are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Cardiac arrest, unwitnessed, obvious signs of death (rigor mortis, dependent lividity). CPR not initiated (CPP-020-AO).',
+      recommendation: 'Not transported. CPR not initiated: obvious signs of death. EOC Clinician consulted 0709: agrees, no resuscitation. Life extinct NOT declared by crew. SAPOL requested via EOC, attended 0735 and took over the scene after handover from crew. SAPOL to contact GP re cause of death and arrange funeral director with family. Wife Joan with daughter (en route) and SAPOL.',
+      ecg: 'Not applied: CPR not initiated (obvious signs of death).'
+    },
+    sections: {
+      pc: 'Found unresponsive in bed by wife ~0655. Last seen well ~2215 last night.',
+      phx: 'Per wife: heart condition (details unknown).',
+      medn: 'Heart tablets (wife). Nil Advance Care Directive known.',
+      hx: 'Pt went to bed ~2215, well. Wife and pt sleep in separate rooms. Wife took him a cup of tea ~0655: would not wake, cold. Called 000. No CPR by wife.',
+      oa: '79M supine in bed, back bedroom. Wife (Joan, 76) met crew at door.',
+      cns: '0705: unresponsive to voice and pain. GCS 3. Pupils fixed and dilated.',
+      skin: 'Cold to touch. Clear dependent lividity over back and posterior arms. Rigor mortis in jaw and elbows.',
+      cvs: 'No carotid pulse.',
+      resp: 'Apnoeic.',
+      pain: 'Nil (unresponsive).',
+      survey: '',
+      care: '0704 on scene. AO1 to pt: unresponsive, apnoeic, pulseless. 0705 findings: cold, rigor jaw + elbows, clear dependent lividity back + posterior arms (pt gently rolled), pupils fixed + dilated, nil injuries. Last seen well 2215, nil CPR prior to arrival, nil ACD known.\nCPR not initiated: obvious signs of death (CPP-020-AO).\n0709 EOC Clinician consulted: agrees, no resuscitation; SAPOL requested via EOC. Life extinct not declared by crew.\nWife supported, told of death 0712; daughter called by wife. 0735 SAPOL (Wudinna) attended: verbal handover, SAPOL took over scene. 0745 clear.'
+    },
+    tips: {
+      care: 'Write what you saw that made CPR inappropriate, in plain words and with the time: where the rigor was, where the lividity was, the skin, the pupils. Then the consult, the SAPOL request and the handover.',
+      recommendation: 'Not transported: say why (CPP-020-AO), who was consulted, that life extinct was not declared by the crew, and who took over (SAPOL).',
+      cns: 'Pupils matter here: fixed and dilated is part of what you found.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark (lividity goes in the skin section, in words).',
+      info: 'Not ticked: no written information given (SAPOL take over).', consult: 'Ticked: EOC Clinician consulted at 0709.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '0705', rr: 0, o2: 'RA', hr: 0, gcs: 3, evm: [1, 1, 1] }
+    ],
+    drugs: [
+      ['0655', 'Found by wife (last seen 2215)'],
+      ['0704', 'On scene'],
+      ['0705', 'Obvious signs of death: CPR not initiated'],
+      ['0709', 'EOC Clinician consult; SAPOL requested'],
+      ['0735', 'SAPOL on scene, handover'],
+      ['0745', 'Clear']
+    ],
+    marks: []
+  },
+  keithAR: {
+    label: 'Keith, 79: not starting CPR (AR)',
+    short: 'Keith (AR)',
+    walk: '/modules/not-starting-cpr-ao/?scope=ar&ending=a',
+    walkStudent: '/modules/not-starting-cpr-ao/?scope=ar&mode=student&ending=a',
+    // From /modules/not-starting-cpr-ao/ ending A (1 Dec 2026): obvious signs of death, CPR not started, EOC Clinician consulted, SAPOL attend. The crew does not declare life extinct (lead instructor). All times are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Cardiac arrest, unwitnessed, obvious signs of death (rigor mortis, dependent lividity). CPR not initiated (CPP-040-AR).',
+      recommendation: 'Not transported. CPR not initiated: obvious signs of death. EOC Clinician consulted 0709: agrees, no resuscitation. Life extinct NOT declared by crew. SAPOL requested via EOC, attended 0735 and took over the scene after handover from crew. SAPOL to contact GP re cause of death and arrange funeral director with family. Wife Joan with daughter (en route) and SAPOL.',
+      ecg: 'Not applied: CPR not initiated (obvious signs of death).'
+    },
+    sections: {
+      pc: 'Found unresponsive in bed by wife ~0655. Last seen well ~2215 last night.',
+      phx: 'Per wife: heart condition (details unknown).',
+      medn: 'Heart tablets (wife). Nil Advance Care Directive known.',
+      hx: 'Pt went to bed ~2215, well. Wife and pt sleep in separate rooms. Wife took him a cup of tea ~0655: would not wake, cold. Called 000. No CPR by wife.',
+      oa: '79M supine in bed, back bedroom. Wife (Joan, 76) met crew at door.',
+      cns: '0705: unresponsive to voice and pain. GCS 3. Pupils fixed and dilated.',
+      skin: 'Cold to touch. Clear dependent lividity over back and posterior arms. Rigor mortis in jaw and elbows.',
+      cvs: 'No carotid pulse.',
+      resp: 'Apnoeic.',
+      pain: 'Nil (unresponsive).',
+      survey: '',
+      care: '0704 on scene. AR1 to pt: unresponsive, apnoeic, pulseless. 0705 findings: cold, rigor jaw + elbows, clear dependent lividity back + posterior arms (pt gently rolled), pupils fixed + dilated, nil injuries. Last seen well 2215, nil CPR prior to arrival, nil ACD known.\nCPR not initiated: obvious signs of death (CPP-040-AR).\n0709 EOC Clinician consulted: agrees, no resuscitation; SAPOL requested via EOC. Life extinct not declared by crew.\nWife supported, told of death 0712; daughter called by wife. 0735 SAPOL (Wudinna) attended: verbal handover, SAPOL took over scene. 0745 clear.'
+    },
+    tips: {
+      care: 'Write what you saw that made CPR inappropriate, in plain words and with the time: where the rigor was, where the lividity was, the skin, the pupils. Then the consult, the SAPOL request and the handover.',
+      recommendation: 'Not transported: say why (CPP-040-AR), who was consulted, that life extinct was not declared by the crew, and who took over (SAPOL).',
+      cns: 'Pupils matter here: fixed and dilated is part of what you found.'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark (lividity goes in the skin section, in words).',
+      info: 'Not ticked: no written information given (SAPOL take over).', consult: 'Ticked: EOC Clinician consulted at 0709.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '0705', rr: 0, o2: 'RA', hr: 0, gcs: 3, evm: [1, 1, 1] }
+    ],
+    drugs: [
+      ['0655', 'Found by wife (last seen 2215)'],
+      ['0704', 'On scene'],
+      ['0705', 'Obvious signs of death: CPR not initiated'],
+      ['0709', 'EOC Clinician consult; SAPOL requested'],
+      ['0735', 'SAPOL on scene, handover'],
+      ['0745', 'Clear']
+    ],
+    marks: []
+  },
+
   ron: {
     label: 'Ron, 67: hypoglycaemia (AO)',
     short: 'Ron',
