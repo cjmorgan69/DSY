@@ -77,3 +77,7 @@ expected text covers the three endings (no transport, SAPOL). Customiser link vi
 
 Children's cardiac arrest job `cardiac-arrest-paeds` (1 Dec 2026): Archie, 2, Cummins swimming pool, 1512 (CU81),
 lifeguard CPR and the pool AED; Cummins Hospital about 3 minutes. Customiser link via `link('cardiac-arrest-paeds', ...)`. Live (PR #412, merged 1 Dec 2026).
+
+Burns job `burns` and spinal job `spinal` (1 Dec 2026): Daniel, 42, Port Neill, 1845 (PT181), to Tumby Bay Hospital;
+Neil, 67, Tumby Bay, 1426 (TB81), to Tumby Bay Hospital. Burns has a customiser link (`burns-ao`); spinal has no
+customiser yet. Their case-night decks now show the MDT screens. On a branch, not merged (1 Dec 2026).

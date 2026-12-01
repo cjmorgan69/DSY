@@ -6,6 +6,8 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const SHOTS = {
+  'burns': { job: 'burns', start: '18:44:50', callsign: 'PT181', hospital: 'TUMBY BAY HOSPITAL', toEnroute: 1, toRemarks: 4, toScene: 7, onScene: 11, transport: 27 },
+  'spinal': { job: 'spinal', start: '14:25:50', callsign: 'TB81', hospital: 'TUMBY BAY HOSPITAL', toEnroute: 1, toRemarks: 1, toScene: 2, onScene: 38, transport: 4 },
   // Decks built with the shared builder (1 Dec 2026); times follow each walk-through (onScene and transport are DSY estimates).
   'anaphylaxis': { job: 'anaphylaxis', start: '14:29:50', callsign: 'CW81', hospital: 'COWELL HOSPITAL', toEnroute: 1, toRemarks: 8, toScene: 3, onScene: 13, transport: 25 },
   'stroke': { job: 'stroke', start: '10:59:50', callsign: 'CF81', hospital: 'PORT LINCOLN HOSPITAL', toEnroute: 1, toRemarks: 3, toScene: 8, onScene: 18, transport: 35 },

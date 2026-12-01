@@ -208,7 +208,21 @@ window.MDT_JOBS = [
     note:'2M ? DROWNING - NOT BREATHING', patient:'WESTBROOK, ARCHIE', age:'2Y', weight:'', caller:'POOL MANAGER',
     unitLoc:'CUMMINS AMBULANCE STATION',
     remarks:'PULLED FROM TODDLER POOL ABOUT 1510\nLIFEGUARD DOING CPR\nPOOL AED ON THE WAY\nMOTHER (JESS) ON SCENE\n+1 AED APPLIED - NO SHOCK ADVISED - CPR CONTINUING',
-    expected:'CUMMINS HOSPITAL, about 3 minutes: A, signs of life, transport and notify; B, transport under CPR; C, signs of life then re-arrest en route (scenario)' }
+    expected:'CUMMINS HOSPITAL, about 3 minutes: A, signs of life, transport and notify; B, transport under CPR; C, signs of life then re-arrest en route (scenario)' },
+  // Burns (1 Dec 2026): Daniel, 42, diesel flash burn to the face at a fire pit, Port Neill, 1845 (after 1800, so PT181).
+  { id:'burns', label:'Burns: Daniel, 42 (Port Neill, 1845)', scenario:'/modules/burns/',
+    priority:'2', startTime:'18:45', typeName:'Burns', town:'Port Neill', street:'RURAL BLOCK - EDGE OF TOWN',
+    note:'42M FACIAL BURNS - FIRE PIT', patient:'HARTLEY, DANIEL', age:'42Y', weight:'', caller:'FRIEND',
+    unitLoc:'PORT NEILL AMBULANCE STATION',
+    remarks:'FACIAL BURNS FROM FIRE PIT - DIESEL USED AS ACCELERANT\nPT CONSCIOUS AND BREATHING\nFRIENDS COOLING WITH A HOSE ABOUT 10 MIN\nHAZARDS: FIRE PIT STATUS UNKNOWN - DIESEL ON SCENE\nNEAREST PARAMEDIC CREW ABOUT 45 MIN IF REQUESTED\n+4 CALLER: STILL COOLING - PT SAYS HIS FACE IS STINGING',
+    expected:'TUMBY BAY HOSPITAL, about 25 minutes; paramedic crew meets you on the way (scenario)' },
+  // Spinal precautions (1 Dec 2026): Neil, 67, fell from a ladder, knocked out, now at the kitchen table, Tumby Bay, 1426 (TB81).
+  { id:'spinal', label:'Spinal precautions: Neil, 67 (Tumby Bay, 1426)', scenario:'/modules/spinal-ao/',
+    priority:'2', startTime:'14:26', typeName:'Fall from ladder', town:'Tumby Bay', street:'HOUSE IN TOWNSHIP',
+    note:'67M FALL FROM LADDER - BRIEF LOC', patient:'HADDON, NEIL', age:'67Y', weight:'', caller:'WIFE (JAN)',
+    unitLoc:'TUMBY BAY AMBULANCE STATION',
+    remarks:'FELL FROM LADDER CLEANING GUTTERS ONTO TIMBER DECKING\nKNOCKED OUT FOR A COUPLE OF MINUTES PER WIFE - NOW AWAKE AND TALKING\nWIFE AND NEIGHBOUR HAVE HELPED HIM INSIDE\nCOMPLAINING OF LEFT HIP PAIN\n+1 PT SITTING AT KITCHEN TABLE - KEEPS ASKING WHAT HAPPENED',
+    expected:'TUMBY BAY HOSPITAL, about 4 minutes: spinal precautions, the hospital arranges any transfer on (scenario)' }
 ];
 
 /* Links from the scenario customiser (Supabase public.scenarios) for the jobs that have no custom() of their own.
@@ -268,6 +282,8 @@ window.MDT_JOBS = [
     v => 'Not transported: valid refusal against advice (scenario). Clear from scene (hold MOBILE 2 s); ' + U(v.hospital || 'Tumby Bay Hospital') + ' if he changes his mind');
   link('amputation', 'amputation-ao', { patient:'Tom', age:'46', partner:'wife', partner_name:'Kate', town:'Kimba', station:'Kimba', hospital_town:'Kimba', response:'15', transport:'20', dispatch:'15:30' },
     v => U(v.hospital_town || 'Kimba') + ' HOSPITAL, as the EOC Clinician advised');
+  link('burns', 'burns-ao', { patient:'Daniel', age:'42', town:'Port Neill', station:'Port Neill', hospital_town:'Tumby Bay', response:'12', transport:'25', dispatch:'18:45' },
+    v => U(v.hospital_town || 'Tumby Bay') + ' HOSPITAL: airway watch; paramedic crew meets you on the way');
   link('cardiac-arrest-paeds', 'cardiac-arrest-paeds-ao', { patient:'Archie', age:'2', partner_name:'Jess', town:'Cummins', station:'Cummins', hospital_town:'Cummins', response:'5', transport:'3', dispatch:'15:12' },
     v => U(v.hospital_town || 'Cummins') + ' HOSPITAL: transport and notify; under CPR if no signs of life');
   link('not-starting-cpr', 'not-starting-cpr-ao', { patient:'Keith', age:'79', partner:'wife', partner_name:'Joan', town:'Wudinna', station:'Wudinna', response:'5', dispatch:'06:59' },
