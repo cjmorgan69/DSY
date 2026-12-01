@@ -213,7 +213,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   Live (PR #410, merged 29 Nov 2026); eight lessons added in Supabase.
 - Not starting CPR topic (1 Dec 2026), AO and AR, every part: module + video, walk-through (Keith, 79, found in bed by his
   wife in Wudinna) with three endings (obvious death / ACD / CPR started), MDT, PCR `keith`/`keithAR`, customiser
-  `not-starting-cpr-ao` (unpublished until the merge), stations, case-night deck. AOs consult and do not declare life
+  `not-starting-cpr-ao` (published), stations, case-night deck. AOs consult and do not declare life
   extinct; SAPOL take over (owner). Live (PR #411, merged 1 Dec 2026); eight lessons added in Supabase.
 - Next new topic: owner to pick from the completion plan (children's cardiac arrest, pregnancy and birth, PPH, newborn ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
