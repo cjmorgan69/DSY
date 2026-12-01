@@ -73,3 +73,10 @@ so every time follows the page). Dave keeps his name. All three endings and the 
 09:30; the drive stays 5 minutes so every time follows the page; "2215 last night" fixed). All three endings and the AR
 version are in the template. Converter `scenarios/tools/convert-not-starting-cpr.js` (0 differences); row inserted
 md5s checked, published after the merge. Live (PR #411, merged 1 Dec 2026).
+
+## Cardiac arrest (children)
+
+`cardiac-arrest-paeds-ao` (1 Dec 2026): 11 fields (Archie stays a 2 year old boy, age fixed; mother, lifeguard, town with a
+pool, station, call sign, hospital about 3 minutes away, paramedic base, page 10:00 to 18:30; the drive stays 5 minutes).
+All three endings and the AR version are in the template. Converter `scenarios/tools/convert-cardiac-arrest-paeds.js`
+(0 differences); row inserted unpublished, md5s checked. On a branch, not merged (1 Dec 2026).

@@ -271,7 +271,7 @@ Life Extinct (Statement for PCR), CTL-067 Consent. Owner (1 Dec 2026):
   record. Ending C: CPR from 0705, no shock advised, consult 0715, ceased on advice 0720 (DSY). MDT `not-starting-cpr`,
   PCR `keith`/`keithAR` (ending A), stations, deck, customiser `not-starting-cpr-ao` (published). Live (PR #411, merged 1 Dec 2026).
 
-## Children's cardiac arrest (owner's choices, 1 Dec 2026; build in progress)
+## Children's cardiac arrest (Archie, 2, the Cummins pool, 1 Dec 2026)
 
 Sources so far: CPP-043-AR Cardiac Arrest (Paediatric) - AR v1.0 (4 Jan 2019, read; basic care incl. OPA, 30:2, AED
 with anterior/posterior pads, early EOC Clinician advice during CPR, generally continue to hospital, consult to cease).
@@ -294,4 +294,9 @@ support and consult essential; generally continue to hospital; consult to cease.
 the SGA and "transport and notify" ("if not already done, consult"). CPPRO-020 sizes: 2 (grey) 10 to 25 kg, 1 (pink)
 2 to 5 kg (no 1.5 or 2.5 listed). Endings agreed (owner, "Ok yes"): A signs of life after good breaths, transport; B
 transport under CPR; C signs of life, then re-arrest in the ambulance.
-
+- Built: `/modules/cardiac-arrest-paeds-ao/`, AO and AR in one file. Archie, 2 (about 12 kg), mother Jess, lifeguard Mia,
+  17 (surname Westbrook in the MDT and PCR: owner to check). Found 1510, page 1512 CU81, arrival 1517, pads moved
+  front/back 1519, i-gel size 2 1520, early call 1521. A: signs of life 1523, Cummins Hospital 1529. B: transport under
+  CPR with the lifeguard in the back (DSY). C: re-arrest 1528, pull over, then drive on (DSY). ARs: the i-gel kept, flagged
+  for the owner. MDT `cardiac-arrest-paeds`, PCR `archie`/`archieAR` (ending A), stations, deck, customiser
+  `cardiac-arrest-paeds-ao` (unpublished until the merge). On a branch, not merged (1 Dec 2026).

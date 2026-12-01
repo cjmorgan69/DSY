@@ -108,3 +108,6 @@ the AR job opens the walk-through with `?scope=ar&mode=student&ending=c`. Live (
 
 PCR jobs `keith` and `keithAR` (1 Dec 2026): Keith, 79, ending A (obvious signs of death, not resuscitated, not
 transported): findings with times, consult 0709, SAPOL 0735, no declaration of life extinct by the crew. Live (PR #411, merged 1 Dec 2026).
+
+PCR jobs `archie` and `archieAR` (1 Dec 2026): Archie, 2, drowning at the Cummins pool, ending A (signs of life 1523,
+Cummins Hospital 1529). On a branch, not merged (1 Dec 2026).
