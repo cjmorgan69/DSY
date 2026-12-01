@@ -270,3 +270,12 @@ Life Extinct (Statement for PCR), CTL-067 Consent. Owner (1 Dec 2026):
   PCR: owner to check), WU181, page 0659, arrival 0704. Common panels after the endings: telling Joan, SAPOL and the
   record. Ending C: CPR from 0705, no shock advised, consult 0715, ceased on advice 0720 (DSY). MDT `not-starting-cpr`,
   PCR `keith`/`keithAR` (ending A), stations, deck, customiser `not-starting-cpr-ao` (published). Live (PR #411, merged 1 Dec 2026).
+
+## Children's cardiac arrest (owner's choices, 1 Dec 2026; waiting for the AO protocol)
+
+Sources so far: CPP-043-AR Cardiac Arrest (Paediatric) - AR v1.0 (4 Jan 2019, read; basic care incl. OPA, 30:2, AED
+with anterior/posterior pads, early EOC Clinician advice during CPR, generally continue to hospital, consult to cease).
+CPP-043-AO exports blank: asked the owner for app screenshots (1 Dec 2026). Owner's choices: a toddler, 2, pulled from a
+farm dam by a parent who starts CPR; farm near Cummins, summer afternoon, CU81, Cummins Hospital about 15 minutes; three
+endings like Ross (A signs of life after good breaths, transport; B transport under CPR; C clinical support meets the
+crew on the way).
