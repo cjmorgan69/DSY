@@ -546,7 +546,7 @@ pages unchanged. Live (PR #343, merged 23 Nov 2026).
   view-only (kept as the archive). The roster move is complete.
 - Live: PR #386 merged 28 Nov 2026; the coverage-gaps pages now 404.
 
-## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, on a branch, not merged
+## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, live (PR #416)
 
 Owner asked whether crews could book by tapping the 7-day sheet (first tap = start, second tap = end). Built as team
 feature `tapToBook` (teams.js), on Summer Bay (`test`) only. The 7 days tab then shows the sheet on the page (not the
@@ -558,3 +558,15 @@ tap the first hour worked, then the last hour worked (same hour = 1 hour; tap ab
 "Booking for" and Confirm work as before. Nothing new in the database: every rule, email and the phone pop-up are the
 existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
 to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
+
+## Adelaide time on every roster page (2 Dec 2026): on a branch, not merged
+
+The owner's phone was on WA time and the roster showed every hour 2.5 hours early (a 07:30 handover appeared as
+"05:00 next day" with both crews on it). The roster code works in the device's local time throughout, so
+`modules/rosters/shared/adelaide-time.js` (loaded first on the 13 team roster pages) makes local time mean
+Australia/Adelaide: Date local getters and setters, the constructor and Date.parse for local times,
+getTimezoneOffset, and the default zone of toLocale*String and Intl.DateTimeFormat. It does nothing on a device already
+on Adelaide time. The two print windows (crew roster, Country Rostering roster) install it again from
+`dsyAdelaideTime.toString()`. When it is active the day heading adds "Adelaide time"; the sent cut-off help now says
+times are Adelaide time. Tested in Perth, Adelaide and London zones: same hours, same print views. The dashboards
+(coverage, relief, team) already format in Adelaide time.
