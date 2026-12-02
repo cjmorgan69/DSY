@@ -559,7 +559,7 @@ tap the first hour worked, then the last hour worked (same hour = 1 hour; tap ab
 existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
 to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
 
-One screen (2 Dec 2026, owner: "go to a single view and book screen"; on a branch, not merged, PR #418): with `tapToBook`
+One screen (2 Dec 2026, owner: "go to a single view and book screen"; live, PR #418 merged 3 Dec 2026): with `tapToBook`
 Home has one "Roster and booking" button; on the Roster screen both Timeline and 7 days are tappable (no Pick a shift
 switch); a hint bar above them ("tap the first hour, then the last", Clear, "Book by form"). After the second tap the
 Book a shift form slides up as a panel over the roster, filled in (Close or tapping outside clears the pick; a saved
@@ -577,3 +577,9 @@ on Adelaide time. The two print windows (crew roster, Country Rostering roster) 
 `dsyAdelaideTime.toString()`. When it is active the day heading adds "Adelaide time"; the sent cut-off help now says
 times are Adelaide time. Tested in Perth, Adelaide and London zones: same hours, same print views. The dashboards
 (coverage, relief, team) already format in Adelaide time.
+
+7-day sheet in the printable layout (3 Dec 2026, owner; on a branch, not merged): the tappable 7-day sheet now looks
+like the printable roster: per day Crew / level, Flex and Op columns, three crew rows an hour (operational crew by
+level, a recruit in the third place, as `allocateCrewSlots`), day and night shading, the Op colours, past hours faded.
+Any cell of an hour can be tapped. Code: `tapCrewSlots` and `renderTapSheet` in roster.js; `.tap-sheet-table` styles
+copied from the print window's CSS (keep the two in step if the printable look changes).
