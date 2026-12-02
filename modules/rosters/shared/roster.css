@@ -1402,123 +1402,187 @@
         margin-bottom: 0.75rem;
     }
 
+    /* 7-day sheet: same look as the printable roster. */
     .tap-sheet-wrap {
         max-height: 70vh;
         overflow: auto;
         -webkit-overflow-scrolling: touch;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: var(--surface);
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: white;
     }
 
     .tap-sheet-table {
+        width: 100%;
+        min-width: 1100px;
+        /* separate, so the sticky header rows leave no gap to see through */
         border-collapse: separate;
         border-spacing: 0;
-        font-size: 0.78rem;
-        min-width: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.8rem;
+        color: #333;
     }
 
-    .tap-sheet-table th,
-    .tap-sheet-table td {
-        border-right: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        padding: 0.25rem 0.3rem;
-        vertical-align: top;
-    }
-
-    .tap-sheet-table thead th {
+    .tap-sheet-table thead {
         position: sticky;
         top: 0;
-        z-index: 2;
-        min-width: 84px;
-        background: var(--primary);
-        color: white;
-        font-weight: 800;
-        line-height: 1.2;
-        text-align: center;
+        z-index: 20;
+        background: #f3f4f6;
     }
 
-    .tap-sheet-table thead th span {
-        font-weight: 600;
-        font-size: 0.72rem;
+    .tap-sheet-table th {
+        padding: 0.55rem 0.45rem;
+        text-align: left;
+        font-weight: 700;
+        color: #374151;
+        border-bottom: 2px solid #d1d5db;
+        white-space: nowrap;
+        background: #f3f4f6;
     }
 
-    .tap-sheet-table .tap-time {
+    .tap-sheet-table th.time-col {
+        width: 60px;
         position: sticky;
         left: 0;
-        z-index: 1;
-        min-width: 50px;
-        background: var(--primary-light);
-        color: var(--primary-dark);
-        font-weight: 800;
-        text-align: center;
-    }
-
-    .tap-sheet-table thead .tap-time {
-        z-index: 3;
-        background: var(--primary-dark);
-        color: white;
+        z-index: 25;
+        vertical-align: middle;
     }
 
     .tap-sheet-table td {
-        height: 2.4rem;
-        max-width: 110px;
+        height: 30px;
+        padding: 0.35rem 0.45rem;
+        border-bottom: 1px solid #e5e7eb;
+        border-right: 1px solid #e5e7eb;
         cursor: pointer;
     }
 
-    .tap-sheet-table td.state-empty { background: var(--red-light); }
-    .tap-sheet-table td.state-partial { background: var(--yellow-light); }
-    .tap-sheet-table td.state-covered { background: var(--green-light); }
-    .tap-sheet-table td.past { opacity: 0.45; cursor: default; }
-
-    .tap-sheet-table td.full:not(.past) {
-        background-image: repeating-linear-gradient(
-            135deg, transparent 0 6px, rgba(0, 0, 0, 0.07) 6px 12px);
+    .tap-sheet-table td.time-col {
+        position: sticky;
+        left: 0;
+        z-index: 5;
+        width: 60px;
+        font-weight: 700;
+        background: #fafafa;
+        vertical-align: top;
+        cursor: default;
     }
 
-    .tap-name {
-        display: block;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+    .tap-sheet-table td.crew-name {
+        min-width: 120px;
+        background: #f9fafb;
+        font-weight: 500;
+        color: #174a36;
+    }
+
+    .tap-sheet-table td.crew-name:empty::after {
+        content: "—";
+        color: #d1d5db;
+    }
+
+    .tap-sheet-table td.crew-name.recruit-name {
+        color: #dc2626;
         font-weight: 700;
     }
 
-    .tap-name small {
-        color: var(--muted);
+
+    .tap-sheet-table td.restriction,
+    .tap-sheet-table td.operational {
+        min-width: 40px;
+        background: #fafafa;
+        color: #64748b;
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    .tap-sheet-table td.operational {
+        vertical-align: middle;
+        font-weight: 700;
+    }
+
+    .tap-sheet-table td.operational.review { color: #92400e; }
+    .tap-sheet-table td.operational[data-op="NC"] { color: #ff0000; }
+    .tap-sheet-table td.operational[data-op="A"]  { color: #0080ff; }
+    .tap-sheet-table td.operational[data-op="B"]  { color: #00ffff; }
+    .tap-sheet-table td.operational[data-op="C"]  { color: #ffff00; }
+    .tap-sheet-table td.operational[data-op="D"]  { color: #ff00ff; }
+    .tap-sheet-table td.operational[data-op="E"]  { color: #ff8080; }
+    .tap-sheet-table td.operational[data-op="Z"]  { color: #808080; }
+    .tap-sheet-table td.operational[data-op="N"]  { color: #00ff00; }
+
+    .tap-sheet-table tr.day-shift td { background: #fff9db; }
+    .tap-sheet-table tr.night-shift td { background: #eef4f8; }
+    .tap-sheet-table tr.day-shift td.time-col { background: #fff3b0; }
+    .tap-sheet-table tr.night-shift td.time-col { background: #e3edf4; }
+    .tap-sheet-table tr.hour-start td { border-top: 2px solid #9ca3af; }
+
+    .tap-sheet-table .day-header {
+        background: #dbeafe;
+        color: #0284c7;
+        text-align: center;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .tap-sheet-table .crew-header {
+        background: #dbeafe;
+        color: #0284c7;
         font-weight: 600;
+        font-size: 0.8rem;
+        text-align: center;
     }
 
-    .tap-name.mine {
-        color: var(--blue);
+    .tap-sheet-table .restriction-header,
+    .tap-sheet-table .operational-header {
+        background: #fef3c7;
+        color: #92400e;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-align: center;
+        padding: 0.5rem 0.3rem;
     }
 
-    .tap-op {
-        display: block;
-        color: var(--muted);
-        font-size: 0.68rem;
+    .tap-sheet-table td.past {
+        opacity: 0.45;
+        cursor: default;
     }
 
-    /* Picked hours: same look in both views. */
-    .tap-sheet-table td.picked,
+    /* Picked hours on the sheet. */
+    .tap-sheet-table tr td.picked {
+        background: #cfe3ee;
+    }
+
+    .tap-sheet-table td.picked.crew-name {
+        box-shadow: inset 3px 0 0 #2f6f8f;
+    }
+
+    .tap-sheet-table td.picked.operational {
+        box-shadow: inset -3px 0 0 #2f6f8f;
+    }
+
+    .tap-sheet-table td.picked-start[data-slot="0"] {
+        border-top: 3px solid #2f6f8f;
+    }
+
+    .tap-sheet-table td.picked-end[data-slot="2"],
+    .tap-sheet-table td.picked-end.operational {
+        border-bottom: 3px solid #2f6f8f;
+    }
+
+    /* Picked hours on the timeline. */
     .tap-to-book .timeline-row.picked {
         background: #cfe3ee;
         box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue);
     }
 
-    .tap-sheet-table td.picked-start,
     .tap-to-book .timeline-row.picked-start {
         box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue),
             inset 0 3px 0 var(--blue);
     }
 
-    .tap-sheet-table td.picked-end,
     .tap-to-book .timeline-row.picked-end {
         box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue),
             inset 0 -3px 0 var(--blue);
     }
 
-    .tap-sheet-table td.picked-start.picked-end,
     .tap-to-book .timeline-row.picked-start.picked-end {
         box-shadow: inset 0 0 0 3px var(--blue);
     }

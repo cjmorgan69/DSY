@@ -5729,6 +5729,35 @@ function askManagerPassword(question) {
             closeBookSheet();
         }
 
+        // Same order as the printable roster: operational crew by level,
+        // a recruit in the third place.
+        function tapCrewSlots(bookings) {
+            const levelOf = booking =>
+                String(booking.clinicalLevel || "").trim().toUpperCase();
+            const priority = { PARA: 0, AO: 0, AR: 1, AA: 2 };
+            const recruit = bookings.find(booking => levelOf(booking) === "REC");
+            const slots = bookings
+                .map((booking, index) => ({ booking, index }))
+                .filter(item => levelOf(item.booking) !== "REC")
+                .sort((first, second) =>
+                    (priority[levelOf(first.booking)] ?? 3) -
+                    (priority[levelOf(second.booking)] ?? 3) ||
+                    first.index - second.index)
+                .map(item => item.booking)
+                .slice(0, MAX_CREW);
+
+            while (slots.length < MAX_CREW) slots.push(null);
+            if (recruit) slots[MAX_CREW - 1] = recruit;
+
+            return slots;
+        }
+
+        /*
+         * The 7-day sheet, laid out like the printable roster: per day
+         * Crew / level, Flex and Op columns, three crew rows an hour,
+         * day and night shading, Op colours. Every cell of an hour is
+         * tappable (data-time).
+         */
         function renderTapSheet() {
             if (!tapSheetSection || tapSheetSection.hidden) return;
 
@@ -5755,63 +5784,78 @@ function askManagerPassword(question) {
                 month: "short"
             });
 
-            let html = '<thead><tr><th class="tap-time" scope="col">Time</th>';
-
-            days.forEach(day => {
-                const [weekday, ...rest] = headFormat.format(day).replace(",", "").split(" ");
-                html += `<th scope="col">${escapeHtml(weekday)}<br>` +
-                    `<span>${escapeHtml(rest.join(" "))}</span></th>`;
-            });
-
-            html += "</tr></thead><tbody>";
+            let html =
+                '<thead><tr><th class="time-col" rowspan="2">Time</th>' +
+                days.map(day =>
+                    `<th class="day-header" colspan="3">${escapeHtml(headFormat.format(day))}</th>`
+                ).join("") +
+                "</tr><tr>" +
+                days.map(() =>
+                    '<th class="crew-header">Crew / level</th>' +
+                    '<th class="restriction-header">Flex</th>' +
+                    '<th class="operational-header">Op</th>'
+                ).join("") +
+                "</tr></thead><tbody>";
 
             for (let rosterHour = 0; rosterHour < HOURS_PER_DAY; rosterHour++) {
                 const absoluteHour = ROSTER_START_HOUR + rosterHour;
+                const displayHour = absoluteHour % HOURS_PER_DAY;
 
-                html += `<tr><th class="tap-time" scope="row">` +
-                    formatHour(absoluteHour % HOURS_PER_DAY) + "</th>";
-
-                days.forEach(day => {
+                const hours = days.map(day => {
                     const hourStart = new Date(day);
                     hourStart.setHours(absoluteHour, 0, 0, 0);
-
                     const bookings = getBookingsForHour(hourStart);
-                    const operational = getOperationalStatus(bookings, OPERATIONAL_RULES);
-                    const crew = bookings.filter(booking =>
-                        CLINICAL_LEVELS.includes(booking.clinicalLevel) &&
-                        booking.clinicalLevel !== "REC"
-                    ).length;
 
-                    const classes = [
-                        crew >= 2 ? "state-covered" : crew === 1 ? "state-partial" : "state-empty"
-                    ];
-
-                    if (hourStart < nowHour) classes.push("past");
-                    if (bookings.length >= MAX_CREW) classes.push("full");
-
-                    const names = bookings.map(booking => {
-                        const mine = me && normaliseName(booking.user) === me;
-                        const level = booking.clinicalLevel || "?";
-                        return `<span class="tap-name${mine ? " mine" : ""}">` +
-                            `${escapeHtml(booking.user)} <small>${escapeHtml(level)}</small></span>`;
-                    }).join("");
-
-                    const label =
-                        `${formatTapMoment(hourStart)}: ` +
-                        (bookings.length
-                            ? bookings.map(booking => booking.user).join(", ")
-                            : "no crew") +
-                        `. Op ${operational.code || "none"}.`;
-
-                    html += `<td class="${classes.join(" ")}" data-time="${hourStart.getTime()}"` +
-                        ` title="${escapeHtml(label)}">${names}` +
-                        (bookings.length
-                            ? `<span class="tap-op">Op ${escapeHtml(operational.code || "–")}</span>`
-                            : "") +
-                        "</td>";
+                    return {
+                        hourStart,
+                        bookings,
+                        slots: tapCrewSlots(bookings),
+                        operational: getOperationalStatus(bookings, OPERATIONAL_RULES),
+                        past: hourStart < nowHour
+                    };
                 });
 
-                html += "</tr>";
+                for (let slot = 0; slot < MAX_CREW; slot++) {
+                    html += `<tr class="${displayHour >= 8 && displayHour <= 17 ? "day-shift" : "night-shift"}` +
+                        `${slot === 0 ? " hour-start" : ""}">`;
+
+                    if (slot === 0) {
+                        html += `<td class="time-col" rowspan="${MAX_CREW}">${formatHour(displayHour)}</td>`;
+                    }
+
+                    hours.forEach(({ hourStart, bookings, slots, operational, past }) => {
+                        const booking = slots[slot];
+                        const level = String(booking?.clinicalLevel || "").trim().toUpperCase();
+                        const cellData =
+                            ` data-time="${hourStart.getTime()}" data-slot="${slot}"`;
+                        const pastClass = past ? " past" : "";
+
+                        let crewText = "";
+                        let flexText = "";
+
+                        if (booking) {
+                            crewText = `${booking.user} (${level === "REC" ? "REC observer" : booking.clinicalLevel || "?"})`;
+                            const code = String(booking.restriction || "").trim().toUpperCase() || "N";
+                            flexText = ["N", "A", "B", "C", "Z"].includes(code) ? code : "Legacy: " + code;
+                        }
+
+                        const mine = booking && me && normaliseName(booking.user) === me;
+
+                        html += `<td class="crew-name${level === "REC" ? " recruit-name" : ""}` +
+                            `${mine ? " mine" : ""}${pastClass}"${cellData}>${escapeHtml(crewText)}</td>` +
+                            `<td class="restriction${pastClass}"${cellData}>${escapeHtml(flexText)}</td>`;
+
+                        if (slot === 0) {
+                            const code = String(operational.code || "").trim().toUpperCase();
+                            html += `<td class="operational${operational.review ? " review" : ""}${pastClass}"` +
+                                ` rowspan="${MAX_CREW}" data-op="${escapeHtml(code)}"${cellData}` +
+                                ` title="${escapeHtml(operational.reason || "")}">` +
+                                `${escapeHtml(operational.code || "—")}</td>`;
+                        }
+                    });
+
+                    html += "</tr>";
+                }
             }
 
             table.innerHTML = html + "</tbody>";

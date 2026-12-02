@@ -577,3 +577,9 @@ on Adelaide time. The two print windows (crew roster, Country Rostering roster) 
 `dsyAdelaideTime.toString()`. When it is active the day heading adds "Adelaide time"; the sent cut-off help now says
 times are Adelaide time. Tested in Perth, Adelaide and London zones: same hours, same print views. The dashboards
 (coverage, relief, team) already format in Adelaide time.
+
+7-day sheet in the printable layout (3 Dec 2026, owner; on a branch, not merged): the tappable 7-day sheet now looks
+like the printable roster: per day Crew / level, Flex and Op columns, three crew rows an hour (operational crew by
+level, a recruit in the third place, as `allocateCrewSlots`), day and night shading, the Op colours, past hours faded.
+Any cell of an hour can be tapped. Code: `tapCrewSlots` and `renderTapSheet` in roster.js; `.tap-sheet-table` styles
+copied from the print window's CSS (keep the two in step if the printable look changes).
