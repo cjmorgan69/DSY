@@ -588,7 +588,6 @@ function askManagerPassword(question) {
 
         // Tap-to-book 7-day sheet (see setupTapSheet).
         let tapSheetSection = null;
-        let tapPickMode = false;
         let tapStart = null;
         let tapEnd = null;
         let tapWeekOffset = 0;
@@ -2857,6 +2856,8 @@ function askManagerPassword(question) {
                 showThankYouConfetti(mustPhone ? null : thankYouLine);
                 showHardCopyChangeOutcome("booked", data, newEvent, thankYouLine);
 
+                if (TEAM_FEATURES.has("tapToBook")) afterTapBookingSaved();
+
                 // No extra reload: the save response supplied the roster.
                 showLoadedConnectionStatus();
 
@@ -3563,6 +3564,7 @@ function askManagerPassword(question) {
         function renderAll() {
             renderCalendar();
             renderTapSheet();
+            if (TEAM_FEATURES.has("tapToBook")) applyTapHighlight();
             renderBookingTable();
             updateBookingSummary();
 
@@ -3817,6 +3819,14 @@ function askManagerPassword(question) {
 
             const row = document.createElement("div");
             row.className = "timeline-row";
+
+            // Tap to book: each hour row can be tapped.
+            if (TEAM_FEATURES.has("tapToBook")) {
+                row.dataset.time = String(hourStart.getTime());
+                if (hourStart < startOfCurrentHour(new Date())) {
+                    row.classList.add("past");
+                }
+            }
 
             const time = document.createElement("div");
             time.className = "timeline-time";
@@ -5414,35 +5424,56 @@ function askManagerPassword(question) {
         }
 
         /*
-         * Tap-to-book 7-day sheet (feature "tapToBook", Summer Bay first,
-         * 2 Dec 2026). The 7 days tab shows the sheet on this page instead
-         * of the pop-up. With "Pick a shift" on, the first tap is the
-         * first hour worked and the second tap the last hour worked. The
-         * shift is then filled into the Book a shift form, so level,
-         * flexibility, "Booking for" and every rule and warning stay
-         * exactly as they are (the database checks them all again).
-         * The pop-up (print and PDF) is still one button away.
+         * Tap to book (feature "tapToBook", Summer Bay first, 2 Dec 2026).
+         * One Roster screen: Timeline and 7 days are both tappable. The
+         * first tap is the first hour worked, the second tap the last
+         * hour worked. The Book a shift form then slides up over the
+         * roster, filled in, so level, flexibility, "Booking for" and
+         * every rule and warning stay exactly as they are (the database
+         * checks them all again). "Book by form" opens the same panel
+         * empty. Home has one Roster button; #book opens the panel.
+         * The pop-up (print and PDF) is "Printable roster" on 7 days.
          */
-        // State for the tap-to-book sheet is declared with the other
-        // page state near the top (it must exist before initialise()).
+        // State for tap to book is declared with the other page state
+        // near the top (it must exist before initialise()).
 
         function setupTapSheet() {
             const rosterPanel = document.getElementById("rosterPanel");
+            const bookPanel = document.getElementById("bookPanel");
+            const viewSwitcher = timelineTab.closest(".view-switcher");
 
+            document.body.classList.add("tap-to-book");
+
+            // Home: one Roster button (booking is on the Roster screen).
+            const homeRoster = document.querySelector('.home-main [data-go="roster"]');
+            const homeBook = document.querySelector('.home-main [data-go="book"]');
+            if (homeBook) homeBook.hidden = true;
+            if (homeRoster) {
+                homeRoster.innerHTML =
+                    '<span aria-hidden="true">🗓</span> Roster and booking';
+            }
+
+            // Hint bar above both views.
+            const hintBar = document.createElement("div");
+            hintBar.id = "tapHintBar";
+            hintBar.className = "tap-hint-bar";
+            hintBar.innerHTML = `
+                <p id="tapPickHint" aria-live="polite"></p>
+                <div class="tap-hint-buttons">
+                    <button id="tapClearButton" type="button" class="btn-secondary" hidden>
+                        Clear</button>
+                    <button id="tapFormButton" type="button" class="btn-secondary">
+                        Book by form</button>
+                </div>`;
+            viewSwitcher.after(hintBar);
+
+            // 7-day sheet, shown by the 7 days tab.
             tapSheetSection = document.createElement("section");
             tapSheetSection.id = "tapSheetSection";
             tapSheetSection.className = "tap-sheet";
             tapSheetSection.hidden = true;
             tapSheetSection.innerHTML = `
-                <div class="tap-sheet-head">
-                    <h2>7-day roster</h2>
-                    <p>Each day runs from 08:00 until 07:59 the next morning.
-                    Tap <strong>Pick a shift</strong>, then tap the first hour
-                    and the last hour you will work.</p>
-                </div>
                 <div class="tap-sheet-actions">
-                    <button id="tapPickButton" type="button" class="btn-primary"
-                        aria-pressed="false">Pick a shift</button>
                     <button id="tapPrevButton" type="button" class="btn-secondary">
                         ← Previous 7 days</button>
                     <button id="tapNextButton" type="button" class="btn-secondary">
@@ -5450,27 +5481,40 @@ function askManagerPassword(question) {
                     <button id="tapPrintButton" type="button" class="btn-secondary">
                         Printable roster</button>
                 </div>
-                <p id="tapPickHint" class="tap-pick-hint" aria-live="polite" hidden></p>
                 <div class="tap-sheet-wrap">
                     <table id="tapSheetTable" class="tap-sheet-table"></table>
-                </div>
-                <div id="tapPickBar" class="tap-pick-bar" hidden>
-                    <p id="tapPickSummary" class="tap-pick-summary"></p>
-                    <p id="tapPickProblem" class="tap-pick-problem" hidden></p>
-                    <div class="tap-pick-buttons">
-                        <button id="tapBookButton" type="button" class="btn-primary">
-                            Book this shift</button>
-                        <button id="tapClearButton" type="button" class="btn-secondary">
-                            Start again</button>
-                    </div>
                 </div>`;
-
             rosterPanel.appendChild(tapSheetSection);
+
+            // The booking form becomes a panel that slides up.
+            const backdrop = document.createElement("div");
+            backdrop.id = "bookSheetBackdrop";
+            backdrop.className = "book-sheet-backdrop";
+            backdrop.hidden = true;
+            backdrop.addEventListener("click", () => closeBookSheet());
+            document.body.appendChild(backdrop);
+
+            bookPanel.classList.add("book-sheet");
+            bookPanel.setAttribute("role", "dialog");
+            bookPanel.setAttribute("aria-modal", "true");
+            bookPanel.setAttribute("aria-labelledby", "bookSheetTitle");
+            const sheetHead = document.createElement("div");
+            sheetHead.className = "book-sheet-head";
+            sheetHead.innerHTML = `
+                <h2 id="bookSheetTitle">Book a shift</h2>
+                <button id="bookSheetClose" type="button" class="btn-secondary">Close</button>`;
+            bookPanel.prepend(sheetHead);
+            document.getElementById("bookSheetClose")
+                .addEventListener("click", () => closeBookSheet());
+            document.body.appendChild(bookPanel);
+            bookPanel.hidden = true;
+
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && !bookPanel.hidden) closeBookSheet();
+            });
 
             timelineTab.addEventListener("click", () => showTapSheet(false));
 
-            document.getElementById("tapPickButton")
-                .addEventListener("click", () => setTapPickMode(!tapPickMode));
             document.getElementById("tapPrevButton")
                 .addEventListener("click", () => moveTapWeek(-1));
             document.getElementById("tapNextButton")
@@ -5478,21 +5522,62 @@ function askManagerPassword(question) {
             document.getElementById("tapPrintButton")
                 .addEventListener("click", openRosterView);
             document.getElementById("tapClearButton")
+                .addEventListener("click", clearTapSelection);
+            document.getElementById("tapFormButton")
                 .addEventListener("click", () => {
-                    tapStart = null;
-                    tapEnd = null;
-                    renderTapSheet();
+                    clearTapSelection();
+                    // An empty form: today, no times.
+                    bookingDateInput.value = formatDateKey(new Date());
+                    startTimeSelect.value = "";
+                    startTimeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+                    openBookSheet();
                 });
-            document.getElementById("tapBookButton")
-                .addEventListener("click", bookTapSelection);
 
+            // Taps on an hour in either view.
+            const onTap = selector => event => {
+                const target = event.target.closest(selector);
+                if (target) handleTapCell(new Date(Number(target.dataset.time)));
+            };
             document.getElementById("tapSheetTable")
-                .addEventListener("click", event => {
-                    if (!tapPickMode) return;
+                .addEventListener("click", onTap("td[data-time]"));
+            calendarElement.addEventListener("click", onTap(".timeline-row[data-time]"));
 
-                    const cell = event.target.closest("td[data-time]");
-                    if (cell) handleTapCell(new Date(Number(cell.dataset.time)));
-                });
+            updateTapHint();
+
+            // Set up after the screens: show the screen again so #book
+            // opens the panel.
+            showSection(screenFromHash());
+        }
+
+        function openBookSheet() {
+            if (!tapSheetSection) return;
+            const bookPanel = document.getElementById("bookPanel");
+            bookPanel.hidden = false;
+            document.getElementById("bookSheetBackdrop").hidden = false;
+            document.body.classList.add("book-sheet-open");
+            bookPanel.scrollTop = 0;
+            document.getElementById("bookSheetClose").focus({ preventScroll: true });
+        }
+
+        function closeBookSheet({ keepSelection = false } = {}) {
+            const bookPanel = document.getElementById("bookPanel");
+            if (!tapSheetSection || !bookPanel || bookPanel.hidden) return;
+
+            bookPanel.hidden = true;
+            document.getElementById("bookSheetBackdrop").hidden = true;
+            document.body.classList.remove("book-sheet-open");
+
+            if (!keepSelection) clearTapSelection();
+
+            // Opened from #book (the 7-day window's Book a shift button):
+            // stay on the Roster screen.
+            if (location.hash === "#book") {
+                history.replaceState(
+                    { dsyScreen: true },
+                    "",
+                    location.pathname + location.search + "#roster"
+                );
+            }
         }
 
         function showTapSheet(show) {
@@ -5503,23 +5588,6 @@ function askManagerPassword(question) {
             timelineTab.classList.toggle("active", !show);
             document.getElementById("sevenDayTab")
                 ?.classList.toggle("active", show);
-
-            if (!show) setTapPickMode(false);
-            renderTapSheet();
-        }
-
-        function setTapPickMode(on) {
-            tapPickMode = on;
-            tapStart = null;
-            tapEnd = null;
-
-            const button = document.getElementById("tapPickButton");
-            if (button) {
-                button.textContent = on ? "Stop picking" : "Pick a shift";
-                button.setAttribute("aria-pressed", String(on));
-                button.classList.toggle("btn-primary", !on);
-                button.classList.toggle("btn-secondary", on);
-            }
 
             renderTapSheet();
         }
@@ -5545,6 +5613,13 @@ function askManagerPassword(question) {
             return hours;
         }
 
+        function clearTapSelection() {
+            tapStart = null;
+            tapEnd = null;
+            applyTapHighlight();
+            updateTapHint();
+        }
+
         function handleTapCell(hour) {
             if (hour < startOfCurrentHour(new Date())) {
                 showToast("That hour has already passed.");
@@ -5555,7 +5630,7 @@ function askManagerPassword(question) {
                 tapStart = hour;
                 tapEnd = null;
             } else if (hour < tapStart) {
-                // Tapped above the start: that becomes the new start.
+                // Tapped before the start: that becomes the new start.
                 tapStart = hour;
             } else if (tapShiftHours(tapStart, hour) > MAX_SHIFT_HOURS) {
                 showToast(`A shift can be ${MAX_SHIFT_HOURS} hours at most.`);
@@ -5564,7 +5639,10 @@ function askManagerPassword(question) {
                 tapEnd = hour;
             }
 
-            renderTapSheet();
+            applyTapHighlight();
+            updateTapHint();
+
+            if (tapEnd) fillBookingFormFromTap();
         }
 
         function formatTapMoment(date) {
@@ -5575,49 +5653,61 @@ function askManagerPassword(question) {
             }).format(date) + " " + formatHour(date.getHours());
         }
 
-        function updateTapPickBar() {
+        function updateTapHint() {
             const hint = document.getElementById("tapPickHint");
-            const bar = document.getElementById("tapPickBar");
-            const problem = document.getElementById("tapPickProblem");
-            const bookButtonEl = document.getElementById("tapBookButton");
+            if (!hint) return;
 
-            hint.hidden = !tapPickMode || Boolean(tapEnd);
-            bar.hidden = !tapPickMode || !tapEnd;
-
-            if (!tapPickMode) return;
+            document.getElementById("tapClearButton").hidden = !tapStart;
 
             if (!tapStart) {
-                hint.textContent = "Tap the first hour you will work.";
+                hint.textContent =
+                    "To book: tap the first hour you will work, then the last hour.";
             } else if (!tapEnd) {
                 hint.textContent =
-                    `Start ${formatTapMoment(tapStart)}. Now tap the last ` +
-                    "hour you will work (the same hour again for a 1-hour shift).";
+                    `Start ${formatTapMoment(tapStart)}. Now tap the last hour ` +
+                    "you will work (the same hour again for 1 hour).";
+            } else {
+                const hours = tapShiftHours(tapStart, tapEnd);
+                hint.textContent =
+                    `${formatTapMoment(tapStart)} to ` +
+                    `${formatTapMoment(addHours(tapEnd, 1))} · ` +
+                    `${hours} ${hours === 1 ? "hour" : "hours"}`;
             }
-
-            if (!tapEnd) return;
-
-            const finish = addHours(tapEnd, 1);
-            const hours = tapShiftHours(tapStart, tapEnd);
-
-            document.getElementById("tapPickSummary").textContent =
-                `${formatTapMoment(tapStart)} to ${formatTapMoment(finish)}` +
-                ` · ${hours} ${hours === 1 ? "hour" : "hours"}`;
-
-            // Same check as the Book a shift form (places, recruit place,
-            // your own shifts). The database checks again on Book.
-            const availability = checkShiftAvailability({
-                startDate: tapStart,
-                endDate: finish
-            });
-
-            problem.hidden = availability.available;
-            problem.textContent = availability.available ? "" : availability.message;
-            bookButtonEl.disabled = !availability.available;
         }
 
-        function bookTapSelection() {
-            if (!tapStart || !tapEnd) return;
+        // Picked hours in both views, without rebuilding them.
+        function applyTapHighlight() {
+            const panel = document.getElementById("rosterPanel");
+            if (!panel) return;
 
+            const last = tapEnd || tapStart;
+
+            panel.querySelectorAll("[data-time]").forEach(element => {
+                const time = Number(element.dataset.time);
+                const picked = Boolean(tapStart) &&
+                    time >= tapStart.getTime() && time <= last.getTime();
+
+                element.classList.toggle("picked", picked);
+                element.classList.toggle(
+                    "picked-start", picked && time === tapStart.getTime());
+                element.classList.toggle(
+                    "picked-end", picked && time === last.getTime());
+            });
+
+            // Open the timeline day that holds the start, so it shows.
+            if (tapStart && !tapEnd) {
+                const row = calendarElement.querySelector(
+                    `.timeline-row[data-time="${tapStart.getTime()}"]`);
+                const day = row?.closest(".day");
+                if (day && !day.classList.contains("open")) {
+                    day.classList.add("open");
+                    day.querySelector(".day-heading")
+                        ?.setAttribute("aria-expanded", "true");
+                }
+            }
+        }
+
+        function fillBookingFormFromTap() {
             const hours = tapShiftHours(tapStart, tapEnd);
             const fire = element =>
                 element.dispatchEvent(new Event("change", { bubbles: true }));
@@ -5631,21 +5721,21 @@ function askManagerPassword(question) {
             finishTimeSelect.value = String(hours);
             fire(finishTimeSelect);
 
-            setTapPickMode(false);
-            goToScreen("book");
-            showToast(`Shift filled in. Check it, then tap ${bookButton.textContent.trim() || "Book"}.`);
+            openBookSheet();
+        }
+
+        // After a booking is saved from the panel.
+        function afterTapBookingSaved() {
+            closeBookSheet();
         }
 
         function renderTapSheet() {
             if (!tapSheetSection || tapSheetSection.hidden) return;
 
             const table = document.getElementById("tapSheetTable");
-            table.classList.toggle("picking", tapPickMode);
             document.getElementById("tapPrevButton").disabled = tapWeekOffset === 0;
             document.getElementById("tapNextButton").disabled =
                 tapWeekOffset >= TAP_MAX_WEEKS_AHEAD;
-
-            updateTapPickBar();
 
             if (!hasLoadedBookings) {
                 table.innerHTML =
@@ -5699,13 +5789,6 @@ function askManagerPassword(question) {
                     if (hourStart < nowHour) classes.push("past");
                     if (bookings.length >= MAX_CREW) classes.push("full");
 
-                    if (tapPickMode && tapStart) {
-                        const last = tapEnd || tapStart;
-                        if (hourStart >= tapStart && hourStart <= last) classes.push("picked");
-                        if (hourStart.getTime() === tapStart.getTime()) classes.push("picked-start");
-                        if (hourStart.getTime() === last.getTime()) classes.push("picked-end");
-                    }
-
                     const names = bookings.map(booking => {
                         const mine = me && normaliseName(booking.user) === me;
                         const level = booking.clinicalLevel || "?";
@@ -5732,6 +5815,7 @@ function askManagerPassword(question) {
             }
 
             table.innerHTML = html + "</tbody>";
+            applyTapHighlight();
         }
 
         function screenFromHash() {
@@ -5772,6 +5856,12 @@ function askManagerPassword(question) {
         function showSection(name) {
             if (!TEAM_FEATURES.has("sectionLayout")) return;
 
+            // Tap to book: Book a shift is a panel over the Roster screen.
+            const bookSheet = TEAM_FEATURES.has("tapToBook");
+            const openSheet = bookSheet && name === "book";
+            if (openSheet) name = "roster";
+            if (bookSheet && name === "home") closeBookSheet();
+
             const titles = { roster: "Roster", book: "Book a shift" };
 
             document.querySelector(".container > header").hidden = name !== "home";
@@ -5779,9 +5869,13 @@ function askManagerPassword(question) {
             document.getElementById("screenTitle").textContent = titles[name] || "";
             document.getElementById("homeScreen").hidden = name !== "home";
             document.getElementById("rosterPanel").hidden = name !== "roster";
-            document.getElementById("bookPanel").hidden = name !== "book";
+            if (!bookSheet) {
+                document.getElementById("bookPanel").hidden = name !== "book";
+            }
 
             window.scrollTo(0, 0);
+
+            if (openSheet) openBookSheet();
         }
 
         function openBookingsModal() {

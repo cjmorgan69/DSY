@@ -546,7 +546,7 @@ pages unchanged. Live (PR #343, merged 23 Nov 2026).
   view-only (kept as the archive). The roster move is complete.
 - Live: PR #386 merged 28 Nov 2026; the coverage-gaps pages now 404.
 
-## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, live (PR #416)
+## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, live (PR #416, merged 2 Dec 2026)
 
 Owner asked whether crews could book by tapping the 7-day sheet (first tap = start, second tap = end). Built as team
 feature `tapToBook` (teams.js), on Summer Bay (`test`) only. The 7 days tab then shows the sheet on the page (not the
@@ -559,7 +559,14 @@ tap the first hour worked, then the last hour worked (same hour = 1 hour; tap ab
 existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
 to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
 
-## Adelaide time on every roster page (2 Dec 2026): on a branch, not merged
+One screen (2 Dec 2026, owner: "go to a single view and book screen"; on a branch, not merged, PR #418): with `tapToBook`
+Home has one "Roster and booking" button; on the Roster screen both Timeline and 7 days are tappable (no Pick a shift
+switch); a hint bar above them ("tap the first hour, then the last", Clear, "Book by form"). After the second tap the
+Book a shift form slides up as a panel over the roster, filled in (Close or tapping outside clears the pick; a saved
+booking closes it). `#book` (the 7-day pop-up's Book a shift button) opens the panel over the Roster screen.
+Managers still choose "Booking for" on Home (it is in the page header).
+
+## Adelaide time on every roster page (2 Dec 2026): live (PR #417, merged 3 Dec 2026)
 
 The owner's phone was on WA time and the roster showed every hour 2.5 hours early (a 07:30 handover appeared as
 "05:00 next day" with both crews on it). The roster code works in the device's local time throughout, so

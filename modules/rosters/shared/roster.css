@@ -1361,16 +1361,38 @@
     h1, h2, h3 { font-family: var(--font-head); letter-spacing: -0.02em; }
 
 /*
- * Tap-to-book 7-day sheet (feature "tapToBook", 2 Dec 2026).
+ * Tap to book (feature "tapToBook", 2 Dec 2026): tappable Timeline and
+ * 7-day sheet, and the booking form as a panel that slides up.
  */
-    .tap-sheet-head h2 {
-        margin: 0 0 0.25rem;
+    .tap-hint-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.75rem;
+        margin: 0 0 1rem;
+        padding: 0.6rem 0.8rem;
+        border-left: 4px solid var(--blue);
+        border-radius: 10px;
+        background: var(--blue-light);
     }
 
-    .tap-sheet-head p {
-        margin: 0 0 0.75rem;
-        color: var(--muted);
-        font-size: 0.92rem;
+    .tap-hint-bar p {
+        flex: 1 1 14rem;
+        margin: 0;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .tap-hint-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .tap-hint-buttons .btn-secondary {
+        min-height: 36px;
+        padding: 0.4rem 0.8rem;
+        background: var(--surface);
     }
 
     .tap-sheet-actions {
@@ -1378,16 +1400,6 @@
         flex-wrap: wrap;
         gap: 0.5rem;
         margin-bottom: 0.75rem;
-    }
-
-    .tap-pick-hint {
-        margin: 0 0 0.75rem;
-        padding: 0.6rem 0.8rem;
-        border-left: 4px solid var(--blue);
-        border-radius: 8px;
-        background: var(--blue-light);
-        color: var(--text);
-        font-weight: 700;
     }
 
     .tap-sheet-wrap {
@@ -1451,12 +1463,18 @@
     .tap-sheet-table td {
         height: 2.4rem;
         max-width: 110px;
+        cursor: pointer;
     }
 
     .tap-sheet-table td.state-empty { background: var(--red-light); }
     .tap-sheet-table td.state-partial { background: var(--yellow-light); }
     .tap-sheet-table td.state-covered { background: var(--green-light); }
-    .tap-sheet-table td.past { opacity: 0.45; }
+    .tap-sheet-table td.past { opacity: 0.45; cursor: default; }
+
+    .tap-sheet-table td.full:not(.past) {
+        background-image: repeating-linear-gradient(
+            135deg, transparent 0 6px, rgba(0, 0, 0, 0.07) 6px 12px);
+    }
 
     .tap-name {
         display: block;
@@ -1481,59 +1499,94 @@
         font-size: 0.68rem;
     }
 
-    .tap-sheet-table.picking td:not(.past) {
-        cursor: pointer;
-    }
-
-    .tap-sheet-table.picking td.full:not(.picked) {
-        background-image: repeating-linear-gradient(
-            135deg, transparent 0 6px, rgba(0, 0, 0, 0.07) 6px 12px);
-    }
-
-    .tap-sheet-table td.picked {
+    /* Picked hours: same look in both views. */
+    .tap-sheet-table td.picked,
+    .tap-to-book .timeline-row.picked {
         background: #cfe3ee;
         box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue);
     }
 
-    .tap-sheet-table td.picked-start {
+    .tap-sheet-table td.picked-start,
+    .tap-to-book .timeline-row.picked-start {
         box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue),
             inset 0 3px 0 var(--blue);
     }
 
-    .tap-sheet-table td.picked-end {
+    .tap-sheet-table td.picked-end,
+    .tap-to-book .timeline-row.picked-end {
         box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue),
             inset 0 -3px 0 var(--blue);
     }
 
-    .tap-sheet-table td.picked-start.picked-end {
+    .tap-sheet-table td.picked-start.picked-end,
+    .tap-to-book .timeline-row.picked-start.picked-end {
         box-shadow: inset 0 0 0 3px var(--blue);
     }
 
-    .tap-pick-bar {
-        position: sticky;
+    .tap-to-book .timeline-row[data-time] {
+        cursor: pointer;
+        border-radius: 8px;
+    }
+
+    .tap-to-book .timeline-row.past {
+        opacity: 0.55;
+        cursor: default;
+    }
+
+    /* Book a shift as a panel over the roster. */
+    .book-sheet-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        background: rgba(20, 30, 25, 0.4);
+    }
+
+    .book-sheet {
+        position: fixed;
+        left: 0;
+        right: 0;
         bottom: 0;
-        z-index: 4;
-        margin-top: 0.75rem;
-        padding: 0.8rem;
-        border: 2px solid var(--blue);
-        border-radius: 12px;
-        background: var(--surface);
-        box-shadow: var(--shadow);
+        z-index: 901;
+        max-width: 720px;
+        max-height: 88vh;
+        margin: 0 auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom));
+        border-radius: 18px 18px 0 0;
+        background: var(--background);
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
     }
 
-    .tap-pick-summary {
-        margin: 0 0 0.5rem;
-        font-weight: 800;
+    .book-sheet[hidden],
+    .book-sheet-backdrop[hidden] {
+        display: none;
     }
 
-    .tap-pick-problem {
-        margin: 0 0 0.5rem;
-        color: var(--red);
-        font-weight: 700;
-    }
-
-    .tap-pick-buttons {
+    .book-sheet-head {
+        position: sticky;
+        top: -0.75rem;
+        z-index: 2;
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: -0.75rem -1rem 0.75rem;
+        padding: 0.75rem 1rem 0.5rem;
+        background: var(--background);
+    }
+
+    .book-sheet-head h2 {
+        margin: 0;
+        font-family: var(--font-head);
+        font-size: 1.3rem;
+    }
+
+    body.book-sheet-open {
+        overflow: hidden;
+    }
+
+    .tap-to-book .timeline-row.picked .timeline-content {
+        background: #e3eff6;
+        border-color: var(--blue);
     }
