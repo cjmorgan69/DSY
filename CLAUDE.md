@@ -233,7 +233,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
   Summer Bay only (`tapToBook` in teams.js; see `rosters.md`). Live (PR #416, merged 2 Dec 2026).
   One screen (both views tappable, booking form slides up, one Home button): live (PR #418, merged 3 Dec 2026).
-  7-day sheet in the printable layout (3 Dec 2026): on a branch, not merged.
+  7-day sheet in the printable layout (3 Dec 2026): live (PR #419, merged 3 Dec 2026).
 - Roster pages always show Adelaide time, whatever the phone's time zone (2 Dec 2026; `adelaide-time.js`, see
   `rosters.md`). Live (PR #417, merged 3 Dec 2026).
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.
