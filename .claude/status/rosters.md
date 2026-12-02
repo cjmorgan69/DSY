@@ -545,3 +545,16 @@ pages unchanged. Live (PR #343, merged 23 Nov 2026).
 - Owner's part, done (owner, 28 Nov 2026): the three Apps Script web apps archived and the three Google Sheets set to
   view-only (kept as the archive). The roster move is complete.
 - Live: PR #386 merged 28 Nov 2026; the coverage-gaps pages now 404.
+
+## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, on a branch, not merged
+
+Owner asked whether crews could book by tapping the 7-day sheet (first tap = start, second tap = end). Built as team
+feature `tapToBook` (teams.js), on Summer Bay (`test`) only. The 7 days tab then shows the sheet on the page (not the
+pop-up): 7 roster days (08:00 to 07:59) by 24 hours, names, level and Op code per hour, coloured as the timeline,
+Previous / Next 7 days (up to 8 weeks ahead), and "Printable roster" for the old pop-up (print, PDF). "Pick a shift":
+tap the first hour worked, then the last hour worked (same hour = 1 hour; tap above the start to move it; more than
+24 hours refused). The bar shows the shift and the same check as the form (full hour, recruit place, own overlap);
+"Book this shift" fills Start date, Start time and Finish time on the Book a shift screen, where level, flexibility,
+"Booking for" and Confirm work as before. Nothing new in the database: every rule, email and the phone pop-up are the
+existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
+to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
