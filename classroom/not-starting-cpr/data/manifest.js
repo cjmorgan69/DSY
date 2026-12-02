@@ -5,7 +5,7 @@
 // saved under its own name straight after it loads. build.js then turns them into slide sections (AO version).
 window.DRIVE_SECTIONS = [];
 (function () {
-  var v = '?v=20261203d';
+  var v = '?v=20261203e';
   document.write('<script src="/microlearning/not-starting-cpr/content.js' + v + '" charset="utf-8"><\/script>');
   document.write('<script>window.NS_ML = window.MODULE;<\/script>');
   document.write('<script src="/modules/not-starting-cpr-ao/content.js' + v + '" charset="utf-8"><\/script>');
