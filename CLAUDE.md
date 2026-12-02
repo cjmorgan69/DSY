@@ -231,10 +231,11 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Next new topic: owner to pick from the completion plan (PPH, newborn care ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
-  Summer Bay only (`tapToBook` in teams.js; see `rosters.md`). Live (PR #416, merged 2 Dec 2026).
+  Summer Bay trial first (`tapToBook` in teams.js; see `rosters.md`). Live (PR #416, merged 2 Dec 2026).
   One screen (both views tappable, booking form slides up, one Home button): live (PR #418, merged 3 Dec 2026).
   7-day sheet in the printable layout (3 Dec 2026): live (PR #419, merged 3 Dec 2026).
-  Two Home buttons again, View to Book and Book a Shift (3 Dec 2026): on a branch, not merged.
+  Two Home buttons again, View to Book and Book a Shift (3 Dec 2026): live (PR #420, merged 3 Dec 2026).
+  Every team, with the roster user guide updated (3 Dec 2026): on a branch, not merged.
 - Roster pages always show Adelaide time, whatever the phone's time zone (2 Dec 2026; `adelaide-time.js`, see
   `rosters.md`). Live (PR #417, merged 3 Dec 2026).
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.

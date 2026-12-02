@@ -584,6 +584,11 @@ level, a recruit in the third place, as `allocateCrewSlots`), day and night shad
 Any cell of an hour can be tapped. Code: `tapCrewSlots` and `renderTapSheet` in roster.js; `.tap-sheet-table` styles
 copied from the print window's CSS (keep the two in step if the printable look changes).
 
-Two Home buttons again (3 Dec 2026, owner; on a branch, not merged): with `tapToBook` Home has "View to Book" (the
+Two Home buttons again (3 Dec 2026, owner; live, PR #420 merged 3 Dec 2026): with `tapToBook` Home has "View to Book" (the
 tappable roster) and "Book a Shift" (the booking panel over the roster, via #book). Close on a panel opened from Home
 goes back to Home; opened from the roster ("Book by form" or a tap), it stays on the roster.
+
+Every team (3 Dec 2026, owner: "give tap to book to all teams"; on a branch, not merged): "tapToBook" is now in
+NEW_ROSTER_FEATURES, so all 13 rosters (12 teams and Summer Bay) have View to Book / Book a Shift on Home, the
+tappable Timeline and 7-day sheet, and the booking panel. The roster user guide (`/userguides/rosters/`) still
+now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
