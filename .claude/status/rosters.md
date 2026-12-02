@@ -578,8 +578,12 @@ on Adelaide time. The two print windows (crew roster, Country Rostering roster) 
 times are Adelaide time. Tested in Perth, Adelaide and London zones: same hours, same print views. The dashboards
 (coverage, relief, team) already format in Adelaide time.
 
-7-day sheet in the printable layout (3 Dec 2026, owner; on a branch, not merged): the tappable 7-day sheet now looks
+7-day sheet in the printable layout (3 Dec 2026, owner; live, PR #419 merged 3 Dec 2026): the tappable 7-day sheet now looks
 like the printable roster: per day Crew / level, Flex and Op columns, three crew rows an hour (operational crew by
 level, a recruit in the third place, as `allocateCrewSlots`), day and night shading, the Op colours, past hours faded.
 Any cell of an hour can be tapped. Code: `tapCrewSlots` and `renderTapSheet` in roster.js; `.tap-sheet-table` styles
 copied from the print window's CSS (keep the two in step if the printable look changes).
+
+Two Home buttons again (3 Dec 2026, owner; on a branch, not merged): with `tapToBook` Home has "View to Book" (the
+tappable roster) and "Book a Shift" (the booking panel over the roster, via #book). Close on a panel opened from Home
+goes back to Home; opened from the roster ("Book by form" or a tap), it stays on the roster.

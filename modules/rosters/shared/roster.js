@@ -592,6 +592,8 @@ function askManagerPassword(question) {
         let tapEnd = null;
         let tapWeekOffset = 0;
         const TAP_MAX_WEEKS_AHEAD = 8;
+        // Book a Shift opened from Home: Close goes back to Home.
+        let tapSheetReturnHome = false;
 
         let currentClinicalLevel = readStoredValue(CLINICAL_STORAGE_KEY);
 
@@ -5444,13 +5446,18 @@ function askManagerPassword(question) {
 
             document.body.classList.add("tap-to-book");
 
-            // Home: one Roster button (booking is on the Roster screen).
+            // Home: two buttons (owner, 3 Dec 2026). "View to Book" opens
+            // the tappable roster; "Book a Shift" opens the booking form
+            // (the panel over the roster, via #book).
             const homeRoster = document.querySelector('.home-main [data-go="roster"]');
             const homeBook = document.querySelector('.home-main [data-go="book"]');
-            if (homeBook) homeBook.hidden = true;
             if (homeRoster) {
                 homeRoster.innerHTML =
-                    '<span aria-hidden="true">🗓</span> Roster and booking';
+                    '<span aria-hidden="true">🗓</span> View to Book';
+            }
+            if (homeBook) {
+                homeBook.innerHTML =
+                    '<span aria-hidden="true">＋</span> Book a Shift';
             }
 
             // Hint bar above both views.
@@ -5572,6 +5579,12 @@ function askManagerPassword(question) {
             // Opened from #book (the 7-day window's Book a shift button):
             // stay on the Roster screen.
             if (location.hash === "#book") {
+                if (tapSheetReturnHome) {
+                    tapSheetReturnHome = false;
+                    goToScreen("home");
+                    return;
+                }
+
                 history.replaceState(
                     { dsyScreen: true },
                     "",
@@ -5903,7 +5916,11 @@ function askManagerPassword(question) {
             // Tap to book: Book a shift is a panel over the Roster screen.
             const bookSheet = TEAM_FEATURES.has("tapToBook");
             const openSheet = bookSheet && name === "book";
-            if (openSheet) name = "roster";
+            if (openSheet) {
+                name = "roster";
+                tapSheetReturnHome =
+                    !document.getElementById("homeScreen").hidden;
+            }
             if (bookSheet && name === "home") closeBookSheet();
 
             const titles = { roster: "Roster", book: "Book a shift" };
