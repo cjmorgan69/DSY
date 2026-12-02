@@ -1359,3 +1359,181 @@
  }
 
     h1, h2, h3 { font-family: var(--font-head); letter-spacing: -0.02em; }
+
+/*
+ * Tap-to-book 7-day sheet (feature "tapToBook", 2 Dec 2026).
+ */
+    .tap-sheet-head h2 {
+        margin: 0 0 0.25rem;
+    }
+
+    .tap-sheet-head p {
+        margin: 0 0 0.75rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+    }
+
+    .tap-sheet-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .tap-pick-hint {
+        margin: 0 0 0.75rem;
+        padding: 0.6rem 0.8rem;
+        border-left: 4px solid var(--blue);
+        border-radius: 8px;
+        background: var(--blue-light);
+        color: var(--text);
+        font-weight: 700;
+    }
+
+    .tap-sheet-wrap {
+        max-height: 70vh;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+    }
+
+    .tap-sheet-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.78rem;
+        min-width: 100%;
+    }
+
+    .tap-sheet-table th,
+    .tap-sheet-table td {
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 0.25rem 0.3rem;
+        vertical-align: top;
+    }
+
+    .tap-sheet-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        min-width: 84px;
+        background: var(--primary);
+        color: white;
+        font-weight: 800;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .tap-sheet-table thead th span {
+        font-weight: 600;
+        font-size: 0.72rem;
+    }
+
+    .tap-sheet-table .tap-time {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        min-width: 50px;
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        font-weight: 800;
+        text-align: center;
+    }
+
+    .tap-sheet-table thead .tap-time {
+        z-index: 3;
+        background: var(--primary-dark);
+        color: white;
+    }
+
+    .tap-sheet-table td {
+        height: 2.4rem;
+        max-width: 110px;
+    }
+
+    .tap-sheet-table td.state-empty { background: var(--red-light); }
+    .tap-sheet-table td.state-partial { background: var(--yellow-light); }
+    .tap-sheet-table td.state-covered { background: var(--green-light); }
+    .tap-sheet-table td.past { opacity: 0.45; }
+
+    .tap-name {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-weight: 700;
+    }
+
+    .tap-name small {
+        color: var(--muted);
+        font-weight: 600;
+    }
+
+    .tap-name.mine {
+        color: var(--blue);
+    }
+
+    .tap-op {
+        display: block;
+        color: var(--muted);
+        font-size: 0.68rem;
+    }
+
+    .tap-sheet-table.picking td:not(.past) {
+        cursor: pointer;
+    }
+
+    .tap-sheet-table.picking td.full:not(.picked) {
+        background-image: repeating-linear-gradient(
+            135deg, transparent 0 6px, rgba(0, 0, 0, 0.07) 6px 12px);
+    }
+
+    .tap-sheet-table td.picked {
+        background: #cfe3ee;
+        box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue);
+    }
+
+    .tap-sheet-table td.picked-start {
+        box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue),
+            inset 0 3px 0 var(--blue);
+    }
+
+    .tap-sheet-table td.picked-end {
+        box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue),
+            inset 0 -3px 0 var(--blue);
+    }
+
+    .tap-sheet-table td.picked-start.picked-end {
+        box-shadow: inset 0 0 0 3px var(--blue);
+    }
+
+    .tap-pick-bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 4;
+        margin-top: 0.75rem;
+        padding: 0.8rem;
+        border: 2px solid var(--blue);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+    }
+
+    .tap-pick-summary {
+        margin: 0 0 0.5rem;
+        font-weight: 800;
+    }
+
+    .tap-pick-problem {
+        margin: 0 0 0.5rem;
+        color: var(--red);
+        font-weight: 700;
+    }
+
+    .tap-pick-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }

@@ -585,6 +585,15 @@ function askManagerPassword(question) {
         const OPERATIONAL_RULES = Object.freeze({});
 
         let currentUser = readStoredValue(USER_STORAGE_KEY).trim();
+
+        // Tap-to-book 7-day sheet (see setupTapSheet).
+        let tapSheetSection = null;
+        let tapPickMode = false;
+        let tapStart = null;
+        let tapEnd = null;
+        let tapWeekOffset = 0;
+        const TAP_MAX_WEEKS_AHEAD = 8;
+
         let currentClinicalLevel = readStoredValue(CLINICAL_STORAGE_KEY);
 
         if (!CLINICAL_LEVELS.includes(currentClinicalLevel)) {
@@ -936,6 +945,10 @@ function askManagerPassword(question) {
 
             if (TEAM_FEATURES.has("sectionLayout")) {
                 setupSectionLayout();
+
+                if (TEAM_FEATURES.has("tapToBook")) {
+                    setupTapSheet();
+                }
             }
 
             if (TEAM_FEATURES.has("loadingMessages")) {
@@ -3556,6 +3569,7 @@ function askManagerPassword(question) {
 
         function renderAll() {
             renderCalendar();
+            renderTapSheet();
             renderBookingTable();
             updateBookingSummary();
 
@@ -5302,8 +5316,14 @@ function askManagerPassword(question) {
             fourteenDayTab.type = "button";
             fourteenDayTab.className = "view-tab";
             fourteenDayTab.textContent = "7 days";
+            fourteenDayTab.id = "sevenDayTab";
             fourteenDayTab.title = "Opens the 7-day team roster";
-            fourteenDayTab.addEventListener("click", () => viewRosterButton.click());
+            fourteenDayTab.addEventListener("click", () => {
+                // tapToBook teams: the 7-day sheet opens on this page,
+                // where a shift can be picked by tapping two hours.
+                if (TEAM_FEATURES.has("tapToBook")) showTapSheet(true);
+                else viewRosterButton.click();
+            });
             viewSwitcher.appendChild(fourteenDayTab);
 
             const syncFourteenDay = () => {
@@ -5397,6 +5417,327 @@ function askManagerPassword(question) {
             // Always start on Home, unless the address asks for a screen
             // (the 7-day window's fallback uses #book).
             showSection(screenFromHash());
+        }
+
+        /*
+         * Tap-to-book 7-day sheet (feature "tapToBook", Summer Bay first,
+         * 2 Dec 2026). The 7 days tab shows the sheet on this page instead
+         * of the pop-up. With "Pick a shift" on, the first tap is the
+         * first hour worked and the second tap the last hour worked. The
+         * shift is then filled into the Book a shift form, so level,
+         * flexibility, "Booking for" and every rule and warning stay
+         * exactly as they are (the database checks them all again).
+         * The pop-up (print and PDF) is still one button away.
+         */
+        // State for the tap-to-book sheet is declared with the other
+        // page state near the top (it must exist before initialise()).
+
+        function setupTapSheet() {
+            const rosterPanel = document.getElementById("rosterPanel");
+
+            tapSheetSection = document.createElement("section");
+            tapSheetSection.id = "tapSheetSection";
+            tapSheetSection.className = "tap-sheet";
+            tapSheetSection.hidden = true;
+            tapSheetSection.innerHTML = `
+                <div class="tap-sheet-head">
+                    <h2>7-day roster</h2>
+                    <p>Each day runs from 08:00 until 07:59 the next morning.
+                    Tap <strong>Pick a shift</strong>, then tap the first hour
+                    and the last hour you will work.</p>
+                </div>
+                <div class="tap-sheet-actions">
+                    <button id="tapPickButton" type="button" class="btn-primary"
+                        aria-pressed="false">Pick a shift</button>
+                    <button id="tapPrevButton" type="button" class="btn-secondary">
+                        ← Previous 7 days</button>
+                    <button id="tapNextButton" type="button" class="btn-secondary">
+                        Next 7 days →</button>
+                    <button id="tapPrintButton" type="button" class="btn-secondary">
+                        Printable roster</button>
+                </div>
+                <p id="tapPickHint" class="tap-pick-hint" aria-live="polite" hidden></p>
+                <div class="tap-sheet-wrap">
+                    <table id="tapSheetTable" class="tap-sheet-table"></table>
+                </div>
+                <div id="tapPickBar" class="tap-pick-bar" hidden>
+                    <p id="tapPickSummary" class="tap-pick-summary"></p>
+                    <p id="tapPickProblem" class="tap-pick-problem" hidden></p>
+                    <div class="tap-pick-buttons">
+                        <button id="tapBookButton" type="button" class="btn-primary">
+                            Book this shift</button>
+                        <button id="tapClearButton" type="button" class="btn-secondary">
+                            Start again</button>
+                    </div>
+                </div>`;
+
+            rosterPanel.appendChild(tapSheetSection);
+
+            timelineTab.addEventListener("click", () => showTapSheet(false));
+
+            document.getElementById("tapPickButton")
+                .addEventListener("click", () => setTapPickMode(!tapPickMode));
+            document.getElementById("tapPrevButton")
+                .addEventListener("click", () => moveTapWeek(-1));
+            document.getElementById("tapNextButton")
+                .addEventListener("click", () => moveTapWeek(1));
+            document.getElementById("tapPrintButton")
+                .addEventListener("click", openRosterView);
+            document.getElementById("tapClearButton")
+                .addEventListener("click", () => {
+                    tapStart = null;
+                    tapEnd = null;
+                    renderTapSheet();
+                });
+            document.getElementById("tapBookButton")
+                .addEventListener("click", bookTapSelection);
+
+            document.getElementById("tapSheetTable")
+                .addEventListener("click", event => {
+                    if (!tapPickMode) return;
+
+                    const cell = event.target.closest("td[data-time]");
+                    if (cell) handleTapCell(new Date(Number(cell.dataset.time)));
+                });
+        }
+
+        function showTapSheet(show) {
+            if (!tapSheetSection) return;
+
+            tapSheetSection.hidden = !show;
+            timelineSection.classList.toggle("hidden", show);
+            timelineTab.classList.toggle("active", !show);
+            document.getElementById("sevenDayTab")
+                ?.classList.toggle("active", show);
+
+            if (!show) setTapPickMode(false);
+            renderTapSheet();
+        }
+
+        function setTapPickMode(on) {
+            tapPickMode = on;
+            tapStart = null;
+            tapEnd = null;
+
+            const button = document.getElementById("tapPickButton");
+            if (button) {
+                button.textContent = on ? "Stop picking" : "Pick a shift";
+                button.setAttribute("aria-pressed", String(on));
+                button.classList.toggle("btn-primary", !on);
+                button.classList.toggle("btn-secondary", on);
+            }
+
+            renderTapSheet();
+        }
+
+        function moveTapWeek(step) {
+            tapWeekOffset = Math.min(
+                TAP_MAX_WEEKS_AHEAD,
+                Math.max(0, tapWeekOffset + step)
+            );
+            renderTapSheet();
+        }
+
+        // Hours from the first picked hour to the last, counting both.
+        function tapShiftHours(first, last) {
+            let hours = 1;
+            let cursor = new Date(first);
+
+            while (cursor < last && hours <= MAX_SHIFT_HOURS + 1) {
+                cursor = addHours(cursor, 1);
+                hours++;
+            }
+
+            return hours;
+        }
+
+        function handleTapCell(hour) {
+            if (hour < startOfCurrentHour(new Date())) {
+                showToast("That hour has already passed.");
+                return;
+            }
+
+            if (!tapStart || tapEnd) {
+                tapStart = hour;
+                tapEnd = null;
+            } else if (hour < tapStart) {
+                // Tapped above the start: that becomes the new start.
+                tapStart = hour;
+            } else if (tapShiftHours(tapStart, hour) > MAX_SHIFT_HOURS) {
+                showToast(`A shift can be ${MAX_SHIFT_HOURS} hours at most.`);
+                return;
+            } else {
+                tapEnd = hour;
+            }
+
+            renderTapSheet();
+        }
+
+        function formatTapMoment(date) {
+            return new Intl.DateTimeFormat("en-AU", {
+                weekday: "short",
+                day: "numeric",
+                month: "short"
+            }).format(date) + " " + formatHour(date.getHours());
+        }
+
+        function updateTapPickBar() {
+            const hint = document.getElementById("tapPickHint");
+            const bar = document.getElementById("tapPickBar");
+            const problem = document.getElementById("tapPickProblem");
+            const bookButtonEl = document.getElementById("tapBookButton");
+
+            hint.hidden = !tapPickMode || Boolean(tapEnd);
+            bar.hidden = !tapPickMode || !tapEnd;
+
+            if (!tapPickMode) return;
+
+            if (!tapStart) {
+                hint.textContent = "Tap the first hour you will work.";
+            } else if (!tapEnd) {
+                hint.textContent =
+                    `Start ${formatTapMoment(tapStart)}. Now tap the last ` +
+                    "hour you will work (the same hour again for a 1-hour shift).";
+            }
+
+            if (!tapEnd) return;
+
+            const finish = addHours(tapEnd, 1);
+            const hours = tapShiftHours(tapStart, tapEnd);
+
+            document.getElementById("tapPickSummary").textContent =
+                `${formatTapMoment(tapStart)} to ${formatTapMoment(finish)}` +
+                ` · ${hours} ${hours === 1 ? "hour" : "hours"}`;
+
+            // Same check as the Book a shift form (places, recruit place,
+            // your own shifts). The database checks again on Book.
+            const availability = checkShiftAvailability({
+                startDate: tapStart,
+                endDate: finish
+            });
+
+            problem.hidden = availability.available;
+            problem.textContent = availability.available ? "" : availability.message;
+            bookButtonEl.disabled = !availability.available;
+        }
+
+        function bookTapSelection() {
+            if (!tapStart || !tapEnd) return;
+
+            const hours = tapShiftHours(tapStart, tapEnd);
+            const fire = element =>
+                element.dispatchEvent(new Event("change", { bubbles: true }));
+
+            bookingDateInput.value = formatDateKey(tapStart);
+            fire(bookingDateInput);
+
+            startTimeSelect.value = String(tapStart.getHours());
+            fire(startTimeSelect);
+
+            finishTimeSelect.value = String(hours);
+            fire(finishTimeSelect);
+
+            setTapPickMode(false);
+            goToScreen("book");
+            showToast(`Shift filled in. Check it, then tap ${bookButton.textContent.trim() || "Book"}.`);
+        }
+
+        function renderTapSheet() {
+            if (!tapSheetSection || tapSheetSection.hidden) return;
+
+            const table = document.getElementById("tapSheetTable");
+            table.classList.toggle("picking", tapPickMode);
+            document.getElementById("tapPrevButton").disabled = tapWeekOffset === 0;
+            document.getElementById("tapNextButton").disabled =
+                tapWeekOffset >= TAP_MAX_WEEKS_AHEAD;
+
+            updateTapPickBar();
+
+            if (!hasLoadedBookings) {
+                table.innerHTML =
+                    '<tbody><tr><td class="empty-state">' +
+                    "Roster not loaded yet. Please wait or refresh." +
+                    "</td></tr></tbody>";
+                return;
+            }
+
+            const firstDay = addDays(startOfRosterDay(new Date()), tapWeekOffset * 7);
+            const days = Array.from({ length: 7 }, (_, index) => addDays(firstDay, index));
+            const nowHour = startOfCurrentHour(new Date());
+            const me = normaliseName(currentUser);
+            const headFormat = new Intl.DateTimeFormat("en-AU", {
+                weekday: "short",
+                day: "numeric",
+                month: "short"
+            });
+
+            let html = '<thead><tr><th class="tap-time" scope="col">Time</th>';
+
+            days.forEach(day => {
+                const [weekday, ...rest] = headFormat.format(day).replace(",", "").split(" ");
+                html += `<th scope="col">${escapeHtml(weekday)}<br>` +
+                    `<span>${escapeHtml(rest.join(" "))}</span></th>`;
+            });
+
+            html += "</tr></thead><tbody>";
+
+            for (let rosterHour = 0; rosterHour < HOURS_PER_DAY; rosterHour++) {
+                const absoluteHour = ROSTER_START_HOUR + rosterHour;
+
+                html += `<tr><th class="tap-time" scope="row">` +
+                    formatHour(absoluteHour % HOURS_PER_DAY) + "</th>";
+
+                days.forEach(day => {
+                    const hourStart = new Date(day);
+                    hourStart.setHours(absoluteHour, 0, 0, 0);
+
+                    const bookings = getBookingsForHour(hourStart);
+                    const operational = getOperationalStatus(bookings, OPERATIONAL_RULES);
+                    const crew = bookings.filter(booking =>
+                        CLINICAL_LEVELS.includes(booking.clinicalLevel) &&
+                        booking.clinicalLevel !== "REC"
+                    ).length;
+
+                    const classes = [
+                        crew >= 2 ? "state-covered" : crew === 1 ? "state-partial" : "state-empty"
+                    ];
+
+                    if (hourStart < nowHour) classes.push("past");
+                    if (bookings.length >= MAX_CREW) classes.push("full");
+
+                    if (tapPickMode && tapStart) {
+                        const last = tapEnd || tapStart;
+                        if (hourStart >= tapStart && hourStart <= last) classes.push("picked");
+                        if (hourStart.getTime() === tapStart.getTime()) classes.push("picked-start");
+                        if (hourStart.getTime() === last.getTime()) classes.push("picked-end");
+                    }
+
+                    const names = bookings.map(booking => {
+                        const mine = me && normaliseName(booking.user) === me;
+                        const level = booking.clinicalLevel || "?";
+                        return `<span class="tap-name${mine ? " mine" : ""}">` +
+                            `${escapeHtml(booking.user)} <small>${escapeHtml(level)}</small></span>`;
+                    }).join("");
+
+                    const label =
+                        `${formatTapMoment(hourStart)}: ` +
+                        (bookings.length
+                            ? bookings.map(booking => booking.user).join(", ")
+                            : "no crew") +
+                        `. Op ${operational.code || "none"}.`;
+
+                    html += `<td class="${classes.join(" ")}" data-time="${hourStart.getTime()}"` +
+                        ` title="${escapeHtml(label)}">${names}` +
+                        (bookings.length
+                            ? `<span class="tap-op">Op ${escapeHtml(operational.code || "–")}</span>`
+                            : "") +
+                        "</td>";
+                });
+
+                html += "</tr>";
+            }
+
+            table.innerHTML = html + "</tbody>";
         }
 
         function screenFromHash() {

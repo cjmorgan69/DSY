@@ -38,6 +38,10 @@ const WESTCOAST_API =
  * - flexZ:           Z in the flexibility list; a single AR on Z
  *                    shows operational Z instead of D (needs Z
  *                    allowed in the cluster's Apps Script)
+ * - tapToBook:       the 7 days tab shows the sheet on the page;
+ *                    "Pick a shift" then tap the first and last hour
+ *                    to fill in Book a shift (needs sectionLayout;
+ *                    Summer Bay only for now, 2 Dec 2026)
  * To try a new feature on one team first, give that team its own
  * "features" list instead.
  */
@@ -79,7 +83,8 @@ const ROSTER_TEAM_LIST = {
         testTeam: true,
         // No "savedRoster" (last roster shown from the device while it
         // updates): that was for the slow Apps Script (owner, 17 Nov 2026).
-        features: NEW_ROSTER_FEATURES
+        // tapToBook: trial of the tap-to-book 7-day sheet (2 Dec 2026).
+        features: [...NEW_ROSTER_FEATURES, "tapToBook"]
     },
     tumbybay: { name: "Tumby Bay", cluster: "Lower Eyre", apiUrl: LOWEREYRE_API, backend: "supabase", features: NEW_ROSTER_FEATURES },
     portneill: { name: "Port Neill", cluster: "Lower Eyre", apiUrl: LOWEREYRE_API, backend: "supabase", features: NEW_ROSTER_FEATURES },
