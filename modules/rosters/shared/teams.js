@@ -41,7 +41,7 @@ const WESTCOAST_API =
  * - tapToBook:       the 7 days tab shows the sheet on the page;
  *                    "Pick a shift" then tap the first and last hour
  *                    to fill in Book a shift (needs sectionLayout;
- *                    Summer Bay only for now, 2 Dec 2026)
+ *                    Summer Bay trial 2 Dec 2026, every team 3 Dec 2026)
  * To try a new feature on one team first, give that team its own
  * "features" list instead.
  */
@@ -66,7 +66,11 @@ const STANDARD_FEATURES = [
  * removing backend. No "savedRoster": it was there because the Apps
  * Script was slow (owner, 17 Nov 2026).
  */
-const NEW_ROSTER_FEATURES = STANDARD_FEATURES.filter(name => name !== "savedRoster");
+// tapToBook: every team since 3 Dec 2026 (owner), after the Summer Bay trial.
+const NEW_ROSTER_FEATURES = [
+    ...STANDARD_FEATURES.filter(name => name !== "savedRoster"),
+    "tapToBook"
+];
 
 const ROSTER_TEAM_LIST = {
     // Lower Eyre (plus the test roster)
@@ -83,8 +87,7 @@ const ROSTER_TEAM_LIST = {
         testTeam: true,
         // No "savedRoster" (last roster shown from the device while it
         // updates): that was for the slow Apps Script (owner, 17 Nov 2026).
-        // tapToBook: trial of the tap-to-book 7-day sheet (2 Dec 2026).
-        features: [...NEW_ROSTER_FEATURES, "tapToBook"]
+        features: NEW_ROSTER_FEATURES
     },
     tumbybay: { name: "Tumby Bay", cluster: "Lower Eyre", apiUrl: LOWEREYRE_API, backend: "supabase", features: NEW_ROSTER_FEATURES },
     portneill: { name: "Port Neill", cluster: "Lower Eyre", apiUrl: LOWEREYRE_API, backend: "supabase", features: NEW_ROSTER_FEATURES },
