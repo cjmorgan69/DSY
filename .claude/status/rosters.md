@@ -546,7 +546,7 @@ pages unchanged. Live (PR #343, merged 23 Nov 2026).
   view-only (kept as the archive). The roster move is complete.
 - Live: PR #386 merged 28 Nov 2026; the coverage-gaps pages now 404.
 
-## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, on a branch, not merged
+## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, live (PR #416, merged 2 Dec 2026)
 
 Owner asked whether crews could book by tapping the 7-day sheet (first tap = start, second tap = end). Built as team
 feature `tapToBook` (teams.js), on Summer Bay (`test`) only. The 7 days tab then shows the sheet on the page (not the
