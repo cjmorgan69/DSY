@@ -558,3 +558,10 @@ tap the first hour worked, then the last hour worked (same hour = 1 hour; tap ab
 "Booking for" and Confirm work as before. Nothing new in the database: every rule, email and the phone pop-up are the
 existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
 to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
+
+One screen (2 Dec 2026, owner: "go to a single view and book screen"; on a branch, not merged): with `tapToBook`
+Home has one "Roster and booking" button; on the Roster screen both Timeline and 7 days are tappable (no Pick a shift
+switch); a hint bar above them ("tap the first hour, then the last", Clear, "Book by form"). After the second tap the
+Book a shift form slides up as a panel over the roster, filled in (Close or tapping outside clears the pick; a saved
+booking closes it). `#book` (the 7-day pop-up's Book a shift button) opens the panel over the Roster screen.
+Managers still choose "Booking for" on Home (it is in the page header).

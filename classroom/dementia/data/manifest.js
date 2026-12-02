@@ -4,7 +4,7 @@
 // data/build.js holds this deck's settings; /classroom/case-night/auto-build.js turns them into slide sections.
 window.DRIVE_SECTIONS = [];
 (function () {
-  var v = '?v=20261202f';
+  var v = '?v=20261203a';
   document.write('<script src="/microlearning/dementia/content.js' + v + '" charset="utf-8"><\/script>');
   document.write('<script>window.DECK_ML = window.MODULE;<\/script>');
   document.write('<script src="/modules/dementia-ao/content.js' + v + '" charset="utf-8"><\/script>');
