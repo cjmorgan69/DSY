@@ -559,7 +559,7 @@ tap the first hour worked, then the last hour worked (same hour = 1 hour; tap ab
 existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
 to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
 
-## Adelaide time on every roster page (2 Dec 2026): on a branch, not merged
+## Adelaide time on every roster page (2 Dec 2026): live (PR #417)
 
 The owner's phone was on WA time and the roster showed every hour 2.5 hours early (a 07:30 handover appeared as
 "05:00 next day" with both crews on it). The roster code works in the device's local time throughout, so
