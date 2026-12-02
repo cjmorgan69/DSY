@@ -559,9 +559,21 @@ tap the first hour worked, then the last hour worked (same hour = 1 hour; tap ab
 existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
 to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
 
-One screen (2 Dec 2026, owner: "go to a single view and book screen"; on a branch, not merged): with `tapToBook`
+One screen (2 Dec 2026, owner: "go to a single view and book screen"; on a branch, not merged, PR #418): with `tapToBook`
 Home has one "Roster and booking" button; on the Roster screen both Timeline and 7 days are tappable (no Pick a shift
 switch); a hint bar above them ("tap the first hour, then the last", Clear, "Book by form"). After the second tap the
 Book a shift form slides up as a panel over the roster, filled in (Close or tapping outside clears the pick; a saved
 booking closes it). `#book` (the 7-day pop-up's Book a shift button) opens the panel over the Roster screen.
 Managers still choose "Booking for" on Home (it is in the page header).
+
+## Adelaide time on every roster page (2 Dec 2026): live (PR #417, merged 3 Dec 2026)
+
+The owner's phone was on WA time and the roster showed every hour 2.5 hours early (a 07:30 handover appeared as
+"05:00 next day" with both crews on it). The roster code works in the device's local time throughout, so
+`modules/rosters/shared/adelaide-time.js` (loaded first on the 13 team roster pages) makes local time mean
+Australia/Adelaide: Date local getters and setters, the constructor and Date.parse for local times,
+getTimezoneOffset, and the default zone of toLocale*String and Intl.DateTimeFormat. It does nothing on a device already
+on Adelaide time. The two print windows (crew roster, Country Rostering roster) install it again from
+`dsyAdelaideTime.toString()`. When it is active the day heading adds "Adelaide time"; the sent cut-off help now says
+times are Adelaide time. Tested in Perth, Adelaide and London zones: same hours, same print views. The dashboards
+(coverage, relief, team) already format in Adelaide time.

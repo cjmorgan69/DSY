@@ -2035,17 +2035,10 @@ function askManagerPassword(question) {
                     hourSelect.value = "";
                 }
 
-                const browserTimezone =
-                    Intl.DateTimeFormat().resolvedOptions().timeZone ||
-                    "your device's local timezone";
-
                 document.getElementById(
                     "rosterSentUntilTimezoneHelp"
                 ).textContent =
-                    "Dates and times use your device timezone: " +
-                    browserTimezone +
-                    ". Ensure this matches the team's local time before saving. " +
-                    "For South Australian teams, use Adelaide time.";
+                    "Dates and times are Adelaide time, whatever time zone your phone is set to.";
 
                 editor.hidden = false;
                 editorOpened = true;
@@ -3713,6 +3706,7 @@ function askManagerPassword(question) {
                     ? "Current roster day · "
                     : "") +
                 "08:00–07:59 next day · " +
+                (Date.__dsyAdelaide ? "Adelaide time · " : "") +
                 coveragePercent +
                 "% crew coverage";
 
@@ -6614,6 +6608,7 @@ function askManagerPassword(question) {
     </div>
 
     <script>
+        ${window.dsyAdelaideTime ? "(" + window.dsyAdelaideTime.toString() + ")(window);" : ""}
         (${initialiseRosterWindow.toString()})(
             ${serialiseForInlineScript(snapshot)},
             ${getOperationalStatus.toString()}
@@ -7741,6 +7736,7 @@ function askManagerPassword(question) {
     </div>
 
     <script>
+        ${window.dsyAdelaideTime ? "(" + window.dsyAdelaideTime.toString() + ")(window);" : ""}
         (${initialiseCountryRosterWindow.toString()})(
             ${serialiseForInlineScript(snapshot)},
             ${getOperationalStatus.toString()}
