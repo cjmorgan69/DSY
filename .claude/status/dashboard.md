@@ -336,4 +336,4 @@ protocols (the 34 AO protocols, PDF link and DSY topic), People, Training (upcom
   has a "Search box" row. Live (PR #384, merged 27 Nov 2026).
 - Team order (3 Dec 2026): the roster summary and On shift list show Lower Eyre as Cummins, Tumby Bay, Port Neill,
   Coffin Bay; Central Eyre as Cowell, Cleve, Lock, Elliston; West Coast as Kimba, Wudinna, Streaky Bay, Port Kenny
-  in that order (`TEAM_ORDER` in `dash.js` and `team/team.js`). West Coast live (PR #422, merged 3 Dec 2026); Lower and Central Eyre on a branch, not merged.
+  in that order (`TEAM_ORDER` in `dash.js` and `team/team.js`). Live (PR #422 and #423, merged 3 Dec 2026).
