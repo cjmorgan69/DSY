@@ -335,4 +335,4 @@ protocols (the 34 AO protocols, PDF link and DSY topic), People, Training (upcom
 - Tested in a headless browser with stand-in sign-in data (phone, wide, team dashboard as a VTL). Leader guide section 2
   has a "Search box" row. Live (PR #384, merged 27 Nov 2026).
 - West Coast team order (3 Dec 2026): the roster summary and On shift list show Kimba, Wudinna, Streaky Bay, Port Kenny
-  in that order (`TEAM_ORDER` in `dash.js` and `team/team.js`). On a branch, not merged.
+  in that order (`TEAM_ORDER` in `dash.js` and `team/team.js`). Live (PR #422, merged 3 Dec 2026).
