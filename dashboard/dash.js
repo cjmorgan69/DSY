@@ -69,9 +69,11 @@
     { key: "westcoast", name: "West Coast", url: "https://script.google.com/macros/s/AKfycbxrcfdjF7kUZQBkHuw2mqrYXhqz54VrK9Agv-zzOyBG8BbAbC-lrDkY6zGK91VAwB_z/exec" }
   ];
   var EXCLUDED = ["summer bay"];
-  /* West Coast team order down the screen (owner, 3 Dec 2026): the listed teams are put in this order in the places
+  /* Team order down the screen within each cluster (owner, 3 Dec 2026): the listed teams are put in this order in the places
      they already hold; every other team stays where it is */
-  var TEAM_ORDER = ["kimba", "wudinna", "streaky bay", "port kenny"];
+  var TEAM_ORDER = ["cummins", "tumby bay", "port neill", "coffin bay",   // Lower Eyre
+    "cowell", "cleve", "lock", "elliston",                                    // Central Eyre
+    "kimba", "wudinna", "streaky bay", "port kenny"];                         // West Coast
   function byTeamOrder(list, nameOf) {
     var rank = function (x) { return TEAM_ORDER.indexOf(String(nameOf(x) || "").trim().toLowerCase()); };
     var slots = [], picked = [];
