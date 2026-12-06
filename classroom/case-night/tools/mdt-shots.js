@@ -9,6 +9,7 @@ const SHOTS = {
   'burns': { job: 'burns', start: '18:44:50', callsign: 'PT181', hospital: 'TUMBY BAY HOSPITAL', toEnroute: 1, toRemarks: 4, toScene: 7, onScene: 11, transport: 27 },
   'spinal': { job: 'spinal', start: '14:25:50', callsign: 'TB81', hospital: 'TUMBY BAY HOSPITAL', toEnroute: 1, toRemarks: 1, toScene: 2, onScene: 38, transport: 4 },
   'pregnancy-birth': { job: 'pregnancy', start: '03:54:50', callsign: 'EL181', hospital: 'PORT LINCOLN HOSPITAL', toEnroute: 1, toRemarks: 3, toScene: 11, onScene: 60, transport: 120 },
+  'pph': { job: 'pph', start: '15:09:50', callsign: 'SB81', hospital: 'STREAKY BAY HOSPITAL', toEnroute: 1, toRemarks: 3, toScene: 6, onScene: 50, transport: 5 },
   'newborn-care': { job: 'newborn', start: '21:39:50', callsign: 'PT181', hospital: 'CLEVE HOSPITAL', toEnroute: 1, toRemarks: 3, toScene: 15, onScene: 25, transport: 35 },
   // Decks built with the shared builder (1 Dec 2026); times follow each walk-through (onScene and transport are DSY estimates).
   'anaphylaxis': { job: 'anaphylaxis', start: '14:29:50', callsign: 'CW81', hospital: 'COWELL HOSPITAL', toEnroute: 1, toRemarks: 8, toScene: 3, onScene: 13, transport: 25 },

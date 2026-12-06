@@ -116,4 +116,7 @@ PCR jobs `emma` and `emmaAR` (2 Dec 2026): Emma, 29, ending A (birth 0427, place
 tip says the newborn has her own PCR. Live (PR #414, merged 2 Dec 2026).
 
 PCR jobs `newborn` and `newbornAR` (2 Dec 2026): the baby's card from the newborn walk-through, ending B (born 2158 flat,
-IPPV, HR 80 to 110, breathing 2201, APGAR 2 and 7, Cleve Hospital). On a branch, not merged.
+IPPV, HR 80 to 110, breathing 2201, APGAR 2 and 7, Cleve Hospital). Live (PR #415, merged 6 Dec 2026).
+
+PCR jobs `megan` and `meganAR` (6 Dec 2026): Megan's card from the PPH walk-through, ending C (birth 1524, placenta
+1541, PPH 1546, severe 1552; AO carbetocin 100 microg IM on consult 1554; AR no massage or carbetocin). On a branch, not merged.

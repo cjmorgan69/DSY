@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="/shared/gate.js?v=20261207f" data-level="stations"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pain management skills stations - DSY Training</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../shared/dsy-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../shared/dsy-favicon-192.png">
+<link rel="apple-touch-icon" href="../../shared/dsy-touch-180.png">
+<meta name="theme-color" content="#1f5b43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../training/theme.css?v=20261207f">
+<style>
+/* Skills stations: a self-run practical night. The pages are drawn from STATIONS below.
+   Routes: #s1 to #s4 one station, #end finish together, #setup instructor sheet, #print everything for printing. */
+.wrap { gap: 1.1rem; }
+.top a { color: inherit; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.card h3 { font-size: 1.1rem; }
+.card.warn { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.card.red { background: color-mix(in srgb, var(--danger) 11%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.card.dsy { border-style: dashed; }
+.src { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.src b { color: var(--brand); font-weight: 700; }
+.door { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-left: 8px solid var(--brand); border-radius: var(--radius); padding: .9rem 1rem; }
+.door .n { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
+  background: var(--brand-soft); color: var(--brand); font-size: 1.15rem; }
+.door.done .n { background: var(--ok); color: #fff; }
+.door div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.door small { color: var(--muted); }
+.door.alt { border-left-color: var(--accent); }
+ol.steps { padding-left: 1.4rem; display: flex; flex-direction: column; gap: .45rem; list-style: decimal; }
+ul.dots { display: flex; flex-direction: column; gap: .35rem; }
+ul.dots li { padding-left: 1.1rem; position: relative; }
+ul.dots li::before { content: "›"; position: absolute; left: 0; font-weight: 800; color: var(--brand); }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+.case .who { font-weight: 700; }
+.case details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.case details[open] summary { margin-bottom: .35rem; }
+.answer { font-size: .95rem; }
+table.t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.t th, table.t td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ticks { display: flex; flex-direction: column; gap: .2rem; }
+.ticks label { display: flex; gap: .65rem; align-items: flex-start; padding: .35rem 0; cursor: pointer; }
+.ticks input { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .15rem; accent-color: var(--brand); }
+.field { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.field input, .field textarea { font-weight: 400; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qr { display: flex; align-items: center; gap: 1rem; }
+.qr .code { flex: none; background: #fff; padding: 6px; border-radius: 6px; }
+.qr .code img, .qr .code canvas { display: block; width: 110px; height: 110px; }
+.foot { font-size: .8rem; color: var(--muted); }
+.pagebreak { display: none; }
+.printonly { display: none; }
+[hidden] { display: none !important; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --brand: #1f5b43; --brand-soft: #e7efe9; color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  .wrap, .stack { display: block; width: 100%; padding: 0; }
+  .wrap > * + *, .stack > * + * { margin-top: .6rem; }
+  .card { display: block; } .card > * + * { margin-top: .4rem; }
+  .noprint { display: none !important; }
+  .printonly { display: block; }
+  .pagebreak { display: block; break-after: page; height: 0; }
+  .case, tr, li, .qr, .ticks label { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .card { padding: .6rem .8rem; gap: .4rem; }
+  .case details summary { display: none; }
+  .answer::before { content: "Answer: "; font-weight: 700; }
+  .ticks label { display: block; padding: .15rem 0; }
+  .ticks label::before { content: "☐"; font-size: 1.1rem; margin-right: .5rem; }
+  .ticks input { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Pain management skills stations (AO, with AR boxes). Built 6 Dec 2026 with the module /microlearning/pain/ and the
+   walk-through /modules/pain-management/ (Gary, 58, shed-roof fall near Cummins).
+   Sources: CPP-013-AO Pain Management - AO v7.2 (3 Dec 2025); CPP-036-AR Pain Management - AR v3.0; CTL-095 NRS and
+   FPS-R, CTL-092 FLACC, CTL-094 PAINAD; CTL-097 Sedation Score; CPPRO-013 Intranasal Medication Administration v2.0
+   (review date passed); CPP-011-AO Narcotic Overdose. IN fentanyl and ketamine are for AOs with a specific SAAS
+   authority only. Patient cards, EOC Clinician lines and how-to-run notes are DSY-written. Training kits and water only:
+   no real medicines are opened, primed or breathed. */
+var SRC = {
+  cpp013: "CPP-013-AO Pain Management - AO v7.2",
+  cpp036: "CPP-036-AR Pain Management - AR v3.0",
+  ctl: "CTL-095 NRS / FPS-R, CTL-092 FLACC, CTL-094 PAINAD",
+  ctl097: "CTL-097 Sedation Score",
+  cppro013: "CPPRO-013 Intranasal Medication Administration v2.0",
+  cpp011: "CPP-011-AO Narcotic Overdose - AO",
+  dsy: "DSY-written for practice: check with your instructor"
+};
+
+var STATIONS = [
+{ id: "s1", n: 1, title: "Scoring pain, and the non-drug measures", mins: 15,
+  goal: "Score pain with the right tool for the patient, then use reassurance, splinting and posture before and alongside any medicine.",
+  kit: ["The pain scale cards: NRS, Faces (FPS-R), FLACC, PAINAD", "A vacuum or box splint, padding, pillows", "A blanket"],
+  blocks: [
+    { h: "Every patient in pain (CPP-013-AO, CPP-036-AR)", src: ["cpp013", "cpp036"], steps: [
+      "Basic care; baseline vital signs.",
+      "A pain score before and after every treatment.",
+      "Non-drug measures: reassurance, distraction, temperature control, splinting and posture.",
+      "Reassess regularly: the trend shows whether treatment is working.",
+      "The aim is comfortable or tolerable, not pain free."
+    ] },
+    { h: "Which tool (CTL-095, CTL-092, CTL-094)", src: ["ctl"], list: [
+      "Can communicate: Numerical Rating Scale or Faces Pain Scale-Revised",
+      "Pre-verbal child: FLACC; child with cognitive impairment: r-FLACC",
+      "Advanced dementia: PAINAD",
+      "Part of a full assessment (intensity, duration, location, description, impact), not on its own"
+    ] },
+    { h: "AR (CPP-036-AR)", src: ["cpp036"], list: [
+      "The same assessment and non-drug measures",
+      "Request clinical support for every patient in pain"
+    ] },
+    { h: "Patient cards", src: ["dsy", "ctl"], cases: [
+      { who: "A. Adult, wrist deformity", text: "Talking, holding the arm.", answer: "NRS; splint in the position found with padding; reassure; score again after." },
+      { who: "B. Toddler, burnt hand", text: "Crying, legs drawn up, can't be consoled.", answer: "FLACC; cool the burn, a parent's lap, distraction." },
+      { who: "C. 86, advanced dementia, hip", text: "Grimacing and moaning on movement.", answer: "PAINAD; move gently, pillows for posture, warmth." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Your partner acts out a card. Pick the tool and score them out loud.",
+      "Do one non-drug measure properly (splint, posture or warmth), then score again.",
+      "Swap."
+    ] }
+  ],
+  checks: ["Right tool for the patient", "Score before and after", "A non-drug measure done well", "Said the aim: tolerable"] },
+
+{ id: "s2", n: 2, title: "Paracetamol, ibuprofen and methoxyflurane", mins: 20,
+  goal: "Check the last doses, pick what can be given, and coach methoxyflurane with an empty training kit.",
+  kit: ["An empty or expired methoxyflurane kit labelled TRAINING (never opened, nobody breathes from it)", "Empty paracetamol and ibuprofen packets", "Medication history cards (the facilitator's)", "A blank PCR"],
+  blocks: [
+    { h: "Multimodal analgesia (CPP-013-AO)", src: ["cpp013"], list: [
+      "Paracetamol: none in the past 4 hours; adults 1000 mg oral. Under 16: consult the EOC Clinician for the dose",
+      "Ibuprofen: no ibuprofen or other NSAIDs in the past 6 hours; adults 400 mg oral. Under 16: consult. Check the contraindications",
+      "Methoxyflurane 3 mL, repeat once if needed. Never more than 2 doses in 24 hours, or 15 mL in a week",
+      "Consider paracetamol and/or ibuprofen in all patients"
+    ] },
+    { h: "Ibuprofen: take care (AO)", src: ["cpp013"], tone: "warn", list: [
+      "Serious harm is more likely in pregnancy, chronic kidney disease, heart failure and after a myocardial infarction",
+      "Any doubt about its safe use: withhold it",
+      "Common NSAIDs: ibuprofen, aspirin, naproxen, diclofenac, celecoxib",
+      "Only for clinicians who have done the ibuprofen eLearning and face-to-face component"
+    ] },
+    { h: "AR (CPP-036-AR)", src: ["cpp036"], list: [
+      "Paracetamol and methoxyflurane as above; no ibuprofen",
+      "Still uncontrolled: consult the EOC Clinician regarding treatment and transport"
+    ] },
+    { h: "Patient cards", src: ["dsy", "cpp013"], cases: [
+      { who: "A. Two paracetamol 3 hours ago", text: "Ibuprofen 7 hours ago. Adult, ankle fracture.", answer: "No paracetamol (within 4 hours). Ibuprofen 400 mg if no contraindications (AO). Methoxyflurane is an option." },
+      { who: "B. On perindopril, kidneys 'not great'", text: "Back pain after a fall.", answer: "Withhold ibuprofen: any doubt, withhold. Paracetamol if due; methoxyflurane; consult." },
+      { who: "C. Methoxyflurane this morning", text: "Two doses already today at another job.", answer: "No more methoxyflurane: 2 doses in 24 hours. Consult the EOC Clinician." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "The facilitator shows a card. Ask the questions that matter: what, how much, when.",
+      "Say what you'd give and why, and write the time on the PCR.",
+      "Coach your partner with the empty kit: in and out through the mouthpiece, say the limits. Swap."
+    ] }
+  ],
+  checks: ["Asked what was taken and when", "Paracetamol 4-hour rule", "Ibuprofen 6-hour rule and doubts: withhold", "Methoxyflurane limits said", "Times written down"] },
+
+{ id: "s3", n: 3, title: "IN fentanyl and the sedation score", mins: 20,
+  goal: "For authorised AOs: score sedation, check the BP limit, and prime and give a MAD dose with water.",
+  kit: ["A training MAD and a 1 mL luer-lock syringe", "Water only (never real fentanyl)", "The sedation score card (CTL-097)", "A head manikin or a willing partner (no spray)"],
+  blocks: [
+    { h: "Sedation score (CTL-097)", src: ["ctl097"], table: { head: ["Score", "Response"], rows: [
+      ["0", "Awake, alert when approached"],
+      ["1", "Easy to rouse: eye contact for more than 10 seconds"],
+      ["2", "Easy to rouse, can't stay awake: eye contact for less than 10 seconds"],
+      ["3", "Difficult to rouse: brief eye opening, any movement, or nothing to a shoulder squeeze"]
+    ] } },
+    { h: "IN fentanyl (authorised AOs, CPP-013-AO)", src: ["cpp013"], tone: "warn", list: [
+      "Only after consulting the EOC Clinician, when oral and inhaled analgesics are, or are likely to be, ineffective",
+      "Sedation score below 2; adults SBP 100 or more",
+      "Sedation 2 or more: cease all further fentanyl and consult",
+      "Monitor sedation, RR, SpO2, HR and BP; the lowest effective dose"
+    ] },
+    { h: "With a MAD (CPPRO-013)", src: ["cppro013"], steps: [
+      "All medication checks, ideally with a second clinician. Explain, consent, allergies.",
+      "1 mL luer-lock syringe only; draw up more than the dose for priming.",
+      "Attach the MAD and prime so what's left is the dose. Never prime several doses in one syringe.",
+      "About 1 cm in, aimed up and out toward the top of the ear; push rapidly. Over 0.3 mL: half in each nostril.",
+      "Record dose, route and time. A discard in microg, witnessed and signed."
+    ] },
+    { h: "AR (CPP-036-AR)", src: ["cpp036"], list: [
+      "Not in the AR protocol: learn the sedation score so you can watch a patient a paramedic has given an opioid",
+      "Practise the EOC Clinician call instead of the MAD"
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Your partner acts a sedation score 0 to 3. Name it and say what it means for fentanyl.",
+      "With water: draw up, attach the MAD, prime so 0.6 mL is left, and say how you split it.",
+      "Write the discard in microg; your partner witnesses it. Swap."
+    ] }
+  ],
+  checks: ["Sedation score named", "BP limit checked", "Primed so the dose is left", "Split over 0.3 mL", "Discard witnessed"] },
+
+{ id: "s4", n: 4, title: "Ketamine, the call, and when it goes wrong", mins: 15,
+  goal: "Check the ketamine criteria, make the EOC Clinician call, and manage an opioid patient whose breathing slows.",
+  kit: ["A ketamine wafer card (no real wafers)", "A phone", "A manikin with a BVM and OPA", "A training naloxone ampoule or card"],
+  blocks: [
+    { h: "Ketamine wafer (authorised AOs, CPP-013-AO)", src: ["cpp013"], list: [
+      "Pain 7 to 10, GCS 15 or their normal, aged 16 to 64",
+      "25 mg (1 wafer); reassess; may repeat once after 15 minutes",
+      "Not in psychiatric presentations. Under 16, over 64 or severe mental health history: SAAS Medical Officer consult",
+      "More than 50 mg: consult the EOC Clinician"
+    ] },
+    { h: "Opioid and breathing slows (CPP-011-AO)", src: ["cpp011"], tone: "warn", steps: [
+      "Breathing effective, airway patent: basic care, consider clinical support, transport.",
+      "Breathing ineffective: basic care including IPPV; consult the EOC Clinician, who may advise IM naloxone 400 microg.",
+      "Unresponsive and pulseless: CPR."
+    ] },
+    { h: "AR (CPP-036-AR)", src: ["cpp036"], list: [
+      "No ketamine: consult the EOC Clinician regarding treatment and transport",
+      "They may advise transport and cancel clinical support, transport and RV with it, or monitoring until it arrives"
+    ] },
+    { h: "Patient cards", src: ["dsy", "cpp013"], cases: [
+      { who: "A. 45, femur, pain 9", text: "GCS 15, no mental health history.", answer: "Ketamine 25 mg may be considered (authorised); early EOC Clinician consult." },
+      { who: "B. 70, hip, pain 8", text: "GCS 15.", answer: "Over 64: SAAS Medical Officer consult through the EOC Clinician." },
+      { who: "C. After fentanyl, RR 6", text: "Sedation 3, SpO2 88%.", answer: "IPPV, consult: the EOC Clinician may advise IM naloxone 400 microg; request clinical support.",
+        eoc: "\"Keep ventilating. Give naloxone 400 micrograms IM and tell me the response.\"" }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Card A or B: check the criteria out loud, then make the call in 30 seconds: pain score and trend, what's been given and when, sedation, BP, what you're asking for.",
+      "Card C: ventilate the manikin, call, and prepare the training naloxone.",
+      "Swap."
+    ] }
+  ],
+  checks: ["Ketamine criteria checked", "Call: scores, doses and times, the ask", "Breathing problem spotted", "IPPV first", "Naloxone only on advice"] }
+];
+
+var END = { title: "Finish together", mins: 25,
+  steps: [
+    "Run the whole job as one crew with the student walk-through: Gary, 58, off a shed roof near Cummins. ARs use the AR version (the AO / AR switch at the top).",
+    "Then each person does the knowledge check in the microlearning on their own phone.",
+    "Write any questions for the instructor below, then send your record."
+  ] };
+
+var KEY = "dsy-stations-pain";
+
+var state = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+state.ticks = state.ticks || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+var app = document.getElementById("app");
+// QR codes and printed links always point at the live site, so a pack printed from a test copy still works.
+var root = "https://dsytraining.com/";
+var here = root + "stations/pain/";
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function a(text, href, cls) { var x = el("a", cls || "btn small ghost", text); x.href = href; return x; }
+function srcLine(keys) {
+  var p = el("p", "src");
+  keys.forEach(function (k, i) { if (i) p.appendChild(document.createTextNode(" · ")); var b = el(k === "dsy" ? "span" : "b", null, SRC[k]); p.appendChild(b); });
+  return p;
+}
+function header(sub) {
+  var h = el("header", "top"), b = el("a", "brand"); b.href = "#";
+  b.innerHTML = '<div class="brand-icon"><img src="../../microlearning/shared/dsy-logo.png" alt="" width="40" height="40"></div>';
+  var t = el("div"); t.appendChild(el("h1", null, "Pain management skills stations")); t.appendChild(el("p", null, sub)); b.appendChild(t); h.appendChild(b);
+  return h;
+}
+function qr(box, url) {
+  var c = el("div", "code"); box.appendChild(c);
+  if (window.QRCode) new QRCode(c, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+function done(s) { var t = state.ticks[s.id] || {}; return s.checks.every(function (_, i) { return t[i]; }); }
+
+function block(b) {
+  var c = el("section", "card" + (b.tone ? " " + b.tone : "") + (b.src && b.src.indexOf("dsy") >= 0 ? " dsy" : ""));
+  if (b.h) c.appendChild(el("h3", null, b.h));
+  if (b.text) c.appendChild(el("p", null, b.text));
+  if (b.list) { var u = el("ul", "dots"); b.list.forEach(function (x) { u.appendChild(el("li", null, x)); }); c.appendChild(u); }
+  if (b.steps) { var o = el("ol", "steps"); b.steps.forEach(function (x) { o.appendChild(el("li", null, x)); }); c.appendChild(o); }
+  if (b.table) {
+    var t = el("table", "t"), tr = el("tr"); b.table.head.forEach(function (x) { tr.appendChild(el("th", null, x)); }); t.appendChild(tr);
+    b.table.rows.forEach(function (r) { var row = el("tr"); r.forEach(function (x) { row.appendChild(el("td", null, x)); }); t.appendChild(row); });
+    c.appendChild(t);
+  }
+  if (b.cases) b.cases.forEach(function (k) {
+    var d = el("div", "case"); d.appendChild(el("p", "who", k.who)); if (k.text) d.appendChild(el("p", null, k.text));
+    var det = el("details"); det.appendChild(el("summary", null, "Show the answer"));
+    var inner = el("div"); inner.appendChild(el("p", "answer", k.answer));
+    if (k.eoc) { var e = el("p", "answer"); e.innerHTML = "<b>EOC Clinician (role-play):</b> "; e.appendChild(document.createTextNode(k.eoc)); inner.appendChild(e); }
+    det.appendChild(inner); d.appendChild(det); c.appendChild(d);
+  });
+  if (b.choose) {
+    // pick-one toggle (e.g. CT-6 or Slishman): the choice is kept on this phone; printing shows every option
+    var ch = b.choose; c.appendChild(el("h3", null, ch.h));
+    var row = el("div", "btns noprint"), body = el("div", "stack");
+    function show() {
+      body.innerHTML = "";
+      ch.options.forEach(function (o) { if (PRINT || state[ch.key] === o.value) o.blocks.forEach(function (x) { body.appendChild(block(x)); }); });
+      if (!PRINT && !state[ch.key]) body.appendChild(el("p", "src", "Choose one to see its steps."));
+      row.querySelectorAll("button").forEach(function (x) { x.className = "btn small" + (state[ch.key] === x.value ? "" : " ghost"); });
+    }
+    ch.options.forEach(function (o) {
+      var btn = el("button", "btn small ghost", o.label); btn.type = "button"; btn.value = o.value;
+      btn.addEventListener("click", function () { state[ch.key] = o.value; save(); show(); }); row.appendChild(btn);
+    });
+    c.appendChild(row); c.appendChild(body); show();
+  }
+  if (b.src) c.appendChild(srcLine(b.src));
+  return c;
+}
+
+function stationPage(s, print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Station " + s.n + " of " + STATIONS.length));
+  var head = el("section", "stack");
+  var hq = el("div", "qr");
+  if (print) qr(hq, here + "#" + s.id);
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Station " + s.n + " · about " + s.mins + " minutes"));
+  ht.appendChild(el("h2", null, s.title)); ht.appendChild(el("p", null, s.goal));
+  if (print) ht.appendChild(el("p", "src", "Scan for this station on your phone"));
+  hq.appendChild(ht); head.appendChild(hq); f.appendChild(head);
+  f.appendChild(block({ h: "Kit", list: s.kit }));
+  s.blocks.forEach(function (b) { f.appendChild(block(b)); });
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Partner check"));
+  c.appendChild(el("p", "src", "Your partner ticks each one when they see you do it. Swap and go again."));
+  var box = el("div", "ticks"), t = state.ticks[s.id] = state.ticks[s.id] || {};
+  s.checks.forEach(function (x, i) {
+    var l = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!t[i];
+    cb.addEventListener("change", function () { t[i] = cb.checked; save(); });
+    l.appendChild(cb); l.appendChild(el("span", null, x)); box.appendChild(l);
+  });
+  c.appendChild(box); f.appendChild(c);
+  if (!print) {
+    var nav = el("div", "btns noprint"), i = STATIONS.indexOf(s);
+    nav.appendChild(a("All stations", "#", "btn small ghost"));
+    nav.appendChild(i < STATIONS.length - 1 ? a("Next: station " + (i + 2), "#" + STATIONS[i + 1].id, "btn small") : a("Finish together", "#end", "btn small"));
+    f.appendChild(nav);
+  }
+  return f;
+}
+
+function endPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Finish together"));
+  var head = el("div", "qr"); if (print) qr(head, here + "#end");
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Last · about " + END.mins + " minutes")); ht.appendChild(el("h2", null, END.title));
+  head.appendChild(ht); f.appendChild(head);
+  f.appendChild(block({ steps: END.steps }));
+  var links = el("div", "btns noprint");
+  links.appendChild(a("Student walk-through", "../../modules/pain-management/?mode=student", "btn small"));
+  links.appendChild(a("Knowledge check (microlearning)", "../../microlearning/pain/", "btn small ghost"));
+  f.appendChild(links);
+  if (print) { f.appendChild(el("p", "printonly src", "Walk-through: " + root + "modules/pain-management/?mode=student")); return f; }
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Send your record to the instructor"));
+  var nm = el("label", "field", "Names of everyone here"), ni = el("input"); ni.value = state.names || ""; ni.placeholder = "First names";
+  ni.addEventListener("input", function () { state.names = ni.value; save(); }); nm.appendChild(ni); c.appendChild(nm);
+  var qq = el("label", "field", "Questions or anything that didn't work"), qt = el("textarea"); qt.rows = 3; qt.value = state.q || "";
+  qt.addEventListener("input", function () { state.q = qt.value; save(); }); qq.appendChild(qt); c.appendChild(qq);
+  var b = el("button", "btn", "Share the record"); b.type = "button"; var msg = el("p", "src");
+  b.addEventListener("click", function () {
+    var lines = ["DSY pain management skills stations, " + new Date().toLocaleDateString("en-AU"), "Crew: " + (state.names || "(no names)")];
+    STATIONS.forEach(function (s) {
+      var t = state.ticks[s.id] || {}, n = s.checks.filter(function (_, i) { return t[i]; }).length;
+      lines.push("Station " + s.n + " " + s.title + ": " + n + " of " + s.checks.length + " ticked");
+      s.checks.forEach(function (x, i) { if (!t[i]) lines.push("  not ticked: " + x); });
+    });
+    if (state.q) lines.push("Questions: " + state.q);
+    var text = lines.join("\n");
+    if (navigator.share) { navigator.share({ title: "Pain management skills stations", text: text }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { msg.textContent = "Copied. Paste it into a message to your instructor."; }, function () { msg.textContent = text; });
+  });
+  c.appendChild(b); c.appendChild(msg);
+  var r = el("button", "btn small ghost", "Clear the ticks for the next group"); r.type = "button";
+  r.addEventListener("click", function () { if (confirm("Clear all ticks, names and questions on this phone?")) { state = { ticks: {} }; save(); go(); } });
+  c.appendChild(r);
+  f.appendChild(c);
+  return f;
+}
+
+function setupPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Instructor setup"));
+  f.appendChild(el("h2", null, "Instructor setup sheet"));
+  f.appendChild(block({ h: "The night at a glance", table: { head: ["Time", "What"], rows: [
+    ["Before", "Everyone does the microlearning \"Pain management\" (about 20 min). Send the link a few days ahead. ARs use the AR version."],
+    ["0:00", "Safety: manikins only; positions practised clothed, on a mat, with willing colleagues. Training kits, empty packets and water only: no real medicine is opened, primed or breathed. Positions practised clothed, with willing colleagues. Split into pairs or threes."],
+    ["0:05", "Rotate through stations 1 to 4 (about 15 to 20 min each). Partners tick the checks on the phone."],
+    ["about 1:15", "Finish together: the student walk-through as one crew, then the knowledge check."],
+    ["End", "Share the record with the instructor. Pack up and reset."]
+  ] } }));
+  var kit = el("section", "card"); kit.appendChild(el("h3", null, "Kit by station"));
+  STATIONS.forEach(function (s) { kit.appendChild(el("p", null, s.n + ". " + s.title)); var u = el("ul", "dots"); s.kit.forEach(function (x) { u.appendChild(el("li", null, x)); }); kit.appendChild(u); });
+  f.appendChild(kit);
+  f.appendChild(block({ h: "Set up", src: ["dsy"], steps: [
+    "Tape each station's printed page (with its QR code) at the station, or print one pack per pair.",
+    "Station 1: the pain scale cards (NRS, FPS-R, FLACC, PAINAD), a splint, padding, pillows, a blanket.",
+    "Station 2: an empty methoxyflurane kit labelled TRAINING, empty paracetamol and ibuprofen packets, medication history cards A, B and C, a blank PCR.",
+    "Station 3: a training MAD, 1 mL luer-lock syringes, a cup of water, the sedation score card, a head manikin.",
+    "Station 4: ketamine wafer cards, a phone, a manikin with BVM and OPA, a training naloxone ampoule or card.",
+    "Leave this page open on one phone so the group can find the finish."
+  ] }));
+  f.appendChild(block({ h: "Pack up and reset", src: ["dsy"], list: [
+    "Manikins and splints cleaned.",
+    "Training kits, MADs and syringes: count them back in and mark them TRAINING.",
+    
+    "On the phone used for ticks: Finish together > Clear the ticks for the next group."
+  ] }));
+  var q = el("section", "card"); q.appendChild(el("h3", null, "Station links"));
+  var row = el("div", "stack");
+  STATIONS.concat([{ id: "end", n: "", title: END.title }]).forEach(function (s) {
+    var x = el("div", "qr"); qr(x, here + "#" + s.id); var t = el("div"); t.appendChild(el("b", null, (s.n ? "Station " + s.n + ": " : "") + s.title));
+    t.appendChild(el("p", "src", here + "#" + s.id)); x.appendChild(t); row.appendChild(x);
+  });
+  q.appendChild(row); f.appendChild(q);
+  return f;
+}
+
+function home() {
+  var f = document.createDocumentFragment();
+  f.appendChild(header("A practical night you can run as a team"));
+  var i = el("section", "stack");
+  i.appendChild(el("p", null, "Four stations to practise pain management, then one full job together. Ambulance Responders do every station: the AR boxes say what changes. Work in pairs or threes. At each station, read the page, practise, and have your partner tick the checks."));
+  var pre = el("div", "card warn"); pre.appendChild(el("h3", null, "Before you start"));
+  pre.appendChild(el("p", null, "Everyone does the microlearning \"Pain management\" first (about 20 minutes)."));
+  var pb = el("div", "btns"); pb.appendChild(a("Open the microlearning", "../../microlearning/pain/", "btn small")); pre.appendChild(pb);
+  i.appendChild(pre); f.appendChild(i);
+  var list = el("nav", "stack");
+  STATIONS.forEach(function (s) {
+    var d = a("", "#" + s.id, "door" + (done(s) ? " done" : "")); d.appendChild(el("span", "n", done(s) ? "✓" : String(s.n)));
+    var t = el("div"); t.appendChild(el("b", null, s.title)); t.appendChild(el("small", null, "About " + s.mins + " minutes")); d.appendChild(t); list.appendChild(d);
+  });
+  var e = a("", "#end", "door alt"); e.appendChild(el("span", "n", "★")); var et = el("div"); et.appendChild(el("b", null, END.title));
+  et.appendChild(el("small", null, "Full job, knowledge check, send your record")); e.appendChild(et); list.appendChild(e);
+  f.appendChild(list);
+  var ins = el("div", "btns"); ins.appendChild(a("Instructor setup sheet", "#setup")); ins.appendChild(a("Print all pages or save as PDF", "#print"));
+  f.appendChild(ins);
+  f.appendChild(el("p", "foot", "Steps come from " + [SRC.cpp014, SRC.cpp037, SRC.c010, SRC.c011, SRC.c025, SRC.cpp025, SRC.app].join(", ") +
+    ". The review date of CPPRO-025 (2022) has passed: check the SAAS Clinical app for a newer version. Co-Phenylcaine for the NPA follows the DSY lead instructor. Dashed boxes are DSY-written for practice. Training resource only: it does not replace the SAAS protocols or advice from the EOC Clinician."));
+  return f;
+}
+
+function printAll() {
+  var f = document.createDocumentFragment();
+  var bar = el("div", "btns noprint"); var pb = el("button", "btn", "Print or save as PDF"); pb.type = "button"; pb.onclick = function () { window.print(); };
+  bar.appendChild(pb); bar.appendChild(a("Back", "#")); f.appendChild(bar);
+  f.appendChild(header("Instructor setup")); f.appendChild(setupPage(true)); f.appendChild(el("div", "pagebreak"));
+  STATIONS.forEach(function (s) { f.appendChild(header("Station " + s.n)); f.appendChild(stationPage(s, true)); f.appendChild(el("div", "pagebreak")); });
+  f.appendChild(header("Finish together")); f.appendChild(endPage(true));
+  return f;
+}
+
+var PRINT = false;
+function go() {
+  var h = location.hash.slice(1); PRINT = h === "print"; var s = STATIONS.filter(function (x) { return x.id === h; })[0];
+  app.innerHTML = "";
+  app.appendChild(s ? stationPage(s) : h === "end" ? endPage() : h === "setup" ? setupPage() : h === "print" ? printAll() : home());
+  if (h === "print") app.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+go();
+</script>
+</body>
+</html>

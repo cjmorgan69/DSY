@@ -1,0 +1,44 @@
+{
+ "_note": "Narration script for the AO primary postpartum haemorrhage module (CPP-053-AO v5.2, CPPRO-023). Lee voice on eleven_v4, [calmly] prefix, short conversational sentences, recorded as two takes (scenes 1 to 4, then 5 to 8). The prompt spells EOC as letters, mL as 'mils', fundus as 'fun-dus', perineum as 'perry-nee-um' and carbetocin as 'car-bet-oh-sin'; captions use the text here.",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Postpartum haemorrhage.",
+    "What every Ambulance Officer needs to know."
+  ] },
+  { "head": "What counts", "sentences": [
+    "Five hundred mL or more in the first twenty four hours is a PPH.",
+    "So is a steady trickle, or bad obs with little blood to see.",
+    "It can happen fast, after any birth you're at."
+  ] },
+  { "head": "Watch the pulse", "sentences": [
+    "She'll compensate for a while.",
+    "A falling blood pressure is a late and ominous sign.",
+    "Watch her pulse rate and her skin instead."
+  ] },
+  { "head": "The four Ts", "sentences": [
+    "Tone, trauma, tissue and thrombin.",
+    "Tone is the big one. The uterus isn't contracting.",
+    "Quick births at home make that more likely."
+  ] },
+  { "head": "The fundus", "sentences": [
+    "Explain, and get consent.",
+    "Cup your hand, about two centimetres above the belly button.",
+    "Soft? Rub in firm circles until it firms. Then hands off."
+  ] },
+  { "head": "Tears and the bladder", "sentences": [
+    "Check the perineum. Press on any bleeding tear.",
+    "Help her empty her bladder, but don't stand or walk her.",
+    "Skin to skin helps too, if they're both well."
+  ] },
+  { "head": "Get help early", "sentences": [
+    "Activate clinical support early, and call the EOC Clinician.",
+    "On consult, carbetocin is an option.",
+    "No radial pulse and an altered GCS? Go now."
+  ] },
+  { "head": "Every case", "sentences": [
+    "Keep them both warm, and keep checking the blood loss.",
+    "Every soaked pad, and the placenta, goes with her.",
+    "Now, try the PPH checker on this page."
+  ] }
+ ]
+}

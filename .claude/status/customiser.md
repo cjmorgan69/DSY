@@ -93,4 +93,10 @@ md5s checked, published after the merge. Live (PR #414, merged 2 Dec 2026).
 `newborn-care-ao` (2 Dec 2026): 11 fields (Lucy stays at 39 weeks with her third baby, the baby a boy; age, partner,
 town the farm is south of, station, call sign, closest ED about 35 minutes, booked hospital about an hour and a quarter,
 page 18:00 to 23:30). All three endings and the AR version are in the template. Converter
-`scenarios/tools/convert-newborn-care.js` (0 differences); row inserted unpublished, md5s checked. Publish after the merge.
+`scenarios/tools/convert-newborn-care.js` (0 differences); row inserted, md5s checked, published after the merge. Live (PR #415, merged 6 Dec 2026).
+
+## Postpartum haemorrhage
+
+`pph-ao` (6 Dec 2026): 10 fields (Megan stays at 38 weeks with her fourth baby, the baby a girl; age, partner, town,
+call sign, closest hospital (about 5 minutes), booked hospital, page time 12:00 to 17:00, crew names). Converter
+`scenarios/tools/convert-pph.js` (0 differences); row inserted unpublished, md5s checked; publish after the merge.

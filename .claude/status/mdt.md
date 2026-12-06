@@ -85,4 +85,7 @@ customiser yet. Their case-night decks now show the MDT screens. Live (PR #414, 
 Pregnancy job `pregnancy` (2 Dec 2026): Emma, 29, 39 weeks, farmhouse near Elliston, 0355 (EL181), booked at Port
 Lincoln Hospital. Customiser link via `link('pregnancy', ...)`. Live (PR #414, merged 2 Dec 2026).
 Newborn job `newborn` (2 Dec 2026): Lucy, 31, 39 weeks, third baby, farmhouse south of Arno Bay, 2140 (PT181);
-the baby is born flat after the crew arrives. Customiser link via `link('newborn', ...)`. On a branch, not merged.
+the baby is born flat after the crew arrives. Customiser link via `link('newborn', ...)`. Live (PR #415, merged 6 Dec 2026).
+
+PPH job `pph` (6 Dec 2026): Megan, 34, 38 weeks, fourth baby, house in Streaky Bay township, 1510 (SB81); a PPH after
+the crew-attended birth. Customiser link via `link('pph', ...)`. On a branch, not merged.

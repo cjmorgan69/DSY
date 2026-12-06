@@ -149,4 +149,6 @@ Pregnancy and birth deck `/classroom/pregnancy-birth/` (2 Dec 2026), on the shar
 Live (PR #414, merged 2 Dec 2026).
 
 Newborn care deck `/classroom/newborn-care/` (2 Dec 2026), on the shared builder, with MDT shots (PT181, Cleve Hospital).
-On a branch, not merged.
+Live (PR #415, merged 6 Dec 2026).
+
+PPH deck `/classroom/pph/` (6 Dec 2026), on the shared builder, with MDT shots (SB81, Streaky Bay Hospital). On a branch, not merged.

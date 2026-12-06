@@ -93,4 +93,5 @@ In the suggested order from `ao-protocols.md`. Each one: the full AO set, then i
 4. Should the AR version be on the walk-through for small-difference topics, or the module only?
 
 Pregnancy and birth (CPP-059-AO) BUILT 2 Dec 2026, AO and AR, every part (live, PR #414).
-Newborn care (CPP-012-AO) BUILT 2 Dec 2026, AO and AR, every part (on a branch, not merged).
+Newborn care (CPP-012-AO) BUILT 2 Dec 2026, AO and AR, every part (live, PR #415).
+Postpartum haemorrhage (CPP-053-AO) BUILT 6 Dec 2026, AO and AR, every part (on a branch, not merged).
