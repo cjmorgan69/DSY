@@ -201,7 +201,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Snake bite topic completed (28 Nov 2026): stations `/stations/envenomation/`, case-night deck `/classroom/envenomation/`,
   AR versions of the module and Greg's walk-through, AR PCR job `gregAR`; shared fix for story text on AR pages.
   Live (PR #391, merged 28 Nov 2026); the five lessons added in Supabase, Envenomation lesson link tidied.
-- Pain stations `/stations/pain/` built (6 Dec 2026, on a branch, not merged; PR #424). Every topic now has stations. The sepsis stations are not a lesson yet.
+- Pain stations `/stations/pain/` live (PR #424, merged 6 Dec 2026; lesson added). Every topic now has stations. The sepsis stations are not a lesson yet.
 - MDT jobs for burns and spinal added (live, PR #414, merged 2 Dec 2026). No customiser yet: spinal.
 - Seizures topic (28 Nov 2026), the first built AO and AR from the start with every part: module + video, walk-through
   (Josh, 27), MDT, PCR `josh`/`joshAR`, customiser `seizures-ao` (published), stations, case-night deck.
@@ -235,7 +235,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   customiser `newborn-care-ao` (published), stations, case-night deck. Live (PR #415, merged 6 Dec 2026); eight lessons added.
 - Postpartum haemorrhage topic (6 Dec 2026), AO and AR, every part: module + video, walk-through (Megan, 34, Streaky
   Bay, SB81) with three endings (soft fundus / bleeding tear / severe with carbetocin on consult), MDT, PCR
-  `megan`/`meganAR`, customiser `pph-ao` (unpublished), stations, case-night deck. On a branch, not merged (PR #424).
+  `megan`/`meganAR`, customiser `pph-ao` (published), stations, case-night deck. Live (PR #424, merged 6 Dec 2026); eight lessons added (with the pain stations).
   Owner approved (6 Dec 2026): surnames Westbrook, Marlowe, Whitfield, Ashdown; the "ARs likewise" wording; crew
   plans in the ambulance endings, newborn DSY content, Cleve as closest ED, the CPP-035-AR BGL flag, cardiac arrest scope.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario

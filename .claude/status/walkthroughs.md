@@ -343,4 +343,4 @@ is there for the birth, then the bleeding starts; Streaky Bay crew (SB81, day jo
   Streaky Bay Hospital 1601; baby with Rhys). AR: no fundal massage (CPPRO-023 lists AO, P, ICP), no carbetocin;
   consult and clinical support (CPP-060-AR). Story, obs, losses, times and EOC Clinician lines are DSY.
   Owner to check: whether AO kits carry carbetocin. MDT `pph`, PCR `megan`/`meganAR` (ending C), stations, deck,
-  customiser `pph-ao`. On a branch, not merged.
+  customiser `pph-ao`. Live (PR #424, merged 6 Dec 2026).
