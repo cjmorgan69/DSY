@@ -1477,12 +1477,12 @@ window.PCR_JOBS = {
     label: 'Megan Ardley, 34: PPH after a home birth (AO)',
     short: 'Megan Ardley',
     walk: '/modules/pph-ao/?ending=c',
-    // From /modules/pph-ao/ ending C (6 Dec 2026): quick birth in Streaky Bay at 1524, placenta 1541, PPH from 1546, severe by 1552, carbetocin on EOC Clinician consult, transport to Streaky Bay Hospital. All times and findings are the walk-through's; DSY-written.
+    // From /modules/pph-ao/ ending C (6 Dec 2026): quick birth in Streaky Bay at 1524, placenta 1541, PPH from 1546, severe by 1552 (carbetocin step a placeholder until the owner clarifies it, 7 Dec 2026), transport to Streaky Bay Hospital. All times and findings are the walk-through's; DSY-written.
     text: {
       allergies: 'Nil known',
       communicable: 'Nil known',
       provisional: 'Primary postpartum haemorrhage (Tone) after home birth 1524, physiological third stage. Severe: loss of radial pulse and altered GCS at 1552.',
-      recommendation: 'Rapid extrication and transport to Streaky Bay Hospital on EOC Clinician advice; hospital notified. Birth 1524, placenta 1541, PPH from 1546, EBL ~1200 mL by 1552. Fundal massage from 1548 (fundus keeps softening). Carbetocin 100 microg IM 1554 on EOC Clinician consult. All soaked items and the placenta (separate biohazard bag) with patient. Baby with partner.',
+      recommendation: 'Rapid extrication and transport to Streaky Bay Hospital on EOC Clinician advice; hospital notified. Birth 1524, placenta 1541, PPH from 1546, EBL ~1200 mL by 1552. Fundal massage from 1548 (fundus keeps softening). All soaked items and the placenta (separate biohazard bag) with patient. Baby with partner.',
       ecg: 'Not indicated.'
     },
     sections: {
@@ -1497,7 +1497,7 @@ window.PCR_JOBS = {
       resp: 'RR 20 at 1546, 26 at 1552. Chest clear.',
       pain: 'Cramping abdominal pain with fundal massage.',
       survey: '1548 fundus soft and high above the umbilicus; firmed with massage then softened again. Perineum: no obvious bleeding tear.',
-      care: '1546 PPH recognised: lying flat, kept warm, baby skin to skin. Bladder: encouraged to void without standing.\n1548 EOC Clinician consulted, clinical support requested (Perinatal Advice Line involved). Consent: fundus soft and high; fundal massage until firm, then hands off.\n1550 fundus soft again: massage repeated.\n1552 no radial pulse, GCS 14: EOC Clinician re-consulted (severe).\n1554 carbetocin 100 microg IM (left thigh) on EOC Clinician consult.\n1556 rapid extrication, mobile to Streaky Bay Hospital, fundal massage continued en route. Baby with partner (car seat) as advised.\n1601 arrived; handover with soaked pads and placenta.'
+      care: '1546 PPH recognised: lying flat, kept warm, baby skin to skin. Bladder: encouraged to void without standing.\n1548 EOC Clinician consulted, clinical support requested (Perinatal Advice Line involved). Consent: fundus soft and high; fundal massage until firm, then hands off.\n1550 fundus soft again: massage repeated.\n1552 no radial pulse, GCS 14: EOC Clinician re-consulted (severe).\n1556 rapid extrication, mobile to Streaky Bay Hospital, fundal massage continued en route. Baby with partner (car seat) as advised.\n1601 arrived; handover with soaked pads and placenta.'
     },
     tips: {
       care: 'Every time goes in: birth, placenta, the first heavy loss, each consult, each massage, the drug and who advised it.',
@@ -1506,7 +1506,7 @@ window.PCR_JOBS = {
     },
     reveal: {
       pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
-      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted 1548 and 1553 (carbetocin).'
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted 1548 and 1553.'
     },
     ticks: ['consult'],
     obs: [
@@ -1520,7 +1520,6 @@ window.PCR_JOBS = {
       ['1546', 'PPH: EBL ~600 mL'],
       ['1548', 'EOC Clinician consult; fundal massage'],
       ['1552', 'Severe: no radial, GCS 14'],
-      ['1554', 'Carbetocin 100 microg IM (consult)'],
       ['1556', 'Mobile to Streaky Bay Hospital']
     ],
     marks: []

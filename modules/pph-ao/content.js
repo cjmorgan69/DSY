@@ -5,7 +5,8 @@
    CPP-059-AO / CPP-060-AR for the birth, and CTL-128. Owner's choices (6 Dec 2026): the crew is there for the birth,
    then the bleeding starts; Streaky Bay crew; carbetocin for AOs on EOC Clinician consult. DSY plan: three endings by
    cause and response (A Tone: massage works; B Trauma: firm fundus, bleeding tear, direct pressure; C severe: loss of
-   radial pulse and altered GCS, carbetocin on consult, rapid extrication and transport). The story, people,
+   radial pulse and altered GCS, rapid extrication and transport; the carbetocin step is a placeholder until the
+   owner clarifies it, 7 Dec 2026). The story, people,
    observations, blood losses, timings and EOC Clinician replies are a new training scenario written by DSY. */
 window.MODULE = {
   flow: true,
@@ -212,9 +213,13 @@ window.MODULE = {
       } },
       { scope: "ao", box: { title: "The EOC Clinician call (story)", items: [
         "AO2 at 1553: \"She's worse: 1200 mL, no radial, BP 84 on 50, GCS 14. The fundus keeps going soft.\"",
-        "The EOC Clinician (story): \"Give carbetocin 100 micrograms IM now, then go. I'll notify Streaky Bay Hospital. Rhys brings the baby in his car seat behind you.\"",
-        "1554 carbetocin 100 microg IM (AO on consult, lead instructor's ruling). 1556 mobile, AO1 massaging the fundus in the back. 1601 Streaky Bay Hospital."
+        "The EOC Clinician (story): \"Go now. I'll notify Streaky Bay Hospital. Rhys brings the baby in his car seat behind you.\"",
+        "1556 mobile, AO1 massaging the fundus in the back. 1601 Streaky Bay Hospital."
       ] } },
+      /* PLACEHOLDER (owner, 7 Dec 2026): the carbetocin step in this ending needs clarification. Until the lead
+         instructor decides, the story has no carbetocin; this box marks where it would go (about 1554). */
+      { scope: "ao", box: { title: "Placeholder: carbetocin in this ending", tone: "warn",
+        text: "This step is being clarified by the lead instructor. For now, run this ending without carbetocin. Facilitators: don't add it until this note is replaced." } },
       { scope: "ar", box: { title: "The EOC Clinician call (story)", items: [
         "AR2 at 1553: \"She's worse: 1200 mL, no radial, BP 84 on 50, GCS 14.\"",
         "The EOC Clinician (story): \"Go now to Streaky Bay Hospital; I'll notify them. Keep her flat and warm. Rhys brings the baby in his car seat behind you.\"",

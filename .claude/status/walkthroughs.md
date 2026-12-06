@@ -339,8 +339,9 @@ is there for the birth, then the bleeding starts; Streaky Bay crew (SB81, day jo
 - Built: `/modules/pph-ao/`, AO and AR in one file. Megan, 34, fourth baby, 38 weeks, partner Rhys (MDT surname Ardley,
   DSY). Page 1510, on scene 1516, girl born 1524, placenta 1541, bleeding 1546 (~600 mL, HR 112), consult 1548.
   Endings (`?ending=`): A Tone (massage firms it), B Trauma (firm fundus, perineal tear, direct pressure), C severe
-  (~1200 mL, no radial, GCS 14: carbetocin 100 microg IM on consult at 1554 (AO only), rapid transport, mobile 1556,
+  (~1200 mL, no radial, GCS 14: rapid transport, mobile 1556,
   Streaky Bay Hospital 1601; baby with Rhys). AR: no fundal massage (CPPRO-023 lists AO, P, ICP), no carbetocin;
   consult and clinical support (CPP-060-AR). Story, obs, losses, times and EOC Clinician lines are DSY.
-  Owner to check: whether AO kits carry carbetocin. MDT `pph`, PCR `megan`/`meganAR` (ending C), stations, deck,
+  Owner (7 Dec 2026): story and cards OK; the carbetocin step in ending C needs clarification, so the story has none and
+  an AO placeholder box marks where it would go (about 1554); PCR `megan` and the customiser template match. MDT `pph`, PCR `megan`/`meganAR` (ending C), stations, deck,
   customiser `pph-ao`. Live (PR #424, merged 6 Dec 2026).

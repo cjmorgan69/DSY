@@ -234,9 +234,10 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   Arno Bay, PT181) with three endings by heart rate (above 100 / 60 to 100 / below 60), MDT, PCR `newborn`/`newbornAR`,
   customiser `newborn-care-ao` (published), stations, case-night deck. Live (PR #415, merged 6 Dec 2026); eight lessons added.
 - Postpartum haemorrhage topic (6 Dec 2026), AO and AR, every part: module + video, walk-through (Megan, 34, Streaky
-  Bay, SB81) with three endings (soft fundus / bleeding tear / severe with carbetocin on consult), MDT, PCR
+  Bay, SB81) with three endings (soft fundus / bleeding tear / severe: go now), MDT, PCR
   `megan`/`meganAR`, customiser `pph-ao` (published), stations, case-night deck. Live (PR #424, merged 6 Dec 2026); eight lessons added (with the pain stations).
-  Owner approved (6 Dec 2026): surnames Westbrook, Marlowe, Whitfield, Ashdown; the "ARs likewise" wording; crew
+  Owner (7 Dec 2026): PPH story and station cards OK; ending C's carbetocin step needs clarification: a placeholder box
+  is there for now (no carbetocin in the story or PCR `megan`). Owner approved (6 Dec 2026): surnames Westbrook, Marlowe, Whitfield, Ashdown; the "ARs likewise" wording; crew
   plans in the ambulance endings, newborn DSY content, Cleve as closest ED, the CPP-035-AR BGL flag, cardiac arrest scope.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
