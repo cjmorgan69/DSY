@@ -422,4 +422,4 @@ AOs / ARs do, carbetocin on consult, severe: go now, every case), a checker (los
 reference (fundus assess and massage, four Ts, risk factors), 18 quiz questions, practical "find the fundus" (AR: "the
 PPH call"), Resus Room "Maternal Emergencies" (Mar 2021). Intro video 78 s (Lee, two takes). EAAC (CPPRO-024) left
 out: paramedic and ICP only. Carbetocin: owner's ruling (6 Dec 2026) AO on EOC Clinician consult, 100 microg IM single
-dose, adult 16 or more (SAAS app DMO-040 lists paramedics). On a branch, not merged.
+dose, adult 16 or more (SAAS app DMO-040 lists paramedics). Live (PR #424, merged 6 Dec 2026).

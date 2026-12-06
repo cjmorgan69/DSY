@@ -99,4 +99,4 @@ page 18:00 to 23:30). All three endings and the AR version are in the template. 
 
 `pph-ao` (6 Dec 2026): 10 fields (Megan stays at 38 weeks with her fourth baby, the baby a girl; age, partner, town,
 call sign, closest hospital (about 5 minutes), booked hospital, page time 12:00 to 17:00, crew names). Converter
-`scenarios/tools/convert-pph.js` (0 differences); row inserted unpublished, md5s checked; publish after the merge.
+`scenarios/tools/convert-pph.js` (0 differences); row inserted, md5s checked, published after the merge. Live (PR #424, merged 6 Dec 2026).
