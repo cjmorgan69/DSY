@@ -313,4 +313,21 @@ hours), partner Ben, no known complications.
   birth 0427, cord 0429, placenta 0446. B: shoulder dystocia declared at 60 s, McRoberts and suprapubic pressure on EOC
   direction (story), baby needs stimulation. C: frank breech, all-fours, parent effort only. APGARs, EBL, EOC replies DSY.
   "ARs likewise" for no manoeuvres unless directed is DSY. MDT `pregnancy`, PCR `emma`/`emmaAR` (ending A), stations,
-  deck (shared builder), customiser `pregnancy-birth-ao` (unpublished until the merge). On a branch, not merged (2 Dec 2026).
+  deck (shared builder), customiser `pregnancy-birth-ao` (published). Live (PR #414, merged 2 Dec 2026).
+
+## Newborn care and resuscitation (Lucy, 31, and her baby, south of Arno Bay, 2 Dec 2026)
+
+Sources: CPP-012-AO Newborn Care and Resuscitation - AO v8.0 (22 Jan 2025), CPP-035-AR v3.0 (22 Jan 2025), CTL-128
+(newborn side), CTL-061 APGAR, CTL-119 Neonatal Resus Flowchart. AR differences: no MRSOPA lock-valve or i-gel steps,
+consult the EOC Clinician when breathing is still ineffective, NeoHelp/TransWarmer via consult, transport on EOC advice
+to the closest ED; its BGL line reads "consult if the BGL is >= 2.5 mmol/L" (probably a typo for <=; flag to owner).
+Owner (2 Dec 2026): the crew is there for the birth and the baby is born flat; 39 weeks (term); south of Arno Bay,
+Port Neill crew (PT). DSY plan: three endings by the baby's response (A breathes after ventilation corrections;
+B HR 60 to 100, IPPV with oxygen, then improves; C HR < 60, CPR 3:1 and urgent transport).
+- Built: `/modules/newborn-care-ao/`, AO and AR in one file. Lucy, 31, third baby, 39 weeks, partner Mark (MDT surname
+  Ashdown, DSY); PT181 page 2140, on scene 2155, boy born 2158 flat, meconium-stained waters. Common part: the first 30
+  seconds (stop at 10 s), breaths that move the chest (MRSOPA; AR mask/head/mouth/suction + consult), oxygen at 60 s.
+  Endings: A HR 130, breathes, routine care, Port Lincoln Hospital (booked); B HR 80, IPPV + O2, breathing at 2201,
+  Cleve Hospital; C HR 50, CPR 3:1, HR 120 by 2203, urgent to Cleve Hospital (closest ED, about 35 min: DSY estimate).
+  EOC Clinician lines with MedSTAR Kids are DSY. MDT `newborn`, PCR `newborn`/`newbornAR` (the baby's card, ending B),
+  stations, deck (shared builder), customiser `newborn-care-ao`. On a branch, not merged.
