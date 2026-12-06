@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="/shared/gate.js?v=20261207d" data-level="stations"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Postpartum haemorrhage skills stations - DSY Training</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../shared/dsy-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../shared/dsy-favicon-192.png">
+<link rel="apple-touch-icon" href="../../shared/dsy-touch-180.png">
+<meta name="theme-color" content="#1f5b43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../training/theme.css?v=20261207d">
+<style>
+/* Skills stations: a self-run practical night. The pages are drawn from STATIONS below.
+   Routes: #s1 to #s4 one station, #end finish together, #setup instructor sheet, #print everything for printing. */
+.wrap { gap: 1.1rem; }
+.top a { color: inherit; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.card h3 { font-size: 1.1rem; }
+.card.warn { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.card.red { background: color-mix(in srgb, var(--danger) 11%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.card.dsy { border-style: dashed; }
+.src { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.src b { color: var(--brand); font-weight: 700; }
+.door { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-left: 8px solid var(--brand); border-radius: var(--radius); padding: .9rem 1rem; }
+.door .n { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
+  background: var(--brand-soft); color: var(--brand); font-size: 1.15rem; }
+.door.done .n { background: var(--ok); color: #fff; }
+.door div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.door small { color: var(--muted); }
+.door.alt { border-left-color: var(--accent); }
+ol.steps { padding-left: 1.4rem; display: flex; flex-direction: column; gap: .45rem; list-style: decimal; }
+ul.dots { display: flex; flex-direction: column; gap: .35rem; }
+ul.dots li { padding-left: 1.1rem; position: relative; }
+ul.dots li::before { content: "›"; position: absolute; left: 0; font-weight: 800; color: var(--brand); }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+.case .who { font-weight: 700; }
+.case details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.case details[open] summary { margin-bottom: .35rem; }
+.answer { font-size: .95rem; }
+table.t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.t th, table.t td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ticks { display: flex; flex-direction: column; gap: .2rem; }
+.ticks label { display: flex; gap: .65rem; align-items: flex-start; padding: .35rem 0; cursor: pointer; }
+.ticks input { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .15rem; accent-color: var(--brand); }
+.field { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.field input, .field textarea { font-weight: 400; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qr { display: flex; align-items: center; gap: 1rem; }
+.qr .code { flex: none; background: #fff; padding: 6px; border-radius: 6px; }
+.qr .code img, .qr .code canvas { display: block; width: 110px; height: 110px; }
+.foot { font-size: .8rem; color: var(--muted); }
+.pagebreak { display: none; }
+.printonly { display: none; }
+[hidden] { display: none !important; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --brand: #1f5b43; --brand-soft: #e7efe9; color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  .wrap, .stack { display: block; width: 100%; padding: 0; }
+  .wrap > * + *, .stack > * + * { margin-top: .6rem; }
+  .card { display: block; } .card > * + * { margin-top: .4rem; }
+  .noprint { display: none !important; }
+  .printonly { display: block; }
+  .pagebreak { display: block; break-after: page; height: 0; }
+  .case, tr, li, .qr, .ticks label { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .card { padding: .6rem .8rem; gap: .4rem; }
+  .case details summary { display: none; }
+  .answer::before { content: "Answer: "; font-weight: 700; }
+  .ticks label { display: block; padding: .15rem 0; }
+  .ticks label::before { content: "☐"; font-size: 1.1rem; margin-right: .5rem; }
+  .ticks input { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Postpartum haemorrhage skills stations (AO, with AR boxes). Built 6 Dec 2026 with the module /microlearning/pph/
+   and the walk-through /modules/pph-ao/ (Megan, 34, Streaky Bay).
+   Sources: CPP-053-AO Primary Postpartum Haemorrhage - AO v5.2 (22 Jan 2025); CPPRO-023 Assessment and Management of
+   the Fundus v1.0 (5 Jul 2019); CPP-060-AR (its PPH lines); CTL-128 Obstetric Aide-memoire. Carbetocin for AOs on EOC
+   Clinician consult is the lead instructor's ruling (6 Dec 2026). Patient cards, EOC Clinician lines and how-to-run
+   notes are DSY-written. Manikins only; any hands-on practice on a person is clothed and with consent. */
+var SRC = {
+  cpp053: "CPP-053-AO Primary Postpartum Haemorrhage - AO v5.2",
+  cppro023: "CPPRO-023 Assessment and Management of the Fundus v1.0",
+  cpp060: "CPP-060-AR Pregnancy and Birth - AR (Postpartum Haemorrhage)",
+  ctl128: "CTL-128 Obstetric Aide-memoire",
+  ruling: "Lead instructor's ruling, 6 Dec 2026",
+  dsy: "DSY-written for practice: check with your instructor"
+};
+
+var STATIONS = [
+{ id: "s1", n: 1, title: "Is it PPH? Counting the blood", mins: 15,
+  goal: "Estimate blood loss from soaked pads and towels, read the observations, and say 'PPH' when it is.",
+  kit: ["Combines, pads and towels soaked with set amounts of fake blood (100, 250, 500 mL)", "A tray or bluey to lay them on", "Observation cards (the facilitator's)", "Biohazard bags and a zip-lock bag for the 'placenta'"],
+  blocks: [
+    { h: "What counts (CPP-053-AO, CTL-128)", src: ["cpp053", "ctl128"], list: [
+      "500 mL or more per vagina in the first 24 hours after a vaginal birth",
+      "A continual trickle of blood",
+      "Abnormal observations with little visible blood: suspect concealed bleeding",
+      "A drop in BP is a very late and ominous sign: use the pulse rate and peripheral perfusion"
+    ] },
+    { h: "Patient cards", src: ["dsy", "cpp053"], cases: [
+      { who: "A. Two soaked pads", text: "About 250 mL, HR 88, pink, warm.", answer: "Not PPH yet: keep watching the loss and the obs; keep every pad." },
+      { who: "B. A soaked towel and pads", text: "About 600 mL, HR 112, BP 118/74, pale.", answer: "PPH: say it out loud; consult the EOC Clinician and activate clinical support (AR: consult and request clinical support)." },
+      { who: "C. Almost dry", text: "HR 124, cool and pale, BP 110/70.", answer: "Suspect concealed bleeding: consult the EOC Clinician; transport and notify." }
+    ] },
+    { h: "AR (CPP-060-AR)", src: ["cpp060"], list: [
+      "PPH: consult the EOC Clinician and request clinical support",
+      "Abnormal obs with no external bleeding: suspect concealed bleeding and consult"
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "The facilitator lays out a set of soaked items and shows an observation card.",
+      "Estimate the total out loud, then say: PPH or not, and why.",
+      "Bag every item: they go to hospital with her. Swap."
+    ] }
+  ],
+  checks: ["Total estimated out loud", "500 mL and the trickle rule known", "Pulse and skin read, not just BP", "Said 'PPH' and who to call", "Every item kept"] },
+
+{ id: "s2", n: 2, title: "The fundus", mins: 20,
+  goal: "Find the fundus with a cupped hand, say what you feel, and massage a soft one until it firms, then hands off.",
+  kit: ["A birthing manikin with a soft uterus insert (or a partly filled balloon under a towel)", "A towel or sheet for privacy", "Fundus cards (the facilitator's)"],
+  blocks: [
+    { h: "Assess (CPPRO-023)", src: ["cppro023"], steps: [
+      "Explain and get consent; keep her covered.",
+      "Cup your hand and curve your fingers into the abdomen about 2 cm above the umbilicus.",
+      "Firm, like a tennis ball: minimal palpation, hands off. Massage can make a firm fundus boggy.",
+      "Can't find it: stop for now, keep assessing for PPH; a full bladder can displace it.",
+      "No fundal massage until every baby is born."
+    ] },
+    { h: "Massage (AO, CPPRO-023)", src: ["cppro023"], tone: "warn", steps: [
+      "Soft or boggy with signs of PPH: firm circular massage with a cupped hand.",
+      "Keep going until it firms under your hand, then hands off.",
+      "It may hurt: warn her, reassure, consider simple pain relief. Pain should not stop massage when it is needed.",
+      "Softens again: massage again; urgent transport at a lower speed may help you keep it up."
+    ] },
+    { h: "AR", src: ["cpp060", "cppro023"], list: [
+      "CPPRO-023 lists AOs, paramedics and ICPs: ARs don't massage the fundus",
+      "Know what it means: tell the EOC Clinician if the abdomen feels soft and high, and keep her flat and warm"
+    ] },
+    { h: "Patient cards", src: ["dsy", "cppro023"], cases: [
+      { who: "A. Firm, below the umbilicus", text: "Bleeding light.", answer: "Hands off; recheck on reassessment." },
+      { who: "B. Soft and high", text: "Bleeding heavy.", answer: "Massage until firm, then hands off; tell the EOC Clinician (AR: tell the EOC Clinician)." },
+      { who: "C. The abdomen still feels big", text: "Heavy bleeding after the first baby.", answer: "No massage until every baby is born: consult the EOC Clinician now." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "The facilitator sets the insert soft or firm and shows a card.",
+      "Ask for consent, find the fundus, and say where it is and what it feels like.",
+      "If soft, massage until the facilitator says 'firm', then take your hands away. Swap."
+    ] }
+  ],
+  checks: ["Consent and privacy", "Cupped hand above the umbilicus", "Said where and how firm", "Massaged a soft fundus until firm", "Hands off once firm", "No massage before every baby is born"] },
+
+{ id: "s3", n: 3, title: "The four Ts, the tear and the bladder", mins: 15,
+  goal: "Work through Tone, Trauma, Tissue and Thrombin out loud, hold direct pressure on a bleeding tear, and empty the bladder safely.",
+  kit: ["A birthing manikin (or a task trainer) with a marked 'tear'", "Combines and gloves", "A bedpan or towels", "The four Ts card"],
+  blocks: [
+    { h: "The four Ts (CPP-053-AO)", src: ["cpp053"], table: { head: ["Cause", "Share", "What you check"], rows: [
+      ["Tone", "70%", "The fundus"],
+      ["Trauma", "20%", "The labia and perineum: direct pressure on a bleeding tear"],
+      ["Tissue", "10%", "Was the placenta complete? Keep it in a separate bag"],
+      ["Thrombin", "< 1%", "Bleeding from anywhere else; tell the EOC Clinician"]
+    ] } },
+    { h: "Every case (CPP-053-AO)", src: ["cpp053"], list: [
+      "Explain and get consent; direct pressure on a bleeding tear",
+      "Encourage her to empty her bladder, without standing or walking her",
+      "Skin to skin and breastfeeding if both are well; keep both warm"
+    ] },
+    { h: "AR (CPP-060-AR)", src: ["cpp060"], list: [
+      "Direct pressure on a bleeding tear and the bladder are basic care: do them",
+      "Consult the EOC Clinician and request clinical support"
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "The facilitator says 'the fundus is firm, but she's still bleeding'.",
+      "Say the four Ts out loud and what you check for each; find the 'tear' and hold pressure for 1 minute without lifting.",
+      "Say how you'd help her empty her bladder where she is. Swap."
+    ] }
+  ],
+  checks: ["Four Ts said in order", "Consent before looking", "Pressure held without lifting", "Bladder without standing her", "Baby kept warm, skin to skin"] },
+
+{ id: "s4", n: 4, title: "The call, carbetocin, and going now", mins: 20,
+  goal: "Make the EOC Clinician call, prepare carbetocin on consult (AO), and decide when to go now.",
+  kit: ["A phone", "A training carbetocin ampoule or a card, a 1 mL syringe and needle, a sharps container (AO only)", "An IM injection pad", "A stretcher or carry sheet"],
+  blocks: [
+    { h: "The call (CPP-053-AO)", src: ["cpp053", "dsy"], steps: [
+      "Activate clinical support early.",
+      "Consult the EOC Clinician: birth and placenta times, the estimated loss, the obs, the fundus, what you have done.",
+      "The EOC Clinician may involve a SAAS Medical Practitioner or the SA Perinatal Advice Line.",
+      "Transport and notify the receiving facility."
+    ] },
+    { h: "Carbetocin (AO, on consult)", src: ["ruling"], tone: "warn", list: [
+      "Only on EOC Clinician consult (lead instructor's ruling, 6 Dec 2026; the SAAS app lists it for paramedics)",
+      "100 microg IM, single dose, adults 16 years or more (SAAS app, DMO-040)",
+      "Say the five rights out loud before you give it; write down who advised it and when"
+    ] },
+    { h: "Severe: go now (CPP-053-AO)", src: ["cpp053"], list: [
+      "Loss of radial pulses and altered GCS: if not already done, consult; rapid extrication and transport",
+      "Mother and newborn may need to be separated for safe transport: discuss with the EOC Clinician",
+      "Delayed extrication or transport: early clinical support and MedSTAR"
+    ] },
+    { h: "AR (CPP-060-AR)", src: ["cpp060"], list: [
+      "No carbetocin: consult the EOC Clinician and request clinical support",
+      "Severe: go now, as advised; notify the hospital"
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "One person is the EOC Clinician (the facilitator's card). The other makes the call in 30 seconds or less.",
+      "AO: when the EOC Clinician advises carbetocin, check it, say the dose, and give it IM into the pad.",
+      "The facilitator then says 'no radial pulse, she's confused'. Say what you do and move her to the stretcher, flat. Swap."
+    ] }
+  ],
+  checks: ["Call in 30 seconds with the times", "Clinical support asked for early", "Carbetocin only on consult, right dose", "Severe recognised: go now", "Baby plan discussed", "Hospital notified"] }
+];
+
+var END = { title: "Finish together", mins: 25,
+  steps: [
+    "Run the whole job as one crew with the student walk-through: Megan, 34, in Streaky Bay. The facilitator picks the ending (A, B or C). ARs use the AR version (the AO / AR switch at the top).",
+    "Then each person does the knowledge check in the microlearning on their own phone.",
+    "Write any questions for the instructor below, then send your record."
+  ] };
+
+var KEY = "dsy-stations-pph";
+
+var state = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+state.ticks = state.ticks || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+var app = document.getElementById("app");
+// QR codes and printed links always point at the live site, so a pack printed from a test copy still works.
+var root = "https://dsytraining.com/";
+var here = root + "stations/pph/";
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function a(text, href, cls) { var x = el("a", cls || "btn small ghost", text); x.href = href; return x; }
+function srcLine(keys) {
+  var p = el("p", "src");
+  keys.forEach(function (k, i) { if (i) p.appendChild(document.createTextNode(" · ")); var b = el(k === "dsy" ? "span" : "b", null, SRC[k]); p.appendChild(b); });
+  return p;
+}
+function header(sub) {
+  var h = el("header", "top"), b = el("a", "brand"); b.href = "#";
+  b.innerHTML = '<div class="brand-icon"><img src="../../microlearning/shared/dsy-logo.png" alt="" width="40" height="40"></div>';
+  var t = el("div"); t.appendChild(el("h1", null, "Postpartum haemorrhage skills stations")); t.appendChild(el("p", null, sub)); b.appendChild(t); h.appendChild(b);
+  return h;
+}
+function qr(box, url) {
+  var c = el("div", "code"); box.appendChild(c);
+  if (window.QRCode) new QRCode(c, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+function done(s) { var t = state.ticks[s.id] || {}; return s.checks.every(function (_, i) { return t[i]; }); }
+
+function block(b) {
+  var c = el("section", "card" + (b.tone ? " " + b.tone : "") + (b.src && b.src.indexOf("dsy") >= 0 ? " dsy" : ""));
+  if (b.h) c.appendChild(el("h3", null, b.h));
+  if (b.text) c.appendChild(el("p", null, b.text));
+  if (b.list) { var u = el("ul", "dots"); b.list.forEach(function (x) { u.appendChild(el("li", null, x)); }); c.appendChild(u); }
+  if (b.steps) { var o = el("ol", "steps"); b.steps.forEach(function (x) { o.appendChild(el("li", null, x)); }); c.appendChild(o); }
+  if (b.table) {
+    var t = el("table", "t"), tr = el("tr"); b.table.head.forEach(function (x) { tr.appendChild(el("th", null, x)); }); t.appendChild(tr);
+    b.table.rows.forEach(function (r) { var row = el("tr"); r.forEach(function (x) { row.appendChild(el("td", null, x)); }); t.appendChild(row); });
+    c.appendChild(t);
+  }
+  if (b.cases) b.cases.forEach(function (k) {
+    var d = el("div", "case"); d.appendChild(el("p", "who", k.who)); if (k.text) d.appendChild(el("p", null, k.text));
+    var det = el("details"); det.appendChild(el("summary", null, "Show the answer"));
+    var inner = el("div"); inner.appendChild(el("p", "answer", k.answer));
+    if (k.eoc) { var e = el("p", "answer"); e.innerHTML = "<b>EOC Clinician (role-play):</b> "; e.appendChild(document.createTextNode(k.eoc)); inner.appendChild(e); }
+    det.appendChild(inner); d.appendChild(det); c.appendChild(d);
+  });
+  if (b.choose) {
+    // pick-one toggle (e.g. CT-6 or Slishman): the choice is kept on this phone; printing shows every option
+    var ch = b.choose; c.appendChild(el("h3", null, ch.h));
+    var row = el("div", "btns noprint"), body = el("div", "stack");
+    function show() {
+      body.innerHTML = "";
+      ch.options.forEach(function (o) { if (PRINT || state[ch.key] === o.value) o.blocks.forEach(function (x) { body.appendChild(block(x)); }); });
+      if (!PRINT && !state[ch.key]) body.appendChild(el("p", "src", "Choose one to see its steps."));
+      row.querySelectorAll("button").forEach(function (x) { x.className = "btn small" + (state[ch.key] === x.value ? "" : " ghost"); });
+    }
+    ch.options.forEach(function (o) {
+      var btn = el("button", "btn small ghost", o.label); btn.type = "button"; btn.value = o.value;
+      btn.addEventListener("click", function () { state[ch.key] = o.value; save(); show(); }); row.appendChild(btn);
+    });
+    c.appendChild(row); c.appendChild(body); show();
+  }
+  if (b.src) c.appendChild(srcLine(b.src));
+  return c;
+}
+
+function stationPage(s, print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Station " + s.n + " of " + STATIONS.length));
+  var head = el("section", "stack");
+  var hq = el("div", "qr");
+  if (print) qr(hq, here + "#" + s.id);
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Station " + s.n + " · about " + s.mins + " minutes"));
+  ht.appendChild(el("h2", null, s.title)); ht.appendChild(el("p", null, s.goal));
+  if (print) ht.appendChild(el("p", "src", "Scan for this station on your phone"));
+  hq.appendChild(ht); head.appendChild(hq); f.appendChild(head);
+  f.appendChild(block({ h: "Kit", list: s.kit }));
+  s.blocks.forEach(function (b) { f.appendChild(block(b)); });
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Partner check"));
+  c.appendChild(el("p", "src", "Your partner ticks each one when they see you do it. Swap and go again."));
+  var box = el("div", "ticks"), t = state.ticks[s.id] = state.ticks[s.id] || {};
+  s.checks.forEach(function (x, i) {
+    var l = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!t[i];
+    cb.addEventListener("change", function () { t[i] = cb.checked; save(); });
+    l.appendChild(cb); l.appendChild(el("span", null, x)); box.appendChild(l);
+  });
+  c.appendChild(box); f.appendChild(c);
+  if (!print) {
+    var nav = el("div", "btns noprint"), i = STATIONS.indexOf(s);
+    nav.appendChild(a("All stations", "#", "btn small ghost"));
+    nav.appendChild(i < STATIONS.length - 1 ? a("Next: station " + (i + 2), "#" + STATIONS[i + 1].id, "btn small") : a("Finish together", "#end", "btn small"));
+    f.appendChild(nav);
+  }
+  return f;
+}
+
+function endPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Finish together"));
+  var head = el("div", "qr"); if (print) qr(head, here + "#end");
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Last · about " + END.mins + " minutes")); ht.appendChild(el("h2", null, END.title));
+  head.appendChild(ht); f.appendChild(head);
+  f.appendChild(block({ steps: END.steps }));
+  var links = el("div", "btns noprint");
+  links.appendChild(a("Student walk-through", "../../modules/pph-ao/?mode=student", "btn small"));
+  links.appendChild(a("Knowledge check (microlearning)", "../../microlearning/pph/", "btn small ghost"));
+  f.appendChild(links);
+  if (print) { f.appendChild(el("p", "printonly src", "Walk-through: " + root + "modules/pph-ao/?mode=student")); return f; }
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Send your record to the instructor"));
+  var nm = el("label", "field", "Names of everyone here"), ni = el("input"); ni.value = state.names || ""; ni.placeholder = "First names";
+  ni.addEventListener("input", function () { state.names = ni.value; save(); }); nm.appendChild(ni); c.appendChild(nm);
+  var qq = el("label", "field", "Questions or anything that didn't work"), qt = el("textarea"); qt.rows = 3; qt.value = state.q || "";
+  qt.addEventListener("input", function () { state.q = qt.value; save(); }); qq.appendChild(qt); c.appendChild(qq);
+  var b = el("button", "btn", "Share the record"); b.type = "button"; var msg = el("p", "src");
+  b.addEventListener("click", function () {
+    var lines = ["DSY postpartum haemorrhage skills stations, " + new Date().toLocaleDateString("en-AU"), "Crew: " + (state.names || "(no names)")];
+    STATIONS.forEach(function (s) {
+      var t = state.ticks[s.id] || {}, n = s.checks.filter(function (_, i) { return t[i]; }).length;
+      lines.push("Station " + s.n + " " + s.title + ": " + n + " of " + s.checks.length + " ticked");
+      s.checks.forEach(function (x, i) { if (!t[i]) lines.push("  not ticked: " + x); });
+    });
+    if (state.q) lines.push("Questions: " + state.q);
+    var text = lines.join("\n");
+    if (navigator.share) { navigator.share({ title: "Postpartum haemorrhage skills stations", text: text }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { msg.textContent = "Copied. Paste it into a message to your instructor."; }, function () { msg.textContent = text; });
+  });
+  c.appendChild(b); c.appendChild(msg);
+  var r = el("button", "btn small ghost", "Clear the ticks for the next group"); r.type = "button";
+  r.addEventListener("click", function () { if (confirm("Clear all ticks, names and questions on this phone?")) { state = { ticks: {} }; save(); go(); } });
+  c.appendChild(r);
+  f.appendChild(c);
+  return f;
+}
+
+function setupPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Instructor setup"));
+  f.appendChild(el("h2", null, "Instructor setup sheet"));
+  f.appendChild(block({ h: "The night at a glance", table: { head: ["Time", "What"], rows: [
+    ["Before", "Everyone does the microlearning \"Postpartum haemorrhage\" (about 20 min). Send the link a few days ahead. ARs use the AR version."],
+    ["0:00", "Safety: manikins only; positions practised clothed, on a mat, with willing colleagues. A birth that goes wrong can stir up personal memories: say so at the start, and let people step out. Split into pairs or threes."],
+    ["0:05", "Rotate through stations 1 to 4 (about 15 to 20 min each). Partners tick the checks on the phone."],
+    ["about 1:15", "Finish together: the student walk-through as one crew, then the knowledge check."],
+    ["End", "Share the record with the instructor. Pack up and reset."]
+  ] } }));
+  var kit = el("section", "card"); kit.appendChild(el("h3", null, "Kit by station"));
+  STATIONS.forEach(function (s) { kit.appendChild(el("p", null, s.n + ". " + s.title)); var u = el("ul", "dots"); s.kit.forEach(function (x) { u.appendChild(el("li", null, x)); }); kit.appendChild(u); });
+  f.appendChild(kit);
+  f.appendChild(block({ h: "Set up", src: ["dsy"], steps: [
+    "Tape each station's printed page (with its QR code) at the station, or print one pack per pair.",
+    "Station 1: pads, combines and towels soaked with 100, 250 and 500 mL of fake blood (water, red food colouring and a little cornflour), a tray, observation cards A, B and C, biohazard bags.",
+    "Station 2: a birthing manikin with a soft uterus insert (or a partly filled balloon under a towel), a privacy sheet, fundus cards A, B and C.",
+    "Station 3: a birthing manikin or task trainer with a marked tear, combines, gloves, a bedpan, the four Ts card.",
+    "Station 4: a phone, the EOC Clinician card, a training carbetocin ampoule or card, a 1 mL syringe, an IM pad, a sharps container, a stretcher or carry sheet.",
+    "Leave this page open on one phone so the group can find the finish."
+  ] }));
+  f.appendChild(block({ h: "Pack up and reset", src: ["dsy"], list: [
+    "Manikins and inserts cleaned and dried.",
+    "Fake-blood pads and towels into a bin bag; nothing soaked goes back in a kit.",
+    "Training ampoules and sharps: count them back in.",
+    "A quick check-in with the group: a bleeding mother can bring up personal stories.",
+    "On the phone used for ticks: Finish together > Clear the ticks for the next group."
+  ] }));
+  var q = el("section", "card"); q.appendChild(el("h3", null, "Station links"));
+  var row = el("div", "stack");
+  STATIONS.concat([{ id: "end", n: "", title: END.title }]).forEach(function (s) {
+    var x = el("div", "qr"); qr(x, here + "#" + s.id); var t = el("div"); t.appendChild(el("b", null, (s.n ? "Station " + s.n + ": " : "") + s.title));
+    t.appendChild(el("p", "src", here + "#" + s.id)); x.appendChild(t); row.appendChild(x);
+  });
+  q.appendChild(row); f.appendChild(q);
+  return f;
+}
+
+function home() {
+  var f = document.createDocumentFragment();
+  f.appendChild(header("A practical night you can run as a team"));
+  var i = el("section", "stack");
+  i.appendChild(el("p", null, "Four stations to practise postpartum haemorrhage, then one full job together. Ambulance Responders do every station: the AR boxes say what changes. Work in pairs or threes. At each station, read the page, practise, and have your partner tick the checks."));
+  var pre = el("div", "card warn"); pre.appendChild(el("h3", null, "Before you start"));
+  pre.appendChild(el("p", null, "Everyone does the microlearning \"Postpartum haemorrhage\" first (about 20 minutes)."));
+  var pb = el("div", "btns"); pb.appendChild(a("Open the microlearning", "../../microlearning/pph/", "btn small")); pre.appendChild(pb);
+  i.appendChild(pre); f.appendChild(i);
+  var list = el("nav", "stack");
+  STATIONS.forEach(function (s) {
+    var d = a("", "#" + s.id, "door" + (done(s) ? " done" : "")); d.appendChild(el("span", "n", done(s) ? "✓" : String(s.n)));
+    var t = el("div"); t.appendChild(el("b", null, s.title)); t.appendChild(el("small", null, "About " + s.mins + " minutes")); d.appendChild(t); list.appendChild(d);
+  });
+  var e = a("", "#end", "door alt"); e.appendChild(el("span", "n", "★")); var et = el("div"); et.appendChild(el("b", null, END.title));
+  et.appendChild(el("small", null, "Full job, knowledge check, send your record")); e.appendChild(et); list.appendChild(e);
+  f.appendChild(list);
+  var ins = el("div", "btns"); ins.appendChild(a("Instructor setup sheet", "#setup")); ins.appendChild(a("Print all pages or save as PDF", "#print"));
+  f.appendChild(ins);
+  f.appendChild(el("p", "foot", "Steps come from " + [SRC.cpp014, SRC.cpp037, SRC.c010, SRC.c011, SRC.c025, SRC.cpp025, SRC.app].join(", ") +
+    ". The review date of CPPRO-025 (2022) has passed: check the SAAS Clinical app for a newer version. Co-Phenylcaine for the NPA follows the DSY lead instructor. Dashed boxes are DSY-written for practice. Training resource only: it does not replace the SAAS protocols or advice from the EOC Clinician."));
+  return f;
+}
+
+function printAll() {
+  var f = document.createDocumentFragment();
+  var bar = el("div", "btns noprint"); var pb = el("button", "btn", "Print or save as PDF"); pb.type = "button"; pb.onclick = function () { window.print(); };
+  bar.appendChild(pb); bar.appendChild(a("Back", "#")); f.appendChild(bar);
+  f.appendChild(header("Instructor setup")); f.appendChild(setupPage(true)); f.appendChild(el("div", "pagebreak"));
+  STATIONS.forEach(function (s) { f.appendChild(header("Station " + s.n)); f.appendChild(stationPage(s, true)); f.appendChild(el("div", "pagebreak")); });
+  f.appendChild(header("Finish together")); f.appendChild(endPage(true));
+  return f;
+}
+
+var PRINT = false;
+function go() {
+  var h = location.hash.slice(1); PRINT = h === "print"; var s = STATIONS.filter(function (x) { return x.id === h; })[0];
+  app.innerHTML = "";
+  app.appendChild(s ? stationPage(s) : h === "end" ? endPage() : h === "setup" ? setupPage() : h === "print" ? printAll() : home());
+  if (h === "print") app.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+go();
+</script>
+</body>
+</html>

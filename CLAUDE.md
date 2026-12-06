@@ -95,6 +95,8 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
   CPP-004-AO lists face mask, NRB or IPPV; where a protocol says high-flow oxygen, the mask it names is used.
   ACPO GTN stays consult-first.
 - SAM Pelvic Sling (CPPRO-045) and the CT-6 traction splint (CPPRO-028): ARs may use both (owner, 29 Nov 2026).
+- Carbetocin for PPH (owner, 6 Dec 2026): AOs may give it on EOC Clinician consult (100 microg IM, single dose, adult
+  16 or more, SAAS app DMO-040; the app lists paramedics). ARs do not; CPPRO-023 fundal massage is AO and above.
 - Not starting CPR (owner, 1 Dec 2026): AO crews consult the EOC Clinician when CPR is not started (CPP-020-AO has no
   consult line; CPP-040-AR does) and do not declare life extinct. Then the crew requests SAPOL; SAPOL take over the scene,
   contact the GP about a cause of death and organise the funeral director with the family.
@@ -199,7 +201,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Snake bite topic completed (28 Nov 2026): stations `/stations/envenomation/`, case-night deck `/classroom/envenomation/`,
   AR versions of the module and Greg's walk-through, AR PCR job `gregAR`; shared fix for story text on AR pages.
   Live (PR #391, merged 28 Nov 2026); the five lessons added in Supabase, Envenomation lesson link tidied.
-- Stations still to build: pain. The sepsis stations are not a lesson yet.
+- Stations still to build: pain (next, owner 6 Dec 2026). The sepsis stations are not a lesson yet.
 - MDT jobs for burns and spinal added (live, PR #414, merged 2 Dec 2026). No customiser yet: spinal.
 - Seizures topic (28 Nov 2026), the first built AO and AR from the start with every part: module + video, walk-through
   (Josh, 27), MDT, PCR `josh`/`joshAR`, customiser `seizures-ao` (published), stations, case-night deck.
@@ -231,7 +233,12 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Newborn care topic (2 Dec 2026), AO and AR, every part: module + video, walk-through (Lucy, 31, and her baby, south of
   Arno Bay, PT181) with three endings by heart rate (above 100 / 60 to 100 / below 60), MDT, PCR `newborn`/`newbornAR`,
   customiser `newborn-care-ao` (published), stations, case-night deck. Live (PR #415, merged 6 Dec 2026); eight lessons added.
-- Next new topic: owner to pick from the completion plan (PPH ...). The MVA hypo scenario
+- Postpartum haemorrhage topic (6 Dec 2026), AO and AR, every part: module + video, walk-through (Megan, 34, Streaky
+  Bay, SB81) with three endings (soft fundus / bleeding tear / severe with carbetocin on consult), MDT, PCR
+  `megan`/`meganAR`, customiser `pph-ao` (unpublished), stations, case-night deck. On a branch, not merged (PR #424).
+  Owner approved (6 Dec 2026): surnames Westbrook, Marlowe, Whitfield, Ashdown; the "ARs likewise" wording; crew
+  plans in the ambulance endings, newborn DSY content, Cleve as closest ED, the CPP-035-AR BGL flag, cardiac arrest scope.
+- Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
   Summer Bay trial first (`tapToBook` in teams.js; see `rosters.md`). Live (PR #416, merged 2 Dec 2026).

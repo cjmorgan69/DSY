@@ -189,3 +189,10 @@ directed). Live (PR #414, merged 2 Dec 2026).
 `/stations/newborn-care/` (2 Dec 2026): 1 ready before the birth and the first 30 seconds, 2 breaths that move the chest
 (MRSOPA; AR box), 3 the heart rate decides (CPR 3:1), 4 warm, checked and on the way (NeoHelp, TransWarmer, APGAR, BGL,
 where to; AR box). Live (PR #415, merged 6 Dec 2026).
+
+## Postpartum haemorrhage
+
+`/stations/pph/` (6 Dec 2026): 1 is it PPH? counting the blood (soaked pads with set amounts), 2 the fundus (assess and
+massage, CPPRO-023; AR box: ARs don't massage), 3 the four Ts, the tear and the bladder, 4 the call, carbetocin on
+consult (AO, lead instructor's ruling) and going now; finish together with Megan's walk-through. AR boxes on each
+station. Cards and how-to-run notes are DSY. On a branch, not merged.

@@ -13,6 +13,8 @@ window.DSY_TOPICS = [
     module:'pregnancy-birth', walk:'/modules/pregnancy-birth-ao/', mdt:'pregnancy', custom:'pregnancy-birth-ao', stations:'/stations/pregnancy-birth/', pcr:'emma', slides:'/classroom/pregnancy-birth/' },
   { id:'newborn-care', group:'birth', title:'Newborn care and resuscitation', protocol:'CPP-012-AO', patient:'Lucy, 31, and her baby: a fast birth south of Arno Bay, and he doesn\'t breathe',
     module:'newborn-care', walk:'/modules/newborn-care-ao/', mdt:'newborn', custom:'newborn-care-ao', stations:'/stations/newborn-care/', pcr:'newborn', slides:'/classroom/newborn-care/' },
+  { id:'pph', group:'birth', title:'Postpartum haemorrhage', protocol:'CPP-053-AO', patient:'Megan, 34: a quick fourth birth in Streaky Bay, then the bleeding won\'t stop',
+    module:'pph', walk:'/modules/pph-ao/', mdt:'pph', custom:'pph-ao', stations:'/stations/pph/', pcr:'megan', slides:'/classroom/pph/' },
   { id:'cardiac-arrest', group:'heart', title:'Cardiac arrest (adult)', protocol:'CPP-002-AO', patient:'Ross, 66: collapsed on the green at the Streaky Bay bowls club',
     module:'cardiac-arrest', walk:'/modules/cardiac-arrest-ao/', mdt:'cardiac-arrest', custom:'cardiac-arrest-ao', stations:'/stations/cardiac-arrest/', pcr:'ross', slides:'/classroom/cardiac-arrest/' },
   { id:'cardiac-arrest-paeds', group:'heart', title:'Cardiac arrest (children)', protocol:'CPP-043-AO', patient:'Archie, 2: pulled from the toddler pool at the Cummins swimming pool',
@@ -83,7 +85,6 @@ window.DSY_PLANNED = [
   { group:'trauma', title:'Chest trauma', protocol:'CPP-158-AO' },
   { group:'medical', title:'Hypothermia (severe and unresponsive)', protocol:'CPP-019-AO' },
   { group:'medical', title:'Button battery ingestion', protocol:'CPP-065-AO' },
-  { group:'birth', title:'Primary postpartum haemorrhage', protocol:'CPP-053-AO' },
   { group:'decisions', title:'Treat and refer', protocol:'CPP-055-AO' },
   { group:'decisions', title:'Prolonged care', protocol:'CPP-063-AO' },
   { group:'decisions', title:'Transfer of patients exceeding AO scope', protocol:'CPP-015-AO' }

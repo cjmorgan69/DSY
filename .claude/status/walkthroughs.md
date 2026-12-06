@@ -331,3 +331,16 @@ B HR 60 to 100, IPPV with oxygen, then improves; C HR < 60, CPR 3:1 and urgent t
   Cleve Hospital; C HR 50, CPR 3:1, HR 120 by 2203, urgent to Cleve Hospital (closest ED, about 35 min: DSY estimate).
   EOC Clinician lines with MedSTAR Kids are DSY. MDT `newborn`, PCR `newborn`/`newbornAR` (the baby's card, ending B),
   stations, deck (shared builder), customiser `newborn-care-ao` (published). Live (PR #415, merged 6 Dec 2026); eight lessons added.
+
+## Postpartum haemorrhage (Megan, 34, Streaky Bay, 6 Dec 2026)
+
+Sources: CPP-053-AO v5.2, CPPRO-023 v1.0, CPP-059-AO / CPP-060-AR for the birth, CTL-128. Owner (6 Dec 2026): the crew
+is there for the birth, then the bleeding starts; Streaky Bay crew (SB81, day job); carbetocin AO on consult.
+- Built: `/modules/pph-ao/`, AO and AR in one file. Megan, 34, fourth baby, 38 weeks, partner Rhys (MDT surname Ardley,
+  DSY). Page 1510, on scene 1516, girl born 1524, placenta 1541, bleeding 1546 (~600 mL, HR 112), consult 1548.
+  Endings (`?ending=`): A Tone (massage firms it), B Trauma (firm fundus, perineal tear, direct pressure), C severe
+  (~1200 mL, no radial, GCS 14: carbetocin 100 microg IM on consult at 1554 (AO only), rapid transport, mobile 1556,
+  Streaky Bay Hospital 1601; baby with Rhys). AR: no fundal massage (CPPRO-023 lists AO, P, ICP), no carbetocin;
+  consult and clinical support (CPP-060-AR). Story, obs, losses, times and EOC Clinician lines are DSY.
+  Owner to check: whether AO kits carry carbetocin. MDT `pph`, PCR `megan`/`meganAR` (ending C), stations, deck,
+  customiser `pph-ao`. On a branch, not merged.

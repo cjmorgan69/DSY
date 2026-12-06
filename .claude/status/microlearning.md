@@ -413,3 +413,13 @@ the heart rate box, trend and transport), checker (breathing, chest rise, HR, se
 reference, 19 quiz questions, practical "breaths that move the chest", Resus Room "Newborn Life Support; Roadside to
 Resus" (Apr 2021). AR footer flags the CPP-035-AR BGL ">= 2.5" line (probably a typo). Intro video: Lee, two takes,
 1:24. Live (PR #415, merged 6 Dec 2026).
+
+## Postpartum haemorrhage (AO and AR, 6 Dec 2026)
+
+`/microlearning/pph/`: sources CPP-053-AO v5.2 (22 Jan 2025; no review date shown), CPPRO-023 Assessment and Management
+of the Fundus v1.0 (5 Jul 2019), CPP-060-AR (its PPH lines), CTL-128. Key points (is it PPH, the four Ts tile row, what
+AOs / ARs do, carbetocin on consult, severe: go now, every case), a checker (loss, fundus, tear, shock; six scenarios),
+reference (fundus assess and massage, four Ts, risk factors), 18 quiz questions, practical "find the fundus" (AR: "the
+PPH call"), Resus Room "Maternal Emergencies" (Mar 2021). Intro video 78 s (Lee, two takes). EAAC (CPPRO-024) left
+out: paramedic and ICP only. Carbetocin: owner's ruling (6 Dec 2026) AO on EOC Clinician consult, 100 microg IM single
+dose, adult 16 or more (SAAS app DMO-040 lists paramedics). On a branch, not merged.

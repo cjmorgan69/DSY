@@ -1473,6 +1473,110 @@ window.PCR_JOBS = {
     marks: []
   },
 
+  megan: {
+    label: 'Megan Ardley, 34: PPH after a home birth (AO)',
+    short: 'Megan Ardley',
+    walk: '/modules/pph-ao/?ending=c',
+    // From /modules/pph-ao/ ending C (6 Dec 2026): quick birth in Streaky Bay at 1524, placenta 1541, PPH from 1546, severe by 1552, carbetocin on EOC Clinician consult, transport to Streaky Bay Hospital. All times and findings are the walk-through's; DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Primary postpartum haemorrhage (Tone) after home birth 1524, physiological third stage. Severe: loss of radial pulse and altered GCS at 1552.',
+      recommendation: 'Rapid extrication and transport to Streaky Bay Hospital on EOC Clinician advice; hospital notified. Birth 1524, placenta 1541, PPH from 1546, EBL ~1200 mL by 1552. Fundal massage from 1548 (fundus keeps softening). Carbetocin 100 microg IM 1554 on EOC Clinician consult. All soaked items and the placenta (separate biohazard bag) with patient. Baby with partner.',
+      ecg: 'Not indicated.'
+    },
+    sections: {
+      pc: 'Heavy PV bleeding after a home birth at 1524 (placenta 1541).',
+      phx: '38 weeks, 4th baby, uncomplicated pregnancy. Previous births fast (last under 2 hours). No bleeding problems known.',
+      medn: 'Pregnancy vitamins.',
+      hx: 'Crew on scene 1516 for labour. Live female born 1524, well (baby has her own PCR). Placenta 1541 by maternal effort, physiological third stage (EBL ~300 mL). 1546 gush, pads soaked, EBL ~600 mL. 1552 EBL ~1200 mL.',
+      oa: '34F lying on the lounge room floor, baby skin to skin, pale. Pads and towels soaked; all kept.',
+      cns: '1546 GCS 15. 1552 GCS 14 (confused: E4 V4 M6), asking where she is.',
+      skin: 'Pale from 1546; pale, cool and sweaty at 1552.',
+      cvs: '1546 HR 112, BP 118/74. 1552 HR 132, no radial pulse, BP 84/50.',
+      resp: 'RR 20 at 1546, 26 at 1552. Chest clear.',
+      pain: 'Cramping abdominal pain with fundal massage.',
+      survey: '1548 fundus soft and high above the umbilicus; firmed with massage then softened again. Perineum: no obvious bleeding tear.',
+      care: '1546 PPH recognised: lying flat, kept warm, baby skin to skin. Bladder: encouraged to void without standing.\n1548 EOC Clinician consulted, clinical support requested (Perinatal Advice Line involved). Consent: fundus soft and high; fundal massage until firm, then hands off.\n1550 fundus soft again: massage repeated.\n1552 no radial pulse, GCS 14: EOC Clinician re-consulted (severe).\n1554 carbetocin 100 microg IM (left thigh) on EOC Clinician consult.\n1556 rapid extrication, mobile to Streaky Bay Hospital, fundal massage continued en route. Baby with partner (car seat) as advised.\n1601 arrived; handover with soaked pads and placenta.'
+    },
+    tips: {
+      care: 'Every time goes in: birth, placenta, the first heavy loss, each consult, each massage, the drug and who advised it.',
+      survey: 'Write what the fundus felt like and where it was, each time you checked it (CPPRO-023).',
+      cvs: 'A drop in BP is a very late sign: write the pulse rate and perfusion each time (CPP-053-AO).'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted 1548 and 1553 (carbetocin).'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1546', rr: 20, o2: 'RA', spo2: 98, bp: '118/74', hr: 112, gcs: 15, evm: [4, 5, 6] },
+      { time: '1552', rr: 26, o2: 'RA', spo2: 96, bp: '84/50', hr: 132, gcs: 14, evm: [4, 4, 6] },
+      { time: '1558', rr: 24, o2: 'RA', bp: '88/54', hr: 128, gcs: 14, evm: [4, 4, 6] }
+    ],
+    drugs: [
+      ['1524', 'Birth: live female'],
+      ['1541', 'Placenta (EBL ~300 mL)'],
+      ['1546', 'PPH: EBL ~600 mL'],
+      ['1548', 'EOC Clinician consult; fundal massage'],
+      ['1552', 'Severe: no radial, GCS 14'],
+      ['1554', 'Carbetocin 100 microg IM (consult)'],
+      ['1556', 'Mobile to Streaky Bay Hospital']
+    ],
+    marks: []
+  },
+  meganAR: {
+    label: 'Megan Ardley, 34: PPH after a home birth (AR)',
+    short: 'Megan Ardley (AR)',
+    walk: '/modules/pph-ao/?scope=ar&ending=c',
+    walkStudent: '/modules/pph-ao/?scope=ar&mode=student&ending=c',
+    // From /modules/pph-ao/ ending C, AR version (6 Dec 2026): no fundal massage or carbetocin (AO and paramedic steps); consult, clinical support, rapid transport. DSY-written.
+    text: {
+      allergies: 'Nil known',
+      communicable: 'Nil known',
+      provisional: 'Primary postpartum haemorrhage after home birth 1524. Severe: loss of radial pulse and altered GCS at 1552.',
+      recommendation: 'Rapid transport to Streaky Bay Hospital on EOC Clinician advice; hospital notified. Birth 1524, placenta 1541, PPH from 1546, EBL ~1200 mL by 1552. All soaked items and the placenta (separate biohazard bag) with patient. Baby with partner.',
+      ecg: 'Not indicated.'
+    },
+    sections: {
+      pc: 'Heavy PV bleeding after a home birth at 1524 (placenta 1541).',
+      phx: '38 weeks, 4th baby, uncomplicated pregnancy. Previous births fast (last under 2 hours). No bleeding problems known.',
+      medn: 'Pregnancy vitamins.',
+      hx: 'Crew on scene 1516 for labour. Live female born 1524, well (baby has her own PCR). Placenta 1541 by maternal effort, physiological third stage (EBL ~300 mL). 1546 gush, pads soaked, EBL ~600 mL. 1552 EBL ~1200 mL.',
+      oa: '34F lying on the lounge room floor, baby skin to skin, pale. Pads and towels soaked; all kept.',
+      cns: '1546 GCS 15. 1552 GCS 14 (confused: E4 V4 M6), asking where she is.',
+      skin: 'Pale from 1546; pale, cool and sweaty at 1552.',
+      cvs: '1546 HR 112, BP 118/74. 1552 HR 132, no radial pulse, BP 84/50.',
+      resp: 'RR 20 at 1546, 26 at 1552. Chest clear.',
+      pain: 'Cramping abdominal pain .',
+      survey: 'Abdomen soft and high at 1548. Perineum: no obvious bleeding tear.',
+      care: '1546 PPH recognised: lying flat, kept warm, baby skin to skin. Bladder: encouraged to void without standing.\n1548 EOC Clinician consulted, clinical support requested (CPP-060-AR). Abdomen soft and high reported.\n1552 no radial pulse, GCS 14: EOC Clinician re-consulted (severe).\n1556 mobile to Streaky Bay Hospital as advised. Baby with partner (car seat).\n1601 arrived; handover with soaked pads and placenta.'
+    },
+    tips: {
+      care: 'Every time goes in: birth, placenta, the first heavy loss, each consult and what the EOC Clinician advised.',
+      cvs: 'A drop in BP is a very late sign: write the pulse rate and perfusion each time (CPP-053-AO).'
+    },
+    reveal: {
+      pi: 'Nothing: not a long lie.', falls: 'Nothing: not a fall.', body: 'Nothing to mark.',
+      info: 'Not ticked: transported.', consult: 'Ticked: EOC Clinician consulted 1548 and 1553.'
+    },
+    ticks: ['consult'],
+    obs: [
+      { time: '1546', rr: 20, o2: 'RA', spo2: 98, bp: '118/74', hr: 112, gcs: 15, evm: [4, 5, 6] },
+      { time: '1552', rr: 26, o2: 'RA', spo2: 96, bp: '84/50', hr: 132, gcs: 14, evm: [4, 4, 6] },
+      { time: '1558', rr: 24, o2: 'RA', bp: '86/52', hr: 130, gcs: 14, evm: [4, 4, 6] }
+    ],
+    drugs: [
+      ['1524', 'Birth: live female'],
+      ['1541', 'Placenta (EBL ~300 mL)'],
+      ['1546', 'PPH: EBL ~600 mL'],
+      ['1548', 'EOC Clinician consult'],
+      ['1552', 'Severe: no radial, GCS 14'],
+      ['1556', 'Mobile to Streaky Bay Hospital']
+    ],
+    marks: []
+  },
+
   ron: {
     label: 'Ron, 67: hypoglycaemia (AO)',
     short: 'Ron',
