@@ -201,7 +201,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Snake bite topic completed (28 Nov 2026): stations `/stations/envenomation/`, case-night deck `/classroom/envenomation/`,
   AR versions of the module and Greg's walk-through, AR PCR job `gregAR`; shared fix for story text on AR pages.
   Live (PR #391, merged 28 Nov 2026); the five lessons added in Supabase, Envenomation lesson link tidied.
-- Stations still to build: pain (next, owner 6 Dec 2026). The sepsis stations are not a lesson yet.
+- Pain stations `/stations/pain/` built (6 Dec 2026, on a branch, not merged; PR #424). Every topic now has stations. The sepsis stations are not a lesson yet.
 - MDT jobs for burns and spinal added (live, PR #414, merged 2 Dec 2026). No customiser yet: spinal.
 - Seizures topic (28 Nov 2026), the first built AO and AR from the start with every part: module + video, walk-through
   (Josh, 27), MDT, PCR `josh`/`joshAR`, customiser `seizures-ao` (published), stations, case-night deck.

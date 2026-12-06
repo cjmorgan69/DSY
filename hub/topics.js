@@ -36,7 +36,7 @@ window.DSY_TOPICS = [
   { id:'sepsis', group:'medical', title:'Sepsis', protocol:'CPP-062-AO', patient:'Robert, 71: hot, confused and hard to rouse',
     module:'sepsis', walk:'/modules/sepsis/', mdt:'sepsis', custom:'sepsis-ao', stations:'/stations/sepsis/', pcr:'robert', slides:'/classroom/sepsis/' },
   { id:'pain', group:'trauma', title:'Pain management', protocol:'CPP-013-AO', patient:'Gary, 58: fall from a shed roof at dusk',
-    module:'pain', walk:'/modules/pain-management/', mdt:'pain', custom:'pain-ao', pcr:'gary', slides:'/classroom/pain/' },
+    module:'pain', walk:'/modules/pain-management/', mdt:'pain', custom:'pain-ao', stations:'/stations/pain/', pcr:'gary', slides:'/classroom/pain/' },
   { id:'acpo', group:'heart', title:'ACPO', protocol:'CPP-001-AO', patient:'Kevin, 72: woke at 0215 gasping',
     module:'acpo', walk:'/modules/APO/', mdt:'acpo', custom:'acpo-ao', stations:'/stations/chest-pain-acpo/', pcr:'kevin', slides:'/classroom/acpo/' },
   { id:'headache', group:'brain', title:'Headache', protocol:'CPP-061-AO', patient:'Ian, 62: sudden severe headache at the caravan park',
