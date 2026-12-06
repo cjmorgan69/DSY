@@ -330,4 +330,4 @@ B HR 60 to 100, IPPV with oxygen, then improves; C HR < 60, CPR 3:1 and urgent t
   Endings: A HR 130, breathes, routine care, Port Lincoln Hospital (booked); B HR 80, IPPV + O2, breathing at 2201,
   Cleve Hospital; C HR 50, CPR 3:1, HR 120 by 2203, urgent to Cleve Hospital (closest ED, about 35 min: DSY estimate).
   EOC Clinician lines with MedSTAR Kids are DSY. MDT `newborn`, PCR `newborn`/`newbornAR` (the baby's card, ending B),
-  stations, deck (shared builder), customiser `newborn-care-ao`. On a branch, not merged.
+  stations, deck (shared builder), customiser `newborn-care-ao` (published). Live (PR #415, merged 6 Dec 2026); eight lessons added.

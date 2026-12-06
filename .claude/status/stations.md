@@ -188,4 +188,4 @@ directed). Live (PR #414, merged 2 Dec 2026).
 
 `/stations/newborn-care/` (2 Dec 2026): 1 ready before the birth and the first 30 seconds, 2 breaths that move the chest
 (MRSOPA; AR box), 3 the heart rate decides (CPR 3:1), 4 warm, checked and on the way (NeoHelp, TransWarmer, APGAR, BGL,
-where to; AR box). On a branch, not merged.
+where to; AR box). Live (PR #415, merged 6 Dec 2026).

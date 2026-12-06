@@ -412,4 +412,4 @@ side). Key points (routine care, the first 30 seconds, MRSOPA tile row for AO / 
 the heart rate box, trend and transport), checker (breathing, chest rise, HR, seconds, temperature), APGAR and SpO2
 reference, 19 quiz questions, practical "breaths that move the chest", Resus Room "Newborn Life Support; Roadside to
 Resus" (Apr 2021). AR footer flags the CPP-035-AR BGL ">= 2.5" line (probably a typo). Intro video: Lee, two takes,
-1:24. On a branch, not merged.
+1:24. Live (PR #415, merged 6 Dec 2026).

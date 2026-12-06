@@ -19,7 +19,7 @@ settings or play files you leave in the container: send files with the file tool
 - `/modules/` - walk-through scenarios. 24 are rebuilt (16 converted plus the new refusal, seizures, amputation, overdose, cardiac arrest, not-starting-CPR, children's cardiac arrest, pregnancy and birth, and newborn care ones; 2 Dec 2026) on the microlearning template with facilitator and student
   versions (their `index.html` loads `microlearning/shared/module.js`); the rest are the old standalone style.
 - `/scenarios/` - trial scenario customiser: pick a walk-through and change its local details (names, places, times).
-  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 24 templates (every rebuilt walk-through except spinal); newborn care unpublished until its PR merges (2 Dec 2026).
+  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 24 templates (every rebuilt walk-through except spinal), all published (6 Dec 2026).
 - `/training/` - the training-session app (Supabase). `/teams/`, `/region/` - team and region pages. A session can
   have several lessons (`sessions.lesson_ids`, in order; a trigger keeps `lesson_id` = the first one).
 - `/userguides/` - user guides: home, Team Leaders (`leaders/`, source for the dashboard's Ask DSY helper), rosters, MDT.
@@ -230,7 +230,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `pregnancy-birth-ao` (published), stations, case-night deck. Live (PR #414, merged 2 Dec 2026); eight lessons added.
 - Newborn care topic (2 Dec 2026), AO and AR, every part: module + video, walk-through (Lucy, 31, and her baby, south of
   Arno Bay, PT181) with three endings by heart rate (above 100 / 60 to 100 / below 60), MDT, PCR `newborn`/`newbornAR`,
-  customiser `newborn-care-ao` (unpublished until the merge), stations, case-night deck. On a branch, not merged.
+  customiser `newborn-care-ao` (published), stations, case-night deck. Live (PR #415, merged 6 Dec 2026); eight lessons added.
 - Next new topic: owner to pick from the completion plan (PPH ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
