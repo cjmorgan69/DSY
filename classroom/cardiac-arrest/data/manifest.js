@@ -5,7 +5,7 @@
 // saved under its own name straight after it loads. build.js then turns them into slide sections (AO version).
 window.DRIVE_SECTIONS = [];
 (function () {
-  var v = '?v=20261202h';
+  var v = '?v=20261207b';
   document.write('<script src="/microlearning/cardiac-arrest/content.js' + v + '" charset="utf-8"><\/script>');
   document.write('<script>window.CA_ML = window.MODULE;<\/script>');
   document.write('<script src="/modules/cardiac-arrest-ao/content.js' + v + '" charset="utf-8"><\/script>');

@@ -69,6 +69,19 @@
     { key: "westcoast", name: "West Coast", url: "https://script.google.com/macros/s/AKfycbxrcfdjF7kUZQBkHuw2mqrYXhqz54VrK9Agv-zzOyBG8BbAbC-lrDkY6zGK91VAwB_z/exec" }
   ];
   var EXCLUDED = ["summer bay"];
+  /* Team order down the screen within each cluster (owner, 3 Dec 2026): the listed teams are put in this order in the places
+     they already hold; every other team stays where it is */
+  var TEAM_ORDER = ["cummins", "tumby bay", "port neill", "coffin bay",   // Lower Eyre
+    "cowell", "cleve", "lock", "elliston",                                    // Central Eyre
+    "kimba", "wudinna", "streaky bay", "port kenny"];                         // West Coast
+  function byTeamOrder(list, nameOf) {
+    var rank = function (x) { return TEAM_ORDER.indexOf(String(nameOf(x) || "").trim().toLowerCase()); };
+    var slots = [], picked = [];
+    list.forEach(function (x, i) { if (rank(x) > -1) { slots.push(i); picked.push(x); } });
+    picked.sort(function (a, b) { return rank(a) - rank(b); });
+    var out = list.slice(); slots.forEach(function (s, j) { out[s] = picked[j]; });
+    return out;
+  }
   var RF = "dsy-dash-cluster", rFilter = store(RF) || "all", rData = null, selHour = null, crew = null, crewErr = [];
   /* Rolling window (owner, 22 Nov 2026): 3 hours back to 21 hours ahead of the current hour. The rosters answer one
      operational day (8am to 8am) at a time, so the two days the window touches are loaded and joined. */
@@ -113,7 +126,7 @@
           var col = {}; d.teams.forEach(function (t, i) { var k = String(t.name || "").trim().toLowerCase(); col[k] = i; if (names.indexOf(t.name) < 0) names.push(t.name); });
           d.hours.forEach(function (h) { var t = Date.parse(h.start); by[t] = by[t] || {}; Object.keys(col).forEach(function (k) { by[t][k] = h.counts[col[k]]; }); });
         });
-        names.forEach(function (name) {
+        byTeamOrder(names, function (n) { return n; }).forEach(function (name) {
           var k = String(name || "").trim().toLowerCase();
           if (EXCLUDED.indexOf(k) > -1) return;
           teams.push({ cluster: r.c, name: name, counts: hours.map(function (h) { var row = by[Date.parse(h.start)]; return row && row[k] != null ? row[k] : null; }) });
@@ -182,7 +195,7 @@
   function rosterTeams() {
     var T = window.DSY_ROSTER_TEAMS || {}, out = [];
     Object.keys(T).forEach(function (id) { if (id !== "test" && EXCLUDED.indexOf(T[id].name.toLowerCase()) < 0) out.push({ id: id, name: T[id].name, cluster: T[id].cluster, api: T[id].apiUrl }); });
-    return out;
+    return byTeamOrder(out, function (t) { return t.name; });
   }
   var CL_DIR = { "Lower Eyre": "lowereyre", "Central Eyre": "centraleyre", "West Coast": "westcoast" };
   function rosterLink(name) {

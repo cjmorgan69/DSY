@@ -545,3 +545,50 @@ pages unchanged. Live (PR #343, merged 23 Nov 2026).
 - Owner's part, done (owner, 28 Nov 2026): the three Apps Script web apps archived and the three Google Sheets set to
   view-only (kept as the archive). The roster move is complete.
 - Live: PR #386 merged 28 Nov 2026; the coverage-gaps pages now 404.
+
+## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, live (PR #416, merged 2 Dec 2026)
+
+Owner asked whether crews could book by tapping the 7-day sheet (first tap = start, second tap = end). Built as team
+feature `tapToBook` (teams.js), on Summer Bay (`test`) only. The 7 days tab then shows the sheet on the page (not the
+pop-up): 7 roster days (08:00 to 07:59) by 24 hours, names, level and Op code per hour, coloured as the timeline,
+Previous / Next 7 days (up to 8 weeks ahead), and "Printable roster" for the old pop-up (print, PDF). "Pick a shift":
+tap the first hour worked, then the last hour worked (same hour = 1 hour; tap above the start to move it; more than
+24 hours refused). The bar shows the shift and the same check as the form (full hour, recruit place, own overlap);
+"Book this shift" fills Start date, Start time and Finish time on the Book a shift screen, where level, flexibility,
+"Booking for" and Confirm work as before. Nothing new in the database: every rule, email and the phone pop-up are the
+existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
+to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
+
+One screen (2 Dec 2026, owner: "go to a single view and book screen"; live, PR #418 merged 3 Dec 2026): with `tapToBook`
+Home has one "Roster and booking" button; on the Roster screen both Timeline and 7 days are tappable (no Pick a shift
+switch); a hint bar above them ("tap the first hour, then the last", Clear, "Book by form"). After the second tap the
+Book a shift form slides up as a panel over the roster, filled in (Close or tapping outside clears the pick; a saved
+booking closes it). `#book` (the 7-day pop-up's Book a shift button) opens the panel over the Roster screen.
+Managers still choose "Booking for" on Home (it is in the page header).
+
+## Adelaide time on every roster page (2 Dec 2026): live (PR #417, merged 3 Dec 2026)
+
+The owner's phone was on WA time and the roster showed every hour 2.5 hours early (a 07:30 handover appeared as
+"05:00 next day" with both crews on it). The roster code works in the device's local time throughout, so
+`modules/rosters/shared/adelaide-time.js` (loaded first on the 13 team roster pages) makes local time mean
+Australia/Adelaide: Date local getters and setters, the constructor and Date.parse for local times,
+getTimezoneOffset, and the default zone of toLocale*String and Intl.DateTimeFormat. It does nothing on a device already
+on Adelaide time. The two print windows (crew roster, Country Rostering roster) install it again from
+`dsyAdelaideTime.toString()`. When it is active the day heading adds "Adelaide time"; the sent cut-off help now says
+times are Adelaide time. Tested in Perth, Adelaide and London zones: same hours, same print views. The dashboards
+(coverage, relief, team) already format in Adelaide time.
+
+7-day sheet in the printable layout (3 Dec 2026, owner; live, PR #419 merged 3 Dec 2026): the tappable 7-day sheet now looks
+like the printable roster: per day Crew / level, Flex and Op columns, three crew rows an hour (operational crew by
+level, a recruit in the third place, as `allocateCrewSlots`), day and night shading, the Op colours, past hours faded.
+Any cell of an hour can be tapped. Code: `tapCrewSlots` and `renderTapSheet` in roster.js; `.tap-sheet-table` styles
+copied from the print window's CSS (keep the two in step if the printable look changes).
+
+Two Home buttons again (3 Dec 2026, owner; live, PR #420 merged 3 Dec 2026): with `tapToBook` Home has "View to Book" (the
+tappable roster) and "Book a Shift" (the booking panel over the roster, via #book). Close on a panel opened from Home
+goes back to Home; opened from the roster ("Book by form" or a tap), it stays on the roster.
+
+Every team (3 Dec 2026, owner: "give tap to book to all teams"; on a branch, not merged): "tapToBook" is now in
+NEW_ROSTER_FEATURES, so all 13 rosters (12 teams and Summer Bay) have View to Book / Book a Shift on Home, the
+tappable Timeline and 7-day sheet, and the booking panel. The roster user guide (`/userguides/rosters/`) still
+now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).

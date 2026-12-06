@@ -233,6 +233,14 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   customiser `newborn-care-ao` (unpublished until the merge), stations, case-night deck. On a branch, not merged.
 - Next new topic: owner to pick from the completion plan (PPH ...). The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
+- Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
+  Summer Bay trial first (`tapToBook` in teams.js; see `rosters.md`). Live (PR #416, merged 2 Dec 2026).
+  One screen (both views tappable, booking form slides up, one Home button): live (PR #418, merged 3 Dec 2026).
+  7-day sheet in the printable layout (3 Dec 2026): live (PR #419, merged 3 Dec 2026).
+  Two Home buttons again, View to Book and Book a Shift (3 Dec 2026): live (PR #420, merged 3 Dec 2026).
+  Every team, with the roster user guide updated (3 Dec 2026): live (PR #421, merged).
+- Roster pages always show Adelaide time, whatever the phone's time zone (2 Dec 2026; `adelaide-time.js`, see
+  `rosters.md`). Live (PR #417, merged 3 Dec 2026).
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.
 - Planned: a request portal (`/request/`) with an inbox panel on the dashboard; the Supabase roster (see `rosters.md`; stages 1 to 6 done by 18 Nov 2026 (database, people, emails, new roster page on the Summer Bay test roster, import rehearsal, dashboards); all 12 teams on the new roster: Lower Eyre and Central Eyre since 18 Nov 2026, West Coast since 19 Nov 2026 (stage 7); stage 8 tidy up done 28 Nov 2026 (Apps Scripts archived, sheets view-only): the move is complete).
 
