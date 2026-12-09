@@ -524,3 +524,11 @@ pages unchanged. Live (PR #343, merged 23 Nov 2026).
   The box is cleared after a send. Scheduled (weekly) sends have no notes.
 - Page change on a branch, not merged. Edge function `roster-send` (index.ts, pdf.ts) to be deployed by Claude when
   the PR merges (deployed version 5 matched main before the change; without notes the PDF and email are unchanged).
+
+## Daily digest for the area manager (9 Dec 2026)
+- Resend free plan is 100 emails a day and each roster change was 2 to 3 emails. The area manager no longer gets an alert per change.
+- Team roster managers still get each alert; Country Rostering still gets each change more than 24 hours out.
+- Edge function `roster-email` has a `digest` mode (body `{"mode":"digest"}`): one email per live cluster to `roster_contacts.area_manager_email`,
+  listing every change sent since the last digest, grouped by team. No changes, no email. Trial clusters and the test team are marked done without sending.
+- Column `roster_email_queue.digest_sent_at`; cron job `roster-digest` at 20:37 UTC (about 7:07 am Adelaide in summer). SQL: `supabase/roster-digest.sql`.
+- Existing rows were marked digested when this went in, so no old changes are re-sent.
