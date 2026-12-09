@@ -16,10 +16,10 @@ settings or play files you leave in the container: send files with the file tool
 - `/microlearning/shared/` - `module.js`, `module.css`, `landing.js`, `related.js` (pages on the same protocol link to
   each other), `dsy-logo.png`. `/training/theme.css` is the shared colour and type theme.
 - `/microlearning/tools/video/` - the narrated intro-video pipeline (`make.sh`, `align.py`, `render.js`, `voice.json`).
-- `/modules/` - walk-through scenarios. 17 are rebuilt (16 converted plus the new refusal one) on the microlearning template with facilitator and student
+- `/modules/` - walk-through scenarios. 24 are rebuilt (16 converted plus the new refusal, seizures, amputation, overdose, cardiac arrest, not-starting-CPR, children's cardiac arrest, pregnancy and birth, and newborn care ones; 2 Dec 2026) on the microlearning template with facilitator and student
   versions (their `index.html` loads `microlearning/shared/module.js`); the rest are the old standalone style.
 - `/scenarios/` - trial scenario customiser: pick a walk-through and change its local details (names, places, times).
-  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 16 templates (every converted walk-through except spinal; `refusal-ao` unpublished until PR #377 merges).
+  Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 24 templates (every rebuilt walk-through except spinal), all published (6 Dec 2026).
 - `/training/` - the training-session app (Supabase). `/teams/`, `/region/` - team and region pages. A session can
   have several lessons (`sessions.lesson_ids`, in order; a trigger keeps `lesson_id` = the first one).
 - `/userguides/` - user guides: home, Team Leaders (`leaders/`, source for the dashboard's Ask DSY helper), rosters, MDT.
@@ -91,8 +91,20 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
 - Co-Phenylcaine Forte: AOs may use it to insert an NPA (owner, 22 Nov 2026; the app lists paramedic and above).
 - Ipratropium MDI for AO asthma: on EOC Clinician consult, doses as per the paramedic guideline (owner, 22 Nov 2026).
 - Nasal cannula: AOs may use it, up to 4 L/min, whenever a protocol says oxygen may be needed (owner, 22 Nov 2026).
+  ARs may use it too (owner, 28 Nov 2026), for example the O2 at 4 L/min with the MDI and spacer in CTL-083.
   CPP-004-AO lists face mask, NRB or IPPV; where a protocol says high-flow oxygen, the mask it names is used.
   ACPO GTN stays consult-first.
+- SAM Pelvic Sling (CPPRO-045) and the CT-6 traction splint (CPPRO-028): ARs may use both (owner, 29 Nov 2026).
+- Carbetocin for PPH (owner, 6 Dec 2026): AOs may give it on EOC Clinician consult (100 microg IM, single dose, adult
+  16 or more, SAAS app DMO-040; the app lists paramedics). ARs do not; CPPRO-023 fundal massage is AO and above.
+- Not starting CPR (owner, 1 Dec 2026): AO crews consult the EOC Clinician when CPR is not started (CPP-020-AO has no
+  consult line; CPP-040-AR does) and do not declare life extinct. Then the crew requests SAPOL; SAPOL take over the scene,
+  contact the GP about a cause of death and organise the funeral director with the family.
+- i-gel (CPPRO-020) in cardiac arrest: ARs use it too (owner, 29 Nov 2026: an AR course skill; CPPRO-020 lists ARs in its
+  application, though CPP-028-AR does not mention an SGA). Adults only: NO i-gel for ARs in children (owner, 1 Dec 2026;
+  CPP-043-AR has basic care including an OPA and BVM breaths).
+- CPP-043-AO (children's cardiac arrest) exports blank: read from the owner's app screenshots (1 Dec 2026). In children a
+  pause for breaths is still needed once an SGA is in (unlike adults).
 - Eyre Peninsula call signs (owner, 11 Nov 2026): XX81 for jobs between 0800 and 1800, XX181 between 1800 and 0800
   (Tumby Bay TB81 / TB181, Cleve CL81 / CL181, Port Neill PT181 at night). Use them in MDT screenshots and jobs.
   Team letters (owner, 16 Nov 2026): TB Tumby Bay, CU Cummins, PT Port Neill, CF Coffin Bay, CL Cleve, CW Cowell,
@@ -126,7 +138,7 @@ What exists for each topic (module, walk-through, MDT job, customiser, stations,
 `hub/topics.js`; the check script confirms each entry points at something real. The 34 AO protocols, what is covered
 and the suggested build order are in `.claude/references/ao-protocols.md`.
 
-For a new walk-through, wire up all of: a topic in `hub/topics.js`, a line in `microlearning/shared/related.js`, a card
+For a new topic follow `.claude/references/new-topic-recipe.md` (every part, AO and AR). For a new walk-through, wire up all of: a topic in `hub/topics.js`, a line in `microlearning/shared/related.js`, a card
 on `/ao/`, an MDT job in `mdt/jobs.js`, a PCR job in `tools/pcr/jobs.js` (and `pcr:` on the topic), a customiser
 template, and a feedback slide if it gets a case-night deck. The check script lists what is missing.
 
@@ -149,7 +161,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - 17 old pages (`/ao/`, `/classic/`, `/paramedic/`, `/rural-ed/`, `/gp-clinic/` and old `/modules/*`) load pictures from
   `cdn.simtheory.ai`.
 - Not linked from anywhere, owner to say which can go: `/LOGO files/`, `/modules/asthma/`, `/modules/rural-ed/`,
-  `/tools/roster-share/`, `/modules/rosters/lowereyre/test/`, `/modules/rosters/lowereyre/coverage-gaps-6h/`.
+  `/tools/roster-share/`, `/modules/rosters/lowereyre/test/`.
   `/modules/hypoglycaemia/` is an old page replaced by the new module and walk-through.
 - Old branches: 50 are fully merged into main and safe to delete, 41 more hold one or two commits that never reached
   main (mostly notes or superseded roster work). Claude's session is not allowed to delete branches: the owner
@@ -166,7 +178,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   (PR #306, merged 21 Nov 2026). Modules 4 People and passwords and 6 Your team page live (21 Nov 2026).
   Modules 2 Crewing gaps and 5 Relief cover live (on main). All six are linked from the user guides.
   Learning order for a new Team Leader (23 Nov 2026): dashboard, people, gaps, training nights, relief, team page,
-  with Next links, a Start here card on `/userguides/` and the guide in the same order (on a branch, not merged).
+  with Next links, a Start here card on `/userguides/` and the guide in the same order (PR #339, merged 23 Nov 2026).
 - One People page (25 Nov 2026): `/access/` (People button on the dashboard) replaces Grant access and the training
   app's People tab (now a Courses tab); relief Team Leaders add only; database rules `people_page_rules` applied.
   Live (PR #362, merged 25 Nov 2026). People and passwords module re-shot and re-narrated (PR #363, merged 25 Nov 2026).
@@ -174,21 +186,74 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `/dashboard/team/`, set on the People page `/access/` (see `access.md`). Live (PR #320, merged 22 Nov 2026). Owner to name the VTLs.
 - Refusal against advice (Decisions topic, 26 Nov 2026): module `/microlearning/refusal/`, walk-through
   `/modules/refusal-ao/` (Sam, 38), MDT job, PCR job `sam` with a case card, stations `/stations/refusal/`, case-night
-  deck `/classroom/refusal/`, intro video, customiser template `refusal-ao` (Supabase row unpublished).
-  On a branch, not merged (PR #377). After merge: publish the `refusal-ao` row, add the Supabase lessons.
+  deck `/classroom/refusal/`, intro video, customiser template `refusal-ao` (published). Live (PR #377, merged
+  26 Nov 2026); lessons added for the module, walk-through, stations and deck (not yet the PCR job `sam`).
 - AR version (26 Nov 2026): AO / AR switch on modules (`ar` in content.js, `?scope=ar`); pilot on the hypoglycaemia
   module, Ron's walk-through and an AR PCR job (`ronAR`); gap analysis in `.claude/references/ar-vs-ao-protocols.md`. Live (PR #378, merged
-  26 Nov 2026; the three AR lessons added in Supabase). Next: the other 7 topics with real AR differences (asthma, chest pain, pain, stroke, seizures, ABD, refusal).
+  26 Nov 2026; the three AR lessons added in Supabase). Snake bite AR version live (PR #391, 28 Nov 2026). Asthma AR version (module, Karen's walk-through, PCR `karenAR`) live (PR #394, 28 Nov 2026; the three AR lessons added in Supabase). Chest pain AR version (module, Graham's walk-through, PCR `grahamAR`) live (PR #396, 28 Nov 2026; three AR lessons added). Pain AR version (module, Gary's walk-through, PCR `garyAR`) live (PR #397, 28 Nov 2026; three AR lessons added). Seizures built AO and AR (PR #398). Stroke AR version (module, Frank's walk-through with an RV, PCR `frankAR`) live (PR #404, 28 Nov 2026; three AR lessons added). Dementia (ABD) and refusal AR versions (modules, Jo-Anne's and Sam's walk-throughs, PCR `joanneAR`/`samAR`) live (PR #406, 28 Nov 2026; six AR lessons added). All the big-difference AR topics are done. Smaller AR versions (anaphylaxis, falls, burns, spinal, MVA baseline: modules and walk-throughs, PCR `danielAR`/`neilAR`; customiser templates updated) live (PR #407, merged 29 Nov 2026; twelve AR lessons added). Short AR versions (sepsis, ACPO, headache, nausea: modules, walk-throughs, PCR `robertAR`/`kevinAR`/`ianAR`/`helenAR`; customiser templates updated) live (PR #409, merged 29 Nov 2026). Every topic now has an AR version.
 - Dashboard search box (27 Nov 2026): one box on `/dashboard/`, `/dashboard/wide/` and `/dashboard/team/` finds topics,
-  AO protocols, people, sessions, lessons and pages (see `dashboard.md`). On a branch, not merged.
+  AO protocols, people, sessions, lessons and pages (see `dashboard.md`). Live (PR #384, merged 27 Nov 2026).
 - Weekly sign-in check email (28 Nov 2026): Mondays to Campbell and Dave, listing team members not signed up
-  (edge function `signin-nudge`, cron job `signin-nudge`; see `access.md`). Live in Supabase; code on a branch, not merged.
-- Stations still to build: snake bite, pain. The sepsis stations are not a lesson yet.
-- No MDT job yet: burns, spinal. No customiser yet: spinal.
-- Next modules: seizures, amputation and haemorrhage (no walk-throughs exist for these). The MVA hypo scenario
+  (edge function `signin-nudge`, cron job `signin-nudge`; see `access.md`). Live (code on the session branch, PR #425).
+- Roster digest (9 Dec 2026): the area manager gets one email a day listing the roster changes instead of an alert per
+  change (Resend 100 a day limit); see `rosters.md`. Live in Supabase.
+- Larger case-night slide text (28 Nov 2026): bigger dot points, busy slides split in two (see `classroom.md`).
+  Live (PR #388, merged 28 Nov 2026). Same for drive mindset, manual tasks and medical conditions:
+  live (PR #389, merged 28 Nov 2026).
+- Plan to complete every topic with AO and AR versions (28 Nov 2026): `.claude/references/completion-plan.md`
+  (what each topic still needs, the AR work per protocol, order of work, four questions for the owner).
+- Snake bite topic completed (28 Nov 2026): stations `/stations/envenomation/`, case-night deck `/classroom/envenomation/`,
+  AR versions of the module and Greg's walk-through, AR PCR job `gregAR`; shared fix for story text on AR pages.
+  Live (PR #391, merged 28 Nov 2026); the five lessons added in Supabase, Envenomation lesson link tidied.
+- Pain stations `/stations/pain/` built (6 Dec 2026, on a branch, not merged; PR #424). Every topic now has stations. The sepsis stations are not a lesson yet.
+- MDT jobs for burns and spinal added (live, PR #414, merged 2 Dec 2026). No customiser yet: spinal.
+- Seizures topic (28 Nov 2026), the first built AO and AR from the start with every part: module + video, walk-through
+  (Josh, 27), MDT, PCR `josh`/`joshAR`, customiser `seizures-ao` (published), stations, case-night deck.
+  Live (PR #398, merged 28 Nov 2026); eight lessons added in Supabase. Standard for every new topic from now on: `.claude/references/new-topic-recipe.md`.
+- Amputation and haemorrhage topic (28 Nov 2026), AO and AR, every part: module + video, walk-through (Tom, 46, grain
+  auger near Kimba), MDT, PCR `tom`/`tomAR`, customiser `amputation-ao` (published), stations, case-night
+  deck. Live (PR #400, merged 28 Nov 2026); eight lessons added in Supabase.
+- Narcotic overdose topic (28 Nov 2026), AO and a short AR version (no AR protocol; owner's choice): module + video,
+  walk-through (Dorothy, 74, prescribed opioids, Cowell), MDT, PCR `dorothy`/`dorothyAR`, customiser `overdose-ao`
+  (published), stations, case-night deck. Live (PR #402, merged 28 Nov 2026); eight lessons added in Supabase.
+- Cardiac arrest (adult) topic (29 Nov 2026), AO and AR, every part: module + video, walk-through (Ross, 66, bystander CPR
+  at the Streaky Bay bowls club) with three endings (`?ending=a|b|c`: Dave arrives / ceased / ROSC and transport), MDT,
+  PCR `ross`/`rossAR`, customiser `cardiac-arrest-ao` (published), stations, case-night deck.
+  Live (PR #410, merged 29 Nov 2026); eight lessons added in Supabase.
+- Not starting CPR topic (1 Dec 2026), AO and AR, every part: module + video, walk-through (Keith, 79, found in bed by his
+  wife in Wudinna) with three endings (obvious death / ACD / CPR started), MDT, PCR `keith`/`keithAR`, customiser
+  `not-starting-cpr-ao` (published), stations, case-night deck. AOs consult and do not declare life
+  extinct; SAPOL take over (owner). Live (PR #411, merged 1 Dec 2026); eight lessons added in Supabase.
+- Children's cardiac arrest topic (1 Dec 2026), AO and AR, every part: module + video, walk-through (Archie, 2, drowning
+  at the Cummins swimming pool) with three endings (signs of life / transport under CPR / re-arrest en route), MDT, PCR
+  `archie`/`archieAR`, customiser `cardiac-arrest-paeds-ao` (published), stations, case-night deck.
+  Live (PR #412, merged 1 Dec 2026); eight lessons added in Supabase.
+- Case-night decks for the 12 topics that had none (anaphylaxis, stroke, hypoglycaemia, sepsis, pain, headache, nausea,
+  falls, burns, MVA baseline, spinal, dementia), 1 Dec 2026, on one shared builder `classroom/case-night/auto-build.js`
+  (see `classroom.md`). Every topic now has a deck. Live (PR #413, merged 1 Dec 2026); 12 lessons added.
+- Pregnancy and birth topic (2 Dec 2026), AO and AR, every part: module + video, walk-through (Emma, 29, near Elliston)
+  with three endings (uncomplicated / shoulder dystocia / breech), MDT, PCR `emma`/`emmaAR`, customiser
+  `pregnancy-birth-ao` (published), stations, case-night deck. Live (PR #414, merged 2 Dec 2026); eight lessons added.
+- Newborn care topic (2 Dec 2026), AO and AR, every part: module + video, walk-through (Lucy, 31, and her baby, south of
+  Arno Bay, PT181) with three endings by heart rate (above 100 / 60 to 100 / below 60), MDT, PCR `newborn`/`newbornAR`,
+  customiser `newborn-care-ao` (published), stations, case-night deck. Live (PR #415, merged 6 Dec 2026); eight lessons added.
+- Postpartum haemorrhage topic (6 Dec 2026), AO and AR, every part: module + video, walk-through (Megan, 34, Streaky
+  Bay, SB81) with three endings (soft fundus / bleeding tear / severe with carbetocin on consult), MDT, PCR
+  `megan`/`meganAR`, customiser `pph-ao` (unpublished), stations, case-night deck. On a branch, not merged (PR #424).
+  Owner approved (6 Dec 2026): surnames Westbrook, Marlowe, Whitfield, Ashdown; the "ARs likewise" wording; crew
+  plans in the ambulance endings, newborn DSY content, Cleve as closest ED, the CPP-035-AR BGL flag, cardiac arrest scope.
+- Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
+- Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
+  Summer Bay trial first (`tapToBook` in teams.js; see `rosters.md`). Live (PR #416, merged 2 Dec 2026).
+  One screen (both views tappable, booking form slides up, one Home button): live (PR #418, merged 3 Dec 2026).
+  7-day sheet in the printable layout (3 Dec 2026): live (PR #419, merged 3 Dec 2026).
+  Two Home buttons again, View to Book and Book a Shift (3 Dec 2026): live (PR #420, merged 3 Dec 2026).
+  Every team, with the roster user guide updated (3 Dec 2026): live (PR #421, merged).
+- Roster pages always show Adelaide time, whatever the phone's time zone (2 Dec 2026; `adelaide-time.js`, see
+  `rosters.md`). Live (PR #417, merged 3 Dec 2026).
 - Retire `/course/` (Google Sheet app) once the current AR group finishes; `/ar/course/` replaces it.
-- Planned: a request portal (`/request/`) with an inbox panel on the dashboard; the Supabase roster (see `rosters.md`; stages 1 to 6 done by 18 Nov 2026 (database, people, emails, new roster page on the Summer Bay test roster, import rehearsal, dashboards); all 12 teams on the new roster: Lower Eyre and Central Eyre since 18 Nov 2026, West Coast since 19 Nov 2026 (stage 7); still to do: stage 8 tidy up).
+- Planned: a request portal (`/request/`) with an inbox panel on the dashboard; the Supabase roster (see `rosters.md`; stages 1 to 6 done by 18 Nov 2026 (database, people, emails, new roster page on the Summer Bay test roster, import rehearsal, dashboards); all 12 teams on the new roster: Lower Eyre and Central Eyre since 18 Nov 2026, West Coast since 19 Nov 2026 (stage 7); stage 8 tidy up done 28 Nov 2026 (Apps Scripts archived, sheets view-only): the move is complete).
 
 - User guide (17 Nov 2026): Team Leader section, roster guide Part 3, Getting started and Running a session done;
   still to write: Learning on your own. Ask DSY on the dashboard: live, on Claude since 18 Nov 2026 (key `ANTHROPIC_API_KEY` in

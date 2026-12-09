@@ -1,0 +1,47 @@
+{
+ "_note": "Narration script for the AO narcotic overdose module (CPP-011-AO v4.0, naloxone details from the SAAS Clinical app). Lee voice on eleven_v4, [calmly] prefix, short conversational sentences, recorded as two takes (scenes 1 to 4, then 5 to 8). The prompt spells EOC, IM, IPPV and AO as letters, and microg as micrograms; captions use the text here.",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Narcotic overdose.",
+    "What every Ambulance Officer needs to know."
+  ] },
+  { "head": "Where it comes from", "sentences": [
+    "It may come from recreational drugs.",
+    "Or from prescribed medicines.",
+    "Be ready for either."
+  ] },
+  { "head": "Two paths", "sentences": [
+    "Breathing and the airway decide the path.",
+    "Effective breathing, with intact gag and cough reflexes?",
+    "Basic care, consider clinical support, and transport."
+  ] },
+  { "head": "When it's ineffective", "sentences": [
+    "Ineffective breathing, and no gag or cough?",
+    "No pulse? Start CPR.",
+    "Otherwise, basic care, including IPPV."
+  ] },
+  { "head": "The consult", "sentences": [
+    "Then consult the EOC Clinician.",
+    "They may advise IM naloxone, 400 micrograms.",
+    "Repeat doses only as they direct.",
+    "And request clinical support."
+  ] },
+  { "head": "The aim", "sentences": [
+    "In adults, the aim isn't a wide-awake patient.",
+    "It's airway control and effective breathing, with oxygen and the smallest dose of naloxone.",
+    "In children, the dose is meant to reverse it completely."
+  ] },
+  { "head": "Giving it", "sentences": [
+    "Naloxone is 400 micrograms in 1 mL.",
+    "Draw it up in a 3 mL syringe.",
+    "Into the outer thigh.",
+    "And keep ventilating while you wait."
+  ] },
+  { "head": "Wrap-up", "sentences": [
+    "So. Breathing and the airway first.",
+    "IPPV, the consult, then naloxone if advised.",
+    "And transport to definitive care, every time.",
+    "Now, try the overdose checker on this page."
+  ] }
+ ]
+}

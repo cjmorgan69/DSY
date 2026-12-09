@@ -61,7 +61,7 @@ Station 2 rewritten 25 Nov 2026 (owner: AOs don't do 12-leads): D-ECG and 12-lea
 from the SAAS General Operation Cert IV task card (owner's photo, 12-lead crossed to 4-lead): default screen, Jog dial
 leads, 4-lead print, NIBP Auto interval, views, shortcut keys, alarm autolimits, screenshot, trend and mission summary.
 Card items left out: module separate/reassemble, CPR screen, charge and defib in demo mode, LT ECG, CO2 (crossed out).
-On a branch, not merged.
+Live (PR #376, merged 25 Nov 2026).
 
 ## Asthma
 
@@ -129,4 +129,78 @@ EOC replies are DSY-written (owner to review). Linked from the sepsis hub topic.
 conversation (role cards in threes; example questions DSY-written), 3 who decides (CTL-067, Person Responsible order,
 the three pathways, cards), 4 the EOC Clinician call, the AMA form (team's own form or paper: DSY has no copy of the
 SAAS AMA form) and the VIRCA PCR lines. Finish: Sam walk-through and PCR. No medicines or clinical kit. Cards and
-EOC lines DSY-written (owner to review). On a branch, not merged.
+EOC lines DSY-written (owner to review). Live (PR #377, merged 26 Nov 2026).
+
+## Snake bite
+
+Snake bite skills stations (`/stations/envenomation/`, 28 Nov 2026, owner asked for all the envenomation components;
+same engine as the spinal stations): 1 which bite, which pathway (seven patient cards over every CPP-008-AO pathway,
+Funnel Web signs), 2 the pressure bandage on a leg and an arm (CPPRO-022 steps and target), 3 splint, vacuum mattress
+and the move (longboard or carry chair, owner's rule), 4 monitoring, the clinical support and EOC Clinician calls,
+ISBAR, and an AR box (CPP-030-AR). Sources CPP-008-AO v5.0, CPPRO-022 v1.0 (review date 30 Nov 2024 passed),
+CPP-030-AR v3.0. Patient cards, EOC Clinician lines, the call script and run notes DSY-written (owner to review). Live (PR #391, merged 28 Nov 2026).
+Owner (28 Nov 2026): the vacuum mattress can also be taken to the patient, who is then carried to the stretcher on a spinal
+board under the mattress (team practice from spinal precautions; here the board is only for carrying, to keep the patient
+still). Added to station 3 and to the extrication box in Greg's walk-through (and so the case-night deck).
+
+## Seizures
+
+`/stations/seizures/` (28 Nov 2026): 1 protect, don't restrain, time it (consult-now cards), 2 basic care while they
+seize (BGL, oxygen, suction, febrile child), 3 midazolam dose cards, drawing up two single 5 mL doses of water and IM
+into a pad (AO; CPPRO-010, 011), 4 the airway afterwards (NPA for AOs, OPA/suction for ARs) and the EOC Clinician call
+(AO and AR cards). AR boxes throughout. DSY-written cards and lines (owner to review). Live (PR #398, merged 28 Nov 2026).
+
+## Amputation and haemorrhage
+
+`/stations/amputation/` (28 Nov 2026): 1 direct pressure and elevation (is-pressure-enough cards), 2 the SOF tourniquet
+on a training limb only (placement cards), 3 packaging the amputated part, 4 pain, the EOC Clinician call (AO and AR
+cards) and the handover. AR boxes where the AR protocol differs. DSY-written cards and lines (owner approved, 28 Nov 2026). Live (PR #400, merged 28 Nov 2026).
+
+## Narcotic overdose
+
+`/stations/overdose/` (28 Nov 2026): 1 which path (breathing, gag and cough, pulse cards), 2 the airway and IPPV (one- and
+two-person BVM), 3 IM naloxone with water on a pad (AO; CPPRO-010, 011), 4 the call, the medicines and patches, and the
+handover (AO and AR cards). AR boxes throughout. DSY-written cards and lines (owner approved, 28 Nov 2026). Live (PR #402, merged 28 Nov 2026).
+
+## Cardiac arrest (adult)
+
+`/stations/cardiac-arrest/` (29 Nov 2026): 1 take over and keep compressions good, 2 the AED, 3 BVM 30:2 and the i-gel,
+4 lead, consult, and what comes next. AO and AR. Live (PR #410, merged 29 Nov 2026).
+
+## Not starting CPR
+
+`/stations/not-starting-cpr/` (1 Dec 2026): 1 the first look (obvious signs of death), 2 the patient's wishes (ACD,
+CTL-067), 3 in doubt: start, from a bed (the 30-minute situation exactly), 4 the consult, the family and SAPOL. AR box
+for CPP-040-AR. Live (PR #411, merged 1 Dec 2026).
+
+## Cardiac arrest (children)
+
+`/stations/cardiac-arrest-paeds/` (1 Dec 2026): 1 breaths that work, 2 CPR 30:2 and the AED on a child, 3 the i-gel in a
+child (AR box), 4 the early call and CPR on the move. Live (PR #412, merged 1 Dec 2026).
+
+## Pregnancy and birth
+
+`/stations/pregnancy-birth/` (2 Dec 2026): 1 is it imminent (history and set-up), 2 the birth, 3 after the birth (baby,
+cord, placenta, bleeding), 4 when it isn't normal (breech, cord prolapse, shoulder dystocia; manoeuvres only when
+directed). Live (PR #414, merged 2 Dec 2026).
+
+## Newborn care
+
+`/stations/newborn-care/` (2 Dec 2026): 1 ready before the birth and the first 30 seconds, 2 breaths that move the chest
+(MRSOPA; AR box), 3 the heart rate decides (CPR 3:1), 4 warm, checked and on the way (NeoHelp, TransWarmer, APGAR, BGL,
+where to; AR box). Live (PR #415, merged 6 Dec 2026).
+
+## Postpartum haemorrhage
+
+`/stations/pph/` (6 Dec 2026): 1 is it PPH? counting the blood (soaked pads with set amounts), 2 the fundus (assess and
+massage, CPPRO-023; AR box: ARs don't massage), 3 the four Ts, the tear and the bladder, 4 the call, carbetocin on
+consult (AO, lead instructor's ruling) and going now; finish together with Megan's walk-through. AR boxes on each
+station. Cards and how-to-run notes are DSY. On a branch, not merged.
+
+## Pain management
+
+`/stations/pain/` (6 Dec 2026): 1 scoring pain and the non-drug measures (NRS, FPS-R, FLACC, PAINAD), 2 paracetamol,
+ibuprofen and methoxyflurane (last-dose checks; empty training kit), 3 IN fentanyl and the sedation score (authorised
+AOs; MAD primed with water), 4 ketamine, the EOC Clinician call, and an opioid patient whose breathing slows (CPP-011-AO);
+finish together with Gary's walk-through. AR boxes on each station (CPP-036-AR v3.0). Sources CPP-013-AO v7.2, CTL-097,
+CPPRO-013 (review date passed). Cards and how-to-run notes are DSY. On a branch, not merged.

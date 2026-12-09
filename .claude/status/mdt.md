@@ -61,4 +61,31 @@ Refusal job `refusal` (26 Nov 2026): Sam, 38, Tumby Bay township, 0948, two live
 ambulance). Not transported, so the expected line says clear from scene.
 Clear from scene (owner, 26 Nov 2026, like the real MDT): on scene, press and hold MOBILE for 2 seconds: straight to
 Clear Event Confirm, no hospital list (`act.clearFromScene`, run log "Cleared from scene: not transported"); in the
-MDT user guide's status table. Customiser link via `link('refusal', 'refusal-ao', ...)`. On a branch, not merged.
+MDT user guide's status table. Customiser link via `link('refusal', 'refusal-ao', ...)`. Live (PR #377, merged 26 Nov 2026).
+
+Amputation job `amputation` (28 Nov 2026): Tom, 46, field bin 18 km north of Kimba, 1530 (KI81), one live remark
+(+8 feeling faint). Customiser link via `link('amputation', 'amputation-ao', ...)`. Live (PR #400, merged 28 Nov 2026).
+
+Overdose job `overdose` (28 Nov 2026): Dorothy, 74, Cowell township, 1040 (CW81), one live remark (+3 extra tablets in
+the night). Customiser link via `link('overdose', 'overdose-ao', ...)`. Live (PR #402, merged 28 Nov 2026).
+
+Cardiac arrest job `cardiac-arrest` (29 Nov 2026): Ross, 66, Streaky Bay bowls club, 1411 (SB81), bystander CPR and the
+club AED; the expected text covers the three endings. Customiser link via `link('cardiac-arrest', 'cardiac-arrest-ao', ...)`. Live (PR #410, merged 29 Nov 2026).
+
+Not starting CPR job `not-starting-cpr` (1 Dec 2026): Keith, 79, Wudinna, 0659 (WU181), wife found him in bed; the
+expected text covers the three endings (no transport, SAPOL). Customiser link via `link('not-starting-cpr', ...)`. Live (PR #411, merged 1 Dec 2026).
+
+Children's cardiac arrest job `cardiac-arrest-paeds` (1 Dec 2026): Archie, 2, Cummins swimming pool, 1512 (CU81),
+lifeguard CPR and the pool AED; Cummins Hospital about 3 minutes. Customiser link via `link('cardiac-arrest-paeds', ...)`. Live (PR #412, merged 1 Dec 2026).
+
+Burns job `burns` and spinal job `spinal` (1 Dec 2026): Daniel, 42, Port Neill, 1845 (PT181), to Tumby Bay Hospital;
+Neil, 67, Tumby Bay, 1426 (TB81), to Tumby Bay Hospital. Burns has a customiser link (`burns-ao`); spinal has no
+customiser yet. Their case-night decks now show the MDT screens. Live (PR #414, merged 2 Dec 2026).
+
+Pregnancy job `pregnancy` (2 Dec 2026): Emma, 29, 39 weeks, farmhouse near Elliston, 0355 (EL181), booked at Port
+Lincoln Hospital. Customiser link via `link('pregnancy', ...)`. Live (PR #414, merged 2 Dec 2026).
+Newborn job `newborn` (2 Dec 2026): Lucy, 31, 39 weeks, third baby, farmhouse south of Arno Bay, 2140 (PT181);
+the baby is born flat after the crew arrives. Customiser link via `link('newborn', ...)`. Live (PR #415, merged 6 Dec 2026).
+
+PPH job `pph` (6 Dec 2026): Megan, 34, 38 weeks, fourth baby, house in Streaky Bay township, 1510 (SB81); a PPH after
+the crew-attended birth. Customiser link via `link('pph', ...)`. On a branch, not merged.

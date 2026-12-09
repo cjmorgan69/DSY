@@ -350,9 +350,9 @@ MessageMedia, opt-in, own mobile number) only if too few people turn notificatio
   is still judged on the whole joined gap, but each gap is then listed and counted once per segment it touches,
   Day 08:00-20:00 and Night 20:00-08:00 (a 36-hour gap shows as 3). A part-segment shows its real length and "Part
   of a longer gap". The segment times are fixed, not a rule. Claude's reading of "a gap length in hours is
-  determined by the rules": owner to confirm. On a branch, not merged.
+  determined by the rules": owner to confirm. Live (PR #253, merged 16 Nov 2026).
 - Segment times changed to the volunteer shifts (owner, 16 Nov 2026): Day 08:00-18:00 and Night 18:00-08:00,
-  replacing 08:00-20:00 and 20:00-08:00. On a branch, not merged (PR #253).
+  replacing 08:00-20:00 and 20:00-08:00. Live (PR #253, merged 16 Nov 2026).
 
 ## Roster user guide updated for the Supabase roster (17 Nov 2026, owner asked)
 
@@ -464,6 +464,11 @@ Addresses come from `modules/rosters/shared/teams.js` (cluster folder + team id)
 - Pages: the 4 West Coast pages switched like the others; teams.js `backend: "supabase"` on all 12 real teams, so
   the Apps Scripts are no longer read by any page. Checked locally against the real database with the test account
   (switched off again): the West Coast pages and manager dashboard call only Supabase.
+- LIVE: PR #286 merged 19 Nov 2026; the 4 West Coast pages on the new roster from 07:10 UTC (5:40 pm Adelaide).
+  Catch-up straight after: nothing booked, changed or cancelled on the old West Coast pages. Checked on the live site
+  in a fresh browser: the West Coast pages ask for sign-in; the operations page and the West Coast manager dashboard
+  now read only Supabase (no page reads an Apps Script any more). "Ben Dover" (100100) left active (owner, 19 Nov
+  2026). All 12 teams are on the new roster; what remains is stage 8 (tidy up).
 
 ## 7-day roster table (18 Nov 2026)
 
@@ -490,7 +495,7 @@ booking for others (no password, Not on the list, Don't email Country Rostering)
 backup), weekly schedule, after it's sent and the change log, correcting the cut-off, removing messages, team hours,
 trial rosters and Summer Bay. Dropped: typed name, saved roster on the device, manager password, the PDF view and Mark
 as sent, the Google Sheet Change Log. Anchors kept where the topic stayed; `#new-roster`, `#new-managers`, `#opening`,
-`#print`, `#mark-sent` are gone. On a branch, not merged (PR #339).
+`#print`, `#mark-sent` are gone. Live (PR #339, merged 23 Nov 2026).
 
 ## Pager task after the switch (19 Nov 2026)
 
@@ -513,7 +518,7 @@ pages unchanged. Live (PR #343, merged 23 Nov 2026).
 - Follow-up (owner, 23 Nov 2026): the four buttons below the folds (Edit sent cut-off, Team hours, Booking list,
   Reset sent status) are an even 2-by-2 grid with more room under Schedule set-up (`.manager-buttons` in
   `roster.css`, class added in `tidyManagerControls`). Order: Booking list, Team hours, Edit sent cut-off, Reset
-  sent status (CSS `order`). Signed-in rosters only. On a branch, not merged.
+  sent status (CSS `order`). Signed-in rosters only. Live (PR #344, merged 23 Nov 2026).
 
 ## Notes on the Country Rostering PDF (25 Nov 2026)
 
@@ -522,6 +527,71 @@ pages unchanged. Live (PR #343, merged 23 Nov 2026).
   of the PDF (page 2 for a 7-day roster; that page's rows are made a little shorter to fit), added to the email under
   "Notes:", and kept in the change log entry. Changing the notes after Preview means Preview again before Send now.
   The box is cleared after a send. Scheduled (weekly) sends have no notes.
+- Live (PR #375, merged 25 Nov 2026); edge function `roster-send` version 6 with the notes is deployed (checked 28 Nov 2026; without notes
+  the PDF and email are unchanged).
+
+## Stage 8: tidy up (28 Nov 2026, owner: "can you do stage 8 now?")
+
+- `roster-sync` cron unscheduled (`supabase/roster-stage8.sql`). `roster_bookings` is kept, frozen, as the archive of
+  the sheet era (last copy 27 Nov 20:17 UTC, 920 rows): `member_contribution_v2` and `team_contribution` still read it
+  for teams not yet on the new roster, which is none now. The edge function `roster-sync` stays deployed, unused.
+- The owner's PC/cloud roster copy was already removed on 19 Nov (pager task captures paging only).
+- Removed the old Apps Script trial pages `/modules/rosters/lowereyre/coverage-gaps/` and `coverage-gaps-6h/`
+  (replaced by `/dashboard/coverage/`; they read the frozen sheets). The cluster manager pages
+  (`/<cluster>/manager/`) are link hubs with no password, so they stay.
+- Old `member_contribution` function dropped (owner approved, 28 Nov 2026); `member_contribution_v2` checked after.
+- Left in the code, harmless: the Apps Script paths in `roster.js` (manager password, PDF view) and the `apiUrl`
+  lines in `teams.js` (roster-data.js still groups teams by them). No page calls an Apps Script now.
+- Owner's part, done (owner, 28 Nov 2026): the three Apps Script web apps archived and the three Google Sheets set to
+  view-only (kept as the archive). The roster move is complete.
+- Live: PR #386 merged 28 Nov 2026; the coverage-gaps pages now 404.
+
+## Tap-to-book 7-day sheet (2 Dec 2026): Summer Bay trial, live (PR #416, merged 2 Dec 2026)
+
+Owner asked whether crews could book by tapping the 7-day sheet (first tap = start, second tap = end). Built as team
+feature `tapToBook` (teams.js), on Summer Bay (`test`) only. The 7 days tab then shows the sheet on the page (not the
+pop-up): 7 roster days (08:00 to 07:59) by 24 hours, names, level and Op code per hour, coloured as the timeline,
+Previous / Next 7 days (up to 8 weeks ahead), and "Printable roster" for the old pop-up (print, PDF). "Pick a shift":
+tap the first hour worked, then the last hour worked (same hour = 1 hour; tap above the start to move it; more than
+24 hours refused). The bar shows the shift and the same check as the form (full hour, recruit place, own overlap);
+"Book this shift" fills Start date, Start time and Finish time on the Book a shift screen, where level, flexibility,
+"Booking for" and Confirm work as before. Nothing new in the database: every rule, email and the phone pop-up are the
+existing ones. Code: `setupTapSheet` / `renderTapSheet` in roster.js, styles at the end of roster.css. To give it
+to every team: add "tapToBook" to NEW_ROSTER_FEATURES. Possible next step: tap your own shift to Edit or Cancel.
+
+One screen (2 Dec 2026, owner: "go to a single view and book screen"; live, PR #418 merged 3 Dec 2026): with `tapToBook`
+Home has one "Roster and booking" button; on the Roster screen both Timeline and 7 days are tappable (no Pick a shift
+switch); a hint bar above them ("tap the first hour, then the last", Clear, "Book by form"). After the second tap the
+Book a shift form slides up as a panel over the roster, filled in (Close or tapping outside clears the pick; a saved
+booking closes it). `#book` (the 7-day pop-up's Book a shift button) opens the panel over the Roster screen.
+Managers still choose "Booking for" on Home (it is in the page header).
+
+## Adelaide time on every roster page (2 Dec 2026): live (PR #417, merged 3 Dec 2026)
+
+The owner's phone was on WA time and the roster showed every hour 2.5 hours early (a 07:30 handover appeared as
+"05:00 next day" with both crews on it). The roster code works in the device's local time throughout, so
+`modules/rosters/shared/adelaide-time.js` (loaded first on the 13 team roster pages) makes local time mean
+Australia/Adelaide: Date local getters and setters, the constructor and Date.parse for local times,
+getTimezoneOffset, and the default zone of toLocale*String and Intl.DateTimeFormat. It does nothing on a device already
+on Adelaide time. The two print windows (crew roster, Country Rostering roster) install it again from
+`dsyAdelaideTime.toString()`. When it is active the day heading adds "Adelaide time"; the sent cut-off help now says
+times are Adelaide time. Tested in Perth, Adelaide and London zones: same hours, same print views. The dashboards
+(coverage, relief, team) already format in Adelaide time.
+
+7-day sheet in the printable layout (3 Dec 2026, owner; live, PR #419 merged 3 Dec 2026): the tappable 7-day sheet now looks
+like the printable roster: per day Crew / level, Flex and Op columns, three crew rows an hour (operational crew by
+level, a recruit in the third place, as `allocateCrewSlots`), day and night shading, the Op colours, past hours faded.
+Any cell of an hour can be tapped. Code: `tapCrewSlots` and `renderTapSheet` in roster.js; `.tap-sheet-table` styles
+copied from the print window's CSS (keep the two in step if the printable look changes).
+
+Two Home buttons again (3 Dec 2026, owner; live, PR #420 merged 3 Dec 2026): with `tapToBook` Home has "View to Book" (the
+tappable roster) and "Book a Shift" (the booking panel over the roster, via #book). Close on a panel opened from Home
+goes back to Home; opened from the roster ("Book by form" or a tap), it stays on the roster.
+
+Every team (3 Dec 2026, owner: "give tap to book to all teams"; on a branch, not merged): "tapToBook" is now in
+NEW_ROSTER_FEATURES, so all 13 rosters (12 teams and Summer Bay) have View to Book / Book a Shift on Home, the
+tappable Timeline and 7-day sheet, and the booking panel. The roster user guide (`/userguides/rosters/`) still
+now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
 - Page change on a branch, not merged. Edge function `roster-send` (index.ts, pdf.ts) to be deployed by Claude when
   the PR merges (deployed version 5 matched main before the change; without notes the PDF and email are unchanged).
 

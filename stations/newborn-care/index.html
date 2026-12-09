@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="/shared/gate.js?v=20261209b" data-level="stations"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Newborn care skills stations - DSY Training</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../shared/dsy-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../shared/dsy-favicon-192.png">
+<link rel="apple-touch-icon" href="../../shared/dsy-touch-180.png">
+<meta name="theme-color" content="#1f5b43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../training/theme.css?v=20261209b">
+<style>
+/* Skills stations: a self-run practical night. The pages are drawn from STATIONS below.
+   Routes: #s1 to #s4 one station, #end finish together, #setup instructor sheet, #print everything for printing. */
+.wrap { gap: 1.1rem; }
+.top a { color: inherit; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.card h3 { font-size: 1.1rem; }
+.card.warn { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.card.red { background: color-mix(in srgb, var(--danger) 11%, var(--surface)); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.card.dsy { border-style: dashed; }
+.src { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.src b { color: var(--brand); font-weight: 700; }
+.door { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-left: 8px solid var(--brand); border-radius: var(--radius); padding: .9rem 1rem; }
+.door .n { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700;
+  background: var(--brand-soft); color: var(--brand); font-size: 1.15rem; }
+.door.done .n { background: var(--ok); color: #fff; }
+.door div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.door small { color: var(--muted); }
+.door.alt { border-left-color: var(--accent); }
+ol.steps { padding-left: 1.4rem; display: flex; flex-direction: column; gap: .45rem; list-style: decimal; }
+ul.dots { display: flex; flex-direction: column; gap: .35rem; }
+ul.dots li { padding-left: 1.1rem; position: relative; }
+ul.dots li::before { content: "›"; position: absolute; left: 0; font-weight: 800; color: var(--brand); }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+.case .who { font-weight: 700; }
+.case details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.case details[open] summary { margin-bottom: .35rem; }
+.answer { font-size: .95rem; }
+table.t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.t th, table.t td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ticks { display: flex; flex-direction: column; gap: .2rem; }
+.ticks label { display: flex; gap: .65rem; align-items: flex-start; padding: .35rem 0; cursor: pointer; }
+.ticks input { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .15rem; accent-color: var(--brand); }
+.field { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.field input, .field textarea { font-weight: 400; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qr { display: flex; align-items: center; gap: 1rem; }
+.qr .code { flex: none; background: #fff; padding: 6px; border-radius: 6px; }
+.qr .code img, .qr .code canvas { display: block; width: 110px; height: 110px; }
+.foot { font-size: .8rem; color: var(--muted); }
+.pagebreak { display: none; }
+.printonly { display: none; }
+[hidden] { display: none !important; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --brand: #1f5b43; --brand-soft: #e7efe9; color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  .wrap, .stack { display: block; width: 100%; padding: 0; }
+  .wrap > * + *, .stack > * + * { margin-top: .6rem; }
+  .card { display: block; } .card > * + * { margin-top: .4rem; }
+  .noprint { display: none !important; }
+  .printonly { display: block; }
+  .pagebreak { display: block; break-after: page; height: 0; }
+  .case, tr, li, .qr, .ticks label { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .card { padding: .6rem .8rem; gap: .4rem; }
+  .case details summary { display: none; }
+  .answer::before { content: "Answer: "; font-weight: 700; }
+  .ticks label { display: block; padding: .15rem 0; }
+  .ticks label::before { content: "☐"; font-size: 1.1rem; margin-right: .5rem; }
+  .ticks input { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Newborn care and resuscitation skills stations (AO, with AR boxes). Built 2 Dec 2026 with the module
+   /microlearning/newborn-care/ and the walk-through /modules/newborn-care-ao/ (Lucy, 31, and her baby, south of Arno Bay).
+   Sources: CPP-012-AO Newborn Care and Resuscitation - AO v8.0 (22 Jan 2025); CPP-035-AR v3.0; CTL-061 APGAR;
+   CPP-059-AO for the birth. Patient cards, EOC Clinician lines and how-to-run notes are DSY-written. Manikins only. */
+var SRC = {
+  cpp012: "CPP-012-AO Newborn Care and Resuscitation - AO v8.0",
+  cpp035: "CPP-035-AR Newborn Care and Resuscitation - AR v3.0",
+  ctl061: "CTL-061 APGAR Assessment",
+  cpp059: "CPP-059-AO Pregnancy and Birth - AO v1.0",
+  dsy: "DSY-written for practice: check with your instructor"
+};
+
+var STATIONS = [
+{ id: "s1", n: 1, title: "Ready before the birth, and the first 30 seconds", mins: 15,
+  goal: "Lay out the newborn kit in two minutes, then do the first 30 seconds on a manikin: time, dry, warm, stimulate, airway, and stop at 10 seconds if the baby is white and floppy.",
+  kit: ["A newborn manikin, warm towels, a beanie", "Newborn BVM with masks, suction", "NeoHelp suit and TransWarmer if carried (or a training one)", "A stopwatch"],
+  blocks: [
+    { h: "Before every birth (CPP-059-AO, CPP-012-AO)", src: ["cpp059", "cpp012"], list: [
+      "Prepare the maternity kit and the newborn resuscitation equipment close by",
+      "A warm room; a firm, flat surface; warm towels and a beanie",
+      "Seek help early: on-scene clinical support, the EOC Clinician, MedSTAR Kids through the EOC"
+    ] },
+    { h: "The first 30 seconds (CPP-012-AO)", src: ["cpp012"], steps: [
+      "Note the time of birth.",
+      "Dry, remove wet towels, keep warm; stimulate; open the airway: up to 30 seconds.",
+      "Apnoeic, white and floppy after 10 seconds: stop stimulating and start breaths.",
+      "Breathing effectively or crying: routine care, APGAR at 1 and 5 minutes."
+    ] },
+    { h: "Patient cards", src: ["dsy", "cpp012"], cases: [
+      { who: "A. Cries at once", text: "Pink centrally, good tone.", answer: "Routine care: time, dry, warm, skin-to-skin, APGAR at 1 and 5 minutes, temperature every 15 minutes." },
+      { who: "B. Blue, some tone, gasping", text: "10 seconds of drying.", answer: "Keep stimulating and warming, airway open, up to 30 seconds; not breathing effectively by then: breaths." },
+      { who: "C. White and floppy", text: "No breathing at 10 seconds.", answer: "Stop stimulating: start breaths now (AO: consider an i-gel early)." }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Your partner starts the stopwatch and says 'born'. You call the time out loud and work.",
+      "Your partner shows a patient card at 10 seconds. Say what you do and do it.",
+      "Swap."
+    ] }
+  ],
+  checks: ["Kit laid out before the birth", "Time of birth called", "Dry, wet towels away, warm", "Stopped at 10 s for white and floppy", "Help asked for early"] },
+
+{ id: "s2", n: 2, title: "Breaths that move the chest", mins: 20,
+  goal: "Ventilate a newborn manikin at 40 to 60 a minute on room air, see the chest rise, and fix it when it doesn't.",
+  kit: ["A newborn manikin", "Newborn BVM and two mask sizes, suction", "A folded towel for under the shoulders", "A size 1 i-gel (training stock; AO only)"],
+  blocks: [
+    { h: "Ventilation (CPP-012-AO)", src: ["cpp012"], list: [
+      "On the back, head neutral or slightly extended; a towel under the shoulders",
+      "40 to 60 a minute; room air for the first 60 seconds",
+      "Watch the chest: effective ventilation is the most important thing you do",
+      "Still ventilating after 60 seconds: 100% oxygen at 10 L/min"
+    ] },
+    { h: "Chest not rising: MRSOPA (AO, CPP-012-AO)", src: ["cpp012"], tone: "warn", steps: [
+      "M: mask size and seal.",
+      "R: reposition the head.",
+      "S: suction the mouth then the nose, only if the airway is compromised.",
+      "O: open the mouth.",
+      "P: pressure: lock the blow-off valve for a maximum of 3 breaths, then release.",
+      "A: airway: early i-gel, size 1 (2 to 5 kg)."
+    ] },
+    { h: "AR (CPP-035-AR)", src: ["cpp035"], list: [
+      "Check mask placement and seal, and the head position; make sure the mouth is open; suction only if the airway is compromised",
+      "No valve locking or i-gel: keep ventilating and consult the EOC Clinician"
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Your partner sets one fault without telling you: a mask leak, the head flexed, or a 'plug' (a cotton ball) in the mouth.",
+      "Ventilate, say 'chest not rising', and work through the steps out loud until it rises.",
+      "Count the rate out loud for 30 seconds: 'breathe, two, three'. Swap."
+    ] }
+  ],
+  checks: ["Head neutral, towel under shoulders", "Rate 40 to 60", "Room air first, oxygen at 60 s", "Said 'chest not rising'", "Fixed it in order", "Chest rise confirmed"] },
+
+{ id: "s3", n: 3, title: "The heart rate decides", mins: 20,
+  goal: "Find the heart rate, say it out loud, and act on it: above 100, 60 to 100, or below 60 with CPR 3:1.",
+  kit: ["A newborn manikin with an umbilical stump (or a taped cord)", "Stethoscope", "Newborn BVM with oxygen tubing", "Heart rate cards (the facilitator's)"],
+  blocks: [
+    { h: "Heart rate (CPP-012-AO)", src: ["cpp012"], list: [
+      "Feel the base of the umbilical cord, or listen with a stethoscope",
+      "Above 100 and/or cyanosed: oxygen 10 L/min via tubing near the nose and mouth",
+      "60 to 100: IPPV 40 to 60 a minute with 100% oxygen at 10 L/min",
+      "Below 60: CPR 3 compressions to 1 breath, with 100% oxygen"
+    ] },
+    { h: "Newborn CPR (CPP-012-AO)", src: ["cpp012"], tone: "warn", steps: [
+      "Two thumbs on the lower third of the sternum, hands encircling the chest.",
+      "Let the chest recoil fully.",
+      "3 compressions, then pause for 1 breath: 'one-and-two-and-three-and-breathe'.",
+      "Recheck the heart rate regularly: the trend is the guide."
+    ] },
+    { h: "Patient cards", src: ["dsy", "cpp012"], cases: [
+      { who: "A. HR 130", text: "Crying, hands and feet blue.", answer: "Routine care; watch him. Persistent central cyanosis: oxygen near the face." },
+      { who: "B. HR 80", text: "Chest rising, not breathing for himself.", answer: "IPPV 40 to 60 a minute with 100% oxygen; recheck the heart rate.",
+        eoc: "\"Keep the breaths going and tell me the next heart rate. MedSTAR Kids is on the line.\"" },
+      { who: "C. HR 50", text: "Pale, limp, chest rising with breaths.", answer: "CPR 3:1 with 100% oxygen; urgent transport to the closest ED (AR: consult first).",
+        eoc: "\"Start compressions, three to one. I'll notify the hospital.\"" }
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "One person ventilates. The other finds the heart rate and says it out loud, then the facilitator shows a card.",
+      "Do what the card needs for 1 minute: on card C, swap roles at 1 minute.",
+      "Swap."
+    ] }
+  ],
+  checks: ["Heart rate found and said", "Right action for the rate", "Oxygen at 100% when needed", "3:1 with a pause for breaths", "Thumbs on the lower third"] },
+
+{ id: "s4", n: 4, title: "Warm, checked and on the way", mins: 15,
+  goal: "Keep a resuscitated newborn warm, score the APGAR, check temperature and BGL, and choose where to go.",
+  kit: ["A newborn manikin, NeoHelp suit, TransWarmer (or training ones), a beanie", "The APGAR card (CTL-061)", "A thermometer", "A phone for the call"],
+  blocks: [
+    { h: "Warmth (CPP-012-AO)", src: ["cpp012"], list: [
+      "NeoHelp suit for newborns under 37 weeks, under 2500 g, or needing resuscitation",
+      "TransWarmer (always lined) for a hypothermic or resuscitated newborn",
+      "Axillary temperature every 15 minutes; ambulance warmed to 25 degrees for transport"
+    ] },
+    { h: "APGAR and BGL (CTL-061, CPP-012-AO)", src: ["ctl061", "cpp012"], list: [
+      "APGAR at 1 and 5 minutes: appearance, pulse, grimace, activity, respiration (0 to 2 each)",
+      "BGL after any resuscitation or a temperature of 36.4 or below; 2.5 or less: the hypoglycaemia protocol"
+    ] },
+    { h: "Where to (CPP-012-AO)", src: ["cpp012"], tone: "warn", list: [
+      "Unstable: the closest ED with early notification",
+      "Stable: an appropriate maternity facility"
+    ] },
+    { h: "AR (CPP-035-AR)", src: ["cpp035"], list: [
+      "NeoHelp suit and TransWarmer: consult the EOC Clinician",
+      "BGL: consult the EOC Clinician about treatment",
+      "Transport: consult; if advised, the closest ED"
+    ] },
+    { h: "How to run it", src: ["dsy"], steps: [
+      "Put the manikin in the NeoHelp suit on a lined TransWarmer, with a beanie.",
+      "Score the APGAR from the facilitator's description at 1 and 5 minutes.",
+      "Make the call to the EOC Clinician: born when, what you did, the heart rates, now. Swap."
+    ] }
+  ],
+  checks: ["Suit on, TransWarmer lined", "Temperature every 15 min said", "APGAR scored", "BGL thought of", "Right hospital, notified early"] }
+];
+
+var END = { title: "Finish together", mins: 25,
+  steps: [
+    "Run the whole job as one crew with the student walk-through: Lucy, 31, and her baby, south of Arno Bay. The facilitator picks the ending (A, B or C). ARs use the AR version (the AO / AR switch at the top).",
+    "Then each person does the knowledge check in the microlearning on their own phone.",
+    "Write any questions for the instructor below, then send your record."
+  ] };
+
+var KEY = "dsy-stations-newborn-care";
+
+var state = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+state.ticks = state.ticks || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+var app = document.getElementById("app");
+// QR codes and printed links always point at the live site, so a pack printed from a test copy still works.
+var root = "https://dsytraining.com/";
+var here = root + "stations/newborn-care/";
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function a(text, href, cls) { var x = el("a", cls || "btn small ghost", text); x.href = href; return x; }
+function srcLine(keys) {
+  var p = el("p", "src");
+  keys.forEach(function (k, i) { if (i) p.appendChild(document.createTextNode(" · ")); var b = el(k === "dsy" ? "span" : "b", null, SRC[k]); p.appendChild(b); });
+  return p;
+}
+function header(sub) {
+  var h = el("header", "top"), b = el("a", "brand"); b.href = "#";
+  b.innerHTML = '<div class="brand-icon"><img src="../../microlearning/shared/dsy-logo.png" alt="" width="40" height="40"></div>';
+  var t = el("div"); t.appendChild(el("h1", null, "Newborn care skills stations")); t.appendChild(el("p", null, sub)); b.appendChild(t); h.appendChild(b);
+  return h;
+}
+function qr(box, url) {
+  var c = el("div", "code"); box.appendChild(c);
+  if (window.QRCode) new QRCode(c, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+function done(s) { var t = state.ticks[s.id] || {}; return s.checks.every(function (_, i) { return t[i]; }); }
+
+function block(b) {
+  var c = el("section", "card" + (b.tone ? " " + b.tone : "") + (b.src && b.src.indexOf("dsy") >= 0 ? " dsy" : ""));
+  if (b.h) c.appendChild(el("h3", null, b.h));
+  if (b.text) c.appendChild(el("p", null, b.text));
+  if (b.list) { var u = el("ul", "dots"); b.list.forEach(function (x) { u.appendChild(el("li", null, x)); }); c.appendChild(u); }
+  if (b.steps) { var o = el("ol", "steps"); b.steps.forEach(function (x) { o.appendChild(el("li", null, x)); }); c.appendChild(o); }
+  if (b.table) {
+    var t = el("table", "t"), tr = el("tr"); b.table.head.forEach(function (x) { tr.appendChild(el("th", null, x)); }); t.appendChild(tr);
+    b.table.rows.forEach(function (r) { var row = el("tr"); r.forEach(function (x) { row.appendChild(el("td", null, x)); }); t.appendChild(row); });
+    c.appendChild(t);
+  }
+  if (b.cases) b.cases.forEach(function (k) {
+    var d = el("div", "case"); d.appendChild(el("p", "who", k.who)); if (k.text) d.appendChild(el("p", null, k.text));
+    var det = el("details"); det.appendChild(el("summary", null, "Show the answer"));
+    var inner = el("div"); inner.appendChild(el("p", "answer", k.answer));
+    if (k.eoc) { var e = el("p", "answer"); e.innerHTML = "<b>EOC Clinician (role-play):</b> "; e.appendChild(document.createTextNode(k.eoc)); inner.appendChild(e); }
+    det.appendChild(inner); d.appendChild(det); c.appendChild(d);
+  });
+  if (b.choose) {
+    // pick-one toggle (e.g. CT-6 or Slishman): the choice is kept on this phone; printing shows every option
+    var ch = b.choose; c.appendChild(el("h3", null, ch.h));
+    var row = el("div", "btns noprint"), body = el("div", "stack");
+    function show() {
+      body.innerHTML = "";
+      ch.options.forEach(function (o) { if (PRINT || state[ch.key] === o.value) o.blocks.forEach(function (x) { body.appendChild(block(x)); }); });
+      if (!PRINT && !state[ch.key]) body.appendChild(el("p", "src", "Choose one to see its steps."));
+      row.querySelectorAll("button").forEach(function (x) { x.className = "btn small" + (state[ch.key] === x.value ? "" : " ghost"); });
+    }
+    ch.options.forEach(function (o) {
+      var btn = el("button", "btn small ghost", o.label); btn.type = "button"; btn.value = o.value;
+      btn.addEventListener("click", function () { state[ch.key] = o.value; save(); show(); }); row.appendChild(btn);
+    });
+    c.appendChild(row); c.appendChild(body); show();
+  }
+  if (b.src) c.appendChild(srcLine(b.src));
+  return c;
+}
+
+function stationPage(s, print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Station " + s.n + " of " + STATIONS.length));
+  var head = el("section", "stack");
+  var hq = el("div", "qr");
+  if (print) qr(hq, here + "#" + s.id);
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Station " + s.n + " · about " + s.mins + " minutes"));
+  ht.appendChild(el("h2", null, s.title)); ht.appendChild(el("p", null, s.goal));
+  if (print) ht.appendChild(el("p", "src", "Scan for this station on your phone"));
+  hq.appendChild(ht); head.appendChild(hq); f.appendChild(head);
+  f.appendChild(block({ h: "Kit", list: s.kit }));
+  s.blocks.forEach(function (b) { f.appendChild(block(b)); });
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Partner check"));
+  c.appendChild(el("p", "src", "Your partner ticks each one when they see you do it. Swap and go again."));
+  var box = el("div", "ticks"), t = state.ticks[s.id] = state.ticks[s.id] || {};
+  s.checks.forEach(function (x, i) {
+    var l = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!t[i];
+    cb.addEventListener("change", function () { t[i] = cb.checked; save(); });
+    l.appendChild(cb); l.appendChild(el("span", null, x)); box.appendChild(l);
+  });
+  c.appendChild(box); f.appendChild(c);
+  if (!print) {
+    var nav = el("div", "btns noprint"), i = STATIONS.indexOf(s);
+    nav.appendChild(a("All stations", "#", "btn small ghost"));
+    nav.appendChild(i < STATIONS.length - 1 ? a("Next: station " + (i + 2), "#" + STATIONS[i + 1].id, "btn small") : a("Finish together", "#end", "btn small"));
+    f.appendChild(nav);
+  }
+  return f;
+}
+
+function endPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Finish together"));
+  var head = el("div", "qr"); if (print) qr(head, here + "#end");
+  var ht = el("div", "stack"); ht.appendChild(el("p", "eyebrow", "Last · about " + END.mins + " minutes")); ht.appendChild(el("h2", null, END.title));
+  head.appendChild(ht); f.appendChild(head);
+  f.appendChild(block({ steps: END.steps }));
+  var links = el("div", "btns noprint");
+  links.appendChild(a("Student walk-through", "../../modules/newborn-care-ao/?mode=student", "btn small"));
+  links.appendChild(a("Knowledge check (microlearning)", "../../microlearning/newborn-care/", "btn small ghost"));
+  f.appendChild(links);
+  if (print) { f.appendChild(el("p", "printonly src", "Walk-through: " + root + "modules/newborn-care-ao/?mode=student")); return f; }
+  var c = el("section", "card"); c.appendChild(el("h3", null, "Send your record to the instructor"));
+  var nm = el("label", "field", "Names of everyone here"), ni = el("input"); ni.value = state.names || ""; ni.placeholder = "First names";
+  ni.addEventListener("input", function () { state.names = ni.value; save(); }); nm.appendChild(ni); c.appendChild(nm);
+  var qq = el("label", "field", "Questions or anything that didn't work"), qt = el("textarea"); qt.rows = 3; qt.value = state.q || "";
+  qt.addEventListener("input", function () { state.q = qt.value; save(); }); qq.appendChild(qt); c.appendChild(qq);
+  var b = el("button", "btn", "Share the record"); b.type = "button"; var msg = el("p", "src");
+  b.addEventListener("click", function () {
+    var lines = ["DSY newborn care skills stations, " + new Date().toLocaleDateString("en-AU"), "Crew: " + (state.names || "(no names)")];
+    STATIONS.forEach(function (s) {
+      var t = state.ticks[s.id] || {}, n = s.checks.filter(function (_, i) { return t[i]; }).length;
+      lines.push("Station " + s.n + " " + s.title + ": " + n + " of " + s.checks.length + " ticked");
+      s.checks.forEach(function (x, i) { if (!t[i]) lines.push("  not ticked: " + x); });
+    });
+    if (state.q) lines.push("Questions: " + state.q);
+    var text = lines.join("\n");
+    if (navigator.share) { navigator.share({ title: "Newborn care skills stations", text: text }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { msg.textContent = "Copied. Paste it into a message to your instructor."; }, function () { msg.textContent = text; });
+  });
+  c.appendChild(b); c.appendChild(msg);
+  var r = el("button", "btn small ghost", "Clear the ticks for the next group"); r.type = "button";
+  r.addEventListener("click", function () { if (confirm("Clear all ticks, names and questions on this phone?")) { state = { ticks: {} }; save(); go(); } });
+  c.appendChild(r);
+  f.appendChild(c);
+  return f;
+}
+
+function setupPage(print) {
+  var f = document.createDocumentFragment();
+  if (!print) f.appendChild(header("Instructor setup"));
+  f.appendChild(el("h2", null, "Instructor setup sheet"));
+  f.appendChild(block({ h: "The night at a glance", table: { head: ["Time", "What"], rows: [
+    ["Before", "Everyone does the microlearning \"Newborn care and resuscitation\" (about 20 min). Send the link a few days ahead. ARs use the AR version."],
+    ["0:00", "Safety: manikins only; positions practised clothed, on a mat, with willing colleagues. Newborn resuscitation can stir up personal memories: say so at the start, and let people step out. Split into pairs or threes."],
+    ["0:05", "Rotate through stations 1 to 4 (about 15 to 20 min each). Partners tick the checks on the phone."],
+    ["about 1:15", "Finish together: the student walk-through as one crew, then the knowledge check."],
+    ["End", "Share the record with the instructor. Pack up and reset."]
+  ] } }));
+  var kit = el("section", "card"); kit.appendChild(el("h3", null, "Kit by station"));
+  STATIONS.forEach(function (s) { kit.appendChild(el("p", null, s.n + ". " + s.title)); var u = el("ul", "dots"); s.kit.forEach(function (x) { u.appendChild(el("li", null, x)); }); kit.appendChild(u); });
+  f.appendChild(kit);
+  f.appendChild(block({ h: "Set up", src: ["dsy"], steps: [
+    "Tape each station's printed page (with its QR code) at the station, or print one pack per pair.",
+    "Station 1: a newborn manikin, warm towels, beanie, newborn BVM and suction, NeoHelp suit and TransWarmer, a stopwatch.",
+    "Station 2: a newborn manikin, newborn BVM with two mask sizes, suction, a towel, a cotton ball, a training i-gel size 1.",
+    "Station 3: a newborn manikin with a cord stump, stethoscope, BVM with oxygen tubing, heart rate cards A, B and C.",
+    "Station 4: a newborn manikin, NeoHelp suit, TransWarmer, beanie, thermometer, the APGAR card, a phone.",
+    "Leave this page open on one phone so the group can find the finish."
+  ] }));
+  f.appendChild(block({ h: "Pack up and reset", src: ["dsy"], list: [
+    "Manikins cleaned as your station does; BVMs and masks cleaned or replaced.",
+    "NeoHelp suits and TransWarmers that were opened: replace before they go back on the truck.",
+    "A quick check-in with the group: a baby who doesn't breathe can bring up personal stories.",
+    "On the phone used for ticks: Finish together > Clear the ticks for the next group."
+  ] }));
+  var q = el("section", "card"); q.appendChild(el("h3", null, "Station links"));
+  var row = el("div", "stack");
+  STATIONS.concat([{ id: "end", n: "", title: END.title }]).forEach(function (s) {
+    var x = el("div", "qr"); qr(x, here + "#" + s.id); var t = el("div"); t.appendChild(el("b", null, (s.n ? "Station " + s.n + ": " : "") + s.title));
+    t.appendChild(el("p", "src", here + "#" + s.id)); x.appendChild(t); row.appendChild(x);
+  });
+  q.appendChild(row); f.appendChild(q);
+  return f;
+}
+
+function home() {
+  var f = document.createDocumentFragment();
+  f.appendChild(header("A practical night you can run as a team"));
+  var i = el("section", "stack");
+  i.appendChild(el("p", null, "Four stations to practise newborn resuscitation, then one full job together. Ambulance Responders do every station: the AR boxes say what changes. Work in pairs or threes. At each station, read the page, practise, and have your partner tick the checks."));
+  var pre = el("div", "card warn"); pre.appendChild(el("h3", null, "Before you start"));
+  pre.appendChild(el("p", null, "Everyone does the microlearning \"Newborn care and resuscitation\" first (about 20 minutes)."));
+  var pb = el("div", "btns"); pb.appendChild(a("Open the microlearning", "../../microlearning/newborn-care/", "btn small")); pre.appendChild(pb);
+  i.appendChild(pre); f.appendChild(i);
+  var list = el("nav", "stack");
+  STATIONS.forEach(function (s) {
+    var d = a("", "#" + s.id, "door" + (done(s) ? " done" : "")); d.appendChild(el("span", "n", done(s) ? "✓" : String(s.n)));
+    var t = el("div"); t.appendChild(el("b", null, s.title)); t.appendChild(el("small", null, "About " + s.mins + " minutes")); d.appendChild(t); list.appendChild(d);
+  });
+  var e = a("", "#end", "door alt"); e.appendChild(el("span", "n", "★")); var et = el("div"); et.appendChild(el("b", null, END.title));
+  et.appendChild(el("small", null, "Full job, knowledge check, send your record")); e.appendChild(et); list.appendChild(e);
+  f.appendChild(list);
+  var ins = el("div", "btns"); ins.appendChild(a("Instructor setup sheet", "#setup")); ins.appendChild(a("Print all pages or save as PDF", "#print"));
+  f.appendChild(ins);
+  f.appendChild(el("p", "foot", "Steps come from " + [SRC.cpp014, SRC.cpp037, SRC.c010, SRC.c011, SRC.c025, SRC.cpp025, SRC.app].join(", ") +
+    ". The review date of CPPRO-025 (2022) has passed: check the SAAS Clinical app for a newer version. Co-Phenylcaine for the NPA follows the DSY lead instructor. Dashed boxes are DSY-written for practice. Training resource only: it does not replace the SAAS protocols or advice from the EOC Clinician."));
+  return f;
+}
+
+function printAll() {
+  var f = document.createDocumentFragment();
+  var bar = el("div", "btns noprint"); var pb = el("button", "btn", "Print or save as PDF"); pb.type = "button"; pb.onclick = function () { window.print(); };
+  bar.appendChild(pb); bar.appendChild(a("Back", "#")); f.appendChild(bar);
+  f.appendChild(header("Instructor setup")); f.appendChild(setupPage(true)); f.appendChild(el("div", "pagebreak"));
+  STATIONS.forEach(function (s) { f.appendChild(header("Station " + s.n)); f.appendChild(stationPage(s, true)); f.appendChild(el("div", "pagebreak")); });
+  f.appendChild(header("Finish together")); f.appendChild(endPage(true));
+  return f;
+}
+
+var PRINT = false;
+function go() {
+  var h = location.hash.slice(1); PRINT = h === "print"; var s = STATIONS.filter(function (x) { return x.id === h; })[0];
+  app.innerHTML = "";
+  app.appendChild(s ? stationPage(s) : h === "end" ? endPage() : h === "setup" ? setupPage() : h === "print" ? printAll() : home());
+  if (h === "print") app.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", go);
+go();
+</script>
+</body>
+</html>

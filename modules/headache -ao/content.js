@@ -5,7 +5,11 @@
    Management for analgesia, CTL-066 ROSIER+ACT, and CPP-016-AO Stroke / CPP-062-AO Sepsis for the variations. Local
    Code Stroke notification follows the DSY lead instructor's guidance. The BGL, head-up positioning and airway
    planning are general teaching. The story, scene, observations, crew roles, timings and EOC Clinician replies are
-   written by DSY for training. */
+   written by DSY for training.
+   Short Ambulance Responder version (?scope=ar) added 29 Nov 2026: no AR headache protocol. The AR story uses CPP-025-AR
+   Basic Care (clinical support, the consult before transport), CPP-039-AR Stroke (FAST) and CPP-036-AR Pain
+   (paracetamol); no ibuprofen or ondansetron; the EOC Clinician advises transport and an RV with the paramedics, as in
+   the AO story (owner's choice, 29 Nov 2026). */
 window.MODULE = {
   flow: true,
   scenario: true,                     // facilitator / student toggle; break points (see /microlearning/README.md)
@@ -30,16 +34,20 @@ window.MODULE = {
       { box: { title: "Learning objectives", items: [
         "Take a thorough headache history: onset, triggers, past headaches",
         "Check for all ten CPP-061-AO red flags",
-        "Do a ROSIER (CTL-066) and know that a negative result doesn't make a headache benign",
-        "Prioritise transport and request clinical support when there's a red flag",
-        "Give analgesia per CPP-013-AO and ondansetron per CPP-047-AO",
+        { scope: "ao", text: "Do a ROSIER (CTL-066) and know that a negative result doesn't make a headache benign" },
+        { scope: "ao", text: "Prioritise transport and request clinical support when there's a red flag" },
+        { scope: "ao", text: "Give analgesia per CPP-013-AO and ondansetron per CPP-047-AO" },
+        { scope: "ar", text: "Do a FAST (CPP-039-AR) and know that a negative result doesn't make a headache benign" },
+        { scope: "ar", text: "Request clinical support and consult the EOC Clinician when there's a red flag (CPP-025-AR)" },
+        { scope: "ar", text: "Give pain relief per CPP-036-AR, knowing ibuprofen and ondansetron are not at AR level" },
         "Recognise deterioration, update the EOC Clinician, and give an ISBAR handover"
       ] } },
       { box: { title: "Required equipment", items: [
         "Response bag, Corpuls3, BGL meter, pen torch, manual BP cuff",
-        "Paracetamol 500 mg tablets, ondansetron 4 mg ODT, water",
+        { scope: "ao", text: "Paracetamol 500 mg tablets, ondansetron 4 mg ODT, water" },
+        { scope: "ar", text: "Paracetamol 500 mg tablets, water" },
         "Suction, BVM, stretcher, blanket, PPE, ePCR tablet, phone",
-        "ROSIER+ACT card (CTL-066)"
+        { scope: "ao", text: "ROSIER+ACT card (CTL-066)" }
       ] } },
       { box: { title: "Timing and resources", items: [
         "Pre-brief about 10 minutes; walk-through 35 to 45 minutes; debrief 10 to 15 minutes",
@@ -53,7 +61,38 @@ window.MODULE = {
       ] } }
     ] },
 
-    { title: "Pre-brief: the AO headache protocol", blocks: [
+    { scope: "ar", title: "Pre-brief: what an AR does", blocks: [
+      { text: "About 10 minutes. Read this together before the scenario. There is no AR headache protocol: this scenario uses CPP-025-AR Basic Care and Life Support, CPP-039-AR Stroke and CPP-036-AR Pain Management, with the red flags from the AO protocol (CPP-061-AO) to recognise a serious headache." },
+      { steps: [
+        { t: "Basic care and life support (CPP-025-AR)" },
+        { t: "History, pain and neuro assessment", text: "A thorough history is crucial. A pain score, FAST (CPP-039-AR) and gait." },
+        { t: "Check the red flags", text: "Any red flag: request clinical support (CPP-025-AR) and consult the EOC Clinician." },
+        { t: "A FAST sign", text: "Manage as per Stroke CPP-039-AR." },
+        { t: "Fever, rash, neck stiffness or confusion", text: "There is no AR sepsis protocol: request clinical support and consult the EOC Clinician." },
+        { t: "Symptom relief", text: "The patient's own headache plan and medicines; pain relief per CPP-036-AR. No ibuprofen or ondansetron at AR level." },
+        { t: "Consult before transport", text: "The EOC Clinician may advise: transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring until clinical support arrives (CPP-025-AR)." }
+      ] },
+      { box: { title: "The ten red flags (from CPP-061-AO)", tone: "no", items: [
+        "Sudden onset severe thunderclap or uncharacteristic headache",
+        "Sudden onset or severe headache triggered by cough, exertion or sexual activity",
+        "Severe headache with signs of systemic illness (altered conscious state, neck stiffness, fever, rash, vomiting, confusion)",
+        "Headache with a current or resolved neurological sign and/or altered consciousness",
+        "First severe headache in a patient over 50",
+        "New headache with a history of cancer or HIV",
+        "Persistent headache worsening over hours to days",
+        "Severe headache in pregnancy, with or without hypertension",
+        "Headache with recent head trauma",
+        "Features of raised intracranial pressure: worse lying down or on waking, with nausea and/or vomiting"
+      ] } },
+      { box: { title: "General teaching (not in the protocol)", tone: "warn", items: [
+        "Check the BGL: CPP-025-AR asks for it particularly with an altered conscious state",
+        "A thunderclap headache is often described as \"the worst headache of my life\"",
+        "FAST looks for stroke; a bleed around the brain can have no focal signs",
+        "Head-up positioning, suction ready and an airway plan for a patient whose GCS is falling"
+      ] } }
+    ] },
+
+    { scope: "ao", title: "Pre-brief: the AO headache protocol", blocks: [
       { text: "About 10 minutes. Read this together before the scenario." },
       { steps: [
         { t: "Basic care and life support" },
@@ -157,7 +196,27 @@ window.MODULE = {
       } }
     ] },
 
-    { title: "ROSIER and the working picture", blocks: [
+    { scope: "ar", title: "FAST and the working picture", blocks: [
+      { table: { title: "FAST for Ian (CPP-039-AR)", table: { head: ["Item", "Ian"], rows: [
+        ["Face: new droop?", "No"], ["Arms: new weakness or drift?", "No"], ["Speech: slurred or wrong words?", "No"], ["Time", "Headache onset about 1340"]
+      ] } } },
+      { breakpoint: { title: "A negative FAST", type: "Decision making",
+        prompts: ["Why do a FAST on a headache?", "What does a negative FAST mean for Ian?", "Is he safe to stay at the caravan park?", "What's your plan?"],
+        expected: [
+          "Any FAST sign means a possible stroke: Stroke CPP-039-AR",
+          "No FAST signs, so not the stroke pathway. It doesn't rule out a bleed around the brain or meningitis",
+          "No: red flags. Request clinical support and consult the EOC Clinician",
+          "Driver requests the Port Lincoln paramedics; treat symptoms; consult the EOC Clinician about transport"
+        ],
+        teaching: ["Red flags in the history drive your concern, not FAST alone", "SAAS clinicians aren't aiming to diagnose (CPP-061-AO)"],
+        realJob: "\"FAST is negative\" is not the same as \"he's OK\". Say the red flags out loud.",
+        decisions: [{ q: "FAST is negative. What does that change for Ian?", options: ["He can stay home", "He's not on the stroke pathway, but his red flags still mean clinical support and the EOC Clinician consult", "Nothing needs to happen"], answer: 1,
+          why: "A FAST sign means Stroke CPP-039-AR. Without one, the red flags still point to a serious cause: request clinical support and consult the EOC Clinician (CPP-025-AR)." }]
+      } },
+      { text: "1438: clinical support requested (paramedics from Port Lincoln, about 45 minutes).", muted: true }
+    ] },
+
+    { scope: "ao", title: "ROSIER and the working picture", blocks: [
       { table: { title: "ROSIER for Ian (CTL-066)", table: { head: ["Item", "Ian"], rows: [
         ["Loss of consciousness or syncope", "No (0)"], ["Seizure activity", "No (0)"],
         ["New acute asymmetric face, arm or leg weakness", "No (0)"], ["New acute speech disturbance", "No (0)"],
@@ -180,14 +239,29 @@ window.MODULE = {
     ] },
 
     { title: "Symptom relief", blocks: [
-      { box: { title: "Ondansetron 4 mg ODT (CPP-047-AO)", tiles: true, steps: [
+      { scope: "ar", breakpoint: { title: "Pain relief at AR level", type: "Practical skill",
+        prompts: ["What pain relief can you give, and what do you check?", "Ibuprofen or ondansetron?", "He feels sick: what can you do?", "If the pain eases, does that reassure you?"],
+        expected: [
+          "Paracetamol 1000 mg oral: none in the past 4 hours (CPP-036-AR). He can swallow safely",
+          "No: neither is at AR level",
+          "Posture of comfort, a vomit bag, suction ready, lights low (CPP-025-AR). Tell the EOC Clinician",
+          "No: relief from effective analgesia is not evidence of a benign cause (CPP-061-AO)"
+        ],
+        teaching: ["Symptom relief matters, but the real treatment is getting him to hospital", "Keep reducing light and noise"],
+        realJob: "Don't let a better pain score talk you out of the red flags.",
+        decisions: [{ q: "Ian is nauseated. What can an AR crew give for it?", options: ["Ondansetron 4 mg ODT", "No antiemetic: basic care, suction ready, and tell the EOC Clinician", "A second paracetamol"], answer: 1,
+          why: "Ondansetron is in CPP-047-AO and listed for AOs and above in the SAAS Clinical app, not ARs." }],
+        cards: [{ q: "The headache eases after paracetamol. Is that reassuring?", a: "No. Headaches with symptomatic relief from effective analgesia is not evidence of a benign cause (CPP-061-AO)." }]
+      } },
+      { scope: "ar", text: "1440: paracetamol 1000 mg oral.", muted: true },
+      { scope: "ao", box: { title: "Ondansetron 4 mg ODT (CPP-047-AO)", tiles: true, steps: [
         { t: "Indication", text: "Nausea, and to make transport safe." },
         { t: "Contraindications", text: "Allergy to ondansetron or the formulation; apomorphine for Parkinson's. Ian: none." },
         { t: "Precautions", text: "Prolonged QT, AF or heart failure, low magnesium or potassium. Ask him. Ian: none known." },
         { t: "Give", text: "With dry hands, place the ODT on top of his tongue. Let it dissolve, then swallow." },
         { t: "Record", text: "Dose, route and time. Still vomiting, or more than one precaution: consult the EOC Clinician." }
       ] } },
-      { breakpoint: { title: "Analgesia and antiemetic", type: "Practical skill",
+      { scope: "ao", breakpoint: { title: "Analgesia and antiemetic", type: "Practical skill",
         prompts: ["What analgesia can you give, and what do you check?", "Ibuprofen?", "Show us the ondansetron.", "If the pain eases, does that reassure you?"],
         expected: [
           "Paracetamol 1000 mg oral: none in the past 4 hours (CPP-013-AO). He can swallow safely",
@@ -201,7 +275,7 @@ window.MODULE = {
           why: "CPP-047-AO: with dry hands place the ODT on top of the patient's tongue; direct the patient to allow it to dissolve, then swallow." }],
         cards: [{ q: "The headache eases after paracetamol. Is that reassuring?", a: "No. Headaches with symptomatic relief from effective analgesia is not evidence of a benign cause (CPP-061-AO)." }]
       } },
-      { text: "1440: paracetamol 1000 mg oral. 1442: ondansetron 4 mg ODT.", muted: true }
+      { scope: "ao", text: "1440: paracetamol 1000 mg oral. 1442: ondansetron 4 mg ODT.", muted: true }
     ] },
 
     { title: "Reassessment", blocks: [
@@ -222,7 +296,11 @@ window.MODULE = {
         decisions: [{ q: "Ian's GCS drops from 15 to 14 and he's confused. What now?", options: ["Wait 15 minutes and recheck", "Update the EOC Clinician and leave now, meeting clinical support en route if possible", "Give more paracetamol"], answer: 1,
           why: "Any red flag: prioritise transport and request clinical support (CPP-061-AO). A falling conscious state makes that more urgent; keep the EOC Clinician informed." }]
       } },
-      { box: { title: "EOC Clinician update (story)", items: [
+      { scope: "ar", box: { title: "The EOC Clinician consult (story)", items: [
+        "Driver: \"62 year old male, sudden thunderclap headache 1 hour ago, first ever, neck stiffness, nausea, photophobia. FAST negative. Now GCS 14 and confused, BP 182/106. Paracetamol given. Paramedics requested at 1438. Requesting advice on treatment and transport.\"",
+        "EOC Clinician: \"Transport towards Port Lincoln now. The paramedics will meet you on the Lincoln Highway for an RV, and I'll let Port Lincoln Hospital know. GCS every 5 minutes. Call me if anything changes.\" (Transport and RV with clinical support en route, CPP-025-AR.)"
+      ] } },
+      { scope: "ao", box: { title: "EOC Clinician update (story)", items: [
         "Driver: \"62 year old male, sudden thunderclap headache 1 hour ago, first ever, neck stiffness, nausea, photophobia. ROSIER 0. Now GCS 14 and confused, BP 182/106. Paracetamol and ondansetron given. Paramedics requested. Leaving for Port Lincoln now.\"",
         "EOC Clinician: \"Agree. Go now, I'll arrange for the paramedics to meet you on the Lincoln Highway and I'll let Port Lincoln Hospital know. GCS every 5 minutes. Call me if anything changes.\""
       ] } }
@@ -240,7 +318,9 @@ window.MODULE = {
         teaching: ["Have the deterioration plan before you leave the scene", "Smooth driving matters"],
         teachingNote: "Positioning, airway planning and driving are general teaching, from the scenario.",
         realJob: "Thirty-five minutes in the back with a deteriorating patient is a long time. Suction assembled, within reach, before you move.",
-        decisions: [{ q: "What does CPP-061-AO say about transport for Ian?", options: ["Transport only if he asks", "Prioritise transport and request clinical support, to an appropriate facility", "Treat and discharge with EOC advice"], answer: 1,
+        decisions: [{ scope: "ar", q: "Who decides how Ian is transported at AR level?", options: ["The crew, on their own", "The EOC Clinician, after the consult: here, transport and RV with the paramedics en route", "Ian's wife"], answer: 1,
+          why: "CPP-025-AR: clinical consultation with the EOC Clinician is required before transport. The options are transport and cancellation of clinical support, transport and RV en route, or monitoring until clinical support arrives." },
+          { scope: "ao", q: "What does CPP-061-AO say about transport for Ian?", options: ["Transport only if he asks", "Prioritise transport and request clinical support, to an appropriate facility", "Treat and discharge with EOC advice"], answer: 1,
           why: "Any patient with a red flag: prioritise transport and request clinical support. Transport to an appropriate facility (CPP-061-AO)." }]
       } }
     ] },
@@ -287,11 +367,43 @@ window.MODULE = {
     ] },
 
     { title: "Scenario variations", optional: true, collapsed: true, chip: "Optional", blocks: [
-      { box: { title: "1. Meningitis", text: "A 28 year old backpacker: headache worsening over 6 hours, fever 38.9, neck stiffness, photophobia, a non-blanching rash, increasingly confused, GCS 13. Suspected infection or meningococcal septicaemia: manage as per Sepsis CPP-062-AO (febrile with an altered conscious state: consult the EOC Clinician about ceftriaxone). Prioritise transport, request clinical support." } },
-      { box: { title: "2. Stroke signs", text: "Ian has right facial droop, right arm weakness and slurred speech, onset 90 minutes ago, ROSIER +3. Neuro signs: manage as per Stroke CPP-016-AO (9-hour window; consult the EOC Clinician about Code Stroke to Port Lincoln Hospital; local notification: the EOC Clinician may contact the hospital and/or the crew notifies by GRN radio)." } },
+      { scope: "ar", box: { title: "1. Meningitis", text: "A 28 year old backpacker: headache worsening over 6 hours, fever 38.9, neck stiffness, photophobia, a non-blanching rash, increasingly confused, GCS 13. There is no AR sepsis protocol and no ceftriaxone at AR level: basic care, oxygen if needed, request clinical support and consult the EOC Clinician straight away (CPP-025-AR)." } },
+      { scope: "ar", box: { title: "2. Stroke signs", text: "Ian has right facial droop, right arm weakness and slurred speech, onset 90 minutes ago. A positive FAST: manage as per Stroke CPP-039-AR. Request clinical support and consult the EOC Clinician regarding treatment and transport." } },
+      { scope: "ao", box: { title: "1. Meningitis", text: "A 28 year old backpacker: headache worsening over 6 hours, fever 38.9, neck stiffness, photophobia, a non-blanching rash, increasingly confused, GCS 13. Suspected infection or meningococcal septicaemia: manage as per Sepsis CPP-062-AO (febrile with an altered conscious state: consult the EOC Clinician about ceftriaxone). Prioritise transport, request clinical support." } },
+      { scope: "ao", box: { title: "2. Stroke signs", text: "Ian has right facial droop, right arm weakness and slurred speech, onset 90 minutes ago, ROSIER +3. Neuro signs: manage as per Stroke CPP-016-AO (9-hour window; consult the EOC Clinician about Code Stroke to Port Lincoln Hospital; local notification: the EOC Clinician may contact the hospital and/or the crew notifies by GRN radio)." } },
       { box: { title: "3. Knock to the head on warfarin", text: "Ian tripped over a guy rope 2 hours ago and hit his head on the caravan step. Now a worsening headache, nausea and one vomit. He's on warfarin. Red flags: recent head trauma, worsening headache. Prioritise transport, request clinical support." } },
       { box: { title: "4. Pregnant and severe headache", text: "A 31 year old at 34 weeks with a severe headache and BP 164/108. Red flag: severe headache in pregnancy, with or without hypertension. Prioritise transport, request clinical support." } },
       { box: { title: "5. Rapid deterioration", text: "During transport Ian's GCS drops to 9, he vomits and can't protect his airway, SpO2 91%. Side position, suction, BVM if needed; update the EOC Clinician; meet the paramedics." } }
     ] }
-  ]
+  ],
+
+  /* ---------- Short Ambulance Responder version (no AR headache protocol): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [
+      ["red flags, ROSIER, medicines", "red flags, FAST, medicines"],
+      ["ROSIER 0, no focal signs.", "FAST negative, no focal signs."],
+      ["Paracetamol 1 g oral at 1440, ondansetron 4 mg ODT at 1442. Ibuprofen withheld.", "Paracetamol 1 g oral at 1440. No ibuprofen or ondansetron (not at AR level)."],
+      ["How did you handle a negative ROSIER", "How did you handle a negative FAST"],
+      ["Neuro signs on ROSIER + ACT: stroke protocol. Suspected infection: sepsis protocol", "A FAST sign: Stroke CPP-039-AR. Suspected infection: no AR sepsis protocol, consult"],
+      ["A negative ROSIER and a better pain score", "A negative FAST and a better pain score"],
+      ["Treat the symptoms: their own plan, analgesia per CPP-013-AO, ondansetron per CPP-047-AO", "Treat the symptoms: their own plan, pain relief per CPP-036-AR. No ibuprofen or ondansetron at AR level"],
+      ["Any red flag: prioritise transport and request clinical support; consult the EOC Clinician if support isn't available", "Any red flag: request clinical support and consult the EOC Clinician regarding treatment and transport (CPP-025-AR)"],
+      ["Any red flag: prioritise transport and request clinical support", "Any red flag: request clinical support and consult the EOC Clinician"],
+      ["Red flags: prioritise transport and request clinical support", "Red flags: request clinical support and consult the EOC Clinician"],
+      ["prioritise transport and request clinical support", "request clinical support and consult the EOC Clinician about transport"],
+      ["Prioritise transport, request clinical support.", "Request clinical support and consult the EOC Clinician."],
+      ["volunteer AO from", "volunteer AR from"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"],
+      ["CPP-013-AO", "CPP-036-AR"], ["CPP-004-AO", "CPP-025-AR"]
+    ],
+    title: "Headache - AR",
+    subtitle: "Walk-through scenario: 2-person volunteer AR crew",
+    lead: "A sudden, severe headache with red flags for a two-person volunteer AR crew. There is no AR headache protocol, so this version is about the red flags, a negative FAST that doesn't reassure, pain relief at AR level, clinical support, the EOC Clinician consult and an RV with the paramedics. Use the Facilitator version to run it as a group, or send the Student version to work through on a phone.",
+    protocol: {
+      code: "CPP-025-AR", name: "Basic Care and Life Support - AR", version: "v2.0 (4 January 2019)", exported: "31 August 2026",
+      also: [{ code: "CPP-039-AR", name: "Stroke - AR" }, { code: "CPP-036-AR", name: "Pain Management - AR" }]
+    },
+    relatedCodes: ["CPP-061-AO"],
+    footerNotes: ["This is DSY's training scenario: the patient, story, observations, timings and EOC Clinician replies are fictional. Check it with your lead instructor.",
+      "There is no AR headache protocol. The red flags are from the AO protocol CPP-061-AO. Ibuprofen, ondansetron and ceftriaxone are not at AR level (SAAS Clinical app)."]
+  }
 };

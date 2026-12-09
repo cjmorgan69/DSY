@@ -8,7 +8,10 @@
    The PLST and NDB models, the stressors, unmet needs and de-escalation points are from the SAAS CEP Semester 2 2026
    Dementia session (facilitator guide and PowerPoint, owner's files, not in the repo).
    Words: Dementia Australia "Dementia Language Guidelines" (2021, owner's PDF).
-   The case (Jo-Anne), checker scenarios and the practical are DSY-written for the owner to review. */
+   The case (Jo-Anne), checker scenarios and the practical are DSY-written for the owner to review.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-052-AR Acute Behavioural Disturbance - AR v2.0
+   (1 September 2024): risk assessment, MSE, request clinical support, the EOC Clinician consult and SAPOL; no oral
+   sedation, SAT or Mental Health Act steps at AR level (owner approved the list of AR changes). */
 
 var M = window.MODULE = {
   flow: true,
@@ -54,6 +57,7 @@ var M = window.MODULE = {
   panels: [
     { title: "Introduction", open: true, blocks: [
       { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Behaviour is communication" } },
+      { scope: "ar", box: { title: "Watching as an Ambulance Responder", tone: "warn", text: "The video follows the AO protocol (CPP-017-AO). Near the end it says the EOC Clinician may recommend oral lorazepam or olanzapine: that is AO only. For an AR (CPP-052-AR): basic care, a risk assessment and an MSE, request clinical support, consult the EOC Clinician regarding treatment and transport, and consider SAPOL where necessary." } },
       { text: "People living with dementia often need ambulance care. Changed behaviours can be one of the hardest parts of that care: agitation, aggression, anxiety, refusing assessment, wandering, asking the same question again and again, or distress during transport or treatment." },
       { text: "It's easy to focus on the behaviour itself. This module looks at what may be driving it, and how understanding the cause can make care safer and kinder, for the patient and for you." },
       { box: { title: "Three ideas to carry through", tone: "warn", items: [
@@ -169,7 +173,7 @@ var M = window.MODULE = {
           var why = ["Breathing " + v.breath + ", vocalisation " + v.voc + ", face " + v.face + ", body language " + v.body + ", consolability " + v.cons];
           var actions = [];
           if (total > 0) {
-            actions.push("A higher score means more behaviours that indicate pain (CTL-094). Look for the source, and treat pain as per CPP-013-AO: reassurance, posture, splinting, temperature control, then analgesia");
+            actions.push("A higher score means more behaviours that indicate pain (CTL-094). Look for the source, and treat pain as per " + (window.MODULE_SCOPE === "ar" ? "CPP-036-AR" : "CPP-013-AO") + ": reassurance, posture, splinting, temperature control, then analgesia");
             actions.push("Score again after treatment, and record both scores");
           } else {
             actions.push("No observable pain behaviours now. Keep looking for other unmet needs, and score again if the behaviour changes");
@@ -192,7 +196,8 @@ var M = window.MODULE = {
     ] },
 
     { title: "Assess: risk, escalation and mental state", blocks: [
-      { text: "CPP-017-AO starts with basic care and three assessments: a risk assessment (CTL-011), a Mental State Examination (CTL-056), and a SAT score (CTL-053). The early risk assessment tells you whether you need more SAAS or SAPOL resources to manage the patient safely." },
+      { scope: "ar", text: "CPP-052-AR starts with basic care and two assessments: a risk assessment (CTL-011) and a Mental State Examination (CTL-056). An early risk assessment tells you whether you need more SAAS or SAPOL resources to manage the patient safely." },
+      { scope: "ao", text: "CPP-017-AO starts with basic care and three assessments: a risk assessment (CTL-011), a Mental State Examination (CTL-056), and a SAT score (CTL-053). The early risk assessment tells you whether you need more SAAS or SAPOL resources to manage the patient safely." },
       { box: { title: "Risk assessment (CTL-011)", items: [
         "Dementia is on the list of risk factors for violent behaviour: a person may be agitated because of paranoid delusions",
         "Organic brain disorder (head injury, metabolic disturbance, delirium) is another",
@@ -211,7 +216,7 @@ var M = window.MODULE = {
         ["M", "Mumbling: slurred or incoherent speech, repeating the same questions or statements"],
         ["P", "Pacing: a reliable sign of increasing agitation. Also staggering, waving arms, clenched or shaking fists"]
       ] } } },
-      { table: { title: "SAT: Sedation Assessment Tool (CTL-053)", text: "The SAT may be used to measure both agitation and sedation (CPP-017-AO).", table: { head: ["Score", "Responsiveness", "Speech"], rows: [
+      { scope: "ao", table: { title: "SAT: Sedation Assessment Tool (CTL-053)", text: "The SAT may be used to measure both agitation and sedation (CPP-017-AO).", table: { head: ["Score", "Responsiveness", "Speech"], rows: [
         ["+3", "Combative, violent, out of control", "Continual loud outburst"],
         ["+2", "Very anxious and agitated", "Loud outbursts"],
         ["+1", "Anxious, restless", "Normal, talkative"],
@@ -220,7 +225,7 @@ var M = window.MODULE = {
         ["-2", "Responds to physical stimulation", "Few recognisable words"],
         ["-3", "No response to stimulation", "Nil"]
       ] } } },
-      { box: { title: "Mental State Examination (CTL-056)", text: "CPP-017-AO: an MSE must be completed and documented for a patient with an acute behavioural disturbance.", items: [
+      { box: { title: "Mental State Examination (CTL-056)", text: "An MSE as per CTL-056 is part of the protocol at AO and AR level. CPP-017-AO adds that it must be completed and documented.", items: [
         "Appearance: posture, body habits, grooming, gait",
         "Behaviour: mannerisms, eye contact, motor activity, restless or agitated, inappropriate actions",
         "Conversation: quantity, rate, volume",
@@ -239,7 +244,8 @@ var M = window.MODULE = {
     ] },
 
     { title: "De-escalate", blocks: [
-      { text: "CPP-017-AO asks you to use de-escalation skills, with attention to personal space, body language, eye contact, voice tone and style, reassurance of safety, STAMP and LOWLINE. Care must be voluntary where possible." },
+      { scope: "ar", text: "CPP-052-AR doesn't list the de-escalation steps. The tools below (LOWLINE, STAMP) and the CEP session points are general teaching that suits every crew: CPP-017-AO asks AOs to use them." },
+      { scope: "ao", text: "CPP-017-AO asks you to use de-escalation skills, with attention to personal space, body language, eye contact, voice tone and style, reassurance of safety, STAMP and LOWLINE. Care must be voluntary where possible." },
       { box: { title: "LOWLINE (CTL-123)", tiles: true, steps: [
         { t: "Listen", text: "To what the issue is and to the patient's concerns. Use non-directive, non-intrusive verbal feedback so they know they're heard." },
         { t: "Offer", text: "Reflective comments that show you've heard their concerns and that validate what they're experiencing." },
@@ -269,7 +275,24 @@ var M = window.MODULE = {
       ] } }
     ] },
 
-    { title: "When de-escalation isn't enough (CPP-017-AO)", blocks: [
+    /* ---------- AR: the Ambulance Responder protocol (CPP-052-AR) ---------- */
+    { scope: "ar", title: "The AR protocol (CPP-052-AR)", blocks: [
+      { box: { title: "Acute behavioural disturbance: Ambulance Responders", tone: "warn",
+        check: { q: "As an AR, de-escalation isn't settling the patient. Can you give oral sedation?", a: "No. Oral lorazepam and olanzapine are in the AO protocol, on EOC Clinician consult. As an AR: request clinical support, consult the EOC Clinician regarding treatment and transport, and consider SAPOL where necessary." },
+        steps: [
+          { t: "Basic care", text: "And a risk assessment as per CTL-011, and an MSE as per CTL-056." },
+          { t: "Request clinical support" },
+          { t: "Consult the EOC Clinician regarding treatment and transport", text: "They may advise: transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring the patient until clinical support arrives." },
+          { t: "SAPOL", text: "Should be considered to assist where necessary." }
+        ] } },
+      { box: { title: "Not in the AR protocol", items: [
+        "Oral lorazepam and olanzapine (CPP-017-AO, on EOC Clinician consult)",
+        "The SAT score (CTL-053)",
+        "The Mental Health Act 2009 care and control steps"
+      ] } }
+    ] },
+
+    { scope: "ao", title: "When de-escalation isn't enough (CPP-017-AO)", blocks: [
       { box: { title: "Always", tone: "warn", items: [
         "Care must be provided on a voluntary basis where possible",
         "Restrictive practices are measures of last resort. Prioritise de-escalation, communication and the least restrictive option",
@@ -315,7 +338,8 @@ var M = window.MODULE = {
       ] } },
       { links: [
         { label: "SAAS Clinical app", href: "https://clinical.saambulance.sa.gov.au" },
-        { label: "CPP-017-AO Acute Behavioural Disturbance (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Acute%20Behavioural%20Disturbance%20-%20AO.pdf" },
+        { scope: "ar", label: "CPP-052-AR Acute Behavioural Disturbance - AR (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Acute%20Behavioural%20Disturbance%20-%20AR.pdf" },
+        { scope: "ao", label: "CPP-017-AO Acute Behavioural Disturbance (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/home/Acute%20Behavioural%20Disturbance%20-%20AO.pdf" },
         { label: "CTL-094 PAINAD (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/checklists/PAINAD%20(Advanced%20Dementia).pdf" },
         { label: "CTL-052 Possible Causes of Agitation (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/checklists/Possible%20Causes%20of%20Agitation.pdf" },
         { label: "CTL-011 Risk Assessment Matrix (PDF)", href: "https://clinical.saambulance.sa.gov.au/assets/pdf/checklists/Risk%20Assessment%20Matrix.pdf" },
@@ -339,16 +363,22 @@ var M = window.MODULE = {
         why: "CTL-094: five items each scored 0 to 2, so 0 (no observable pain) to 10 (highest observable pain)." },
       { q: "Which is NOT one of the PAINAD items?", options: ["Consolability", "Body language", "Heart rate"], answer: 2,
         why: "CTL-094 items: breathing independent of vocalisation, negative vocalisation, facial expression, body language, consolability." },
-      { q: "What three assessments does CPP-017-AO ask for alongside basic care?", options: ["Risk assessment (CTL-011), MSE (CTL-056) and SAT score (CTL-053)", "GCS, BGL and ECG", "PAINAD, FROP and Braden"], answer: 0,
+      { scope: "ao", q: "What three assessments does CPP-017-AO ask for alongside basic care?", options: ["Risk assessment (CTL-011), MSE (CTL-056) and SAT score (CTL-053)", "GCS, BGL and ECG", "PAINAD, FROP and Braden"], answer: 0,
         why: "CPP-017-AO: basic care and perform a risk assessment as per CTL-011, an MSE as per CTL-056, and a SAT score as per CTL-053." },
       { q: "In LOWLINE (CTL-123), what does the W stand for?", options: ["Warn the patient", "Wait until they've explained their issue, concerns and feelings", "Withdraw from the scene"], answer: 1,
         why: "LOWLINE: Listen, Offer reflective comments, Wait, Look, Incline your head, Nod, Express empathy." },
       { q: "In STAMP (CTL-122), which sign is described as a reliable indicator of increasing agitation?", options: ["Pacing", "Staring", "Mumbling"], answer: 0,
         why: "CTL-122: pacing is considered a reliable indicator of increasing agitation. Other signs are staggering, waving arms, clenching or shaking fists." },
-      { q: "De-escalation hasn't worked. Who may recommend oral lorazepam 1 to 3 mg or oral olanzapine 5 to 10 mg?", options: ["The crew, on the protocol alone", "The EOC Clinician, on consult", "The patient's family"], answer: 1,
+      { scope: "ao", q: "De-escalation hasn't worked. Who may recommend oral lorazepam 1 to 3 mg or oral olanzapine 5 to 10 mg?", options: ["The crew, on the protocol alone", "The EOC Clinician, on consult", "The patient's family"], answer: 1,
         why: "CPP-017-AO: consult the EOC Clinician, who may recommend oral lorazepam 1 to 3 mg or oral olanzapine 5 to 10 mg. If symptoms continue after 30 minutes, consult again. Monitor RR and regular vital signs." },
-      { q: "What does CPP-017-AO say about restrictive practices?", options: ["Use them early to keep everyone safe", "They are measures of last resort", "They are only for SAPOL"], answer: 1,
-        why: "CPP-017-AO: care must be voluntary where possible; restrictive practices are measures of last resort. The restraint net only if trained, available, and all other non-restrictive methods haven't kept the patient or crew safe." }
+      { scope: "ao", q: "What does CPP-017-AO say about restrictive practices?", options: ["Use them early to keep everyone safe", "They are measures of last resort", "They are only for SAPOL"], answer: 1,
+        why: "CPP-017-AO: care must be voluntary where possible; restrictive practices are measures of last resort. The restraint net only if trained, available, and all other non-restrictive methods haven't kept the patient or crew safe." },
+      { scope: "ar", q: "Which two assessments does CPP-052-AR ask for alongside basic care?", options: ["A risk assessment (CTL-011) and an MSE (CTL-056)", "GCS and ECG", "SAT and PAINAD"], answer: 0,
+        why: "CPP-052-AR: basic care and perform a risk assessment as per CTL-011 and an MSE as per CTL-056." },
+      { scope: "ar", q: "As an AR, de-escalation hasn't settled the patient. What does CPP-052-AR say?", options: ["Give oral lorazepam", "Request clinical support and consult the EOC Clinician regarding treatment and transport", "Restrain the patient"], answer: 1,
+        why: "CPP-052-AR: request clinical support; consult the EOC Clinician regarding treatment and transport. Oral sedation is in the AO protocol only." },
+      { scope: "ar", q: "When does CPP-052-AR say to consider SAPOL?", options: ["Never", "To assist where necessary", "Only for children"], answer: 1,
+        why: "CPP-052-AR: SAPOL should be considered to assist where necessary. An early risk assessment (CTL-011) shows whether more SAAS or SAPOL resources are needed." }
     ] } }] },
 
     { title: "Practical: the kitchen table", optional: true, collapsed: true, chip: "Optional", blocks: [
@@ -356,11 +386,48 @@ var M = window.MODULE = {
       { steps: [
         { t: "Round 1: the rushed crew", text: "Both crew members talk at once, the TV stays on, and the crew contradicts Jo-Anne (\"That's your husband, Jo-Anne\"). Jo-Anne's player reacts honestly." },
         { t: "Round 2: LOWLINE", text: "One crew member talks. TV off, sit at her level, ask small permissions. Acknowledge and redirect: ask about her mum, where she grew up. The other watches for STAMP signs." },
-        { t: "Score it", text: "Jo-Anne's player says what made them calmer or more upset. The crew scores PAINAD and SAT for each round." },
+        { scope: "ao", t: "Score it", text: "Jo-Anne's player says what made them calmer or more upset. The crew scores PAINAD and SAT for each round." },
+        { scope: "ar", t: "Score it", text: "Jo-Anne's player says what made them calmer or more upset. The crew scores PAINAD for each round and talks through the MSE." },
         { t: "Hand over", text: "Give a one-minute handover that includes what helped Jo-Anne and her PAINAD." }
       ] },
-      { box: { title: "What good looks like", items: ["One voice, at her level, unhurried", "No contradicting or correcting", "Small permissions before each touch", "PAINAD and SAT scored and said in the handover"] } },
+      { box: { title: "What good looks like", items: ["One voice, at her level, unhurried", "No contradicting or correcting", "Small permissions before each touch", { scope: "ao", text: "PAINAD and SAT scored and said in the handover" }, { scope: "ar", text: "PAINAD scored and said in the handover" }] } },
       { note: "Suggested activity written for training by DSY. Check it with your lead instructor." }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-052-AR v2.0): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [["CPP-017-AO", "CPP-052-AR"], ["CPP-013-AO", "CPP-036-AR"]],
+    subtitle: "Ambulance Responder microlearning",
+    lead: "Agitation, fear, pacing, refusing care: when a person living with dementia is distressed, the behaviour is usually telling you something. This version covers why behaviour changes (the PLST and need-driven behaviour models), looking for the cause first, PAINAD, de-escalation, and the AR Acute Behavioural Disturbance protocol (CPP-052-AR): risk assessment, MSE, clinical support, the EOC Clinician and SAPOL.",
+    protocol: {
+      code: "CPP-052-AR", name: "Acute Behavioural Disturbance - AR", version: "v2.0 (1 September 2024)", exported: "31 August 2026",
+      also: [
+        { code: "CTL-052", name: "Possible Causes of Agitation" },
+        { code: "CTL-094", name: "PAINAD (Advanced Dementia)", version: "v1.0" },
+        { code: "CTL-011", name: "Risk Assessment Matrix" },
+        { code: "CTL-122", name: "STAMP Escalation Recognition Tool" },
+        { code: "CTL-123", name: "LOWLINE De-Escalation tool" },
+        { code: "CTL-056", name: "MSE (Mental State Examination)" }
+      ]
+    },
+    relatedCodes: ["CPP-017-AO", "CPP-013-AO"],
+    footerNotes: [
+      "The PLST and need-driven behaviour models, the stressors and the de-escalation points come from the SAAS CEP Semester 2 2026 Dementia session. Preferred words are from the Dementia Australia Dementia Language Guidelines (2021).",
+      "The de-escalation video in the De-escalate section is from SA Ambulance Service (CEP Semester 2 2026, Dementia session). Credit and all rights belong to SA Ambulance Service; it is shown only to support SAAS volunteer training.",
+      "Oral sedation, the SAT score and the Mental Health Act care and control steps are in the AO protocol only.",
+      "Jo-Anne's case, the PAINAD scenarios, the practical and the notes marked \"DSY\" were written for training and should be checked by your lead instructor."
+    ],
+    session: {
+      intro: "For a team-led session with Ambulance Responders, based on the SAAS CEP Dementia session plan. Allow about 55 minutes. Everyone works through the page on their own device, then discusses together.",
+      steps: [
+        { t: "Icebreaker", time: "5 min", text: "Ask: \"What changed behaviours in people living with dementia do you most often see on jobs?\" Then: \"What in the ambulance might add stress for them?\"" },
+        { t: "PLST", time: "8 min", text: "Read the PLST section. Ask: \"Have you seen a patient calm at first, then distressed later in the job?\"" },
+        { t: "Need-driven behaviour", time: "12 min", text: "Read the NDB section. For each behaviour, what unmet need might sit behind it?" },
+        { t: "The video", time: "15 min", text: "Play the de-escalation video. Pause once the clinician has rapport and discuss the techniques used. What was her PAINAD?" },
+        { t: "The AR protocol", time: "5 min", text: "Read the CPP-052-AR section. Check everyone can say the four steps and what an AR does not give." },
+        { t: "Summary and quiz", time: "10 min", text: "Read the take-home messages aloud. Then everyone does the quiz alone. Next time: Jo-Anne's walk-through." }
+      ]
+    }
+  }
 };

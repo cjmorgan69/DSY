@@ -3,7 +3,11 @@
    SAAS CPP-056-AO Refusal Against Advice - AO v1.0 (22 January 2025), CTL-126 VIRCA Tool, CTL-067 Consent to Medical
    Treatment and Healthcare and CPP-009-AO Hypoglycaemia - AO v4.1 (30 June 2021), all exported 31.08.2026, with
    CPP-004-AO Basic Care and Life Support - AO. The whole story, scene, observations, crew roles, timings and EOC
-   Clinician replies are written by DSY for training. */
+   Clinician replies are written by DSY for training.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-058-AR Refusal Against Advice - AR v1.1 and
+   CPP-031-AR Hypoglycaemia - AR: seek consent; if consent can't be gained, request clinical support or consult the EOC
+   Clinician, who decides. Owner's choices: ARs use VIRCA to describe capacity on the call; the AR crew completes the AMA
+   form and leaves a copy as the EOC Clinician advises. */
 window.MODULE = {
   flow: true,
   scenario: true,                     // facilitator / student toggle; break points (see /microlearning/README.md)
@@ -30,17 +34,20 @@ window.MODULE = {
     { title: "Overview", blocks: [
       { text: "A Saturday morning in March in Tumby Bay. A 38 year old man with type 1 diabetes went for an early run and skipped most of his breakfast. His partner finds him in the bathroom, sweaty and muddled, telling her to get out. Tumby Bay Hospital is about 5 minutes away; paramedic backup from Port Lincoln is about 45 minutes." },
       { box: { title: "Learning objectives", items: [
-        "Use the VIRCA tool to decide whether a refusal is valid",
+        { scope: "ao", text: "Use the VIRCA tool to decide whether a refusal is valid" },
+        { scope: "ar", text: "Seek consent, and when it can't be gained, consult the EOC Clinician (CPP-058-AR), using VIRCA to describe what you found" },
         "Recognise that capacity can be absent, partial or whole, and can change, and that GCS does not equal capacity",
-        "Consult the EOC Clinician (or the State Duty Manager or Team Leader) and follow the plan for an invalid refusal",
+        { scope: "ao", text: "Consult the EOC Clinician (or the State Duty Manager or Team Leader) and follow the plan for an invalid refusal" },
         "Know who can consent for an adult who can't decide (CTL-067)",
         "Treat hypoglycaemia as per CPP-009-AO",
-        "Reassess VIRCA after recovery and follow the valid refusal steps: comply, advise, health services, AMA form, copy left",
+        { scope: "ao", text: "Reassess VIRCA after recovery and follow the valid refusal steps: comply, advise, health services, AMA form, copy left" },
+        { scope: "ar", text: "Reassess after recovery, consult again, and follow the EOC Clinician's decision: advice, the AMA form as they advise, a copy left" },
         "Document the VIRCA assessment and the EOC Clinician discussion as CTL-126 lists"
       ] } },
       { box: { title: "Required equipment", items: [
         "BGL meter, lancets, strips, sharps container",
-        "Oral glucose paste; glucagon kit (in case)",
+        { scope: "ao", text: "Oral glucose paste; glucagon kit (in case)" },
+        { scope: "ar", text: "Oral glucose paste" },
         "Corpuls3 monitor, oxygen, suction, response bag",
         "The VIRCA tool (CTL-126) and an Acknowledgement of Medical Advice (AMA) form (or a stand-in)",
         "PPE, ePCR tablet or a paper PCR"
@@ -58,9 +65,16 @@ window.MODULE = {
       ] } }
     ] },
 
-    { title: "Pre-brief: the AO refusal protocol", blocks: [
+    { title: "Pre-brief: the refusal protocol", blocks: [
       { text: "About 10 minutes. Read this together before the scenario." },
-      { steps: [
+      { scope: "ar", steps: [
+        { t: "Basic care and life support" },
+        { t: "Seek consent", text: "In every patient interaction (CTL-067)." },
+        { t: "If consent cannot be gained", text: "Request clinical support, or consult the EOC Clinician for advice (CPP-058-AR). Escalation to a senior clinician is necessary." },
+        { t: "Describe what you found", text: "Use the VIRCA headings on the call. The EOC Clinician decides (DSY lead instructor)." },
+        { t: "If the EOC Clinician accepts a refusal", text: "Advice, the AMA form as they advise, and a copy left with the patient (DSY lead instructor)." }
+      ] },
+      { scope: "ao", steps: [
         { t: "Basic care and life support" },
         { t: "If the patient refuses care, use the VIRCA tool to work out whether the refusal is valid" },
         { t: "Consult the EOC Clinician", text: "If you can't contact them, consult the State Duty Manager or Team Leader." },
@@ -75,7 +89,14 @@ window.MODULE = {
         "C Capacity: can understand, retain and use the information, and communicate the decision in any manner",
         "A Advice: aimed at the patient's safety and comfort after you leave"
       ] } },
-      { box: { title: "Principle (CPP-056-AO)", items: [
+      { scope: "ar", box: { title: "Principle (CPP-058-AR)", items: [
+        "\"Care\" means SAAS assessment and/or treatment and/or transport",
+        "People 16 or over with decision-making capacity can refuse care, or parts of it",
+        "Parents or guardians of children under 16 can refuse care of that child; concerns about a child's safety must be clinically escalated",
+        "SAAS clinicians must seek consent in every patient interaction (CTL-067)",
+        "If consent cannot be achieved, escalation to a senior clinician is necessary"
+      ] } },
+      { scope: "ao", box: { title: "Principle (CPP-056-AO)", items: [
         "\"Care\" means SAAS assessment and/or treatment and/or transport",
         "People 16 or over with decision-making capacity can refuse care, or parts of it",
         "Capacity can be whole, partial or absent, and can change over time",
@@ -102,14 +123,17 @@ window.MODULE = {
         prompts: ["What are you thinking from the MDT?", "He has told his partner to get out. What might he say to you?", "What's the first measurement you want?", "Who does what on arrival?"],
         expected: [
           "Type 1 diabetic, confused and sweaty: hypoglycaemia is likely",
-          "He may refuse you too. A confused patient's refusal has to be checked with VIRCA, not simply accepted",
+          { scope: "ao", text: "He may refuse you too. A confused patient's refusal has to be checked with VIRCA, not simply accepted" },
+          { scope: "ar", text: "He may refuse you too. If consent can't be gained, you consult the EOC Clinician, not simply leave (CPP-058-AR)" },
           "BGL (CPP-009-AO: measure it in every altered conscious state)",
           "AO1 talks to Sam; AO2 talks to Kirsty, gets the history and the BGL, and is ready to call the EOC Clinician"
         ],
         teaching: ["Plan for the refusal before you get there", "Scene safety: an agitated patient can lash out. Keep an exit and keep it calm (general teaching)"],
         teachingNote: "General teaching, from the scenario, except where a protocol is named.",
         realJob: "Seven minutes is enough to agree who talks to whom. One calm voice with the patient.",
-        decisions: [{ q: "A confused patient tells you to leave. What does CPP-056-AO say to do?", options: ["Leave: he has refused", "Use the VIRCA tool to work out whether the refusal is valid", "Call the police"], answer: 1,
+        decisions: [{ scope: "ar", q: "A confused patient tells you to leave. What does CPP-058-AR say to do?", options: ["Leave: he has refused", "Seek consent; if it can't be gained, request clinical support or consult the EOC Clinician", "Call the police"], answer: 1,
+          why: "CPP-058-AR: if consent cannot be gained, request clinical support or consult the EOC Clinician for advice." },
+          { scope: "ao", q: "A confused patient tells you to leave. What does CPP-056-AO say to do?", options: ["Leave: he has refused", "Use the VIRCA tool to work out whether the refusal is valid", "Call the police"], answer: 1,
           why: "CPP-056-AO: if refusing care, use the VIRCA tool to ascertain validity, then consult the EOC Clinician." }]
       } }
     ] },
@@ -130,14 +154,17 @@ window.MODULE = {
           "Pale, sweaty, swearing, repeating questions, BGL 2.3 on his own meter: hypoglycaemia",
           "C: he can't retain information (asks the time twice), so he can't use it to decide. A metabolic disorder is listed as something that can affect capacity (CTL-126). I and R: he can't take in what you tell him",
           "Everything: \"get out\". He hasn't said what part of care he refuses, because he can't",
-          "This is an invalid refusal: impaired decision-making capacity. Consult the EOC Clinician, and keep up basic care"
+          { scope: "ao", text: "This is an invalid refusal: impaired decision-making capacity. Consult the EOC Clinician, and keep up basic care" },
+          { scope: "ar", text: "Consent can't be gained: he can't make this decision right now. Consult the EOC Clinician (CPP-058-AR), and keep up basic care" }
         ],
         teaching: ["GCS 14 or 15 doesn't settle it: capacity is about this decision (CPP-056-AO)", "An invalid refusal is not permission to force. It means you make a plan with the EOC Clinician"],
         realJob: "Don't argue. Sit down at his level, use his name, keep your voice low, and let Kirsty help.",
         decisions: [
           { q: "Sam asks the time twice in a minute and can't follow what you say. Which part of capacity is missing?", options: ["Communicating", "Retaining (and so using) the information", "None: he is talking"], answer: 1,
             why: "CTL-126: capacity needs the patient to understand, retain and use the information, and communicate the decision. He can't retain it, so he can't use it." },
-          { q: "So his refusal is...", options: ["Valid: he is an adult", "Invalid: impaired decision-making capacity", "Not a refusal at all"], answer: 1,
+          { scope: "ar", q: "As an AR, consent can't be gained from Sam. What next?", options: ["Leave", "Consult the EOC Clinician (or request clinical support) and keep up basic care", "Hold him down and give the paste"], answer: 1,
+            why: "CPP-058-AR: if consent cannot be gained, request clinical support or consult the EOC Clinician for advice." },
+          { scope: "ao", q: "So his refusal is...", options: ["Valid: he is an adult", "Invalid: impaired decision-making capacity", "Not a refusal at all"], answer: 1,
             why: "CPP-056-AO: some decisions to refuse care may be deemed invalid due to the patient demonstrating impaired decision-making capacity." }],
         cards: [{ q: "Name three things CTL-126 says can affect capacity.", a: "Alcohol, drugs, acute mental health conditions, and medical conditions such as dementia, post-ictal states, metabolic disorders and delirium." }]
       } }
@@ -154,14 +181,15 @@ window.MODULE = {
           "Ask him to cough (a cough is a good indicator he can swallow the paste). Kirsty offers it. Small amounts. No force",
           "For an invalid refusal: clinical assessment, VIRCA, attempts to contact an SDM or PR (Kirsty, present), the EOC Clinician discussion, treatment, any restraint (none)"
         ],
-        teaching: ["The plan for an invalid refusal comes from the EOC Clinician, State Duty Manager or Team Leader (CPP-056-AO)", "Oral glucose up to 15 g if he can swallow the paste (CPP-009-AO)"],
+        teaching: [{ scope: "ao", text: "The plan for an invalid refusal comes from the EOC Clinician, State Duty Manager or Team Leader (CPP-056-AO)" }, { scope: "ar", text: "At AR level the plan comes from the EOC Clinician or clinical support (CPP-058-AR)" }, "Oral glucose up to 15 g if he can swallow the paste (CPP-009-AO)"],
         realJob: "Often the person the patient trusts gets further than you will. Let Kirsty hand him the paste.",
         decisions: [
           { q: "Sam has no guardian and no Advance Care Directive. Who is the Person Responsible?", options: ["Jack, his son", "Kirsty, his partner", "The crew"], answer: 1,
             why: "CTL-067: a spouse or domestic partner (close, continuing relationship, available and willing) comes after a SACAT-appointed guardian. Jack is 9, not an adult." },
-          { q: "The refusal is invalid. Whose plan do you follow?", options: ["The plan made with the EOC Clinician", "Your own: no call needed", "Kirsty's, whatever she says"], answer: 0,
+          { scope: "ao", q: "The refusal is invalid. Whose plan do you follow?", options: ["The plan made with the EOC Clinician", "Your own: no call needed", "Kirsty's, whatever she says"], answer: 0,
             why: "CPP-056-AO: invalid refusal: deliver care as per plan formulated with the EOC Clinician, State Duty Manager or Team Leader." }],
-        cards: [{ q: "You can't reach the EOC Clinician. Who do you consult?", a: "The State Duty Manager or Team Leader (CPP-056-AO)." }]
+        cards: [{ scope: "ao", q: "You can't reach the EOC Clinician. Who do you consult?", a: "The State Duty Manager or Team Leader (CPP-056-AO)." },
+          { scope: "ar", q: "Consent can't be gained. What are the AR crew's two options?", a: "Request clinical support, or consult the EOC Clinician for advice (CPP-058-AR)." }]
       } },
       { text: "1000. Sam coughs when Kirsty asks him to. He takes the oral glucose paste from her, a little at a time, grumbling. 15 g given.", muted: true }
     ] },
@@ -176,7 +204,8 @@ window.MODULE = {
         prompts: ["What has changed since 0955?", "CPP-009-AO says transport. Why is this now a refusal against advice?", "Go through every VIRCA letter with Sam now. What do you need to hear from him?", "Why is he refusing? Can you remove the barrier?"],
         expected: [
           "BGL 6.4, GCS 15, oriented, remembers what you said. His capacity may have returned: capacity can change over time",
-          "The protocol says provide transport and notify the receiving facility; he is refusing that care (CPP-009-AO, CPP-056-AO)",
+          { scope: "ao", text: "The protocol says provide transport and notify the receiving facility; he is refusing that care (CPP-009-AO, CPP-056-AO)" },
+          { scope: "ar", text: "The EOC Clinician advised transport; he is refusing that care. Consent can't be gained for it, so you consult again (CPP-058-AR)" },
           "V: his own choice; Kirsty says she'd rather he went but it's up to him. I: tell him what you think happened, why the protocol says hospital, and the risks (it can come back while his insulin is still working: general teaching). R: he refuses transport only; he accepts more obs, another BGL and food. C: he explains it back in his own words, still has it 5 minutes later, weighs it against the final, and tells you clearly",
           "The cricket final at 1300. Offer options: Kirsty could take Jack while he goes. He still says no"
         ],
@@ -199,11 +228,14 @@ window.MODULE = {
         expected: [
           "Who and where; the hypo, treatment and time; the trend (2.3, 4.8, 6.4); GCS 15; food eaten",
           "V his own decision, Kirsty not pushing; I what he was told; R transport only; C how he showed each part; the barrier and what you offered",
-          "Still refusing after clinical support, and validity confirmed: comply with his wishes, offer advice, consider health services, AMA form, document, leave a copy (CPP-056-AO)"
+          { scope: "ao", text: "Still refusing after clinical support, and validity confirmed: comply with his wishes, offer advice, consider health services, AMA form, document, leave a copy (CPP-056-AO)" },
+          { scope: "ar", text: "The EOC Clinician decides. Here they accept the refusal: advice, the AMA form as they advise, a copy left with Sam (DSY lead instructor)" }
         ],
         teaching: ["The consult is part of every pathway", "Repeat the EOC Clinician's advice back, and write it down"],
         realJob: "If the patient will talk to the EOC Clinician themselves, let them. Hearing it from someone else sometimes changes a mind, and if not, it confirms the decision.",
-        decisions: [{ q: "Sam still refuses after the consult, and the EOC Clinician confirms it is valid. What does CPP-056-AO say?", options: [
+        decisions: [{ scope: "ar", q: "Sam still refuses, and the EOC Clinician accepts it. What does the AR crew do?", options: ["Transport him anyway", "Advice, the AMA form as the EOC Clinician advises, and a copy left with Sam", "Leave straight away without paperwork"], answer: 1,
+          why: "CPP-058-AR: escalation to a senior clinician (the EOC Clinician) when consent can't be achieved. DSY lead instructor (28 Nov 2026): the AR crew completes the AMA form as the EOC Clinician advises and leaves a copy." },
+          { scope: "ao", q: "Sam still refuses after the consult, and the EOC Clinician confirms it is valid. What does CPP-056-AO say?", options: [
           "Transport him anyway: the hypo protocol says transport",
           "Comply with his wishes, offer advice, consider health services, complete an AMA form",
           "Leave straight away without paperwork: he refused" ], answer: 1,
@@ -217,16 +249,21 @@ window.MODULE = {
         prompts: ["What advice do you leave, and with whom?", "Which health services could support his safety?", "What goes with the AMA form, and where do the copies go?", "Any concerns about Jack?"],
         expected: [
           "Advice for his safety and comfort, to Sam and Kirsty: keep eating (complex carbohydrates, as CPP-009-AO suggests after recovery), the EOC Clinician's advice about BGL checks, the warning signs, and to call 000 again",
-          "The protocol says consider internal or external health services. Here: Kirsty with him, and his GP this week (as the EOC Clinician advised). Ask the EOC Clinician what else is available locally",
-          "AMA form completed; VIRCA and the EOC Clinician discussion documented; a copy of all documentation left with Sam",
+          { scope: "ao", text: "The protocol says consider internal or external health services. Here: Kirsty with him, and his GP this week (as the EOC Clinician advised). Ask the EOC Clinician what else is available locally" },
+          { scope: "ar", text: "Here: Kirsty with him, and his GP this week (as the EOC Clinician advised). Ask the EOC Clinician what else is available locally" },
+          { scope: "ao", text: "AMA form completed; VIRCA and the EOC Clinician discussion documented; a copy of all documentation left with Sam" },
+          { scope: "ar", text: "AMA form completed as the EOC Clinician advised; VIRCA findings and the consult documented; a copy left with Sam" },
           "Jack is safe with Kirsty. If you had any concerns for a child's safety and wellbeing, they must be clinically escalated (CPP-056-AO)"
         ],
         teaching: ["\"A\" in VIRCA is advice for the patient AND the people with them", "Make it easy to call back: they haven't used up their help"],
         teachingNote: "The specific advice comes from the EOC Clinician in the story and from CPP-009-AO; the rest is general teaching.",
         realJob: "Say it, then check they understood it: ask Kirsty what she'd do if he got sweaty and muddled again this afternoon.",
-        decisions: [{ q: "What does CPP-056-AO say to leave with the patient?", options: ["Nothing", "A copy of all documentation", "Only the BGL readings"], answer: 1,
-          why: "CPP-056-AO: leave a copy of all documentation with the patient." }],
-        cards: [{ q: "What is an AMA form?", a: "An Acknowledgement of Medical Advice form. CPP-056-AO says to complete one for every valid refusal against advice." }]
+        decisions: [{ scope: "ao", q: "What does CPP-056-AO say to leave with the patient?", options: ["Nothing", "A copy of all documentation", "Only the BGL readings"], answer: 1,
+          why: "CPP-056-AO: leave a copy of all documentation with the patient." },
+          { scope: "ar", q: "What does the AR crew leave with Sam?", options: ["Nothing", "Advice, and a copy of the AMA form and documentation", "Only the BGL readings"], answer: 1,
+            why: "DSY lead instructor (28 Nov 2026): when the EOC Clinician accepts a refusal, the AR crew completes the AMA form as they advise and leaves a copy." }],
+        cards: [{ scope: "ao", q: "What is an AMA form?", a: "An Acknowledgement of Medical Advice form. CPP-056-AO says to complete one for every valid refusal against advice." },
+          { scope: "ar", q: "What is an AMA form?", a: "An Acknowledgement of Medical Advice form. AR crews complete it when the EOC Clinician accepts a refusal, as they advise (DSY lead instructor)." }]
       } }
     ] },
 
@@ -244,7 +281,8 @@ window.MODULE = {
         expected: [
           "V, I, R, C and A as CTL-126 lists them, specific to Sam",
           "Yes: the capacity evidence at each time, and why the answer changed",
-          "Clinical assessment, VIRCA, the attempts to contact an SDM or PR (Kirsty present and consented), the EOC Clinician discussion, treatment provided, and that no restraint was used (CPP-056-AO)"
+          { scope: "ao", text: "Clinical assessment, VIRCA, the attempts to contact an SDM or PR (Kirsty present and consented), the EOC Clinician discussion, treatment provided, and that no restraint was used (CPP-056-AO)" },
+          { scope: "ar", text: "Clinical assessment, what you found under each VIRCA heading, Kirsty's consent, each EOC Clinician consult and its advice, treatment provided, and that no restraint was used" }
         ],
         teaching: ["Be specific: \"pt informed of risks\" proves nothing. Write what you said", "The AMA form and the EOC Clinician details are part of the record"],
         realJob: "If this job is ever reviewed, the PCR is the only evidence of how you decided. Write it as if someone will read it.",
@@ -263,21 +301,48 @@ window.MODULE = {
         "Would your PCR stand up if this job were reviewed tomorrow?"
       ] } },
       { box: { title: "Take-home messages", tone: "warn", items: [
-        "Every refusal: VIRCA, then consult the EOC Clinician (State Duty Manager or Team Leader if you can't reach them)",
+        { scope: "ao", text: "Every refusal: VIRCA, then consult the EOC Clinician (State Duty Manager or Team Leader if you can't reach them)" },
+        { scope: "ar", text: "Seek consent every time. Consent can't be gained: request clinical support or consult the EOC Clinician (CPP-058-AR)" },
         "Capacity is about this decision, can change over time, and is not the GCS",
-        "Invalid: care as per the plan made with the EOC Clinician; who can consent is on CTL-067",
-        "Valid and still refusing after clinical support: comply, advise, consider health services, AMA form, document, leave a copy",
-        "Can't tell, urgent, and no one to ask: stabilise, reassess VIRCA, then discuss"
+        { scope: "ao", text: "Invalid: care as per the plan made with the EOC Clinician; who can consent is on CTL-067" },
+        { scope: "ar", text: "Use the VIRCA headings to tell the EOC Clinician what you found; who can consent is on CTL-067" },
+        { scope: "ao", text: "Valid and still refusing after clinical support: comply, advise, consider health services, AMA form, document, leave a copy" },
+        { scope: "ar", text: "The EOC Clinician decides. If they accept the refusal: advice, the AMA form as they advise, a copy left" },
+        { scope: "ao", text: "Can't tell, urgent, and no one to ask: stabilise, reassess VIRCA, then discuss" }
       ] } }
     ] },
 
     { title: "Scenario variations", optional: true, collapsed: true, chip: "Optional", blocks: [
-      { box: { title: "1. Alone at the boat ramp", text: "Sam is found alone in his car at the boat ramp by a passer-by, drowsy, sweaty and muddled, refusing to be touched. No phone, no ID, nobody to call. You believe he needs urgent care, you can't tell whether he has capacity, and you can't contact an ACD, SDM or PR: validity cannot be determined. Care aimed at stabilisation, reassess VIRCA, then discuss with the EOC Clinician once he's stabilised." } },
-      { box: { title: "2. No answer from the EOC Clinician", text: "The EOC Clinician line is busy for some time while Sam is refusing. CPP-056-AO: consult the State Duty Manager or Team Leader. Who is your Team Leader today, and how do you reach them?" } },
+      { scope: "ar", box: { title: "1. Alone at the boat ramp", text: "Sam is found alone in his car at the boat ramp by a passer-by, drowsy, sweaty and muddled, refusing to be touched. No phone, no ID, nobody to call. Consent can't be gained: basic care and life support, request clinical support and consult the EOC Clinician (CPP-058-AR). Discuss what you tell them." } },
+      { scope: "ao", box: { title: "1. Alone at the boat ramp", text: "Sam is found alone in his car at the boat ramp by a passer-by, drowsy, sweaty and muddled, refusing to be touched. No phone, no ID, nobody to call. You believe he needs urgent care, you can't tell whether he has capacity, and you can't contact an ACD, SDM or PR: validity cannot be determined. Care aimed at stabilisation, reassess VIRCA, then discuss with the EOC Clinician once he's stabilised." } },
+      { scope: "ar", box: { title: "2. No answer from the EOC Clinician", text: "The EOC Clinician line is busy for some time while Sam is refusing. CPP-058-AR gives two options: request clinical support, or consult the EOC Clinician. Keep up basic care and life support." } },
+      { scope: "ao", box: { title: "2. No answer from the EOC Clinician", text: "The EOC Clinician line is busy for some time while Sam is refusing. CPP-056-AO: consult the State Duty Manager or Team Leader. Who is your Team Leader today, and how do you reach them?" } },
       { box: { title: "3. \"He's not going\"", text: "After recovery, Sam's brother arrives and keeps saying \"Hospital's a waste of a Saturday, mate, you're fine.\" Sam starts to agree. Is the decision voluntary? Talk to Sam on his own, then repeat VIRCA." } },
-      { box: { title: "4. He won't take the paste", text: "At 1000 Sam spits the paste out and pushes Kirsty away. You can't give oral glucose. Call the EOC Clinician back, as the plan said (CPP-009-AO: if oral glucose cannot be given or is ineffective, consult the EOC Clinician, who may advise IM glucagon). Document any restraint, if any is used." } },
+      { scope: "ar", box: { title: "4. He won't take the paste", text: "At 1000 Sam spits the paste out and pushes Kirsty away. You can't give oral glucose. Call the EOC Clinician back, as the plan said (CPP-031-AR: if oral glucose can't be given or doesn't work, consult the EOC Clinician; glucagon is not at AR level). Document any restraint, if any is used." } },
+      { scope: "ao", box: { title: "4. He won't take the paste", text: "At 1000 Sam spits the paste out and pushes Kirsty away. You can't give oral glucose. Call the EOC Clinician back, as the plan said (CPP-009-AO: if oral glucose cannot be given or is ineffective, consult the EOC Clinician, who may advise IM glucagon). Document any restraint, if any is used." } },
       { box: { title: "5. Jack is 15", text: "The patient is Jack, aged 15, with type 1 diabetes, recovered after a hypo at cricket and refusing to go. Parents or guardians of children under 16 can refuse care of that child. Who do you need to talk to, and what if you have concerns for his safety?" } },
-      { box: { title: "6. He changes his mind", text: "At 1048, with the form half done, Sam says \"Actually, maybe I should go.\" Stop the form. Consent is ongoing: transport to Tumby Bay Hospital and notify them, as CPP-009-AO says." } }
+      { scope: "ar", box: { title: "6. He changes his mind", text: "At 1048, with the form half done, Sam says \"Actually, maybe I should go.\" Stop the form. Consent is ongoing: tell the EOC Clinician and follow their transport advice." } },
+      { scope: "ao", box: { title: "6. He changes his mind", text: "At 1048, with the form half done, Sam says \"Actually, maybe I should go.\" Stop the form. Consent is ongoing: transport to Tumby Bay Hospital and notify them, as CPP-009-AO says." } }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-058-AR Refusal Against Advice - AR v1.1) ---------- */
+  ar: {
+    replace: [["BGL (CPP-009-AO: measure it in every altered conscious state)", "BGL (CPP-025-AR: particularly with an altered conscious state)"],
+      ["CPP-009-AO", "CPP-031-AR"], ["Ambulance Officer", "Ambulance Responder"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"]],
+    title: "Refusal against advice - AR",
+    subtitle: "Walk-through scenario: 2-person volunteer AR crew",
+    lead: "A refusal call for a two-person volunteer Ambulance Responder crew, with seven break points. The same patient can't give consent at first and, half an hour later, refuses with capacity. Seek consent, consult the EOC Clinician, and use VIRCA to tell them what you found. Use the Facilitator version to run it as a group, or send the Student version to work through on a phone.",
+    protocol: {
+      code: "CPP-058-AR", name: "Refusal Against Advice - AR", version: "v1.1 (22 January 2025)", exported: "31 August 2026",
+      also: [
+        { code: "CTL-067", name: "Consent to Medical Treatment and Healthcare" },
+        { code: "CTL-126", name: "VIRCA Tool (from the AO protocol)" },
+        { code: "CPP-031-AR", name: "Hypoglycaemia - AR" }
+      ]
+    },
+    relatedCodes: ["CPP-056-AO", "CPP-009-AO"],
+    footerNotes: ["This is a new training scenario written by DSY: the patient, story, observations, timings and EOC Clinician replies are fictional. Check it with your lead instructor.",
+      "VIRCA and the three pathways are in the AO protocol (CPP-056-AO). ARs use VIRCA to describe the patient to the EOC Clinician, and complete the AMA form as the EOC Clinician advises (DSY lead instructor, 28 Nov 2026)."]
+  }
 };

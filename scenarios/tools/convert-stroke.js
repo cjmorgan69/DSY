@@ -28,6 +28,8 @@ C.run({
     ["Tell her before you leave the kitchen.", "Tell " + HER_OBJ + " before you leave the kitchen."],
     ["SA Ambulance, Coffin Bay crew.", "SA Ambulance, {{station}} crew."],
     ["Frank [surname], 78.", "{{patient}} [surname], {{age}}."],
+    ["Frank, 78, Coffin Bay. Witnessed", "{{patient}}, {{age}}, {{town}}. Witnessed"],
+    ["Request clinical support early: the paramedics are about 40 minutes away", "Request clinical support early: the paramedics are about {{backup_mins}} minutes away"],
     ["Wife Margaret following", "{{Partner}} {{partner_name}} following"],
     ["from Coffin Bay that is far over 60 minutes", "from {{town}} that is far over 60 minutes"],
     ["Port Lincoln Hospital", "{{sts}} Hospital"], ["Port Lincoln STS", "{{sts}} STS"],

@@ -111,3 +111,5 @@ Existing DSY modules and walk-throughs that teach AO-only steps an AR could not 
 Possible ways to handle mixed AO/AR groups: an "AR" toggle or AR box on each module/walk-through showing what
 changes; AR break points in the facilitator version ("You are an AR: what now?"); or AR-only stations like the Day 6
 set. Practising the EOC consult call (and the three transport options) would suit ARs in every scenario.
+
+SAM Pelvic Sling and CT-6 traction splint: ARs may use both (owner, 29 Nov 2026), so the MVA AR pages keep them.

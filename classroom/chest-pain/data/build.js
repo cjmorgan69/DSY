@@ -4,6 +4,17 @@
 (function () {
   var ML = window.CP_ML, WT = window.CP_WT;
   if (!ML || !WT) return;
+  // Both files have an Ambulance Responder version (28 Nov 2026). The deck shows the AO version: drop scope "ar" items,
+  // unwrap { scope: "ao", text } strings, drop the ar keys (as /classroom/envenomation/data/build.js).
+  function ao(o) {
+    if (Array.isArray(o)) return o.filter(function (x) { return !(x && typeof x === 'object' && x.scope === 'ar'); }).map(function (x) {
+      if (x && typeof x === 'object' && !Array.isArray(x) && x.scope && Object.keys(x).every(function (k) { return k === 'text' || k === 'scope'; })) return x.text;
+      return ao(x);
+    });
+    if (o && typeof o === 'object') { var r = {}; Object.keys(o).forEach(function (k) { if (k !== 'ar') r[k] = ao(o[k]); }); return r; }
+    return o;
+  }
+  ML = ao(ML); WT = ao(WT);
   var DSY = 'Slide order and presenter cues are DSY-written for review. The clinical content comes from the module and the walk-through.';
 
   function panel(title) {
@@ -19,7 +30,7 @@
   function split(x) { var k = x.indexOf(': '); return k > 0 ? { h: x.slice(0, k), t: x.slice(k + 2) } : { h: x }; }
   // A one-row table reads better turned on its side (one observation per line).
   function tableSlide(tb, extra) {
-    var t = tb.table, s = { type: 'table', title: tb.title, noStep: true, fs: 44 };
+    var t = tb.table, s = { type: 'table', title: tb.title, noStep: true, fs: 50 };
     if (t.rows.length === 1 && t.head.length > 4) { s.head = ['Observation', 'Value']; s.rows = t.head.map(function (h, i) { return [h, t.rows[0][i]]; }); s.fs = 46; }
     else { s.head = t.head; s.rows = t.rows; }
     for (var k in extra) s[k] = extra[k];
@@ -78,7 +89,7 @@
   var jobPanels = ['Dispatch and en route', 'On arrival', 'Patient contact and primary survey', 'Working diagnosis and the protocol', 'Treatment phase', 'Reassessment and escalation', 'Extrication and transport', 'Handover'];
   // MDT screenshots (img/mdt-*.png, taken by tools/mdt-shots.js from Graham's MDT job with the walk-through's times).
   function shot(n, title, points, say) {
-    return { type: 'image', kicker: 'The MDT', title: title, img: 'img/mdt-' + n + '.png', alt: 'MDT screen: ' + title, points: points, fs: 38, wide: true,
+    return { type: 'image', kicker: 'The MDT', title: title, img: 'img/mdt-' + n + '.png', alt: 'MDT screen: ' + title, points: points, fs: 48, wide: true,
       notes: { time: 1, say: say ? [say] : [], tip: 'Screenshot of the DSY MDT simulator (fictional data). Students can drill the same job later from Learn on your own.' } };
   }
   var mdtAt = {

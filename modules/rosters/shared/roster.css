@@ -1359,3 +1359,298 @@
  }
 
     h1, h2, h3 { font-family: var(--font-head); letter-spacing: -0.02em; }
+
+/*
+ * Tap to book (feature "tapToBook", 2 Dec 2026): tappable Timeline and
+ * 7-day sheet, and the booking form as a panel that slides up.
+ */
+    .tap-hint-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.75rem;
+        margin: 0 0 1rem;
+        padding: 0.6rem 0.8rem;
+        border-left: 4px solid var(--blue);
+        border-radius: 10px;
+        background: var(--blue-light);
+    }
+
+    .tap-hint-bar p {
+        flex: 1 1 14rem;
+        margin: 0;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .tap-hint-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .tap-hint-buttons .btn-secondary {
+        min-height: 36px;
+        padding: 0.4rem 0.8rem;
+        background: var(--surface);
+    }
+
+    .tap-sheet-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    /* 7-day sheet: same look as the printable roster. */
+    .tap-sheet-wrap {
+        max-height: 70vh;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: white;
+    }
+
+    .tap-sheet-table {
+        width: 100%;
+        min-width: 1100px;
+        /* separate, so the sticky header rows leave no gap to see through */
+        border-collapse: separate;
+        border-spacing: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.8rem;
+        color: #333;
+    }
+
+    .tap-sheet-table thead {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #f3f4f6;
+    }
+
+    .tap-sheet-table th {
+        padding: 0.55rem 0.45rem;
+        text-align: left;
+        font-weight: 700;
+        color: #374151;
+        border-bottom: 2px solid #d1d5db;
+        white-space: nowrap;
+        background: #f3f4f6;
+    }
+
+    .tap-sheet-table th.time-col {
+        width: 60px;
+        position: sticky;
+        left: 0;
+        z-index: 25;
+        vertical-align: middle;
+    }
+
+    .tap-sheet-table td {
+        height: 30px;
+        padding: 0.35rem 0.45rem;
+        border-bottom: 1px solid #e5e7eb;
+        border-right: 1px solid #e5e7eb;
+        cursor: pointer;
+    }
+
+    .tap-sheet-table td.time-col {
+        position: sticky;
+        left: 0;
+        z-index: 5;
+        width: 60px;
+        font-weight: 700;
+        background: #fafafa;
+        vertical-align: top;
+        cursor: default;
+    }
+
+    .tap-sheet-table td.crew-name {
+        min-width: 120px;
+        background: #f9fafb;
+        font-weight: 500;
+        color: #174a36;
+    }
+
+    .tap-sheet-table td.crew-name:empty::after {
+        content: "—";
+        color: #d1d5db;
+    }
+
+    .tap-sheet-table td.crew-name.recruit-name {
+        color: #dc2626;
+        font-weight: 700;
+    }
+
+
+    .tap-sheet-table td.restriction,
+    .tap-sheet-table td.operational {
+        min-width: 40px;
+        background: #fafafa;
+        color: #64748b;
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    .tap-sheet-table td.operational {
+        vertical-align: middle;
+        font-weight: 700;
+    }
+
+    .tap-sheet-table td.operational.review { color: #92400e; }
+    .tap-sheet-table td.operational[data-op="NC"] { color: #ff0000; }
+    .tap-sheet-table td.operational[data-op="A"]  { color: #0080ff; }
+    .tap-sheet-table td.operational[data-op="B"]  { color: #00ffff; }
+    .tap-sheet-table td.operational[data-op="C"]  { color: #ffff00; }
+    .tap-sheet-table td.operational[data-op="D"]  { color: #ff00ff; }
+    .tap-sheet-table td.operational[data-op="E"]  { color: #ff8080; }
+    .tap-sheet-table td.operational[data-op="Z"]  { color: #808080; }
+    .tap-sheet-table td.operational[data-op="N"]  { color: #00ff00; }
+
+    .tap-sheet-table tr.day-shift td { background: #fff9db; }
+    .tap-sheet-table tr.night-shift td { background: #eef4f8; }
+    .tap-sheet-table tr.day-shift td.time-col { background: #fff3b0; }
+    .tap-sheet-table tr.night-shift td.time-col { background: #e3edf4; }
+    .tap-sheet-table tr.hour-start td { border-top: 2px solid #9ca3af; }
+
+    .tap-sheet-table .day-header {
+        background: #dbeafe;
+        color: #0284c7;
+        text-align: center;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .tap-sheet-table .crew-header {
+        background: #dbeafe;
+        color: #0284c7;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    .tap-sheet-table .restriction-header,
+    .tap-sheet-table .operational-header {
+        background: #fef3c7;
+        color: #92400e;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-align: center;
+        padding: 0.5rem 0.3rem;
+    }
+
+    .tap-sheet-table td.past {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    /* Picked hours on the sheet. */
+    .tap-sheet-table tr td.picked {
+        background: #cfe3ee;
+    }
+
+    .tap-sheet-table td.picked.crew-name {
+        box-shadow: inset 3px 0 0 #2f6f8f;
+    }
+
+    .tap-sheet-table td.picked.operational {
+        box-shadow: inset -3px 0 0 #2f6f8f;
+    }
+
+    .tap-sheet-table td.picked-start[data-slot="0"] {
+        border-top: 3px solid #2f6f8f;
+    }
+
+    .tap-sheet-table td.picked-end[data-slot="2"],
+    .tap-sheet-table td.picked-end.operational {
+        border-bottom: 3px solid #2f6f8f;
+    }
+
+    /* Picked hours on the timeline. */
+    .tap-to-book .timeline-row.picked {
+        background: #cfe3ee;
+        box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue);
+    }
+
+    .tap-to-book .timeline-row.picked-start {
+        box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue),
+            inset 0 3px 0 var(--blue);
+    }
+
+    .tap-to-book .timeline-row.picked-end {
+        box-shadow: inset 3px 0 0 var(--blue), inset -3px 0 0 var(--blue),
+            inset 0 -3px 0 var(--blue);
+    }
+
+    .tap-to-book .timeline-row.picked-start.picked-end {
+        box-shadow: inset 0 0 0 3px var(--blue);
+    }
+
+    .tap-to-book .timeline-row[data-time] {
+        cursor: pointer;
+        border-radius: 8px;
+    }
+
+    .tap-to-book .timeline-row.past {
+        opacity: 0.55;
+        cursor: default;
+    }
+
+    /* Book a shift as a panel over the roster. */
+    .book-sheet-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        background: rgba(20, 30, 25, 0.4);
+    }
+
+    .book-sheet {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 901;
+        max-width: 720px;
+        max-height: 88vh;
+        margin: 0 auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom));
+        border-radius: 18px 18px 0 0;
+        background: var(--background);
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .book-sheet[hidden],
+    .book-sheet-backdrop[hidden] {
+        display: none;
+    }
+
+    .book-sheet-head {
+        position: sticky;
+        top: -0.75rem;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: -0.75rem -1rem 0.75rem;
+        padding: 0.75rem 1rem 0.5rem;
+        background: var(--background);
+    }
+
+    .book-sheet-head h2 {
+        margin: 0;
+        font-family: var(--font-head);
+        font-size: 1.3rem;
+    }
+
+    body.book-sheet-open {
+        overflow: hidden;
+    }
+
+    .tap-to-book .timeline-row.picked .timeline-content {
+        background: #e3eff6;
+        border-color: var(--blue);
+    }

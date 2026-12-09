@@ -1,7 +1,11 @@
 /* Nausea and Vomiting - AO microlearning. Content only: the layout lives in ../shared/module.js.
    Source: SAAS CPP-047-AO Nausea and Vomiting - AO v2.3 (4 June 2025), exported 31.08.2026. The 4 mg ODT presentation
    and "single dose" for children come from the SAAS Clinical app's medicine data. Nothing clinical here goes beyond
-   those documents. */
+   those documents.
+   Short Ambulance Responder version (?scope=ar) added 29 Nov 2026 (owner chose): there is no AR nausea protocol and the
+   SAAS Clinical app lists ondansetron for AOs and above, not ARs. The AR view follows CPP-025-AR Basic Care and Life
+   Support - AR v2.0: recognise that vomiting can mean significant illness, basic care, request clinical support, and
+   consult the EOC Clinician regarding treatment and transport. */
 var M = window.MODULE = {
   flow: true,                         // open sections that fade in, one tile row and a few quick checks (see ../README.md)
   draft: false,
@@ -28,12 +32,42 @@ var M = window.MODULE = {
   panels: [
     { title: "Introduction", open: true, blocks: [
       { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Nausea and vomiting: what AOs need to know" } },
+      { scope: "ar", box: { title: "Watching as an Ambulance Responder", tone: "warn", text: "The video follows the AO protocol (CPP-047-AO). There is no AR nausea and vomiting protocol, and ondansetron is not at AR level (SAAS Clinical app). For an AR: basic care (CPP-025-AR), protect the airway, look for the cause, request clinical support if needed, and consult the EOC Clinician regarding treatment and transport." } },
       { text: "Nausea and vomiting can indicate significant underlying illness. Controlling it may help the patient's comfort and make transport safer." },
-      { text: "Ondansetron as an orally disintegrating tablet (ODT) is safe and convenient, especially for children and when the oral route is preferred. It isn't effective for preventing motion sickness, and it isn't given where gastric emptying is beneficial to the patient." },
-      { text: "It may be given for uncontrolled nausea and vomiting, or before transport in patients with head, spine or eye trauma, where vomiting carries a high risk of complications." }
+      { scope: "ao", text: "Ondansetron as an orally disintegrating tablet (ODT) is safe and convenient, especially for children and when the oral route is preferred. It isn't effective for preventing motion sickness, and it isn't given where gastric emptying is beneficial to the patient." },
+      { scope: "ao", text: "It may be given for uncontrolled nausea and vomiting, or before transport in patients with head, spine or eye trauma, where vomiting carries a high risk of complications." }
     ] },
 
-    { title: "The protocol", blocks: [
+    { scope: "ar", title: "What an AR does (CPP-025-AR)", blocks: [
+      { box: { title: "Basic care in the secondary phase (CPP-025-AR)", items: [
+        "Reassurance and basic psychological support",
+        "Posture for comfort or clinical benefit",
+        "Body temperature management",
+        "Continuous regular monitoring of observations and vital signs, and cardiac rhythm if possible",
+        "Blood glucose assessment, particularly if the patient has, or had, an altered conscious state"
+      ] } },
+      { box: { title: "The airway comes first (CPP-025-AR)", tone: "warn", check: { q: "A drowsy patient vomits while lying on her back. What do you do first?", a: "Clear the airway: posture, suction and, if needed, an oropharyngeal airway (CPP-025-AR). Then reassess and consult the EOC Clinician." }, items: [
+        "Ensure an adequate airway: jaw lift, suction and an oropharyngeal airway",
+        "Posture for clinical benefit: a drowsy patient who is vomiting is at risk of aspiration",
+        "Have suction ready and a vomit bag within reach for transport (DSY)"
+      ] } },
+      { box: { title: "Why is this patient vomiting?", items: [
+        "Nausea and vomiting can indicate significant underlying illness (CPP-047-AO principle)",
+        "Ask about the onset, how many times, blood, pain, fever, diarrhoea, what they have eaten or taken, and whether they are keeping fluids down (DSY)",
+        "Look for signs of fluid loss: dizziness on standing, a fast pulse, a low BP (DSY)",
+        "Check the BGL: a diabetic patient who can't keep food down can go low (DSY)"
+      ] } },
+      { box: { title: "No ondansetron at AR level", tone: "no", items: [
+        "Ondansetron is in the AO protocol (CPP-047-AO) and the SAAS Clinical app lists it for AOs and above, not ARs",
+        "Consider clinical support for a patient who may benefit from advanced assessment and treatment (CPP-025-AR)"
+      ] } },
+      { box: { title: "Consult the EOC Clinician (CPP-025-AR)", items: [
+        "For advice on assessment or treatment when required",
+        "Before transport. The EOC Clinician may advise: transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring the patient until clinical support arrives"
+      ] } }
+    ] },
+
+    { scope: "ao", title: "The protocol", blocks: [
       { box: { title: "Patients 2 years and over", steps: [
         { t: "Universal care" },
         { t: "Consider an antiemetic", text: "For uncontrolled nausea and vomiting, and/or to make transport safe." },
@@ -55,7 +89,7 @@ var M = window.MODULE = {
       ] } }
     ] },
 
-    { title: "Ondansetron checker", blocks: [
+    { scope: "ao", title: "Ondansetron checker", blocks: [
       { tool: {
         title: "Ondansetron checker",
         intro: "Answer the questions to see what CPP-047-AO says, with the dose for the age.",
@@ -117,7 +151,7 @@ var M = window.MODULE = {
       ] } }
     ] },
 
-    { title: "Reference", collapsed: true, blocks: [
+    { scope: "ao", title: "Reference", collapsed: true, blocks: [
       { table: { title: "Ondansetron ODT doses (CPP-047-AO)", table: { head: ["Age", "Dose", "Further dose"], rows: [
         ["Under 2", "Not covered by CPP-047-AO", "Consult the EOC Clinician"],
         ["2 to under 6", "2 mg, single dose", "No: consult if it persists"],
@@ -130,31 +164,54 @@ var M = window.MODULE = {
     { title: "Knowledge check", blocks: [{ quiz: { questions: [
       { q: "Why control nausea and vomiting?", options: ["It always means a serious illness", "It may help patient comfort and safe transport", "To avoid transport"], answer: 1,
         why: "Control of nausea and vomiting may assist patient comfort and safe transport." },
-      { q: "When should you consider an antiemetic?", options: ["Every patient who feels sick", "Uncontrolled nausea and vomiting, and/or to facilitate safe transport", "Only before air transport"], answer: 1,
+      { scope: "ao", q: "When should you consider an antiemetic?", options: ["Every patient who feels sick", "Uncontrolled nausea and vomiting, and/or to facilitate safe transport", "Only before air transport"], answer: 1,
         why: "Consider requirement for antiemetic: uncontrolled nausea and vomiting and/or to facilitate safe transport." },
-      { q: "Which is a contraindication to ondansetron?", options: ["Age over 65", "Taking apomorphine for Parkinson's disease", "Diabetes"], answer: 1,
+      { scope: "ao", q: "Which is a contraindication to ondansetron?", options: ["Age over 65", "Taking apomorphine for Parkinson's disease", "Diabetes"], answer: 1,
         why: "Contraindications: known allergy/hypersensitivity to ondansetron or its components, and taking apomorphine in the setting of Parkinson's." },
-      { q: "Which is a precaution, not a contraindication?", options: ["Prolonged QT syndrome", "Allergy to ondansetron", "Apomorphine use"], answer: 0,
+      { scope: "ao", q: "Which is a precaution, not a contraindication?", options: ["Prolonged QT syndrome", "Allergy to ondansetron", "Apomorphine use"], answer: 0,
         why: "Precautions: prolonged QT, AF or heart failure, low magnesium/potassium. Confirm with the patient before giving it." },
-      { q: "Your patient has AF and heart failure and low potassium. What now?", options: ["Give 4 mg", "Consult the EOC Clinician: more than one precaution", "Give half a dose"], answer: 1,
+      { scope: "ao", q: "Your patient has AF and heart failure and low potassium. What now?", options: ["Give 4 mg", "Consult the EOC Clinician: more than one precaution", "Give half a dose"], answer: 1,
         why: "If nausea and/or vomiting persist or more than one precaution exists: consult with the EOC Clinician." },
-      { q: "The adult ondansetron dose is:", options: ["2 mg ODT", "4 mg ODT", "8 mg ODT"], answer: 1,
+      { scope: "ao", q: "The adult ondansetron dose is:", options: ["2 mg ODT", "4 mg ODT", "8 mg ODT"], answer: 1,
         why: "Adults administer 4 mg (single dose)." },
-      { q: "A 4 year old needs ondansetron. Dose?", options: ["2 mg", "4 mg", "Not allowed"], answer: 0,
+      { scope: "ao", q: "A 4 year old needs ondansetron. Dose?", options: ["2 mg", "4 mg", "Not allowed"], answer: 0,
         why: "2 years to under 6: 2 mg (single dose)." },
-      { q: "A 10 year old needs ondansetron. Dose?", options: ["2 mg", "4 mg", "8 mg"], answer: 1,
+      { scope: "ao", q: "A 10 year old needs ondansetron. Dose?", options: ["2 mg", "4 mg", "8 mg"], answer: 1,
         why: "6 years to under 16: 4 mg (single dose)." },
-      { q: "How do you give an ODT?", options: ["Swallow whole with water", "With dry hands, on top of the tongue; dissolve, then swallow", "Under the tongue and spit out"], answer: 1,
+      { scope: "ao", q: "How do you give an ODT?", options: ["Swallow whole with water", "With dry hands, on top of the tongue; dissolve, then swallow", "Under the tongue and spit out"], answer: 1,
         why: "With dry hands place ODT on top of patient's tongue. Direct patient to allow ODT to dissolve, then swallow." },
-      { q: "An adult is still vomiting after 4 mg. What now?", options: ["Give another 4 mg straight away", "Consult the EOC Clinician, who may advise a further 4 mg", "Nothing more can be done"], answer: 1,
+      { scope: "ao", q: "An adult is still vomiting after 4 mg. What now?", options: ["Give another 4 mg straight away", "Consult the EOC Clinician, who may advise a further 4 mg", "Nothing more can be done"], answer: 1,
         why: "If nausea and/or vomiting persist: consult the EOC Clinician, who may advise a further dose of ondansetron 4 mg ODT for adults only." },
-      { q: "Does ondansetron prevent motion sickness?", options: ["Yes", "No: it isn't effective for motion sickness", "Only in children"], answer: 1,
+      { scope: "ao", q: "Does ondansetron prevent motion sickness?", options: ["Yes", "No: it isn't effective for motion sickness", "Only in children"], answer: 1,
         why: "Ondansetron is not effective in the prevention of motion sickness." },
-      { q: "When might ondansetron be given before transport even without vomiting?", options: ["Never", "Head, spine or eye trauma, where vomiting carries a high risk of complications", "Any patient over 65"], answer: 1,
-        why: "Ondansetron may be administered prior to transport in patients with head, spine or eye trauma where risk of complications associated with vomiting is high." }
+      { scope: "ao", q: "When might ondansetron be given before transport even without vomiting?", options: ["Never", "Head, spine or eye trauma, where vomiting carries a high risk of complications", "Any patient over 65"], answer: 1,
+        why: "Ondansetron may be administered prior to transport in patients with head, spine or eye trauma where risk of complications associated with vomiting is high." },
+      { scope: "ar", q: "Can an AR crew give ondansetron?", options: ["Yes, 4 mg for adults", "No: it is not at AR level", "Only on a consult"], answer: 1,
+        why: "Ondansetron is in CPP-047-AO, and the SAAS Clinical app lists it for AOs and above, not ARs." },
+      { scope: "ar", q: "Nausea and vomiting can be a sign of:", options: ["Nothing serious, ever", "Significant underlying illness", "Only food poisoning"], answer: 1,
+        why: "Nausea and vomiting can indicate significant underlying illness (CPP-047-AO principle)." },
+      { scope: "ar", q: "A drowsy patient is vomiting. What comes first?", options: ["The history", "The airway: posture, suction, OPA if needed", "The BGL"], answer: 1,
+        why: "CPP-025-AR: ensure an adequate airway using manual procedures such as a jaw lift, suction and an oropharyngeal airway." },
+      { scope: "ar", q: "When does CPP-025-AR ask for a blood glucose?", options: ["Never", "Particularly with an altered conscious state or altered cerebral function", "Only for known diabetics"], answer: 1,
+        why: "CPP-025-AR: blood glucose assessment, particularly in patients who have, or had, an altered conscious state or altered cerebral function." },
+      { scope: "ar", q: "Before transporting a vomiting patient, an AR crew:", options: ["Just goes", "Consults the EOC Clinician", "Waits for a paramedic every time"], answer: 1,
+        why: "CPP-025-AR: clinical consultation with the EOC Clinician is required prior to transport of any patient (excluding inter-hospital transfers)." },
+      { scope: "ar", q: "Which is one of the EOC Clinician's transport options in CPP-025-AR?", options: ["Transport and RV with clinical support en route", "Leave the patient at home without a consult", "Drive to Adelaide"], answer: 0,
+        why: "CPP-025-AR: transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring until clinical support arrives." }
     ] } }] },
 
-    { title: "Practical: the ODT", optional: true, collapsed: true, chip: "Optional", blocks: [
+    { scope: "ar", title: "Practical: the EOC Clinician call", optional: true, collapsed: true, chip: "Optional", blocks: [
+      { text: "Optional. Do this in pairs, at the station, in your own time. The lead instructor can swap in a different activity." },
+      { steps: [
+        { t: "Airway", text: "Your partner lies on their back and 'vomits'. Show the posture and the suction set-up." },
+        { t: "History", text: "Ask the questions that find the cause: onset, how many times, blood, pain, fever, fluids, medicines." },
+        { t: "Call", text: "Role-play the EOC Clinician consult: who, where, what, the obs and BGL, and what you need." },
+        { t: "Options", text: "Name the three transport options the EOC Clinician may advise (CPP-025-AR)." }
+      ] },
+      { note: "Suggested activities written for training. Check them with your lead instructor." }
+    ] },
+
+    { scope: "ao", title: "Practical: the ODT", optional: true, collapsed: true, chip: "Optional", blocks: [
       { text: "Optional. Do this in pairs, at the station, in your own time. The lead instructor can swap in a different activity." },
       { box: { title: "What you need", items: ["A placebo tablet or small dissolving sweet", "The SAAS Clinical app", "A blank PCR or notepad"] } },
       { steps: [
@@ -166,5 +223,26 @@ var M = window.MODULE = {
       { box: { title: "What good looks like", items: ["Apomorphine asked about by name", "Precautions confirmed with the patient", "Correct dose for age", "Consults for a second dose"] } },
       { note: "Suggested activities written for training. Never give real medication to anyone. Check them with your lead instructor." }
     ] }
-  ]
+  ],
+
+  /* ---------- Short Ambulance Responder version (no AR nausea protocol): these keys replace the AO ones ---------- */
+  ar: {
+    subtitle: "Ambulance Responder microlearning",
+    headline: "No ondansetron: the airway, the cause, and the EOC Clinician",
+    lead: "Nausea and vomiting can point to significant illness. There is no AR nausea and vomiting protocol and no ondansetron at AR level, so this version covers what an AR does from the basic care protocol: the airway, looking for the cause, the BGL, clinical support and the EOC Clinician consult.",
+    minutes: 10,
+    protocol: { code: "CPP-025-AR", name: "Basic Care and Life Support - AR", version: "v2.0 (4 January 2019)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-047-AO"],
+    footerNotes: ["There is no AR nausea and vomiting protocol. Ondansetron is listed in the SAAS Clinical app for AOs and above, not ARs. This version follows CPP-025-AR Basic Care and Life Support - AR (2019): check the SAAS Clinical app for newer versions.",
+      "Points marked DSY, the quick check and the practical were written for training: check them with your lead instructor."],
+    session: {
+      intro: "For a team-led session with Ambulance Responders. Allow about 15 minutes. Everyone works through the page on their own device, then discusses together.",
+      steps: [
+        { t: "Watch the intro video", time: "2 min", text: "It follows the AO protocol. Read the box under it for what changes for an AR." },
+        { t: "What an AR does", time: "5 min", text: "Read the boxes together. Ask: what could this vomiting mean?" },
+        { t: "Knowledge check", time: "5 min", text: "Everyone does it alone. Discuss any question people got wrong." },
+        { t: "Optional practical", time: "3 min", text: "Pairs: the airway, the history and the EOC Clinician call." }
+      ]
+    }
+  }
 };

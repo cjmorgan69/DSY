@@ -5,7 +5,9 @@
    as a suspected airway burn (airway and urgent transport before finishing cooling, request clinical support);
    paracetamol and methoxyflurane are the main analgesia, ibuprofen added for trained crews, IN fentanyl and ketamine for
    authorised AOs as a variation; the patient is named and the job is set near Port Neill. The story, scene, observations,
-   crew roles, timings and EOC Clinician replies are a training scenario written by DSY. */
+   crew roles, timings and EOC Clinician replies are a training scenario written by DSY.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-027-AR Burns - AR v3.0 and CPP-036-AR: the same care
+   and the same RV with the paramedics (owner chose transport and RV); no ibuprofen, fentanyl or ketamine at AR level. */
 window.MODULE = {
   flow: true,
   scenario: true,                     // facilitator / student toggle; break points (see /microlearning/README.md)
@@ -81,7 +83,8 @@ window.MODULE = {
         "Paracetamol, if none in the past 4 hours: adults 1000 mg oral",
         "Ibuprofen, for crews who have completed the training, if no NSAIDs in the past 6 hours: adults 400 mg oral. Check the contraindications",
         "Methoxyflurane 3 mL, self-administered, repeated once if needed. No more than 2 doses in 24 hours, or 15 mL in a week",
-        "Under 16: consult the EOC Clinician for paracetamol and ibuprofen"
+        "Under 16: consult the EOC Clinician for paracetamol and ibuprofen",
+        { scope: "ar", text: "Ibuprofen, IN fentanyl and ketamine are not in the AR protocol (CPP-036-AR): paracetamol and methoxyflurane only" }
       ] } },
       { box: { title: "General teaching (not in the protocol)", tone: "warn", items: [
         "Airway swelling after a burn can build up over time: a patient who talks normally now may not later",
@@ -287,8 +290,32 @@ window.MODULE = {
     { title: "Scenario variations", optional: true, collapsed: true, chip: "Optional", blocks: [
       { box: { title: "1. Airway deterioration", text: "Ten minutes into the drive, Daniel's voice goes hoarse and he says his throat feels tight. SpO2 drops to 94%. Basic care and life support, consult the EOC Clinician immediately, urgent transport and notify the receiving facility. Discuss the meeting point with the paramedic crew, and whether the destination still fits." } },
       { box: { title: "2. A child: 8 years old", text: "An 8 year old standing near the fire pit has burns to the face and both hands. Use the paediatric chart (CTL-051): at 8 years the head is 10% and each arm 9%. The same airway signs apply. Consult the EOC Clinician for paracetamol and ibuprofen doses (under 16). Talk to the child and the frightened parent. A burns unit (WCH) is only discussed with the EOC Clinician when you are near Adelaide." } },
-      { box: { title: "3. A larger burn and uncontrolled pain", text: "The flash also burns his chest and both forearms. Pain stays 9/10 after paracetamol and two Penthrox doses. Work out the size with CTL-050. Consult the EOC Clinician and request clinical support. If your crew is authorised for IN fentanyl or sublingual ketamine, run through the pain module's criteria (sedation score, systolic BP, age limits) and consult the EOC Clinician first." } },
+      { scope: "ar", box: { title: "3. A larger burn and uncontrolled pain", text: "The flash also burns his chest and both forearms. Pain stays 9/10 after paracetamol and two Penthrox doses. Work out the size with CTL-050. At AR level there is no other analgesia: consult the EOC Clinician regarding treatment and transport, and request clinical support." } },
+      { scope: "ao", box: { title: "3. A larger burn and uncontrolled pain", text: "The flash also burns his chest and both forearms. Pain stays 9/10 after paracetamol and two Penthrox doses. Work out the size with CTL-050. Consult the EOC Clinician and request clinical support. If your crew is authorised for IN fentanyl or sublingual ketamine, run through the pain module's criteria (sedation score, systolic BP, age limits) and consult the EOC Clinician first." } },
       { box: { title: "4. No running water", text: "A remote block with an empty tank. Cover the burn with a BurnAID hydrogel dressing: a maximum of 20 minutes for an adult (10 minutes for a neonate). Keep him warm. Remove the hydrogel once cooling is done, then cover with cling wrap. Hydrogel is never used on chemical burns." } }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-027-AR Burns - AR v3.0): owner chose transport and RV ---------- */
+  ar: {
+    replace: [["Give paracetamol, ibuprofen (trained crews) and methoxyflurane as per CPP-013-AO", "Give paracetamol and methoxyflurane as per CPP-036-AR"],
+      ["Paracetamol 500 mg tablets, ibuprofen (trained crews), methoxyflurane", "Paracetamol 500 mg tablets, methoxyflurane"],
+      ["provide urgent transport and notify the receiving facility", "and the EOC Clinician advises on transport"],
+      [", or near Adelaide about going straight to a burns unit (RAH adults, WCH children)", ", and regarding treatment and transport once cooling is done"],
+      ["Transport and notify the receiving facility", "Consult the EOC Clinician regarding treatment and transport"],
+      ["Ibuprofen, for crews who have completed the training, if no NSAIDs in the past 6 hours: adults 400 mg oral. Check the contraindications", "Methoxyflurane and paracetamol are the AR analgesics (CPP-036-AR)"],
+      ["Under 16: consult the EOC Clinician for paracetamol and ibuprofen", "Under 16: consult the EOC Clinician for paracetamol"],
+      ["for paracetamol and ibuprofen doses (under 16)", "for paracetamol doses (under 16)"],
+      ["Ibuprofen 400 mg oral if the crew is trained: no NSAIDs in the past 6 hours, contraindications checked", "No ibuprofen: it is not in the AR protocol (CPP-036-AR)"],
+      ["Paracetamol 1000 mg, ibuprofen 400 mg if your crew is trained, and methoxyflurane 3 mL", "Paracetamol 1000 mg and methoxyflurane 3 mL"],
+      ["ibuprofen 400 mg if no NSAIDs in 6 hours (trained crews); ", ""],
+      ["Paracetamol, ibuprofen (trained crews) and methoxyflurane per CPP-013-AO", "Paracetamol and methoxyflurane per CPP-036-AR"],
+      ["I've requested the paramedic crew and they'll meet you on the way.", "I've requested the paramedic crew: transport towards the hospital and RV with them on the way."],
+      ["CPP-006-AO", "CPP-027-AR"], ["CPP-013-AO", "CPP-036-AR"], ["CPP-004-AO", "CPP-025-AR"],
+      ["Ambulance Officer", "Ambulance Responder"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"]],
+    title: "Burns - AR",
+    subtitle: "Walk-through scenario: 2-person volunteer AR crew",
+    protocol: { code: "CPP-027-AR", name: "Burns - AR", version: "v3.0 (4 January 2019)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-006-AO"]
+  }
 };

@@ -237,7 +237,7 @@ number, so nothing was re-narrated. The Team Leader guide was reordered to the s
 from Training into Grant access, people and passwords; Your team page is its own section `#team-pages`).
 `/userguides/` has a "New Team Leader? Start here" card (leaders only) and a short VTL path (VTLs only), shown through
 `DSY_GATE.ready`. Dashboard footers (both) list leader pages in the same order with Team Leader training first; the
-home page leader links add Team Leader training. On a branch, not merged.
+home page leader links add Team Leader training. Live (PR #339, merged 23 Nov 2026).
 - 25 Nov 2026: People and passwords (`leaders-people`) text updated for the one People page (`/access/`, the training
   app's People tab is gone, take someone off a team with ✕ on the team chip); the `img/person.jpg` block was removed
   from the page. Its video and the other screenshots still show "Grant access" and the old People tab: owner to say
@@ -255,7 +255,7 @@ CTL-126 VIRCA Tool, CTL-067 Consent (adult flowchart, read from the image). Pane
 VIRCA, three pathways (chooser) + one tile row (valid refusal steps), who can consent (CTL-067 steps, Person
 Responsible order, emergency box), "Which pathway?" checker (evaluate tested against its six DSY scenarios), what to
 write (CTL-126 PCR lines), 13-question quiz, optional practical. Three quick checks. Intro video (26 Nov 2026, owner said yes): Lee, two takes, 1:47,
-`video-src/` with overrides for every sentence; poster from 2.2 s. In MODULE_LISTS.ao. On a branch, not merged.
+`video-src/` with overrides for every sentence; poster from 2.2 s. In MODULE_LISTS.ao. Live (PR #377, merged 26 Nov 2026).
 
 ## AR version (AO / AR switch)
 
@@ -267,3 +267,159 @@ transport; video kept with an AR note under it; AR quiz 9 questions; AR checker 
 (`/modules/hypoglycaemia-ao/?scope=ar`) has an AR version too: no glucagon; when oral glucose fails at 1740 the EOC
 Clinician advises transport and RV with clinical support en route (owner's choice, 26 Nov 2026); DSY-written RV with
 the Port Lincoln paramedics at Edillilie at 1805, handover at the RV. `ar.replace` swaps codes and words in the AR view.
+
+## Envenomation AR version (28 Nov 2026)
+
+`/microlearning/envenomation/?scope=ar` follows CPP-030-AR Envenomation - AR v3.0 (17 May 2019, exported 31.08.2026):
+same first aid as CPP-008-AO; the native snake, octopus and big black spider pathways end with the EOC Clinician
+consult (three options) instead of "provide transport and notify"; redback adds "request clinical support" and both
+redback and bee/wasp/ant say transport only if directed; CPP-013-AO and CPP-003-AO read as CPP-036-AR and CPP-022-AR.
+An AR box sits under the (YouTube) intro video; two AR quiz questions. Owner asked for "all the components" (28 Nov 2026).
+
+Shared fix (28 Nov 2026): in a module with an `ar` object, `module.js` turned every `{ text: "..." }` block into a plain
+string, so story paragraphs vanished from both views of the hypoglycaemia walk-through (13 paragraphs, live since PR #378).
+Only items that carry `scope` are unwrapped now. Live (PR #391, merged 28 Nov 2026).
+
+## Asthma AR version (28 Nov 2026)
+
+`/microlearning/asthma/?scope=ar` follows CPP-048-AR Asthma - AR v3.2 (16 June 2022, exported 31.08.2026) and the AR
+Asthma Severity and Treatment table CTL-083 v1.0 (16 June 2022). Differences from CPP-050-AO built in: anaphylaxis is
+CPP-022-AR "and clinical support"; mild asthma always ends with the EOC Clinician consult about treatment and
+transport (AO: only if salbutamol fails, then "consider clinical support" and transport); more severe and life
+threatening: the EOC Clinician may advise repeat doses (CTL-083: MDI + spacer and O2 at 4 L/min, repeat nebs,
+continuous nebs) and the three transport options; no IM adrenaline (removed in v3.2) and no "urgent transport";
+resuscitation mask "1 to 4 years" (AO: under 4); nebuliser doses "1 to 6" and "6 or older", so a 6 year old fits
+both: the checker says check the dose and consult (as the AO checker does for the MDI at 6). AR key points, CTL-083
+table, AR doses table, AR link, two AR quiz questions (one AO question swapped), video note under Lee's AO video.
+Checker tested on every scenario and the 6-year and under-1 boundaries in both versions. Live (PR #394, merged 28 Nov 2026).
+
+## Chest pain AR version (28 Nov 2026)
+
+`/microlearning/chest-pain/?scope=ar` follows CPP-029-AR Chest Pain - AR v2.1 (23 April 2020, exported 31.08.2026):
+request clinical support (AO: consider); every GTN dose is on EOC Clinician advice, prescribed or not (no "GTN
+previously prescribed" pathway); one set of limits, systolic ABOVE 100 for everyone (AO prescribed: 100 or more);
+repeat doses "or as directed by EOC Clinician"; then "consult EOC Clinician for transport options" (the three options;
+no "provide transport and notify"). The GTN checker has its own AR pathway (`evaluateAR` at the top of content.js;
+the "prescribed" question is hidden for ARs); all 11 scenarios checked in both versions. AR key points, limits table,
+three AR quiz questions (four AO ones swapped), video note under Lee's AO video. Live (PR #396, merged 28 Nov 2026).
+
+## Pain management AR version (28 Nov 2026)
+
+`/microlearning/pain/?scope=ar` follows CPP-036-AR Pain Management - AR v3.0 (28 March 2023, exported 31.08.2026):
+the same assessment, tools and non-drug measures; request clinical support; paracetamol (under 16: consult) and
+methoxyflurane only; then consult the EOC Clinician regarding treatment and transport (three options). The IN
+fentanyl, ketamine and opioid-overdose sections, the ibuprofen box and the MAD practical are AO only; the AR version has
+a short "Not in the AR protocol" section, its own reference table, four AR quiz questions and an AR practical
+(pain scores, splint, an empty training inhaler, the call). Video note under Lee's AO video.
+
+Shared fixes (28 Nov 2026): `ar.replace` word swaps no longer run inside items marked `scope: "ar"` (they had turned
+"the AO protocol (CPP-008-AO)" in the snake bite AR video note into "(CPP-030-AR)"); related cards take `arTitle` /
+`arText`, now set for the hypoglycaemia, envenomation, asthma, chest pain and pain lines. Live (PR #397, merged 28 Nov 2026).
+
+## Seizures (AO and AR, 28 Nov 2026)
+
+`/microlearning/seizures/`: the first topic built AO and AR from the start (owner: "this will be how we go forward";
+recipe in `.claude/references/new-topic-recipe.md`). Sources CPP-014-AO v5.0 (3 Dec 2024), CPP-037-AR v2.1 (2 Dec 2024),
+CPPRO-025 NPA (review date 2022 passed), CPPRO-011; midazolam 5 mg/5 mL and the 0.3 mg/kg total max from the app
+(DMO-022). Documents differ: the app's 65+ formula text says "single max 10 mg", its table and the protocol say 5 mg;
+the module follows the protocol and says so. Seizure checker (consult criteria, dose by weight, two sites over 5 mL;
+AR pathway), NPA tile row (AO), 18 quiz questions across both versions, Resus Room "Seizures; Roadside to Resus"
+(Jan 2020) and the paediatric episode (Jan 2026). Intro video: Lee, two takes (45.1 s + 54.8 s), 1:42. Live (PR #398, merged 28 Nov 2026).
+
+## Amputation and haemorrhage (AO and AR, 28 Nov 2026)
+
+`/microlearning/amputation/`: built AO and AR together (recipe). Sources CPP-042-AO v4.0 (8 Dec 2016), CPP-024-AR v2.0
+(4 Jan 2019), CPPRO-004 Arterial Tourniquet Application v1.1 (review date Aug 2018 passed): all old, said on the page.
+Key points (every bleeding patient, the tourniquet, the three must-nots, SOF tourniquet tile row, complete amputation),
+bleeding checker (AR pathway adds the consult), 13 quiz questions across both versions. Intro video: Lee, two takes
+(31.9 s + 36.4 s), 1:10. Live (PR #400, merged 28 Nov 2026).
+
+## Narcotic overdose (AO and short AR, 28 Nov 2026)
+
+`/microlearning/overdose/`: sources CPP-011-AO v4.0 (8 Dec 2016), CPP-004-AO / CPP-025-AR Basic Care, CPPRO-011; naloxone
+400 microg/1 mL and the 3 mL syringe from the app (DMO-024, AO Consult, no AR scope). No AR overdose protocol: owner chose
+a short AR version (28 Nov 2026) built on CPP-025-AR (airway, IPPV, resuscitation, clinical support, EOC Clinician; AR
+pages keep naming CPP-011-AO where they quote it). Overdose checker (three paths, child note, repeat-dose path), naloxone
+tile row (AO), 16 quiz questions, Resus Room "Opioid Overdose; Roadside to Resus" (Apr 2025). Intro video: Lee, two
+takes (29.8 s + 46.3 s), 1:18. Live (PR #402, merged 28 Nov 2026).
+
+Stroke AR version (28 Nov 2026, owner approved the list of AR changes): `?scope=ar` on `/microlearning/stroke/` from
+CPP-039-AR v2.0 (4 Jan 2019, much older than the AO v6.0: said on the page). FAST key points and reference table, the
+consult and its three options, "when in doubt, manage as a stroke"; AO-only boxes (v6.0 changes, Code Stroke, CSU/STS
+lists) scoped AO; checker AR path (BGL, FAST, consult) with its own scenarios; 5 AR quiz questions; AR practical. Live (PR #404, merged 28 Nov 2026).
+
+Dementia AR version (28 Nov 2026, owner approved the AR changes): `/microlearning/dementia/?scope=ar` on CPP-052-AR v2.0
+(1 Sep 2024): risk assessment and MSE, request clinical support, the consult and SAPOL; SAT, oral sedation and the Mental
+Health Act section scoped AO; AR box under the video (Lee mentions oral sedation); 3 AR quiz questions; AR practical step.
+Refusal AR version (28 Nov 2026): `/microlearning/refusal/?scope=ar` on CPP-058-AR v1.1: seek consent; if consent can't
+be gained, request clinical support or consult the EOC Clinician. Owner: ARs use VIRCA to describe capacity on the call,
+and complete the AMA form as the EOC Clinician advises. Three-pathway panel scoped AO; AR checker path; 4 AR quiz
+questions. Live (PR #406, merged 28 Nov 2026).
+
+Smaller AR versions (28 Nov 2026): anaphylaxis (CPP-022-AR v2.0), falls (CPP-045-AR v1.0: consult the EOC Clinician
+regarding treatment and transport in place of the transport list), burns (CPP-027-AR v3.0: no ibuprofen or opioids,
+consult in place of transport), spinal (CPP-018-AR v3.0: no ibuprofen, fentanyl, ketamine or ondansetron; AR nausea
+panel and two AR quiz questions) and MVA baseline (CPP-064-AR v1.0, same obs and triggers; CPP-025-AR oxygen; no AR
+chest trauma protocol; the checker names the AR codes). Each has an AR box under the video. Shared fix: on AR pages,
+a PCR card shows only for the page's own topic. Live (PR #407, merged 29 Nov 2026); AR lessons added in Supabase.
+
+Short AR versions (29 Nov 2026, owner chose modules, walk-throughs and PCR jobs): sepsis, ACPO, headache, nausea and
+vomiting have no AR protocol, so each AR page follows CPP-025-AR Basic Care (clinical support, the consult before
+transport), with the recognition points from the AO protocol. The SAAS Clinical app lists ceftriaxone, GTN for ACPO and
+ondansetron for AOs and above, not ARs; NEWS2 (CTL-062) is shown as part of the AO sepsis protocol. Headache AR uses
+FAST (CPP-039-AR) and CPP-036-AR pain relief; its red flag checker has an AR version (scoped tool block). Sepsis AR has
+its own checker, key points and quiz. Live (PR #409, merged 29 Nov 2026).
+
+## Cardiac arrest, adult (AO and AR, 29 Nov 2026)
+
+`/microlearning/cardiac-arrest/`: sources CPP-002-AO (read in the SAAS Clinical app from the owner's screenshots: the PDF
+export is blank and no version is shown), CPP-028-AR v2.0 (4 Jan 2019), CTL-021 Cardiac Arrest and Post-ROSC Aide Memoire
+V2.0, CTL-024 Kit Dump, CPPRO-020 i-gel v1.1. Owner (29 Nov 2026): ARs use the i-gel (an AR course skill). CPR shown at the
+level of the protocol steps. AED checker (rhythm, minutes, ACD, hypothermia, touching), team-positions tile row, 18 quiz
+questions, two-minute-cycles practical, Resus Room "Cardiac Arrest, Start With The End In Mind" (May 2024). Intro video:
+Lee, two takes, 1:19. Live (PR #410, merged 29 Nov 2026).
+
+## Not starting CPR (AO and AR, 1 Dec 2026)
+
+`/microlearning/not-starting-cpr/`: sources CPP-020-AO v3.0 (8 Dec 2016, no review date), CPP-040-AR v2.0 (4 Jan 2019),
+CTL-067, CTL-059. Owner (1 Dec 2026): AO crews consult the EOC Clinician when CPR is not started and do not declare life
+extinct; SAPOL process (request, take over, GP, funeral director). Four key-point groups, one tile row (what happens
+next), a start-CPR-or-not checker (rigor with lightning, drowning or hypothermia gives a caution result), 15 quiz questions,
+practical "the words", Resus Room "End of Life Care; Roadside to Resus" (Sep 2023). Intro video: Lee, two takes
+(37.8 s + 41.0 s), 1:19. Live (PR #411, merged 1 Dec 2026).
+
+## Cardiac arrest, children (AO and AR, 1 Dec 2026)
+
+`/microlearning/cardiac-arrest-paeds/`: sources CPP-043-AO (the owner's app screenshots, no version shown), CPP-043-AR v1.0
+(4 Jan 2019), CPPRO-020 v1.1. Breaths first; 30:2; front and back pads, adult pads reasonable under 8; SGA with a pause for
+breaths (unlike adults); early EOC Clinician advice; generally continue to hospital. Checker (signs of life, age, AED,
+chest rise, consulted yet), one tile row, 16 quiz questions, practical "breaths that work", Resus Room "Paediatric
+Arrest; Roadside to Resus" (May 2018). Intro video: Lee, two takes (31.8 s + 43.8 s), 1:16. No i-gel for ARs in children (owner, 1 Dec
+2026): the AR pages use the OPA and BVM. Live (PR #412, merged 1 Dec 2026).
+
+## Pregnancy and birth (AO and AR, 2 Dec 2026)
+
+`/microlearning/pregnancy-birth/`: sources CPP-059-AO v1.0 (22 Jan 2025), CPP-060-AR, CTL-128 v1.0 (reverse as on
+/tools/obstetric/), CTL-065, CPP-013-AO (no opiates or ketamine in labour), CPP-012-AO / CPP-035-AR. Key points (general
+principles, imminent signs as the tile row, second stage, warning signs, third stage, transport; AO/AR scoped where the
+protocols differ: pain protocol, PPH, transport options), birth checker, 17 quiz questions, practical "a calm birth",
+Resus Room "Maternal Emergencies; Roadside to Resus" (Mar 2021). Intro video: Lee, two takes (43.0 s + 43.2 s), 1:27. Live (PR #414, merged 2 Dec 2026).
+
+## Newborn care and resuscitation (AO and AR, 2 Dec 2026)
+
+`/microlearning/newborn-care/`: sources CPP-012-AO v8.0 (22 Jan 2025), CPP-035-AR v3.0, CTL-061 APGAR, CTL-128 (newborn
+side). Key points (routine care, the first 30 seconds, MRSOPA tile row for AO / mask-head-mouth-suction-consult for AR,
+the heart rate box, trend and transport), checker (breathing, chest rise, HR, seconds, temperature), APGAR and SpO2
+reference, 19 quiz questions, practical "breaths that move the chest", Resus Room "Newborn Life Support; Roadside to
+Resus" (Apr 2021). AR footer flags the CPP-035-AR BGL ">= 2.5" line (probably a typo). Intro video: Lee, two takes,
+1:24. Live (PR #415, merged 6 Dec 2026).
+
+## Postpartum haemorrhage (AO and AR, 6 Dec 2026)
+
+`/microlearning/pph/`: sources CPP-053-AO v5.2 (22 Jan 2025; no review date shown), CPPRO-023 Assessment and Management
+of the Fundus v1.0 (5 Jul 2019), CPP-060-AR (its PPH lines), CTL-128. Key points (is it PPH, the four Ts tile row, what
+AOs / ARs do, carbetocin on consult, severe: go now, every case), a checker (loss, fundus, tear, shock; six scenarios),
+reference (fundus assess and massage, four Ts, risk factors), 18 quiz questions, practical "find the fundus" (AR: "the
+PPH call"), Resus Room "Maternal Emergencies" (Mar 2021). Intro video 78 s (Lee, two takes). EAAC (CPPRO-024) left
+out: paramedic and ICP only. Carbetocin: owner's ruling (6 Dec 2026) AO on EOC Clinician consult, 100 microg IM single
+dose, adult 16 or more (SAAS app DMO-040 lists paramedics). On a branch, not merged.

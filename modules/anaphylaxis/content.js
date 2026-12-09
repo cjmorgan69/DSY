@@ -69,7 +69,8 @@ window.MODULE = {
         { t: "Use the prescribed adrenaline auto-injector as a priority", text: "For example an EpiPen." },
         { t: "No auto-injector: consult the EOC Clinician", text: "Who may advise IM adrenaline 10 microg/kg (single maximum dose 500 microg), and further doses if required." },
         { t: "Continue basic care" },
-        { t: "Provide prompt transport", text: "And notify the receiving facility." }
+        { scope: "ao", t: "Provide prompt transport", text: "And notify the receiving facility." },
+        { scope: "ar", t: "Consult the EOC Clinician about transport", text: "They may advise: transport and cancellation of clinical support; transport and RV with clinical support en route; or monitoring until clinical support arrives." }
       ] },
       { box: { title: "Signs of a severe allergic reaction (CPP-003-AO)", items: [
         "Difficult or noisy breathing", "Swelling of the tongue", "Swelling or tightness in the throat",
@@ -198,7 +199,8 @@ window.MODULE = {
         "Driver: EOC Clinician as soon as possible, and request clinical support",
         "As flat as his breathing allows; no standing or walking; oxygen to bring SpO2 above 94%",
         "Further adrenaline as directed by the EOC Clinician",
-        "Prompt transport and notify the receiving facility"
+        { scope: "ao", text: "Prompt transport and notify the receiving facility" },
+        { scope: "ar", text: "Consult the EOC Clinician about transport" }
       ] } }
     ] },
 
@@ -246,7 +248,8 @@ window.MODULE = {
           "Partial response: still hypotensive, wheeze and hoarse voice persisting",
           "The EOC Clinician's direction: reassess at 5 minutes and give 500 microg if not clearly improving",
           "Update: response so far, current obs, time of each dose, airway signs",
-          "No: prompt transport (CPP-003-AO). Keep reassessing on the way"
+          { scope: "ao", text: "No: prompt transport (CPP-003-AO). Keep reassessing on the way" },
+          { scope: "ar", text: "No: ask the EOC Clinician about transport now (CPP-022-AR). Keep reassessing on the way" }
         ],
         teaching: ["Partial response is not resolution", "Further doses come from the EOC Clinician when no working auto-injector was available"],
         realJob: "\"Improving but not fixed\" means keep treating and get moving. The EOC Clinician is your safety net: keep them updated.",
@@ -260,7 +263,8 @@ window.MODULE = {
 
     { title: "Extrication and transport", blocks: [
       { table: { title: "Observations after the second dose (1455)", table: { head: ["HR", "BP", "SpO2", "RR", "Wheeze", "Voice"], rows: [["96", "104/68", "97% (oxygen)", "20", "Resolving", "Slightly husky, improving"]] } } },
-      { text: "In the scenario, the EOC Clinician advises prompt transport to the nearest hospital, notify them, and call back with any deterioration.", muted: true },
+      { scope: "ao", text: "In the scenario, the EOC Clinician advises prompt transport to the nearest hospital, notify them, and call back with any deterioration.", muted: true },
+      { scope: "ar", text: "In the scenario, the EOC Clinician advises: \"Transport towards the hospital now. The paramedic crew is on the way: you'll RV with them about 15 minutes out. I'll let the hospital know. Call me back with any deterioration.\" (Transport and RV with clinical support en route, CPP-022-AR.)", muted: true },
       { breakpoint: { title: "Extrication and transport planning", type: "Practical skill",
         prompts: ["How do you get him to the ambulance?", "How is he positioned on the stretcher?", "What do you have ready for the trip?", "What could go wrong?"],
         expected: [
@@ -268,7 +272,8 @@ window.MODULE = {
           "As flat as his breathing allows",
           "Oxygen, Corpuls3, suction, airway kit and BVM within reach; Red Kit adrenaline ready if the EOC Clinician directs a further dose",
           "Symptoms can return: if he deteriorates, update the EOC Clinician straight away",
-          "Notify the receiving facility (CPP-003-AO)",
+          { scope: "ao", text: "Notify the receiving facility (CPP-003-AO)" },
+          { scope: "ar", text: "The RV with the paramedics, as the EOC Clinician advised: the Driver keeps the EOC updated on your location (general teaching)" },
           "If he becomes unresponsive with absent or abnormal breathing: commence resuscitation (CPP-004-AO)"
         ],
         teaching: ["\"Better on scene\" doesn't mean better for the whole trip", "Keep him warm and reassessing (general teaching)"],
@@ -283,6 +288,7 @@ window.MODULE = {
     ] },
 
     { title: "Handover", blocks: [
+      { scope: "ar", text: "About 15 minutes out, you meet the paramedic crew at the RV and hand David over to them." },
       { table: { title: "ISBAR", table: { head: ["", "Example"], rows: [
         ["I", "\"I'm [name], Ambulance Officer from [station]. This is David Collins, 54.\""],
         ["S", "\"Anaphylaxis after a bee sting at about 1427: hypotension, bronchospasm, facial swelling and a hoarse voice.\""],
@@ -325,5 +331,15 @@ window.MODULE = {
       { box: { title: "3. Not responding", text: "Despite two doses he develops noisy breathing and his BP falls to 82/50. Update the EOC Clinician immediately and follow their directions; keep clinical support coming; prepare suction and the BVM. Discuss what the paramedic can add that AOs can't. If he becomes unresponsive with absent or abnormal breathing, commence resuscitation (CPP-004-AO)." } },
       { box: { title: "4. In-date EpiPen already used", text: "He used an in-date EpiPen before you arrived and improved, but the wheeze and hives are returning. Find out when he used it. Consult the EOC Clinician about further adrenaline, and transport: everyone goes to hospital regardless of apparent recovery." } }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-022-AR Anaphylaxis - AR v2.0): owner chose transport and RV ---------- */
+  ar: {
+    replace: [["that AOs can't", "that ARs can't"], ["CPP-003-AO", "CPP-022-AR"], ["CPP-004-AO", "CPP-025-AR"], ["CPP-008-AO", "CPP-030-AR"],
+      ["Ambulance Officer", "Ambulance Responder"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"]],
+    title: "Anaphylaxis - AR",
+    subtitle: "Walk-through scenario: 2-person volunteer AR crew",
+    protocol: { code: "CPP-022-AR", name: "Anaphylaxis - AR", version: "v2.0 (4 January 2019)", exported: "31 August 2026" },
+    relatedCodes: ["CPP-003-AO"]
+  }
 };

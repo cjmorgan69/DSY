@@ -38,6 +38,10 @@ const WESTCOAST_API =
  * - flexZ:           Z in the flexibility list; a single AR on Z
  *                    shows operational Z instead of D (needs Z
  *                    allowed in the cluster's Apps Script)
+ * - tapToBook:       the 7 days tab shows the sheet on the page;
+ *                    "Pick a shift" then tap the first and last hour
+ *                    to fill in Book a shift (needs sectionLayout;
+ *                    Summer Bay trial 2 Dec 2026, every team 3 Dec 2026)
  * To try a new feature on one team first, give that team its own
  * "features" list instead.
  */
@@ -62,7 +66,11 @@ const STANDARD_FEATURES = [
  * removing backend. No "savedRoster": it was there because the Apps
  * Script was slow (owner, 17 Nov 2026).
  */
-const NEW_ROSTER_FEATURES = STANDARD_FEATURES.filter(name => name !== "savedRoster");
+// tapToBook: every team since 3 Dec 2026 (owner), after the Summer Bay trial.
+const NEW_ROSTER_FEATURES = [
+    ...STANDARD_FEATURES.filter(name => name !== "savedRoster"),
+    "tapToBook"
+];
 
 const ROSTER_TEAM_LIST = {
     // Lower Eyre (plus the test roster)

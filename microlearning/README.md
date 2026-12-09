@@ -118,6 +118,10 @@ Set `scenario: true` for the Facilitator / Student switch at the top (the link k
   of `module.css`). The customiser's preview pages get it too.
 - `{ decision: {...} }` on its own, and `only: "student"` or `only: "facilitator"` on any block.
 
+- Alternative endings: give a panel or block `ending: "a"` ("b", "c"...). With `?ending=b` in the link only that
+  ending shows; without it all show. A `links` block can point at one with `href: "?ending=b"` (`"?ending="` for all):
+  the link keeps the page, mode and scope. First used on `/modules/cardiac-arrest-ao/`.
+
 `shared/related.js` maps a protocol code to every module and scenario built on it. Each page shows the others under
 "Built on the same protocol" (by `protocol.code`, plus any codes in `relatedCodes`). **Add a line there whenever a
 module or scenario is built or converted**, and add the `related.js` script tag to its `index.html`.
@@ -144,6 +148,9 @@ headline (kept in the link as `?scope=ar`; the Facilitator / Student choice is k
 - the "two rules in every protocol" box (request clinical support; consult the EOC Clinician before transport,
   CPP-025-AR) is added to the first section automatically (`arRules: false` turns it off);
 - set `relatedCodes` to the AO code so the "Built on the same protocol" links still show; they carry `?scope=ar`.
-  A related.js line can give `arHref` for the AR page (for example the AR PCR job `#job=ronAR`).
+  A related.js line can give `arHref` for the AR page (for example the AR PCR job `#job=ronAR`), and `arTitle` / `arText`
+  for the card's wording in the AR version.
+- the word swaps in `ar.replace` skip items marked `scope: "ar"`: write those in AR terms (they may name the AO protocol
+  on purpose, e.g. "ibuprofen is in the AO protocol (CPP-013-AO)").
 
 The AR vs AO differences for every protocol are in `.claude/references/ar-vs-ao-protocols.md`. Pilot: hypoglycaemia.

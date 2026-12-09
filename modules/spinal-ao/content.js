@@ -8,7 +8,10 @@
    date Mar 2023 passed), CPP-013-AO Pain Management v7.2, CPP-047-AO Nausea and Vomiting v2.3, CPPRO-001 Patient Mobility
    Assessment v1.1, CPP-004-AO Basic Care and Life Support v4.0, CTL-070 Adult RDR Chart, CTL-042 Major Trauma Tool v1.2,
    CTL-054 ISBAR. The story, observations, timings, the chair-to-stretcher plan, the destination and the EOC Clinician's
-   replies are DSY's for the owner to review. */
+   replies are DSY's for the owner to review.
+   Ambulance Responder version (?scope=ar) added 28 Nov 2026 on CPP-018-AR Spinal Injury - AR v3.0 (31 July 2020) and
+   CPP-036-AR: no ibuprofen, fentanyl, ketamine or ondansetron; the crew requests clinical support, and the EOC
+   Clinician advises transport to Tumby Bay Hospital with clinical support cancelled (owner's choice, 28 Nov 2026). */
 window.MODULE = {
   flow: true,
   scenario: true,
@@ -39,7 +42,8 @@ window.MODULE = {
         "Name the self-extrication risk factors, and stop a patient who has already walked from moving any more",
         "Choose a spinal precaution technique, and say why not a semi-rigid collar after a head strike with loss of consciousness (CPPRO-021)",
         "Build a modified towel roll on the stretcher (CPPRO-021)",
-        "Plan pain relief (CPP-013-AO) and ondansetron before transport (CPP-047-AO)",
+        { scope: "ao", text: "Plan pain relief (CPP-013-AO) and ondansetron before transport (CPP-047-AO)" },
+        { scope: "ar", text: "Plan pain relief (CPP-036-AR) and consult the EOC Clinician regarding treatment and transport (CPP-018-AR)" },
         "Keep checking for signs of spinal cord injury and a falling GCS",
         "Hand over why the C-spine isn't cleared, using ISBAR"
       ] } },
@@ -47,7 +51,8 @@ window.MODULE = {
         "Ambulance response bag, Corpuls3 monitor (SpO2, NIBP), BGL monitor, tympanic thermometer, torch, ePCR tablet",
         "Stretcher (head rest removable), two towels, two 500 mL bags of sodium chloride 0.9%, Transpore tape, a combine dressing",
         "A 'Cervical Spine NOT Clear' sticker if you have one; a vacuum mattress if you have one",
-        "Training methoxyflurane kit (empty or expired, never opened) and a labelled TRAINING ondansetron pack, or cards",
+        { scope: "ao", text: "Training methoxyflurane kit (empty or expired, never opened) and a labelled TRAINING ondansetron pack, or cards" },
+        { scope: "ar", text: "Training methoxyflurane kit (empty or expired, never opened), or cards" },
         "A kitchen chair and table, a blanket"
       ] } },
       { box: { title: "Timing and resources", items: [
@@ -102,7 +107,8 @@ window.MODULE = {
         expected: [
           "A fall from a ladder at gutter height, a head strike with loss of consciousness, aged 67, and he has already been moved inside",
           "The mechanism alone is a reason for spinal precautions: a fall from over 1 m and an injury above the chest (CPP-018-AO, CPPRO-021). Plan for them before you arrive",
-          "Consider clinical support for advanced assessment (CPP-018-AO). The EOC Clinician can help decide once you've seen him",
+          { scope: "ao", text: "Consider clinical support for advanced assessment (CPP-018-AO). The EOC Clinician can help decide once you've seen him" },
+          { scope: "ar", text: "Consider clinical support for advanced assessment (CPP-018-AR). AR2 requests it on the way (DSY). Once you've seen him, the EOC Clinician may advise transport and cancel it, an RV en route, or waiting for it" },
           "Response bag, Corpuls, BGL monitor, towels and two saline bags, tape, combine. AO1 goes straight to Neil to stop him moving; AO2 brings the kit and the stretcher to the door (DSY)"
         ],
         teaching: ["Start thinking about the spine from the MDT. The decision is made by the mechanism, not by how well he looks", "Over 65 and a fall over 1 m are both on CPP-018-AO's risk factor list"],
@@ -189,7 +195,24 @@ window.MODULE = {
 
     { title: "Pain and nausea before the move", blocks: [
       { text: "1448. \"Mate, this hip is killing me. And I feel a bit sick.\" Neil swallows hard. Jan brings his tablets from the kitchen bench." },
-      { breakpoint: { title: "What can you give him?", type: "Decision making",
+      { scope: "ar", breakpoint: { title: "What can you give him?", type: "Decision making",
+        prompts: ["Go through CPP-036-AR for Neil. What can he have, and what can't he?", "He feels sick and has a head injury. What can you do as ARs?", "When will you give the methoxyflurane?"],
+        expected: [
+          "Non-pharmacological first: reassurance, keep him still and comfortable. Paracetamol 1000 mg oral (no doses in the past 4 hours). Methoxyflurane 3 mL, repeated once if needed (CPP-036-AR)",
+          "Ibuprofen, IN fentanyl, ketamine and ondansetron are not in the AR protocols. If the pain stays uncontrolled, consult the EOC Clinician",
+          "Nausea: keep the airway clear with the head and spine in line, have suction ready (CPP-025-AR), and tell the EOC Clinician when you consult",
+          "Just before the move: methoxyflurane can help with brief painful procedures such as the move to the stretcher (DSY)"
+        ],
+        teaching: ["Check what the patient has already taken: he took ibuprofen at 1230. Tell the hospital", "Record the pain score before and after each treatment"],
+        realJob: "Ask \"What have you taken today, for anything?\" Painkillers for knees and backs are easy to forget.",
+        decisions: [{ q: "Neil, 67, GCS 14, pain 8/10. Which pain relief can an AR crew give him?", options: [
+          "Ibuprofen and paracetamol",
+          "Paracetamol and methoxyflurane",
+          "A ketamine wafer" ], answer: 1,
+          why: "CPP-018-AR: consider pain management as per CPP-036-AR. At AR level that is paracetamol and methoxyflurane." }],
+        cards: [{ q: "Neil feels sick. Can an AR crew give ondansetron?", a: "No. Ondansetron is in CPP-047-AO, for AOs. Keep the airway clear, have suction ready, and consult the EOC Clinician." }]
+      } },
+      { scope: "ao", breakpoint: { title: "What can you give him?", type: "Decision making",
         prompts: ["Go through CPP-013-AO for Neil. What can he have, and what can't he?", "If you're authorised for the ketamine wafer, is Neil eligible? Check the criteria.", "He feels sick and has a head injury. What does CPP-047-AO say?", "When will you give the methoxyflurane?"],
         expected: [
           "Non-pharmacological first: reassurance, keep him still and comfortable. Paracetamol 1000 mg oral (no doses in the past 4 hours). Not ibuprofen: he took ibuprofen at 1230, within the past 6 hours. Methoxyflurane 3 mL, repeated once if needed",
@@ -206,7 +229,8 @@ window.MODULE = {
           why: "CPP-013-AO: a ketamine wafer may be considered with pain 7 to 10, GCS 15 or normal GCS, and age 16 to 64. Consult a SAAS Medical Officer if over 64." }],
         cards: [{ q: "Neil took two ibuprofen at 1230. It's 1448. Can you give ibuprofen?", a: "No. CPP-013-AO: only if no ibuprofen or other NSAIDs in the past 6 hours." }]
       } },
-      { text: "1452. Ondansetron 4 mg ODT given. Paracetamol 1000 mg given. Methoxyflurane started. Pain 8/10 before.", muted: true }
+      { scope: "ao", text: "1452. Ondansetron 4 mg ODT given. Paracetamol 1000 mg given. Methoxyflurane started. Pain 8/10 before.", muted: true },
+      { scope: "ar", text: "1452. Paracetamol 1000 mg given. Methoxyflurane started. Pain 8/10 before.", muted: true }
     ] },
 
     { title: "The move and the towel roll", blocks: [
@@ -239,7 +263,11 @@ window.MODULE = {
 
     { title: "The call and the trip", blocks: [
       { text: "1506. AO2 calls the EOC Clinician from the ambulance." },
-      { box: { title: "EOC Clinician (DSY)", items: [
+      { scope: "ar", box: { title: "EOC Clinician (DSY)", items: [
+        "\"Thanks. Tumby Bay Hospital is four minutes away, so take him there for assessment and I'll cancel the clinical support. With the loss of consciousness and the hip, they'll likely arrange a transfer on to Port Lincoln. Notify the hospital on your way.\"",
+        "\"Call me back if his GCS drops, he vomits, or he gets any new numbness, tingling or weakness.\""
+      ] } },
+      { scope: "ao", box: { title: "EOC Clinician (DSY)", items: [
         "\"Thanks. Take him to Tumby Bay Hospital for assessment. With the loss of consciousness and the hip, they'll likely arrange a transfer on to Port Lincoln. Notify the hospital on your way.\"",
         "\"Call me back if his GCS drops, he vomits, or he gets any new numbness, tingling or weakness.\""
       ] } },
@@ -252,8 +280,10 @@ window.MODULE = {
         expected: [
           "GCS (especially V and E), pupils, obs every 15 minutes or more often, any numbness, tingling, weakness, or a falling BP",
           "Any new limb signs or low BP: possible spinal cord injury, request clinical support and use the vacuum mattress (CPP-018-AO). A GCS of 13 or less is Major Trauma Tool Level 1 (CTL-042). Vomiting",
-          "Still vomiting, or more than one precaution: consult the EOC Clinician, who may advise a second ondansetron 4 mg ODT for an adult (CPP-047-AO)",
-          "Notify the receiving facility (CPP-018-AO): a short ISBAR with the mechanism, the LOC, that he walked in, why the C-spine isn't cleared, and your ETA"
+          { scope: "ao", text: "Still vomiting, or more than one precaution: consult the EOC Clinician, who may advise a second ondansetron 4 mg ODT for an adult (CPP-047-AO)" },
+          { scope: "ar", text: "Keep the head and spine in line, have suction ready and keep the airway clear (CPP-025-AR). Call the EOC Clinician back, as asked" },
+          { scope: "ao", text: "Notify the receiving facility (CPP-018-AO): a short ISBAR with the mechanism, the LOC, that he walked in, why the C-spine isn't cleared, and your ETA" },
+          { scope: "ar", text: "Notify the hospital, as the EOC Clinician asked: a short ISBAR with the mechanism, the LOC, that he walked in, why the C-spine isn't cleared, and your ETA" }
         ],
         teaching: ["Hand over the trend, not just the last set", "Tumby Bay Hospital assesses him first. If he goes on to Port Lincoln, the hospital arranges it and the C-spine stays protected for that trip too (DSY)"],
         realJob: "It's a short trip, but keep talking to him. A confused patient may try to lift his head to look around. Remind him gently each time.",
@@ -298,17 +328,45 @@ window.MODULE = {
         "\"My neck's fine\" from a concussed patient with a painful hip can't be relied on. AOs don't clear a C-spine with risk factors present",
         "Already walked? Stop any more movement. No mobility assessment with a suspected spinal injury (CPPRO-001)",
         "Concerns about raised intra-cranial pressure: no semi-rigid collar. Towel roll, never taped to the stretcher, no long board",
-        "Check what he's already taken. Ketamine needs GCS 15 or normal and a consult over 64",
-        "Ondansetron before transport in head or spine trauma where vomiting would be risky (CPP-047-AO)"
+        { scope: "ao", text: "Check what he's already taken. Ketamine needs GCS 15 or normal and a consult over 64" },
+        { scope: "ao", text: "Ondansetron before transport in head or spine trauma where vomiting would be risky (CPP-047-AO)" },
+        { scope: "ar", text: "Check what he's already taken. At AR level: paracetamol and methoxyflurane (CPP-036-AR)" },
+        { scope: "ar", text: "Consult the EOC Clinician regarding treatment and transport options (CPP-018-AR)" }
       ] } }
     ] },
 
     { title: "Scenario variations", optional: true, collapsed: true, chip: "Optional", blocks: [
       { box: { title: "1. Tingling in both hands", text: "On the stretcher Neil says his hands are 'buzzing' and his grip is weaker. Evidence of spinal cord injury: request clinical support and package him in a vacuum mattress for transport, if available (CPP-018-AO). Tell the EOC Clinician straight away." } },
-      { box: { title: "2. He vomits in the towel roll", text: "Neil vomits suddenly en route. Keep the head and spine in line while you clear the airway. Consult the EOC Clinician: they may advise a second ondansetron 4 mg ODT (CPP-047-AO). Discuss with your lead instructor how your team turns a patient in a towel roll (DSY)." } },
+      { scope: "ar", box: { title: "2. He vomits in the towel roll", text: "Neil vomits suddenly en route. Keep the head and spine in line while you clear the airway, with suction ready (CPP-025-AR). Consult the EOC Clinician: ondansetron is not in the AR protocols. Discuss with your lead instructor how your team turns a patient in a towel roll (DSY)." } },
+      { scope: "ao", box: { title: "2. He vomits in the towel roll", text: "Neil vomits suddenly en route. Keep the head and spine in line while you clear the airway. Consult the EOC Clinician: they may advise a second ondansetron 4 mg ODT (CPP-047-AO). Discuss with your lead instructor how your team turns a patient in a towel roll (DSY)." } },
       { box: { title: "3. A collar is already on", text: "A first responder has put a semi-rigid collar on before you arrive. With concerns about raised intra-cranial pressure it is contraindicated, and CPP-018-AO says remove semi-rigid collars for transport where possible and replace them with another technique. Hold manual stabilisation while you swap to the towel roll." } },
       { box: { title: "4. GCS falls to 12", text: "At 1508, on the way, Neil is harder to rouse: opens his eyes to voice, GCS 12. Major Trauma Tool Level 1 (GCS 13 or less, CTL-042). Call the EOC Clinician now. Watch the airway. A semi-rigid collar is still contraindicated." } },
       { box: { title: "5. He refuses to lie down", text: "Neil insists he's fine and wants to stay at the table. Explain the risk plainly, involve Jan, keep manual stabilisation, and consult the EOC Clinician (DSY)." } }
     ] }
-  ]
+  ],
+
+  /* ---------- Ambulance Responder version (CPP-018-AR Spinal Injury - AR v3.0): these keys replace the AO ones ---------- */
+  ar: {
+    replace: [
+      ["Ondansetron 4 mg, paracetamol 1 g, methoxyflurane from 1452", "Paracetamol 1 g and methoxyflurane from 1452"],
+      ["Ondansetron, paracetamol and methoxyflurane with times", "Paracetamol and methoxyflurane with times"],
+      ["What did you give for pain and nausea, and what did you rule out, and why?", "What did you give for pain, what is outside the AR protocols, and what did you tell the EOC Clinician?"],
+      ["Ambulance Officer", "Ambulance Responder"], ["AOs don't", "ARs don't"], ["AO1", "AR1"], ["AO2", "AR2"], ["AO crew", "AR crew"],
+      ["CPP-018-AO", "CPP-018-AR"], ["CPP-013-AO", "CPP-036-AR"], ["CPP-004-AO", "CPP-025-AR"]
+    ],
+    title: "Spinal precautions - AR",
+    subtitle: "Walk-through scenario: 2-person volunteer AR crew",
+    lead: "A ladder fall for a two-person volunteer AR crew, with seven break points for discussion, skills practice and decisions. Neil was knocked out, walked inside, and only wants to talk about his hip. The key skills: finding the red flags in CPP-018-AR, stopping any more movement, choosing a technique, the modified towel roll, pain relief at AR level, the EOC Clinician consult, and a handover that says why the C-spine isn't cleared. Use the Facilitator version to run it as a group, or send the Student version to work through on a phone.",
+    protocol: {
+      code: "CPP-018-AR", name: "Spinal Injury - AR", version: "v3.0 (31 July 2020)", exported: "31 August 2026",
+      also: [{ code: "CPPRO-021", name: "Cervical Spine Immobilisation", version: "v1.2" },
+             { code: "CPP-036-AR", name: "Pain Management - AR" },
+             { code: "CPPRO-001", name: "Patient Mobility Assessment", version: "v1.1" },
+             { code: "CTL-070", name: "Adult RDR Chart" }]
+    },
+    relatedCodes: ["CPP-018-AO", "CPP-013-AO"],
+    footerNotes: ["The patient, story, observations, timings, the chair-to-stretcher plan, the destination (Tumby Bay Hospital with clinical support cancelled, then transfer on to Port Lincoln, as the owner chose) and the EOC Clinician's replies are a training scenario written by DSY. Check it with your lead instructor.",
+      "CPPRO-021 v1.2 is past its review date (March 2023), and CPPRO-001 v1.1 is past its review date (December 2019). Check the SAAS Clinical app for newer versions.",
+      "SAAS has no AR head injury protocol. This scenario uses CPP-018-AR, CPPRO-021 and CPP-036-AR."]
+  }
 };

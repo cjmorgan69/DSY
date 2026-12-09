@@ -162,7 +162,90 @@ window.MDT_JOBS = [
     note:'38M ALTERED CONSCIOUS STATE - DIABETIC', patient:'BRENNAN, SAM', age:'38Y', weight:'', caller:'PARTNER (KIRSTY)',
     unitLoc:'TUMBY BAY AMBULANCE STATION',
     remarks:'FOUND IN BATHROOM - SWEATY AND "NOT MAKING SENSE"\nTYPE 1 DIABETIC\nPT TOLD PARTNER TO GET OUT - NO WEAPONS - NO THREATS\nBREATHING - NO FALL REPORTED\n+2 PARTNER: HIS METER SAYS 2.3 - WENT FOR A RUN THIS MORNING\n+4 PARTNER: SAYS HE DOESNT WANT AN AMBULANCE - SHE WILL MEET CREW AT FRONT DOOR',
-    expected:'Not transported: valid refusal against advice after EOC Clinician consult (scenario). Clear from scene (hold MOBILE 2 s); TUMBY BAY HOSPITAL (5 minutes) if he changes his mind' }
+    expected:'Not transported: valid refusal against advice after EOC Clinician consult (scenario). Clear from scene (hold MOBILE 2 s); TUMBY BAY HOSPITAL (5 minutes) if he changes his mind' },
+  // Seizures (28 Nov 2026): Josh, 27, a 21st in a shearing shed about 15 km from Cleve. Remark timing is DSY-written:
+  // the second seizure starts at 2150 (+10), while the crew is en route.
+  { id:'seizures', label:'Seizures: Josh, 27 (near Cleve, 2140)', scenario:'/modules/seizures-ao/',
+    priority:'1', startTime:'21:40', typeName:'Seizure', town:'Cleve', street:'RURAL PROPERTY 15 KM FROM TOWN',
+    note:'27M SEIZURE - KNOWN EPILEPTIC', patient:'MERRICK, JOSH', age:'27Y', weight:'', caller:'FRIEND (ELLIE)',
+    unitLoc:'CLEVE AMBULANCE STATION',
+    remarks:'21ST BIRTHDAY PARTY IN A SHEARING SHED\nSEIZURE ABOUT 2137 - LASTED ABOUT 2 MIN - NOW CONFUSED\nKNOWN EPILEPTIC - HAS BEEN DRINKING\nGRAVEL TRACK TO THE SHED - LIGHTS ON\n+4 FRIEND: HAS NOT TAKEN HIS TABLETS FOR 2 DAYS\n+10 FITTING AGAIN - NOT WOKEN UP PROPERLY SINCE THE FIRST ONE',
+    expected:'CLEVE HOSPITAL, about 20 minutes: the closest ED, early notification (scenario)' },
+  // Amputation and haemorrhage (28 Nov 2026): Tom, 46, hand caught in a grain auger at a field bin about 18 km north of
+  // Kimba. Remark timing is DSY-written: the faint feeling at 1538 (+8), while the crew is en route.
+  { id:'amputation', label:'Amputation: Tom, 46 (near Kimba, 1530)', scenario:'/modules/amputation-ao/',
+    priority:'1', startTime:'15:30', typeName:'Traumatic injury', town:'Kimba', street:'RURAL PROPERTY 18 KM N OF TOWN - FIELD BIN SITE',
+    note:'46M HAND CAUGHT IN GRAIN AUGER - HEAVY BLEEDING', patient:'ASHDALE, TOM', age:'46Y', weight:'', caller:'WIFE (KATE)',
+    unitLoc:'KIMBA AMBULANCE STATION',
+    remarks:'RIGHT HAND CAUGHT IN GRAIN AUGER\n"BLEEDING EVERYWHERE - TWO FINGERS ARE OFF"\nAUGER NOW STOPPED - PT CONSCIOUS\nFIELD BIN 2 KM UP FARM TRACK FROM HOUSE - WIFE TO MEET CREW AT GATE\n+8 PATIENT FEELING FAINT - WIFE PRESSING A TOWEL ON IT',
+    expected:'KIMBA HOSPITAL, about 20 minutes, as the EOC Clinician advised (scenario)' },
+  // Narcotic overdose (28 Nov 2026): Dorothy, 74, prescribed opioids (patches and oxycodone), at home in Cowell. Remark
+  // timing is DSY-written: the extra tablets at 1043 (+3), while the crew is en route.
+  { id:'overdose', label:'Narcotic overdose: Dorothy, 74 (Cowell, 1040)', scenario:'/modules/overdose-ao/',
+    priority:'1', startTime:'10:40', typeName:'Unconscious / hard to wake', town:'Cowell', street:'HOUSE IN TOWNSHIP',
+    note:'74F HARD TO WAKE - BREATHING SLOW', patient:'AINSBY, DOROTHY', age:'74Y', weight:'', caller:'HUSBAND (BILL)',
+    unitLoc:'COWELL AMBULANCE STATION',
+    remarks:'"SHE WONT WAKE UP PROPERLY AND SHES SNORING FUNNY"\nON PAIN PATCHES AND TABLETS FOR HER BACK\nFRONT DOOR OPEN\n+3 HUSBAND SAYS SHE HAD SOME EXTRA PAIN TABLETS IN THE NIGHT',
+    expected:'COWELL HOSPITAL, about 5 minutes: transport to definitive care, notify (scenario)' },
+  // Cardiac arrest (29 Nov 2026): Ross, 66, collapsed on the green at the Streaky Bay bowls club at 1408, bystander CPR,
+  // club AED. Remark timing is DSY-written: the club AED shock at 1412 (+1). The ending is the facilitator's choice.
+  { id:'cardiac-arrest', label:'Cardiac arrest: Ross, 66 (Streaky Bay, 1411)', scenario:'/modules/cardiac-arrest-ao/',
+    priority:'1', startTime:'14:11', typeName:'Cardiac arrest', town:'Streaky Bay', street:'BOWLS CLUB - ON THE GREEN',
+    note:'66M CARDIAC ARREST - CPR IN PROGRESS', patient:'HALVERSON, ROSS', age:'66Y', weight:'', caller:'CLUB MEMBER',
+    unitLoc:'STREAKY BAY AMBULANCE STATION',
+    remarks:'COLLAPSED WHILE BOWLING ABOUT 1408\nNOT BREATHING PROPERLY - BYSTANDER CPR IN PROGRESS\nCLUB AED ON THE WAY\nWIFE (CAROL) ON SCENE\n+1 CLUB AED HAS GIVEN 1 SHOCK - CPR CONTINUING',
+    expected:'Depends on the ending the facilitator chose: A, the Regional Team Leader arrives; B, resuscitation ceased on EOC Clinician advice; C, STREAKY BAY HOSPITAL (5 minutes) with a second crew (scenario)' },
+  // Not starting CPR (1 Dec 2026): Keith, 79, found unresponsive in bed by his wife Joan at 0655, Wudinna, WU181.
+  { id:'not-starting-cpr', label:'Not starting CPR: Keith, 79 (Wudinna, 0659)', scenario:'/modules/not-starting-cpr-ao/',
+    priority:'1', startTime:'06:59', typeName:'? Cardiac arrest', town:'Wudinna', street:'HOUSE IN TOWNSHIP',
+    note:'79M ? CARDIAC ARREST - FOUND IN BED', patient:'MARLOWE, KEITH', age:'79Y', weight:'', caller:'WIFE (JOAN)',
+    unitLoc:'WUDINNA AMBULANCE STATION',
+    remarks:'FOUND UNRESPONSIVE IN BED BY WIFE ABOUT 0655\nNOT BREATHING - CALLER SAYS HE IS COLD\nCALLER NOT DOING CPR\nBACK BEDROOM - FRONT DOOR OPEN\n+2 WIFE ASKING IF SHE SHOULD CALL THEIR DAUGHTER',
+    expected:'Depends on the ending: A, obvious signs of death; B, ACD refusing CPR; C, CPR started then ceased on EOC Clinician advice. No transport: SAPOL attend (scenario)' },
+  // Children's cardiac arrest (1 Dec 2026): Archie, 2, pulled from the toddler pool at the Cummins swimming pool at 1510, CU81.
+  { id:'cardiac-arrest-paeds', label:'Cardiac arrest (child): Archie, 2 (Cummins, 1512)', scenario:'/modules/cardiac-arrest-paeds-ao/',
+    priority:'1', startTime:'15:12', typeName:'Drowning / cardiac arrest', town:'Cummins', street:'SWIMMING POOL',
+    note:'2M ? DROWNING - NOT BREATHING', patient:'WESTBROOK, ARCHIE', age:'2Y', weight:'', caller:'POOL MANAGER',
+    unitLoc:'CUMMINS AMBULANCE STATION',
+    remarks:'PULLED FROM TODDLER POOL ABOUT 1510\nLIFEGUARD DOING CPR\nPOOL AED ON THE WAY\nMOTHER (JESS) ON SCENE\n+1 AED APPLIED - NO SHOCK ADVISED - CPR CONTINUING',
+    expected:'CUMMINS HOSPITAL, about 3 minutes: A, signs of life, transport and notify; B, transport under CPR; C, signs of life then re-arrest en route (scenario)' },
+  // Burns (1 Dec 2026): Daniel, 42, diesel flash burn to the face at a fire pit, Port Neill, 1845 (after 1800, so PT181).
+  { id:'burns', label:'Burns: Daniel, 42 (Port Neill, 1845)', scenario:'/modules/burns/',
+    priority:'2', startTime:'18:45', typeName:'Burns', town:'Port Neill', street:'RURAL BLOCK - EDGE OF TOWN',
+    note:'42M FACIAL BURNS - FIRE PIT', patient:'HARTLEY, DANIEL', age:'42Y', weight:'', caller:'FRIEND',
+    unitLoc:'PORT NEILL AMBULANCE STATION',
+    remarks:'FACIAL BURNS FROM FIRE PIT - DIESEL USED AS ACCELERANT\nPT CONSCIOUS AND BREATHING\nFRIENDS COOLING WITH A HOSE ABOUT 10 MIN\nHAZARDS: FIRE PIT STATUS UNKNOWN - DIESEL ON SCENE\nNEAREST PARAMEDIC CREW ABOUT 45 MIN IF REQUESTED\n+4 CALLER: STILL COOLING - PT SAYS HIS FACE IS STINGING',
+    expected:'TUMBY BAY HOSPITAL, about 25 minutes; paramedic crew meets you on the way (scenario)' },
+  // Spinal precautions (1 Dec 2026): Neil, 67, fell from a ladder, knocked out, now at the kitchen table, Tumby Bay, 1426 (TB81).
+  { id:'spinal', label:'Spinal precautions: Neil, 67 (Tumby Bay, 1426)', scenario:'/modules/spinal-ao/',
+    priority:'2', startTime:'14:26', typeName:'Fall from ladder', town:'Tumby Bay', street:'HOUSE IN TOWNSHIP',
+    note:'67M FALL FROM LADDER - BRIEF LOC', patient:'HADDON, NEIL', age:'67Y', weight:'', caller:'WIFE (JAN)',
+    unitLoc:'TUMBY BAY AMBULANCE STATION',
+    remarks:'FELL FROM LADDER CLEANING GUTTERS ONTO TIMBER DECKING\nKNOCKED OUT FOR A COUPLE OF MINUTES PER WIFE - NOW AWAKE AND TALKING\nWIFE AND NEIGHBOUR HAVE HELPED HIM INSIDE\nCOMPLAINING OF LEFT HIP PAIN\n+1 PT SITTING AT KITCHEN TABLE - KEEPS ASKING WHAT HAPPENED',
+    expected:'TUMBY BAY HOSPITAL, about 4 minutes: spinal precautions, the hospital arranges any transfer on (scenario)' },
+  // Pregnancy and birth (1 Dec 2026): Emma, 29, 39 weeks, second baby, imminent birth at a farmhouse near Elliston, 0355 (EL181).
+  { id:'pregnancy', label:'Pregnancy and birth: Emma, 29 (near Elliston, 0355)', scenario:'/modules/pregnancy-birth-ao/',
+    priority:'1', startTime:'03:55', typeName:'Labour / imminent birth', town:'Elliston', street:'FARMHOUSE - ABOUT 20 KM FROM TOWN',
+    note:'29F 39 WEEKS - LABOUR - URGE TO PUSH', patient:'WHITFIELD, EMMA', age:'29Y', weight:'', caller:'PARTNER (BEN)',
+    unitLoc:'ELLISTON AMBULANCE STATION',
+    remarks:'39 WEEKS PREGNANT - 2ND BABY - NO PROBLEMS THIS PREGNANCY\nCONTRACTIONS ABOUT 2 MIN APART - SAYS SHE NEEDS TO PUSH\nWATERS BROKE ABOUT 0330 - CLEAR\nBIRTH BOOKED AT PORT LINCOLN HOSPITAL\n+3 PARTNER: SHE IS ON HANDS AND KNEES IN THE LOUNGE ROOM - PORCH LIGHT ON',
+    expected:'Birth on scene; then PORT LINCOLN HOSPITAL (booked), about 2 hours, as the EOC Clinician and MedSTAR Kids advise (scenario)' },
+  // Newborn care (2 Dec 2026): Lucy, 31, 39 weeks, third baby, fast labour at a farmhouse south of Arno Bay, 2140 (PT181).
+  // The baby is born flat after the crew arrives (walk-through endings A, B, C).
+  { id:'newborn', label:'Newborn care: Lucy, 31, and her baby (south of Arno Bay, 2140)', scenario:'/modules/newborn-care-ao/',
+    priority:'1', startTime:'21:40', typeName:'Labour / imminent birth', town:'Arno Bay', street:'FARMHOUSE - COAST ROAD SOUTH OF TOWN',
+    note:'31F 39 WEEKS - 3RD BABY - FAST LABOUR', patient:'ASHDOWN, LUCY', age:'31Y', weight:'', caller:'PARTNER (MARK)',
+    unitLoc:'PORT NEILL AMBULANCE STATION',
+    remarks:'39 WEEKS PREGNANT - 3RD BABY - PREVIOUS BIRTHS FAST\nCONTRACTIONS EVERY 2 MIN\nBIRTH BOOKED AT PORT LINCOLN HOSPITAL\nCLINICAL SUPPORT REQUESTED\n+3 PARTNER: WATERS HAVE BROKEN - HE SAYS THEY LOOK A BIT GREEN',
+    expected:'Birth on scene; baby needs resuscitation. Then CLEVE HOSPITAL (closest ED) or PORT LINCOLN HOSPITAL, depending on the ending, as the EOC Clinician and MedSTAR Kids advise (scenario)' },
+  // Postpartum haemorrhage (6 Dec 2026): Megan, 34, 38 weeks, fourth baby, quick birth at home in Streaky Bay with the
+  // crew there, then a PPH 20 minutes later (walk-through endings A, B, C). 1510, SB81.
+  { id:'pph', label:'Postpartum haemorrhage: Megan, 34 (Streaky Bay, 1510)', scenario:'/modules/pph-ao/',
+    priority:'1', startTime:'15:10', typeName:'Labour / imminent birth', town:'Streaky Bay', street:'HOUSE - TOWNSHIP',
+    note:'34F 38 WEEKS - 4TH BABY - STRONG LABOUR', patient:'ARDLEY, MEGAN', age:'34Y', weight:'', caller:'PARTNER (RHYS)',
+    unitLoc:'STREAKY BAY AMBULANCE STATION',
+    remarks:'38 WEEKS PREGNANT - 4TH BABY - LAST BIRTH UNDER 2 HOURS\nCONTRACTIONS EVERY 2 MIN\nBIRTH BOOKED AT PORT LINCOLN HOSPITAL\n+3 PARTNER: WATERS BROKE AT 1500 - CLEAR - FRONT DOOR OPEN',
+    expected:'Birth on scene, then a PPH: STREAKY BAY HOSPITAL (about 5 minutes), early notification, as the EOC Clinician advises (scenario)' }
 ];
 
 /* Links from the scenario customiser (Supabase public.scenarios) for the jobs that have no custom() of their own.
@@ -216,8 +299,28 @@ window.MDT_JOBS = [
     town('hospital_town', 'Cummins'));
   link('dementia', 'dementia-ao', { patient:'Jo-Anne', age:'84', partner:'husband', partner_name:'Ray', town:'Cummins', station:'Cummins', hospital_town:'Cummins', response:'12', transport:'15', dispatch:'18:40' },
     town('hospital_town', 'Cummins'));
+  link('seizures', 'seizures-ao', { patient:'Josh', age:'27', partner_name:'Ellie', town:'Cleve', station:'Cleve', hospital_town:'Cleve', response:'13', transport:'20', dispatch:'21:40' },
+    v => U(v.hospital_town || 'Cleve') + ' HOSPITAL: the closest ED, early notification');
   link('refusal', 'refusal-ao', { patient:'Sam', age:'38', partner_name:'Kirsty', town:'Tumby Bay', station:'Tumby Bay', response:'7', transport:'5', dispatch:'09:48' },
     v => 'Not transported: valid refusal against advice (scenario). Clear from scene (hold MOBILE 2 s); ' + U(v.hospital || 'Tumby Bay Hospital') + ' if he changes his mind');
+  link('amputation', 'amputation-ao', { patient:'Tom', age:'46', partner:'wife', partner_name:'Kate', town:'Kimba', station:'Kimba', hospital_town:'Kimba', response:'15', transport:'20', dispatch:'15:30' },
+    v => U(v.hospital_town || 'Kimba') + ' HOSPITAL, as the EOC Clinician advised');
+  link('pregnancy', 'pregnancy-birth-ao', { patient:'Emma', age:'29', partner:'partner', partner_name:'Ben', town:'Elliston', station:'Elliston', hospital_town:'Port Lincoln', response:'15', transport:'120', dispatch:'03:55' },
+    v => 'Birth on scene; then ' + U(v.hospital_town || 'Port Lincoln') + ' HOSPITAL (booked) as the EOC Clinician advises');
+  link('newborn', 'newborn-care-ao', { patient:'Lucy', age:'31', partner:'partner', partner_name:'Mark', town:'Arno Bay', station:'Port Neill', hospital_town:'Cleve', response:'15', transport:'35', dispatch:'21:40' },
+    v => 'Birth on scene; then ' + U(v.hospital_town || 'Cleve') + ' HOSPITAL (closest ED) if unstable, as the EOC Clinician advises');
+  link('pph', 'pph-ao', { patient:'Megan', age:'34', partner:'partner', partner_name:'Rhys', town:'Streaky Bay', station:'Streaky Bay', hospital_town:'Streaky Bay', response:'6', transport:'5', dispatch:'15:10' },
+    v => 'Birth on scene, then a PPH: ' + U(v.hospital_town || 'Streaky Bay') + ' HOSPITAL, early notification, as the EOC Clinician advises');
+  link('burns', 'burns-ao', { patient:'Daniel', age:'42', town:'Port Neill', station:'Port Neill', hospital_town:'Tumby Bay', response:'12', transport:'25', dispatch:'18:45' },
+    v => U(v.hospital_town || 'Tumby Bay') + ' HOSPITAL: airway watch; paramedic crew meets you on the way');
+  link('cardiac-arrest-paeds', 'cardiac-arrest-paeds-ao', { patient:'Archie', age:'2', partner_name:'Jess', town:'Cummins', station:'Cummins', hospital_town:'Cummins', response:'5', transport:'3', dispatch:'15:12' },
+    v => U(v.hospital_town || 'Cummins') + ' HOSPITAL: transport and notify; under CPR if no signs of life');
+  link('not-starting-cpr', 'not-starting-cpr-ao', { patient:'Keith', age:'79', partner:'wife', partner_name:'Joan', town:'Wudinna', station:'Wudinna', response:'5', dispatch:'06:59' },
+    v => 'Depends on the ending: no transport; SAPOL attend (' + U(v.town || 'Wudinna') + ')');
+  link('cardiac-arrest', 'cardiac-arrest-ao', { patient:'Ross', age:'66', partner:'wife', partner_name:'Carol', town:'Streaky Bay', station:'Streaky Bay', hospital_town:'Streaky Bay', response:'8', transport:'5', dispatch:'14:11' },
+    v => 'Depends on the ending: A, clinical support arrives; B, resuscitation ceased on EOC Clinician advice; C, ' + U(v.hospital_town || 'Streaky Bay') + ' HOSPITAL with a second crew');
+  link('overdose', 'overdose-ao', { patient:'Dorothy', age:'74', partner:'husband', partner_name:'Bill', town:'Cowell', station:'Cowell', hospital_town:'Cowell', response:'6', transport:'5', dispatch:'10:40' },
+    v => U(v.hospital_town || 'Cowell') + ' HOSPITAL: transport to definitive care, notify');
 })();
 
 /* Eyre Peninsula call signs (owner, 11 and 16 Nov 2026): team letters + 81 for jobs between 0800 and 1800, + 181
