@@ -4,7 +4,7 @@
 // data/build.js holds this deck's settings; /classroom/case-night/auto-build.js turns them into slide sections.
 window.DRIVE_SECTIONS = [];
 (function () {
-  var v = '?v=20261209b';
+  var v = '?v=20261209c';
   document.write('<script src="/microlearning/stroke/content.js' + v + '" charset="utf-8"><\/script>');
   document.write('<script>window.DECK_ML = window.MODULE;<\/script>');
   document.write('<script src="/modules/stroke-AO/content.js' + v + '" charset="utf-8"><\/script>');

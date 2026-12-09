@@ -194,9 +194,9 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Dashboard search box (27 Nov 2026): one box on `/dashboard/`, `/dashboard/wide/` and `/dashboard/team/` finds topics,
   AO protocols, people, sessions, lessons and pages (see `dashboard.md`). Live (PR #384, merged 27 Nov 2026).
 - Weekly sign-in check email (28 Nov 2026): Mondays to Campbell and Dave, listing team members not signed up
-  (edge function `signin-nudge`, cron job `signin-nudge`; see `access.md`). Live (code on the session branch, PR #425).
+  (edge function `signin-nudge`, cron job `signin-nudge`; see `access.md`). Live (PR #426, merged 9 Dec 2026).
 - Roster digest (9 Dec 2026): the area manager gets one email a day listing the roster changes instead of an alert per
-  change (Resend 100 a day limit); see `rosters.md`. Live in Supabase.
+  change (Resend 100 a day limit); see `rosters.md`. Live (PR #426, merged 9 Dec 2026).
 - Larger case-night slide text (28 Nov 2026): bigger dot points, busy slides split in two (see `classroom.md`).
   Live (PR #388, merged 28 Nov 2026). Same for drive mindset, manual tasks and medical conditions:
   live (PR #389, merged 28 Nov 2026).
