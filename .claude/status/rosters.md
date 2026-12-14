@@ -612,8 +612,13 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   - team roster managers still get each [Roster Alert] as it happens (the alert says which summary the change is in);
   - each team heading lists its roster managers' emails; Reply-To is the area managers of the clusters in the summary;
     CC is each included cluster's Country Rostering CC address. Sender "Eyre Peninsula Team Rosters".
-  - The ambulance ID IS shown beside each name in the summary, e.g. "Name (ID 800907, AO)" (owner, 14 Dec 2026: several
-    team members can share a name). An exception to the 16 Nov 2026 rule; the single straight-away emails still have no ID.
+  - The ambulance ID IS shown beside each name, e.g. "Name (ID 800907, AO)", in the summary AND the single straight-away
+    emails to Country Rostering (owner, 14 Dec 2026: several team members can share a name). An exception to the 16 Nov rule.
+  - Compact wording (owner, 14 Dec 2026: read by a staff member doing their own data entry): only team, person (ID,
+    level), date, start, finish, restriction; "(was ...)" for a changed shift; NO "change made" time. Restriction lists
+    only the hours that change ("Restriction: D", or "D for Thu 17 Dec 07:00 to 08:00"; "no change" when none).
+    Team managers' emails are no longer listed under each team heading. Manager alerts and digests keep the full wording.
+    Live in function version 9 for the single emails (14 Dec 2026).
 - `roster-email` function: mode `cr-summary` (hourly cron job `roster-cr-summary` at minute 31 UTC = :01 Adelaide; sends
   only what is due, so 07:01 and 19:01 summer or winter, and a failed send retries the next hour). Columns
   `roster_email_queue.cr_due_at` (held, due at) and `cr_summary_at` (sent). SQL: `supabase/roster-cr-summary.sql`
@@ -622,7 +627,7 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   every change still goes straight to Country Rostering until the owner says to start.
 - Sample: `{"mode":"cr-summary","sample_hours":24}` builds the summary from the real changes of the last N hours and
   sends it to the Lower Eyre trial address only, marked SAMPLE (marks nothing). Sent 14 Dec 2026: 6 changes, 3 teams;
-  sent again with the IDs (function version 8).
+  sent again with the IDs (version 8), and again in the compact wording with a single-email example (version 9).
 - Last 14 days (to 14 Dec 2026): 126 changes emailed to Country Rostering one by one; with the summary about 116 would
   have been held and about 10 sent straight away (52 more were within 24 hours: crew phoned).
 - Crew message now "Country Rostering will be notified by email" (true for held and straight-away changes); roster guide updated.

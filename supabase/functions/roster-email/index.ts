@@ -45,14 +45,6 @@ function nextSummary(after = new Date()): Date {
   }
   throw new Error("No summary time found");
 }
-function prevSummary(d: Date): Date { // the summary time before `d`
-  let t = Math.ceil(d.getTime() / (HOUR / 2)) * (HOUR / 2) - HOUR / 2;
-  for (let i = 0; i < 100; i++, t -= HOUR / 2) {
-    const p = parts(new Date(t));
-    if (p.minute === "00" && SUMMARY_HOURS.includes(p.hour)) return new Date(t);
-  }
-  throw new Error("No summary time found");
-}
 
 function codeLabel(c: string) {
   if (c === "NC") return "NC (no crew)";
@@ -74,6 +66,31 @@ function restrictionLines(p: any) {
     const range = dayKey(new Date(k.s)) === dayKey(new Date(k.e - 1)) ? `${fmt(new Date(k.s))} to ${hhmm(new Date(k.e))}` : `${fmt(new Date(k.s))} to ${fmt(new Date(k.e))}`;
     return "The restriction for " + (whole ? "this shift" : range) + (k.a === k.b ? " remains unchanged." : ` will be ${codeLabel(k.a)}.`);
   }).join("\n") + "\n";
+}
+
+// Compact wording for Country Rostering (owner, 14 Dec 2026): team, person with ID, date, start, finish, restriction.
+// No "change made" time. Used by both the single straight-away email and the twice-daily summary.
+const shortDay = (d: Date) => { const p = parts(d); return `${p.weekday} ${p.day} ${p.month}`; };
+function shortRange(a: Date, b: Date) {
+  return `${shortDay(a)} ${hhmm(a)} to ${dayKey(a) === dayKey(b) ? "" : shortDay(b) + " "}${hhmm(b)}`;
+}
+const personLine = (p: any) => `${p.member} (${p.staff_id ? `ID ${p.staff_id}, ` : ""}${p.level || "level unknown"})`;
+const actionWord = (a: string) => String(a || "Change").replace(/^Booking\s+/i, "").replace(/^./, (c) => c.toUpperCase());
+function restrictionShort(p: any) {
+  const from = Date.parse(p.from), before: string[] = p.before || [], after: string[] = p.after || [];
+  const blocks: { s: number; e: number; a: string }[] = [];
+  for (let i = 0; i < after.length; i++) {
+    if (after[i] === before[i]) continue; // only the hours that change
+    const s = from + i * HOUR, last = blocks[blocks.length - 1];
+    if (last && last.e === s && last.a === after[i]) last.e = s + HOUR; else blocks.push({ s, e: s + HOUR, a: after[i] });
+  }
+  if (!blocks.length) return "Restriction: no change";
+  if (blocks.length === 1 && blocks[0].s === from && blocks[0].e === Date.parse(p.to)) return `Restriction: ${codeLabel(blocks[0].a)}`;
+  return "Restriction: " + blocks.map((k) => `${codeLabel(k.a)} for ${shortRange(new Date(k.s), new Date(k.e))}`).join("; ");
+}
+function changeLines(p: any, indent = "") {
+  const was = p.prev_start && p.prev_end ? ` (was ${shortRange(new Date(p.prev_start), new Date(p.prev_end))})` : "";
+  return `${indent}${actionWord(p.action)}: ${shortRange(new Date(p.start), new Date(p.end))}${was}\n${indent}${restrictionShort(p)}\n`;
 }
 
 async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string }) {
@@ -129,9 +146,9 @@ async function handle(job: any) {
     `Shift start: ${fmt(start)}\nShift finish: ${fmt(end)}\n` +
     (p.prev_start && p.prev_end ? `Previously: ${fmt(new Date(p.prev_start))} to ${fmt(new Date(p.prev_end))}\n` : "") +
     restrictionLines(p) + `Change made: ${fmt(new Date(p.made_at))} (Adelaide time)`;
-  const crSubject = `Roster change: ${p.action} — ${teamName} — ${p.member} — ${fmt(start)}`;
-  const crBody = `Hello Country Rostering,\n\nCould you please update the roster already submitted for ${teamName}.\n\n${shiftDetails}\n\n` +
-    `Thanks heaps.\nKind regards,\n${teamName} Crew\n\nThis email was sent automatically by the ${teamName} Team Roster.`;
+  const crSubject = `Roster change: ${teamName} — ${p.member}${p.staff_id ? ` (ID ${p.staff_id})` : ""} — ${shortDay(start)}`;
+  const crBody = `Hello Country Rostering,\n\nPlease update the ${teamName} roster. Times are Adelaide time.\n\n` +
+    `${teamName.toUpperCase()}\n${personLine(p)}\n${changeLines(p)}\nThanks,\n${teamName} Team Roster (sent automatically)`;
   const mgrSubject = `[Roster Alert] ${p.action} in hard-copy period — ${teamName} — ${p.member}`;
   const mgrBody = (status: string) => `A change has been made within the roster already submitted to Country Rostering.\n\n${shiftDetails}\n` +
     `Hours until shift start: ${hoursUntil.toFixed(1)}\n\nCountry Rostering notification:\n${status}\n\n` +
@@ -216,50 +233,33 @@ async function digest() {
 
 
 // Country Rostering summary (owner, 14 Dec 2026): every held change now due, one email for all three clusters,
-// grouped by team then person. Live clusters go to Country Rostering (CC each included cluster's CC address, replies to
-// those clusters' area managers); trial clusters and the test team go to the trial address marked TRIAL.
+// grouped by team then person, compact (team, person with ID, date, start, finish, restriction). Live clusters go to
+// Country Rostering (CC each included cluster's CC address, replies to those clusters' area managers); trial clusters and the test team go to the trial address marked TRIAL.
 // Run hourly by cron job roster-cr-summary: sends only what is due, so a failed send is retried the next hour.
 // Sample mode ({"mode":"cr-summary","sample_hours":N}): builds the summary Country Rostering WOULD have got from the
 // real changes of the last N hours and sends it only to the Lower Eyre trial address, marked SAMPLE. Marks nothing.
 
 const personKey = (p: any) => (p.staff_id ? "id:" + p.staff_id : "name:" + String(p.member || "").toLowerCase());
 
-function shiftRange(a: Date, b: Date) {
-  return dayKey(a) === dayKey(b) ? `${fmt(a)} to ${hhmm(b)}` : `${fmt(a)} to ${fmt(b)}`;
-}
 
-function summaryBody(rows: any[], gmap: Map<string, any>, managers: Map<string, string[]>, since: Date | null, at: Date) {
+function summaryBody(rows: any[], gmap: Map<string, any>, at: Date) {
   const byTeam = new Map<string, any[]>();
   for (const r of rows) { const g = gmap.get(r.group_id); const k = g?.name || "Team"; byTeam.set(k, [...(byTeam.get(k) || []), r]); }
-  const teams = [...byTeam.keys()].sort();
-  let body = `Hello Country Rostering,\n\nCould you please update the rosters already submitted for the team${teams.length === 1 ? "" : "s"} below. ` +
-    `${rows.length} change${rows.length === 1 ? "" : "s"} ${since ? `made since the last summary (${fmt(since)})` : "since the last summary"}, ` +
-    `grouped by team and then by crew member, oldest change first.\n\n` +
-    `Changes to shifts starting sooner are emailed straight away, or phoned through by the crew within 24 hours, and are not repeated here.\n`;
-  for (const team of teams) {
-    const list = byTeam.get(team)!;
-    const g = gmap.get(list[0].group_id);
-    const mgr = managers.get(list[0].group_id) || [];
-    body += `\n==============================\n${team.toUpperCase()} (${g?.cluster || list[0].cluster}): ${list.length} change${list.length === 1 ? "" : "s"}\n` +
-      (mgr.length ? `Team roster manager${mgr.length === 1 ? "" : "s"}: ${mgr.join(", ")}\n` : "") + `==============================\n`;
+  let body = `Hello Country Rostering,\n\nPlease update the rosters below. Times are Adelaide time.\n`;
+  for (const team of [...byTeam.keys()].sort()) {
+    body += `\n==============================\n${team.toUpperCase()}\n==============================\n`;
     const byPerson = new Map<string, any[]>();
-    for (const r of list) { const k = personKey(r.payload); byPerson.set(k, [...(byPerson.get(k) || []), r]); }
+    for (const r of byTeam.get(team)!) { const k = personKey(r.payload); byPerson.set(k, [...(byPerson.get(k) || []), r]); }
     const people = [...byPerson.values()].sort((a, b) => String(a[0].payload.member).localeCompare(String(b[0].payload.member)));
     for (const changes of people) {
-      const p0 = changes[0].payload;
-      body += `\n${p0.member} (${p0.staff_id ? `ID ${p0.staff_id}, ` : ""}${p0.level || "level unknown"})\n`; // ID shown (owner, 14 Dec 2026)
-      changes.sort((a, b) => Date.parse(a.payload.made_at) - Date.parse(b.payload.made_at));
-      changes.forEach((r, i) => {
-        const p = r.payload;
-        body += `  ${i + 1}. ${p.action}\n     Shift: ${shiftRange(new Date(p.start), new Date(p.end))}\n` +
-          (p.prev_start && p.prev_end ? `     Previously: ${shiftRange(new Date(p.prev_start), new Date(p.prev_end))}\n` : "") +
-          restrictionLines(p).split("\n").filter(Boolean).map((l) => `     ${l}\n`).join("") +
-          `     Change made: ${fmt(new Date(p.made_at))}\n`;
-      });
+      body += `\n${personLine(changes[0].payload)}\n`;
+      // by shift date; two changes to the same shift stay in the order they were made
+      changes.sort((a, b) => Date.parse(a.payload.start) - Date.parse(b.payload.start) || Date.parse(a.payload.made_at) - Date.parse(b.payload.made_at));
+      for (const r of changes) body += changeLines(r.payload, "  ");
     }
   }
-  body += `\n------------------------------\nAll times are Adelaide time.\n\nThanks heaps.\nKind regards,\nEyre Peninsula Team Rosters\n\n` +
-    `This summary was sent automatically at ${fmt(at)}. Summaries go at 07:00 and 19:00 when there are changes.`;
+  body += `\n------------------------------\nThanks,\nEyre Peninsula Team Rosters\n\n` +
+    `Sent automatically ${fmt(at)}. Summaries go at 07:00 and 19:00. Urgent changes are emailed separately.`;
   return body;
 }
 
@@ -272,17 +272,14 @@ async function crSummary(sampleHours = 0) {
   const { data: rows0, error } = await q;
   if (error) throw new Error(error.message);
   if (!rows0?.length) return { changes: 0 };
-  const [{ data: contacts }, { data: clusters }, { data: groups }, { data: mgrs }] = await Promise.all([
+  const [{ data: contacts }, { data: clusters }, { data: groups }] = await Promise.all([
     sb.from("roster_contacts").select("*"),
     sb.from("roster_clusters").select("cluster,live_from"),
     sb.from("groups").select("id,name,type").in("id", [...new Set(rows0.map((r: any) => r.group_id))]),
-    sb.from("roster_managers").select("group_id,notify_email").in("group_id", [...new Set(rows0.map((r: any) => r.group_id))]),
   ]);
   const cmap = new Map((contacts || []).map((c: any) => [c.cluster, c]));
   const live = (cl: string) => { const k = (clusters || []).find((x: any) => x.cluster === cl); return !!k?.live_from && adelaideToday() >= k.live_from; };
   const gmap = new Map((groups || []).map((g: any) => [g.id, g]));
-  const managers = new Map<string, string[]>();
-  for (const m of mgrs || []) managers.set(m.group_id, uniq([...(managers.get(m.group_id) || []), m.notify_email]));
   for (const r of rows0) { const g = gmap.get(r.group_id); if (g) g.cluster = r.cluster; }
   const isReal = (r: any) => live(r.cluster) && gmap.get(r.group_id)?.type !== "test";
 
@@ -298,14 +295,17 @@ async function crSummary(sampleHours = 0) {
     if (!rows.length) return { sample: true, changes: 0 };
     const text = `SAMPLE: this is what Country Rostering would have got in one summary for the real changes of the last ${sampleHours} hours ` +
       `that would have been held (shift starting 24 hours or more after the summary). Nothing was sent to Country Rostering.\n\n` +
-      `------------------------------\n\n` + summaryBody(rows, gmap, managers, new Date(now.getTime() - sampleHours * HOUR), now);
+      `------------------------------\n\n` + summaryBody(rows, gmap, now) +
+      `\n\n==============================\nAND A SINGLE STRAIGHT-AWAY EMAIL (urgent change) NOW LOOKS LIKE THIS:\n==============================\n\n` +
+      ((r) => { const t = gmap.get(r.group_id)?.name || "Team";
+        return `Subject: Roster change: ${t} — ${r.payload.member}${r.payload.staff_id ? ` (ID ${r.payload.staff_id})` : ""} — ${shortDay(new Date(r.payload.start))}\n\n` +
+          `Hello Country Rostering,\n\nPlease update the ${t} roster. Times are Adelaide time.\n\n${t.toUpperCase()}\n${personLine(r.payload)}\n${changeLines(r.payload)}\nThanks,\n${t} Team Roster (sent automatically)`; })(rows[0]);
     await send({ from: SUMMARY_FROM, to, subject: `SAMPLE — Roster changes for Country Rostering: ${rows.length} change${rows.length === 1 ? "" : "s"}`, text });
     return { sample: true, changes: rows.length, teams: new Set(rows.map((r: any) => r.group_id)).size };
   }
 
   const out: unknown[] = [];
   const mark = (ids: number[]) => sb.from("roster_email_queue").update({ cr_summary_at: new Date().toISOString() }).in("id", ids);
-  const since = prevSummary(new Date(Math.min(...rows.map((r: any) => Date.parse(r.cr_due_at))))); // the summary before this one
   // Live: one email per Country Rostering address (today all three clusters share one).
   const real = rows.filter(isReal);
   const byCr = new Map<string, any[]>();
@@ -317,7 +317,7 @@ async function crSummary(sampleHours = 0) {
     const teams = new Set(list.map((r: any) => r.group_id)).size;
     await send({ from: SUMMARY_FROM, to: [cr], cc: cc.length ? cc : undefined, reply_to: replyTo.length ? replyTo : undefined,
       subject: `Roster changes: ${list.length} change${list.length === 1 ? "" : "s"}, ${teams} team${teams === 1 ? "" : "s"} — ${fmt(now)}`,
-      text: summaryBody(list, gmap, managers, since, now) });
+      text: summaryBody(list, gmap, now) });
     await mark(list.map((r: any) => r.id));
     out.push({ to: "country rostering", changes: list.length, teams });
   }
@@ -332,7 +332,7 @@ async function crSummary(sampleHours = 0) {
     if (t) await send({ from: SUMMARY_FROM, to: [t],
       subject: `TRIAL — Roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`,
       text: `TRIAL: these changes are on a trial or test roster, so this summary came only to the trial address. Nothing was sent to Country Rostering.\n\n` +
-        `------------------------------\n\n` + summaryBody(list, gmap, managers, since, now) });
+        `------------------------------\n\n` + summaryBody(list, gmap, now) });
     await mark(list.map((r: any) => r.id));
     out.push({ to: t ? "trial" : "nobody (no trial address)", changes: list.length });
   }
