@@ -640,3 +640,7 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   "<Cluster> Team Rosters", subject "Roster changes: <Cluster> - N changes, M teams", greeting "Please update the <Cluster>
   rosters below", signed "<Cluster> Team Rosters", with that cluster's own CC and Reply-To (its area manager). Sample mode
   now sends one SAMPLE email per cluster to the Lower Eyre trial address. Function version 12.
+- Bold name and ID (owner, 15 Dec 2026, function version 14): the Country Rostering emails (summaries, single
+  straight-away emails, TRIAL and SAMPLE copies) now go with an HTML part, the same text and layout, with the person line
+  "Name (ID x, level)" in bold. The plain text stays as the fallback. Manager alerts and the area manager digest are
+  plain text as before. Sample sent 15 Dec 2026 (48 hours: Central Eyre 11, Lower Eyre 1, West Coast 21 changes).
