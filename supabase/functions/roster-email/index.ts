@@ -18,9 +18,9 @@ const TZ = "Australia/Adelaide";
 const HOUR = 3600000;
 const CR_MIN_HOURS = 24;
 const SUMMARY_HOURS = ["07", "19"]; // Adelaide time
-// Holding changes for the summary starts only when the function secret CR_SUMMARY is "on" (owner to say when).
-// Until then every change goes straight to Country Rostering as before; sample mode works either way.
-const SUMMARY_ON = (Deno.env.get("CR_SUMMARY") || "").toLowerCase() === "on";
+// Holding changes for the summary is ON (owner, 14 Dec 2026). To switch it off, set the function secret CR_SUMMARY to
+// "off": every change then goes straight to Country Rostering as before (changes already held are still sent in the summary).
+const SUMMARY_ON = (Deno.env.get("CR_SUMMARY") || "on").toLowerCase() !== "off";
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 function parts(d: Date) {

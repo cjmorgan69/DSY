@@ -626,8 +626,9 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   only what is due, so 07:01 and 19:01 summer or winter, and a failed send retries the next hour). Columns
   `roster_email_queue.cr_due_at` (held, due at) and `cr_summary_at` (sent). SQL: `supabase/roster-cr-summary.sql`
   (migration `roster_cr_summary`, applied 14 Dec 2026). Trial clusters and the test team get a TRIAL copy at the trial address.
-- SWITCH: holding happens only when the function secret `CR_SUMMARY` is `on`. Deployed 14 Dec 2026 with it OFF, so
-  every change still goes straight to Country Rostering until the owner says to start.
+- SWITCHED ON (owner, 14 Dec 2026, function version 13): holding is on by default. To switch it off, set the function
+  secret `CR_SUMMARY` to `off` (Supabase dashboard, Edge Functions, Secrets; Claude's secret tool needs the owner to type
+  the value there); changes already held still go in the next summary.
 - Sample: `{"mode":"cr-summary","sample_hours":24}` builds the summary from the real changes of the last N hours and
   sends it to the Lower Eyre trial address only, marked SAMPLE (marks nothing). Sent 14 Dec 2026: 6 changes, 3 teams;
   sent again with the IDs (version 8), and again in the compact wording with a single-email example (version 9).

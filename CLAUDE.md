@@ -198,8 +198,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Roster digest (9 Dec 2026): the area manager gets one email a day listing the roster changes instead of an alert per
   change (Resend 100 a day limit); see `rosters.md`. Live (PR #426, merged 9 Dec 2026).
 - Country Rostering summary (14 Dec 2026): one email per cluster at about 07:00 and 19:00, grouped by team
-  then person; urgent changes still straight away (see `rosters.md`). Function deployed with the switch OFF
-  (secret `CR_SUMMARY`); sample sent to the owner. On a branch, not merged. Owner to say when to switch on.
+  then person; urgent changes still straight away; compact wording with IDs (see `rosters.md`). Switched on
+  14 Dec 2026 (function version 13; secret `CR_SUMMARY=off` switches it off). Guide and crew wording: PR on a branch, not merged.
 - Larger case-night slide text (28 Nov 2026): bigger dot points, busy slides split in two (see `classroom.md`).
   Live (PR #388, merged 28 Nov 2026). Same for drive mindset, manual tasks and medical conditions:
   live (PR #389, merged 28 Nov 2026).
