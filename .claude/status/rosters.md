@@ -634,3 +634,8 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
 - Last 14 days (to 14 Dec 2026): 126 changes emailed to Country Rostering one by one; with the summary about 116 would
   have been held and about 10 sent straight away (52 more were within 24 hours: crew phoned).
 - Crew message now "Country Rostering will be notified by email" (true for held and straight-away changes); roster guide updated.
+- One summary PER CLUSTER (owner, 14 Dec 2026, replacing "one email for all three"): Lower Eyre, Central Eyre and West
+  Coast each get their own email at 07:00 and 19:00 when they have changes (so up to 3 per run, 6 a day). Each comes from
+  "<Cluster> Team Rosters", subject "Roster changes: <Cluster> - N changes, M teams", greeting "Please update the <Cluster>
+  rosters below", signed "<Cluster> Team Rosters", with that cluster's own CC and Reply-To (its area manager). Sample mode
+  now sends one SAMPLE email per cluster to the Lower Eyre trial address. Function version 12.

@@ -5,8 +5,8 @@
 // The area manager gets ONE digest a day (mode "digest", cron job roster-digest) instead of an alert per change (28 Nov 2026 plan: Resend 100 a day).
 // Team roster managers still get each alert.
 // Country Rostering (owner, 14 Dec 2026): a change is HELD for the twice-daily summary (07:00 and 19:00 Adelaide, mode
-// "cr-summary", cron job roster-cr-summary) when the shift starts 24 hours or more after that summary; one email for all
-// three clusters, grouped by team then person. A shift starting sooner (but more than 24 hours out) is emailed straight
+// "cr-summary", cron job roster-cr-summary) when the shift starts 24 hours or more after that summary; one email PER CLUSTER
+// (owner, 14 Dec 2026), grouped by team then person. A shift starting sooner (but more than 24 hours out) is emailed straight
 // away as before; within 24 hours the crew phones.
 // While a cluster is on trial (no "live from" date, or before it) everything goes ONLY to its trial address, marked TRIAL.
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -18,7 +18,6 @@ const TZ = "Australia/Adelaide";
 const HOUR = 3600000;
 const CR_MIN_HOURS = 24;
 const SUMMARY_HOURS = ["07", "19"]; // Adelaide time
-const SUMMARY_FROM = `Eyre Peninsula Team Rosters <${FROM}>`;
 // Holding changes for the summary starts only when the function secret CR_SUMMARY is "on" (owner to say when).
 // Until then every change goes straight to Country Rostering as before; sample mode works either way.
 const SUMMARY_ON = (Deno.env.get("CR_SUMMARY") || "").toLowerCase() === "on";
@@ -244,9 +243,9 @@ async function digest() {
 }
 
 
-// Country Rostering summary (owner, 14 Dec 2026): every held change now due, one email for all three clusters,
-// grouped by team then person, compact (team, person with ID, date, start, finish, restriction). Live clusters go to
-// Country Rostering (CC each included cluster's CC address, replies to those clusters' area managers); trial clusters and the test team go to the trial address marked TRIAL.
+// Country Rostering summary (owner, 14 Dec 2026): every held change now due, one email PER CLUSTER (Lower Eyre, Central Eyre,
+// West Coast: each from its own cluster, with its own CC and Reply-To), grouped by team then person, compact (team, person with ID, date, start, finish, restriction). Live clusters go to
+// Country Rostering (CC that cluster's CC address, replies to that cluster's area manager); trial clusters and the test team go to the trial address marked TRIAL.
 // Run hourly by cron job roster-cr-summary: sends only what is due, so a failed send is retried the next hour.
 // Sample mode ({"mode":"cr-summary","sample_hours":N}): builds the summary Country Rostering WOULD have got from the
 // real changes of the last N hours and sends it only to the Lower Eyre trial address, marked SAMPLE. Marks nothing.
@@ -254,10 +253,10 @@ async function digest() {
 const personKey = (p: any) => (p.staff_id ? "id:" + p.staff_id : "name:" + String(p.member || "").toLowerCase());
 
 
-function summaryBody(rows: any[], gmap: Map<string, any>, at: Date) {
+function summaryBody(rows: any[], gmap: Map<string, any>, at: Date, cluster: string) {
   const byTeam = new Map<string, any[]>();
   for (const r of rows) { const g = gmap.get(r.group_id); const k = g?.name || "Team"; byTeam.set(k, [...(byTeam.get(k) || []), r]); }
-  let body = `Hello Country Rostering,\n\nPlease update the rosters below. Times are Adelaide time.\n`;
+  let body = `Hello Country Rostering,\n\nPlease update the ${cluster} rosters below. Times are Adelaide time.\n`;
   for (const team of [...byTeam.keys()].sort()) {
     body += `\n==============================\n${team.toUpperCase()}\n==============================\n`;
     const byPerson = new Map<string, any[]>();
@@ -267,7 +266,7 @@ function summaryBody(rows: any[], gmap: Map<string, any>, at: Date) {
       body += `\n${personLine(changes[0].payload)}\n${changeBlock(changes.map((r: any) => r.payload))}`;
     }
   }
-  body += `\n------------------------------\nThanks,\nEyre Peninsula Team Rosters\n\n` +
+  body += `\n------------------------------\nThanks,\n${cluster} Team Rosters\n\n` +
     `Sent automatically ${fmt(at)}. Summaries go at 07:00 and 19:00. Urgent changes are emailed separately.`;
   return body;
 }
@@ -302,48 +301,50 @@ async function crSummary(sampleHours = 0) {
     const to = uniq([cmap.get("Lower Eyre")?.trial_email]);
     if (!to.length) throw new Error("No Lower Eyre trial address set");
     if (!rows.length) return { sample: true, changes: 0 };
-    const text = `SAMPLE: this is what Country Rostering would have got in one summary for the real changes of the last ${sampleHours} hours ` +
-      `that would have been held (shift starting 24 hours or more after the summary). Nothing was sent to Country Rostering.\n\n` +
-      `------------------------------\n\n` + summaryBody(rows, gmap, now) +
-      `\n\n==============================\nAND A SINGLE STRAIGHT-AWAY EMAIL (urgent change) NOW LOOKS LIKE THIS:\n==============================\n\n` +
-      ((r) => { const t = gmap.get(r.group_id)?.name || "Team";
-        return `Subject: Roster change: ${t} — ${r.payload.member}${r.payload.staff_id ? ` (ID ${r.payload.staff_id})` : ""} — ${shortDay(new Date(r.payload.start))}\n\n` +
-          `Hello Country Rostering,\n\nPlease update the ${t} roster. Times are Adelaide time.\n\n${t.toUpperCase()}\n${personLine(r.payload)}\n${changeBlock([r.payload])}\nThanks,\n${t} Team Roster (sent automatically)`; })(rows[0]);
-    await send({ from: SUMMARY_FROM, to, subject: `SAMPLE — Roster changes for Country Rostering: ${rows.length} change${rows.length === 1 ? "" : "s"}`, text });
-    return { sample: true, changes: rows.length, teams: new Set(rows.map((r: any) => r.group_id)).size };
+    // one sample per cluster, all to the Lower Eyre trial address (the owner's)
+    const sent: unknown[] = [];
+    for (const cluster of [...new Set(rows.map((r: any) => r.cluster))].sort()) {
+      const list = rows.filter((r: any) => r.cluster === cluster);
+      const text = `SAMPLE: this is the ${cluster} summary Country Rostering would have got for the real ${cluster} changes of the last ${sampleHours} hours ` +
+        `that would have been held (shift starting 24 hours or more after the summary). Nothing was sent to Country Rostering.\n\n` +
+        `------------------------------\n\n` + summaryBody(list, gmap, now, cluster as string);
+      await send({ from: `${cluster} Team Rosters <${FROM}>`, to, subject: `SAMPLE — ${cluster} roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`, text });
+      sent.push({ cluster, changes: list.length, teams: new Set(list.map((r: any) => r.group_id)).size });
+    }
+    return { sample: true, emails: sent };
   }
 
   const out: unknown[] = [];
   const mark = (ids: number[]) => sb.from("roster_email_queue").update({ cr_summary_at: new Date().toISOString() }).in("id", ids);
-  // Live: one email per Country Rostering address (today all three clusters share one).
+  // Live: one email per cluster, from that cluster, to Country Rostering (CC and Reply-To are that cluster's own).
   const real = rows.filter(isReal);
-  const byCr = new Map<string, any[]>();
-  for (const r of real) { const cr = (cmap.get(r.cluster)?.country_rostering_email || "").trim().toLowerCase(); if (cr) byCr.set(cr, [...(byCr.get(cr) || []), r]); }
-  for (const [cr, list] of byCr) {
-    const cls = [...new Set(list.map((r: any) => r.cluster))];
-    const cc = uniq(cls.map((c) => cmap.get(c)?.country_rostering_cc));
-    const replyTo = uniq(cls.map((c) => cmap.get(c)?.area_manager_email));
+  for (const cluster of [...new Set(real.map((r: any) => r.cluster))].sort()) {
+    const list = real.filter((r: any) => r.cluster === cluster);
+    const c = cmap.get(cluster), cr = (c?.country_rostering_email || "").trim();
+    if (!cr) continue; // handled below
+    const cc = uniq([c?.country_rostering_cc]);
+    const replyTo = uniq([c?.area_manager_email]);
     const teams = new Set(list.map((r: any) => r.group_id)).size;
-    await send({ from: SUMMARY_FROM, to: [cr], cc: cc.length ? cc : undefined, reply_to: replyTo.length ? replyTo : undefined,
-      subject: `Roster changes: ${list.length} change${list.length === 1 ? "" : "s"}, ${teams} team${teams === 1 ? "" : "s"} — ${fmt(now)}`,
-      text: summaryBody(list, gmap, now) });
+    await send({ from: `${cluster} Team Rosters <${FROM}>`, to: [cr], cc: cc.length ? cc : undefined, reply_to: replyTo.length ? replyTo : undefined,
+      subject: `Roster changes: ${cluster} — ${list.length} change${list.length === 1 ? "" : "s"}, ${teams} team${teams === 1 ? "" : "s"} — ${fmt(now)}`,
+      text: summaryBody(list, gmap, now, cluster as string) });
     await mark(list.map((r: any) => r.id));
-    out.push({ to: "country rostering", changes: list.length, teams });
+    out.push({ to: "country rostering", cluster, changes: list.length, teams });
   }
   // A live change whose cluster has lost its Country Rostering address: nothing to send to, mark it done.
   const orphan = real.filter((r: any) => !(cmap.get(r.cluster)?.country_rostering_email || "").trim());
   if (orphan.length) { await mark(orphan.map((r: any) => r.id)); out.push({ orphaned: orphan.length }); }
   // Trial clusters and the test team: a TRIAL copy to each cluster's trial address.
   const trial = rows.filter((r: any) => !isReal(r));
-  const byTrial = new Map<string, any[]>();
-  for (const r of trial) { const t = (cmap.get(r.cluster)?.trial_email || "").trim(); byTrial.set(t, [...(byTrial.get(t) || []), r]); }
-  for (const [t, list] of byTrial) {
-    if (t) await send({ from: SUMMARY_FROM, to: [t],
-      subject: `TRIAL — Roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`,
+  for (const cluster of [...new Set(trial.map((r: any) => r.cluster))].sort()) {
+    const list = trial.filter((r: any) => r.cluster === cluster);
+    const t = (cmap.get(cluster)?.trial_email || "").trim();
+    if (t) await send({ from: `${cluster} Team Rosters <${FROM}>`, to: [t],
+      subject: `TRIAL — ${cluster} roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`,
       text: `TRIAL: these changes are on a trial or test roster, so this summary came only to the trial address. Nothing was sent to Country Rostering.\n\n` +
-        `------------------------------\n\n` + summaryBody(list, gmap, now) });
+        `------------------------------\n\n` + summaryBody(list, gmap, now, cluster as string) });
     await mark(list.map((r: any) => r.id));
-    out.push({ to: t ? "trial" : "nobody (no trial address)", changes: list.length });
+    out.push({ to: t ? "trial" : "nobody (no trial address)", cluster, changes: list.length });
   }
   return out;
 }
