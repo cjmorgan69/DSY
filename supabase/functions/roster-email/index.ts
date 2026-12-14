@@ -247,7 +247,7 @@ function summaryBody(rows: any[], gmap: Map<string, any>, managers: Map<string, 
     const people = [...byPerson.values()].sort((a, b) => String(a[0].payload.member).localeCompare(String(b[0].payload.member)));
     for (const changes of people) {
       const p0 = changes[0].payload;
-      body += `\n${p0.member} (${p0.level || "level unknown"})\n`;
+      body += `\n${p0.member} (${p0.staff_id ? `ID ${p0.staff_id}, ` : ""}${p0.level || "level unknown"})\n`; // ID shown (owner, 14 Dec 2026)
       changes.sort((a, b) => Date.parse(a.payload.made_at) - Date.parse(b.payload.made_at));
       changes.forEach((r, i) => {
         const p = r.payload;
