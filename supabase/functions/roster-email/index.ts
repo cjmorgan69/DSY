@@ -90,18 +90,19 @@ function restrictionShort(p: any) {
 }
 // One person's changes under a subheading per type (owner, 14 Dec 2026): Added, Cancelled, Changed, each by shift date.
 function changeBlock(list: any[]) {
-  let out = "";
+  const groups: string[] = [];
   for (const word of ["Added", "Cancelled", "Changed"]) {
     const these = list.filter((p) => actionWord(p.action) === word)
       .sort((a, b) => Date.parse(a.start) - Date.parse(b.start) || Date.parse(a.made_at) - Date.parse(b.made_at));
     if (!these.length) continue;
-    out += `${word}\n`;
-    for (const p of these) {
+    // a blank line between each shift (owner, 14 Dec 2026)
+    const shifts = these.map((p) => {
       const was = p.prev_start && p.prev_end ? ` (was ${shortRange(new Date(p.prev_start), new Date(p.prev_end))})` : "";
-      out += `  ${shortRange(new Date(p.start), new Date(p.end))}${was}\n  ${restrictionShort(p)}\n`;
-    }
+      return `  ${shortRange(new Date(p.start), new Date(p.end))}${was}\n  ${restrictionShort(p)}\n`;
+    });
+    groups.push(`${word}\n${shifts.join("\n")}`);
   }
-  return out;
+  return groups.join("\n");
 }
 
 async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string }) {

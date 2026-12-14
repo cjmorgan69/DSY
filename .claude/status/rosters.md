@@ -620,7 +620,8 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
     Team managers' emails are no longer listed under each team heading. Manager alerts and digests keep the full wording.
     Live in function version 9 for the single emails (14 Dec 2026).
   - Subheadings (owner, 14 Dec 2026): under each person, Added, Cancelled, Changed (only those present), each listing that
-    type's shifts by date, then restriction. Same layout in the single straight-away email. Function version 10.
+    type's shifts by date, then restriction, with a blank line between shifts. Same layout in the single straight-away
+    email. Function version 11.
 - `roster-email` function: mode `cr-summary` (hourly cron job `roster-cr-summary` at minute 31 UTC = :01 Adelaide; sends
   only what is due, so 07:01 and 19:01 summer or winter, and a failed send retries the next hour). Columns
   `roster_email_queue.cr_due_at` (held, due at) and `cr_summary_at` (sent). SQL: `supabase/roster-cr-summary.sql`
