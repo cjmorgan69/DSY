@@ -2710,17 +2710,17 @@ function askManagerPassword(question) {
             const messages = {
                 booked: {
                     done: "Your shift was booked successfully.",
-                    emailed: "Shift booked. Country Rostering has been notified by email.",
+                    emailed: "Shift booked. Country Rostering will be notified by email.",
                     phone: "Your shift was booked."
                 },
                 cancelled: {
                     done: "Shift cancelled. If it's in your calendar, delete it there too.",
-                    emailed: "Shift cancelled. Country Rostering has been notified by email.",
+                    emailed: "Shift cancelled. Country Rostering will be notified by email.",
                     phone: "Shift cancelled."
                 },
                 changed: {
                     done: "Shift changed. If it's in your calendar, update it there too.",
-                    emailed: "Shift changed. Country Rostering has been notified by email.",
+                    emailed: "Shift changed. Country Rostering will be notified by email.",
                     phone: "Shift changed."
                 }
             }[action] || {};
