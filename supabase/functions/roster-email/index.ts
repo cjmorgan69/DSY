@@ -104,12 +104,13 @@ function changeBlock(list: any[]) {
   return groups.join("\n");
 }
 
-// The Country Rostering emails also go as HTML so the person line (name, ID, level) can be bold (owner, 15 Dec 2026).
+// Every roster change email also goes as HTML so the person (name, ID) can be bold (owner, 15 Dec 2026): Country Rostering,
+// the manager alerts and the area manager digest.
 // Same text and layout as the plain version, which stays as the fallback.
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function toHtml(text: string, bolds: string[]) {
   let h = esc(text);
-  for (const b of [...new Set(bolds)]) { const e = esc(b); h = h.split(e).join(`<strong>${e}</strong>`); }
+  for (const b of [...new Set(bolds.filter(Boolean))].sort((x, y) => y.length - x.length)) { const e = esc(b); h = h.split(e).join(`<strong>${e}</strong>`); }
   return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;white-space:pre-wrap">${h}</div>`;
 }
 
@@ -184,7 +185,7 @@ async function handle(job: any) {
     const trialText = `TRIAL: ${cluster} is not live on the new roster yet, so this went only to the trial address. Nothing was sent to Country Rostering or the managers.\n\n` +
         `------------------------------\n${crPart}\n------------------------------\n\nThe team manager${managerTo.length ? ` (${managerTo.join(", ")})` : ""} would get this alert (the area manager gets a daily digest instead):\n\n` +
         `Subject: ${mgrSubject}\n\n${mgrBody(hold ? heldLine : outside ? "Country Rostering HAS been emailed automatically." : `The shift starts within ${CR_MIN_HOURS} hours, so Country Rostering was NOT emailed. The crew member was asked to phone Country Rostering.`)}`;
-    await send({ from: sender, to: trialTo, subject: `TRIAL — ${mgrSubject}`, text: trialText, html: toHtml(trialText, [personLine(p)]) });
+    await send({ from: sender, to: trialTo, subject: `TRIAL — ${mgrSubject}`, text: trialText, html: toHtml(trialText, [personLine(p), `Crew member: ${p.member}`]) });
     return;
   }
 
@@ -203,7 +204,7 @@ async function handle(job: any) {
   // Not retried after this point, so Country Rostering is never emailed twice; the managers are told if it failed.
   if (crError) console.error("Country Rostering email failed: " + crError);
   if (alertTo.length) {
-    try { await send({ from: sender, to: alertTo, subject: mgrSubject, text: mgrBody(status) }); }
+    try { await send({ from: sender, to: alertTo, subject: mgrSubject, text: mgrBody(status), html: toHtml(mgrBody(status), [`Crew member: ${p.member}`]) }); }
     catch (e) { if (!crSent) throw e; console.error("Manager alert failed after Country Rostering was emailed: " + e); }
   }
 }
@@ -242,7 +243,7 @@ async function digest() {
         body += "\n";
       }
       body += "Team roster managers received each alert as it happened. This digest is sent automatically once a day when there are changes.";
-      await send({ from: `${cluster} Team Roster <${FROM}>`, to, subject: `[Roster digest] ${cluster}: ${real.length} change${real.length === 1 ? "" : "s"}`, text: body });
+      await send({ from: `${cluster} Team Roster <${FROM}>`, to, subject: `[Roster digest] ${cluster}: ${real.length} change${real.length === 1 ? "" : "s"}`, text: body, html: toHtml(body, real.map((r: any) => r.payload.member)) });
       out.push({ cluster, changes: real.length });
     } else out.push({ cluster, skipped: true });
     // mark done only after a send (or when nothing can be sent for this cluster: trial, test team, no address)
