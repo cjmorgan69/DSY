@@ -88,9 +88,20 @@ function restrictionShort(p: any) {
   if (blocks.length === 1 && blocks[0].s === from && blocks[0].e === Date.parse(p.to)) return `Restriction: ${codeLabel(blocks[0].a)}`;
   return "Restriction: " + blocks.map((k) => `${codeLabel(k.a)} for ${shortRange(new Date(k.s), new Date(k.e))}`).join("; ");
 }
-function changeLines(p: any, indent = "") {
-  const was = p.prev_start && p.prev_end ? ` (was ${shortRange(new Date(p.prev_start), new Date(p.prev_end))})` : "";
-  return `${indent}${actionWord(p.action)}: ${shortRange(new Date(p.start), new Date(p.end))}${was}\n${indent}${restrictionShort(p)}\n`;
+// One person's changes under a subheading per type (owner, 14 Dec 2026): Added, Cancelled, Changed, each by shift date.
+function changeBlock(list: any[]) {
+  let out = "";
+  for (const word of ["Added", "Cancelled", "Changed"]) {
+    const these = list.filter((p) => actionWord(p.action) === word)
+      .sort((a, b) => Date.parse(a.start) - Date.parse(b.start) || Date.parse(a.made_at) - Date.parse(b.made_at));
+    if (!these.length) continue;
+    out += `${word}\n`;
+    for (const p of these) {
+      const was = p.prev_start && p.prev_end ? ` (was ${shortRange(new Date(p.prev_start), new Date(p.prev_end))})` : "";
+      out += `  ${shortRange(new Date(p.start), new Date(p.end))}${was}\n  ${restrictionShort(p)}\n`;
+    }
+  }
+  return out;
 }
 
 async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string }) {
@@ -148,7 +159,7 @@ async function handle(job: any) {
     restrictionLines(p) + `Change made: ${fmt(new Date(p.made_at))} (Adelaide time)`;
   const crSubject = `Roster change: ${teamName} — ${p.member}${p.staff_id ? ` (ID ${p.staff_id})` : ""} — ${shortDay(start)}`;
   const crBody = `Hello Country Rostering,\n\nPlease update the ${teamName} roster. Times are Adelaide time.\n\n` +
-    `${teamName.toUpperCase()}\n${personLine(p)}\n${changeLines(p)}\nThanks,\n${teamName} Team Roster (sent automatically)`;
+    `${teamName.toUpperCase()}\n${personLine(p)}\n${changeBlock([p])}\nThanks,\n${teamName} Team Roster (sent automatically)`;
   const mgrSubject = `[Roster Alert] ${p.action} in hard-copy period — ${teamName} — ${p.member}`;
   const mgrBody = (status: string) => `A change has been made within the roster already submitted to Country Rostering.\n\n${shiftDetails}\n` +
     `Hours until shift start: ${hoursUntil.toFixed(1)}\n\nCountry Rostering notification:\n${status}\n\n` +
@@ -252,10 +263,7 @@ function summaryBody(rows: any[], gmap: Map<string, any>, at: Date) {
     for (const r of byTeam.get(team)!) { const k = personKey(r.payload); byPerson.set(k, [...(byPerson.get(k) || []), r]); }
     const people = [...byPerson.values()].sort((a, b) => String(a[0].payload.member).localeCompare(String(b[0].payload.member)));
     for (const changes of people) {
-      body += `\n${personLine(changes[0].payload)}\n`;
-      // by shift date; two changes to the same shift stay in the order they were made
-      changes.sort((a, b) => Date.parse(a.payload.start) - Date.parse(b.payload.start) || Date.parse(a.payload.made_at) - Date.parse(b.payload.made_at));
-      for (const r of changes) body += changeLines(r.payload, "  ");
+      body += `\n${personLine(changes[0].payload)}\n${changeBlock(changes.map((r: any) => r.payload))}`;
     }
   }
   body += `\n------------------------------\nThanks,\nEyre Peninsula Team Rosters\n\n` +
@@ -299,7 +307,7 @@ async function crSummary(sampleHours = 0) {
       `\n\n==============================\nAND A SINGLE STRAIGHT-AWAY EMAIL (urgent change) NOW LOOKS LIKE THIS:\n==============================\n\n` +
       ((r) => { const t = gmap.get(r.group_id)?.name || "Team";
         return `Subject: Roster change: ${t} — ${r.payload.member}${r.payload.staff_id ? ` (ID ${r.payload.staff_id})` : ""} — ${shortDay(new Date(r.payload.start))}\n\n` +
-          `Hello Country Rostering,\n\nPlease update the ${t} roster. Times are Adelaide time.\n\n${t.toUpperCase()}\n${personLine(r.payload)}\n${changeLines(r.payload)}\nThanks,\n${t} Team Roster (sent automatically)`; })(rows[0]);
+          `Hello Country Rostering,\n\nPlease update the ${t} roster. Times are Adelaide time.\n\n${t.toUpperCase()}\n${personLine(r.payload)}\n${changeBlock([r.payload])}\nThanks,\n${t} Team Roster (sent automatically)`; })(rows[0]);
     await send({ from: SUMMARY_FROM, to, subject: `SAMPLE — Roster changes for Country Rostering: ${rows.length} change${rows.length === 1 ? "" : "s"}`, text });
     return { sample: true, changes: rows.length, teams: new Set(rows.map((r: any) => r.group_id)).size };
   }
