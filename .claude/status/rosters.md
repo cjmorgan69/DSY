@@ -602,3 +602,25 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   listing every change sent since the last digest, grouped by team. No changes, no email. Trial clusters and the test team are marked done without sending.
 - Column `roster_email_queue.digest_sent_at`; cron job `roster-digest` at 20:37 UTC (about 7:07 am Adelaide in summer). SQL: `supabase/roster-digest.sql`.
 - Existing rows were marked digested when this went in, so no old changes are re-sent.
+
+## Country Rostering summary, twice a day (14 Dec 2026)
+
+- Owner asked: Country Rostering were getting too many change emails; send about 07:00 and 19:00 one email for all
+  three clusters, grouped by team then person. Owner approved Claude's plan (14 Dec 2026):
+  - a change is held for the next summary when its shift starts 24 hours or more after that summary;
+  - a sooner change (but more than 24 hours out) is still emailed straight away on its own; within 24 hours the crew phones;
+  - team roster managers still get each [Roster Alert] as it happens (the alert says which summary the change is in);
+  - each team heading lists its roster managers' emails; Reply-To is the area managers of the clusters in the summary;
+    CC is each included cluster's Country Rostering CC address. Sender "Eyre Peninsula Team Rosters".
+  - The ambulance ID is NOT shown (16 Nov 2026 rule: ID only on the roster PDF): owner to say if wanted.
+- `roster-email` function: mode `cr-summary` (hourly cron job `roster-cr-summary` at minute 31 UTC = :01 Adelaide; sends
+  only what is due, so 07:01 and 19:01 summer or winter, and a failed send retries the next hour). Columns
+  `roster_email_queue.cr_due_at` (held, due at) and `cr_summary_at` (sent). SQL: `supabase/roster-cr-summary.sql`
+  (migration `roster_cr_summary`, applied 14 Dec 2026). Trial clusters and the test team get a TRIAL copy at the trial address.
+- SWITCH: holding happens only when the function secret `CR_SUMMARY` is `on`. Deployed 14 Dec 2026 with it OFF, so
+  every change still goes straight to Country Rostering until the owner says to start.
+- Sample: `{"mode":"cr-summary","sample_hours":24}` builds the summary from the real changes of the last N hours and
+  sends it to the Lower Eyre trial address only, marked SAMPLE (marks nothing). Sent 14 Dec 2026: 6 changes, 3 teams.
+- Last 14 days (to 14 Dec 2026): 126 changes emailed to Country Rostering one by one; with the summary about 116 would
+  have been held and about 10 sent straight away (52 more were within 24 hours: crew phoned).
+- Crew message now "Country Rostering will be notified by email" (true for held and straight-away changes); roster guide updated.
