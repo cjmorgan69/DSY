@@ -104,7 +104,17 @@ function changeBlock(list: any[]) {
   return groups.join("\n");
 }
 
-async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string }) {
+// Every roster change email also goes as HTML so the person (name, ID) can be bold (owner, 15 Dec 2026): Country Rostering,
+// the manager alerts and the area manager digest.
+// Same text and layout as the plain version, which stays as the fallback.
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function toHtml(text: string, bolds: string[]) {
+  let h = esc(text);
+  for (const b of [...new Set(bolds.filter(Boolean))].sort((x, y) => y.length - x.length)) { const e = esc(b); h = h.split(e).join(`<strong>${e}</strong>`); }
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;white-space:pre-wrap">${h}</div>`;
+}
+
+async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string; html?: string }) {
   if (!RESEND) throw new Error("RESEND_API_KEY is not set");
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" }, body: JSON.stringify(msg),
@@ -172,17 +182,17 @@ async function handle(job: any) {
       : outside
       ? `Country Rostering would get this email${cr ? ` (to ${cr})` : " (no Country Rostering address is set yet)"}:\n\nSubject: ${crSubject}\n\n${crBody}`
       : `Country Rostering would NOT be emailed: the shift starts within ${CR_MIN_HOURS} hours, so the crew member would be asked to phone.`;
-    await send({ from: sender, to: trialTo, subject: `TRIAL — ${mgrSubject}`,
-      text: `TRIAL: ${cluster} is not live on the new roster yet, so this went only to the trial address. Nothing was sent to Country Rostering or the managers.\n\n` +
+    const trialText = `TRIAL: ${cluster} is not live on the new roster yet, so this went only to the trial address. Nothing was sent to Country Rostering or the managers.\n\n` +
         `------------------------------\n${crPart}\n------------------------------\n\nThe team manager${managerTo.length ? ` (${managerTo.join(", ")})` : ""} would get this alert (the area manager gets a daily digest instead):\n\n` +
-        `Subject: ${mgrSubject}\n\n${mgrBody(hold ? heldLine : outside ? "Country Rostering HAS been emailed automatically." : `The shift starts within ${CR_MIN_HOURS} hours, so Country Rostering was NOT emailed. The crew member was asked to phone Country Rostering.`)}` });
+        `Subject: ${mgrSubject}\n\n${mgrBody(hold ? heldLine : outside ? "Country Rostering HAS been emailed automatically." : `The shift starts within ${CR_MIN_HOURS} hours, so Country Rostering was NOT emailed. The crew member was asked to phone Country Rostering.`)}`;
+    await send({ from: sender, to: trialTo, subject: `TRIAL — ${mgrSubject}`, text: trialText, html: toHtml(trialText, [personLine(p), `Crew member: ${p.member}`]) });
     return;
   }
 
   let crSent = false, crError = "";
   if (outside && cr && !hold) {
     try {
-      await send({ from: sender, to: [cr], cc: uniq([contact?.country_rostering_cc]), reply_to: managerTo.length ? managerTo : undefined, subject: crSubject, text: crBody });
+      await send({ from: sender, to: [cr], cc: uniq([contact?.country_rostering_cc]), reply_to: managerTo.length ? managerTo : undefined, subject: crSubject, text: crBody, html: toHtml(crBody, [personLine(p)]) });
       crSent = true;
     } catch (e) { crError = String((e as Error).message || e); }
   }
@@ -194,7 +204,7 @@ async function handle(job: any) {
   // Not retried after this point, so Country Rostering is never emailed twice; the managers are told if it failed.
   if (crError) console.error("Country Rostering email failed: " + crError);
   if (alertTo.length) {
-    try { await send({ from: sender, to: alertTo, subject: mgrSubject, text: mgrBody(status) }); }
+    try { await send({ from: sender, to: alertTo, subject: mgrSubject, text: mgrBody(status), html: toHtml(mgrBody(status), [`Crew member: ${p.member}`]) }); }
     catch (e) { if (!crSent) throw e; console.error("Manager alert failed after Country Rostering was emailed: " + e); }
   }
 }
@@ -233,7 +243,7 @@ async function digest() {
         body += "\n";
       }
       body += "Team roster managers received each alert as it happened. This digest is sent automatically once a day when there are changes.";
-      await send({ from: `${cluster} Team Roster <${FROM}>`, to, subject: `[Roster digest] ${cluster}: ${real.length} change${real.length === 1 ? "" : "s"}`, text: body });
+      await send({ from: `${cluster} Team Roster <${FROM}>`, to, subject: `[Roster digest] ${cluster}: ${real.length} change${real.length === 1 ? "" : "s"}`, text: body, html: toHtml(body, real.map((r: any) => r.payload.member)) });
       out.push({ cluster, changes: real.length });
     } else out.push({ cluster, skipped: true });
     // mark done only after a send (or when nothing can be sent for this cluster: trial, test team, no address)
@@ -308,13 +318,15 @@ async function crSummary(sampleHours = 0) {
       const text = `SAMPLE: this is the ${cluster} summary Country Rostering would have got for the real ${cluster} changes of the last ${sampleHours} hours ` +
         `that would have been held (shift starting 24 hours or more after the summary). Nothing was sent to Country Rostering.\n\n` +
         `------------------------------\n\n` + summaryBody(list, gmap, now, cluster as string);
-      await send({ from: `${cluster} Team Rosters <${FROM}>`, to, subject: `SAMPLE — ${cluster} roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`, text });
+      await send({ from: `${cluster} Team Rosters <${FROM}>`, to, subject: `SAMPLE — ${cluster} roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`,
+        text, html: toHtml(text, list.map((r: any) => personLine(r.payload))) });
       sent.push({ cluster, changes: list.length, teams: new Set(list.map((r: any) => r.group_id)).size });
     }
     return { sample: true, emails: sent };
   }
 
   const out: unknown[] = [];
+  const both = (text: string, list: any[]) => ({ text, html: toHtml(text, list.map((r: any) => personLine(r.payload))) });
   const mark = (ids: number[]) => sb.from("roster_email_queue").update({ cr_summary_at: new Date().toISOString() }).in("id", ids);
   // Live: one email per cluster, from that cluster, to Country Rostering (CC and Reply-To are that cluster's own).
   const real = rows.filter(isReal);
@@ -327,7 +339,7 @@ async function crSummary(sampleHours = 0) {
     const teams = new Set(list.map((r: any) => r.group_id)).size;
     await send({ from: `${cluster} Team Rosters <${FROM}>`, to: [cr], cc: cc.length ? cc : undefined, reply_to: replyTo.length ? replyTo : undefined,
       subject: `Roster changes: ${cluster} — ${list.length} change${list.length === 1 ? "" : "s"}, ${teams} team${teams === 1 ? "" : "s"} — ${fmt(now)}`,
-      text: summaryBody(list, gmap, now, cluster as string) });
+      ...both(summaryBody(list, gmap, now, cluster as string), list) });
     await mark(list.map((r: any) => r.id));
     out.push({ to: "country rostering", cluster, changes: list.length, teams });
   }
@@ -341,8 +353,8 @@ async function crSummary(sampleHours = 0) {
     const t = (cmap.get(cluster)?.trial_email || "").trim();
     if (t) await send({ from: `${cluster} Team Rosters <${FROM}>`, to: [t],
       subject: `TRIAL — ${cluster} roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`,
-      text: `TRIAL: these changes are on a trial or test roster, so this summary came only to the trial address. Nothing was sent to Country Rostering.\n\n` +
-        `------------------------------\n\n` + summaryBody(list, gmap, now, cluster as string) });
+      ...both(`TRIAL: these changes are on a trial or test roster, so this summary came only to the trial address. Nothing was sent to Country Rostering.\n\n` +
+        `------------------------------\n\n` + summaryBody(list, gmap, now, cluster as string), list) });
     await mark(list.map((r: any) => r.id));
     out.push({ to: t ? "trial" : "nobody (no trial address)", cluster, changes: list.length });
   }
