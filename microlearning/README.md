@@ -117,6 +117,9 @@ Set `scenario: true` for the Facilitator / Student switch at the top (the link k
   version shown: all toggles open, no videos, buttons or flash cards, decision tiles as tick boxes (print styles at the end
   of `module.css`). The customiser's preview pages get it too.
 - `{ decision: {...} }` on its own, and `only: "student"` or `only: "facilitator"` on any block.
+- `studentOnly: true` (with `scenario: true`): a self-directed walk-through with no Facilitator / Student switch (paramedic
+  single responder pages, `modules/<name>-p/`); `studentNote` sets the line under the headline. Put the answers in the
+  decision `why` lines, flash cards and a debrief panel: the facilitator boxes never show.
 
 - Alternative endings: give a panel or block `ending: "a"` ("b", "c"...). With `?ending=b` in the link only that
   ending shows; without it all show. A `links` block can point at one with `href: "?ending=b"` (`"?ending="` for all):

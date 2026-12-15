@@ -1,0 +1,53 @@
+{
+ "_note": "DRAFT narration script for the paramedic single responder multi-trauma module (CPG-133-P, CPG-157-P, CPG-144-P, CPG-024-P, CPG-021-P; CPPRO-004, -027, -045). Written 15 Dec 2026, NOT narrated: the owner is choosing a new ElevenLabs voice for the paramedic single responder theme (not Lee). Ask for the voice name or ID before any narration; one take per script (two takes if over about 1:30), never regenerate without asking. Centred on the key interventions and treatments, as the owner asked. Written by DSY for the owner to review.",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Multi-trauma.",
+    "Alone at the roadside."
+  ] },
+  { "head": "The problem", "sentences": [
+    "A rider hits a tree.",
+    "He's bleeding, his chest is moving the wrong way, and he's confused.",
+    "You're the only paramedic for the next fifteen minutes.",
+    "So do what only you can do. And ask for help early."
+  ] },
+  { "head": "Bleeding first", "sentences": [
+    "Catastrophic bleeding comes before the airway.",
+    "Direct pressure. Indirect pressure.",
+    "If a limb bleed won't stop, a tourniquet.",
+    "Close to the wound, never over a joint, never covered, never removed.",
+    "Write the time on the strap."
+  ] },
+  { "head": "Damage control", "sentences": [
+    "Then damage control resuscitation.",
+    "Keep him warm. Move him as little as you can.",
+    "Splint the pelvis with the sling, on the skin, with him flat.",
+    "And keep the scene time short."
+  ] },
+  { "head": "Fluid and TXA", "sentences": [
+    "Bleeding on its own? Give the least saline that keeps him answering you sensibly.",
+    "But with a head injury, permissive hypotension is out.",
+    "Aim for a MAP of ninety, or a systolic of one-ten.",
+    "Two-fifty mil aliquots, up to twenty mils per kilo.",
+    "TXA, one gram, slowly, if he's sixteen or over, inside three hours, with a heart rate over one-twenty or a systolic under ninety."
+  ] },
+  { "head": "The chest", "sentences": [
+    "High-flow oxygen. Look, listen, feel.",
+    "A flail segment? Don't splint it. Treat the pain early.",
+    "Severe distress, one quiet side, falling sats and blood pressure? Think tension.",
+    "Needle on that side, second space, just above the third rib, mid-clavicular line."
+  ] },
+  { "head": "Spine and pain", "sentences": [
+    "Worried about his brain? No collar.",
+    "Hold the head, then the vacuum mattress.",
+    "For pain, small doses of IV fentanyl, watching the sedation score.",
+    "And no morphine with a systolic under a hundred."
+  ] },
+  { "head": "Working with the crew", "sentences": [
+    "When the volunteer crew arrive, give them jobs they do well.",
+    "The head, the sling, the obs, the warmth, the drive.",
+    "Call the EOC Clinician. Notify early.",
+    "And hand over the times: tourniquet, TXA, needle."
+  ] }
+ ]
+}

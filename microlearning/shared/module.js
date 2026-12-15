@@ -521,10 +521,12 @@
         var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
       }
     };
-    intro.appendChild(bar); intro.appendChild(mnote); setMode(cur, false);
+    /* studentOnly: a self-directed walk-through (paramedic single responder theme) has no facilitator version */
+    if (M.studentOnly) { setMode("student", false); intro.appendChild(el("p", "small muted", M.studentNote || "Self-directed: answer each break point with the tiles and flash cards, then read the debrief.")); }
+    else { intro.appendChild(bar); intro.appendChild(mnote); setMode(cur, false); }
     /* students (approved, signed in) only get the student version; the site gate says who is a facilitator */
     var modeBar = bar;   /* `bar` is reused further down this function */
-    if (window.DSY_GATE && window.DSY_GATE.ready) window.DSY_GATE.ready.then(function (g) { if (!g.facilitator) { modeBar.style.display = "none"; setMode("student", false); } });
+    if (!M.studentOnly && window.DSY_GATE && window.DSY_GATE.ready) window.DSY_GATE.ready.then(function (g) { if (!g.facilitator) { modeBar.style.display = "none"; setMode("student", false); } });
     /* print the version on screen (or save it as a PDF from the print screen) */
     var prow = el("div", "row print-row"), pbtn = el("button", "btn print-btn", "Print or save as PDF"); pbtn.type = "button";
     pbtn.addEventListener("click", function () { openForPrint(); window.print(); });

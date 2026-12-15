@@ -252,6 +252,9 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   EOC Clinician / SAAS Medical Officer consult. Notes `.claude/status/paramedic-solo.md`, recipe
   `.claude/references/paramedic-solo-recipe.md`; to be built in a new session. Intro videos in a different voice
   (owner choosing it in ElevenLabs), centred on key interventions and treatments. Three questions open for the owner.
+  First topic: multi-trauma, motorcycle v tree (15 Dec 2026): module `/microlearning/motorcycle-trauma/` and
+  student-only walk-through `/modules/motorcycle-trauma-p/` (Matt, 29, west of Tumby Bay); video script drafted, not
+  narrated (voice still to choose). On a branch, not merged.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
