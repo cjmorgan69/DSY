@@ -53,7 +53,7 @@ window.MODULE = {
 
   keyPointsTitle: "Key points",
   keyPoints: [
-    { title: "Where the paramedic adds value", items: [
+    { title: "Your role on this job", items: [
       "IV access and saline in 250 mL aliquots, titrated to the response, with an eye out for fluid overload",
       "Ondansetron by any route (ODT, IM or IV), and droperidol as the second line with ECG monitoring",
       "Working out the cause: a bleed, sepsis, an obstructive or a cardiac cause each take a different path",

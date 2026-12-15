@@ -13,7 +13,7 @@ window.MODULE = {
   title: "Stroke - Paramedic First Response",
   subtitle: "Walk-through scenario: Paramedic First Response with an AO crew",
   headline: "Heather, 67: left-sided weakness at breakfast, Cleve",
-  lead: "You're the paramedic: the highest clinical level on this job. A volunteer AO crew is coming to transport, and you'll travel with them. Heather's ROSIER and ACT point to the RAH, which is hours away, and so is every stroke unit. Eight break points to refresh the key interventions and decisions.",
+  lead: "You're the paramedic. A volunteer AO crew is coming to transport, and you'll travel with them. Heather's ROSIER and ACT point to the RAH, which is hours away, and so is every stroke unit. Eight break points to refresh the key interventions and decisions.",
   minutes: 40,
 
   protocol: {
@@ -28,7 +28,7 @@ window.MODULE = {
 
   panels: [
     { title: "Overview", blocks: [
-      { text: "A weekday morning in Cleve. Heather, 67, dropped her mug at breakfast; her husband Ray says her face \"went funny\" and she couldn't get her words out. You're the paramedic, first on scene in the response vehicle and the highest clinical level on the job. The Cleve AO crew (CL81) is paged to transport, and you'll travel with them." },
+      { text: "A weekday morning in Cleve. Heather, 67, dropped her mug at breakfast; her husband Ray says her face \"went funny\" and she couldn't get her words out. You're the paramedic, first on scene in the response vehicle. The Cleve AO crew (CL81) is paged to transport, and you'll travel with them." },
       { box: { title: "Learning objectives", items: [
         "Use the minutes before the crew arrives: BGL, ROSIER, ACT, the onset time and pre-morbid function",
         "Recall the paramedic treatments for a low BGL (CPG-009-P)",
@@ -46,7 +46,7 @@ window.MODULE = {
         "Whyalla Hospital (STS): about 1 hour 40 minutes by road",
         "Port Lincoln Hospital (STS): about 1 hour 45 minutes by road",
         "Royal Adelaide Hospital (CSU): about 5 and a half hours by road",
-        "No clinical support: you're the highest clinical level",
+        "No clinical support to request: the EOC Clinician is there for advice",
         "EOC Clinician: by phone, for advice on any job"
       ], note: "Travel times are DSY estimates for the scenario." } }
     ] },
@@ -208,7 +208,7 @@ window.MODULE = {
             "Keep going to Whyalla: it's a stroke unit",
             "Transport to the closest ED for initial treatment. There's no clinical support to request: call the EOC Clinician if you need advice",
             "Pull over and wait for retrieval" ], answer: 1,
-            why: "CPG-018-P: unstable, clinically suspected stroke patients go to the closest ED for initial treatment. The guideline adds \"request clinical support\"; in Paramedic First Response there is none, and you are the highest clinical level (lead instructor)." }
+            why: "CPG-018-P: unstable, clinically suspected stroke patients go to the closest ED for initial treatment. The guideline adds \"request clinical support\"; in Paramedic First Response there is none (lead instructor)." }
         ],
         cards: [{ q: "What makes a stroke patient \"unstable\" in CPG-018-P?", a: "Physiological abnormality (one or two RDR Red flags, or any 3 Yellow, excluding pain, after standard pre-hospital treatment) with signs of physiological deterioration or significant fluctuations after standard pre-hospital treatment." }],
         realJob: "The closest ED moves as you drive. Out here it's Cowell now, not Whyalla. Nobody else is coming: tell the driver, and let the EOC Clinician and the stroke coordinator know."
@@ -225,7 +225,7 @@ window.MODULE = {
       ], note: "Scenario, written by DSY from the lead instructor's notes (15 Dec 2026): the local hospital may benefit from the paramedic's help with ongoing care and retrieval." } },
       { breakpoint: { title: "Looking back", type: "Reflection",
         prompts: ["What did you do in the four minutes before the crew arrived?", "When did ACT change the plan?", "What did you add that the crew couldn't?", "Which other guidelines did you draw on, and why?", "When did the destination change, and why?", "How did you help Cowell Hospital after handover?", "What would you do differently?"],
-        realJob: "As the highest clinical level on a country stroke job, your value is ACT and the destination, the low-sugar treatments if you need them, the Code Stroke call, the lines and 12 lead on the road, and spotting deterioration. Reassess the whole way, because the destination can change. Use any guideline the patient needs, not just the stroke one. And at a small hospital the job may not end at handover: ongoing care and the retrieval arrangements are part of what you bring."
+        realJob: "On a country stroke job, the key parts are ACT and the destination, the low-sugar treatments if you need them, the Code Stroke call, the lines and 12 lead on the road, and spotting deterioration. Reassess the whole way, because the destination can change. Use any guideline the patient needs, not just the stroke one. And at a small hospital the job may not end at handover: ongoing care and the retrieval arrangements are part of what you bring."
       } }
     ] }
   ]

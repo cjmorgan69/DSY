@@ -57,7 +57,7 @@ window.MODULE = {
 
   keyPointsTitle: "Key points",
   keyPoints: [
-    { title: "Where the paramedic adds value", items: [
+    { title: "Your role on this job", items: [
       "Recognising ACPO, and sitting the patient up before anything else",
       "Oxygenation and a 12 lead ECG as part of universal care",
       "Sublingual GTN every 5 minutes while the criteria are met, with the ECG and manual BP every 3 minutes",

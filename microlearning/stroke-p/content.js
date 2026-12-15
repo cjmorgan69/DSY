@@ -23,15 +23,15 @@ var SP_NOT_MET = [
   "to an ED (in a country area) if unsuitable to bypass"
 ];
 var SP_EOC = "Consider EOC Clinician involvement to identify the most appropriate transport plan (CPG-018-P principle: clinically stable, eligible stroke patients outside 60 minutes travel time to a CSU/STS)";
-var SP_NO_SUPPORT = "Clinical support: the guideline says request it, but in Paramedic First Response there is none. You are the highest clinical level: call the EOC Clinician for advice if you need it (regional context, owner)";
+var SP_NO_SUPPORT = "Clinical support: the guideline says request it, but in Paramedic First Response there is none. Call the EOC Clinician for advice if you need it (regional context, owner)";
 
 window.MODULE = {
   flow: true,                         // open sections that fade in, one tile row and a few quick checks (see ../README.md)
   draft: false,
   title: "Stroke: Paramedic First Response",
   subtitle: "Paramedic First Response microlearning",
-  headline: "A refresher for regional paramedics: where you add value on a stroke job",
-  lead: "Out here you're the highest clinical level on the job, the volunteer crew transports, and you'll often travel with them. Stroke jobs may be few and far between, so this is a refresher of what the paramedic guideline asks you to do: ACT and the LVO pathway, the hypoglycaemia treatments, the destination from a long way out, the Code Stroke call, and the lines and 12 lead on the road.",
+  headline: "A refresher for regional paramedics: the key steps on a stroke job",
+  lead: "Out here the volunteer crew transports, and you'll often travel with them. Stroke jobs may be few and far between, so this is a refresher of what the paramedic guideline asks you to do: ACT and the LVO pathway, the hypoglycaemia treatments, the destination from a long way out, the Code Stroke call, and the lines and 12 lead on the road.",
   minutes: 20,
 
   protocol: {
@@ -52,7 +52,7 @@ window.MODULE = {
   intro: [
     "Rapid early assessment and intervention in stroke are associated with significant improvement in patient outcome, especially if managed in a Comprehensive Stroke Unit (CSU). Stroke Thrombolysis Services (STS) are country hospitals that have CT capabilities and also offer a range of acute stroke intervention services. A hospital with stroke inpatient services is the preferred destination for all patients with symptoms of a previously undiagnosed stroke, irrespective of the time since onset.",
     "ROSIER is the preferred stroke recognition tool in South Australia. ACT (Arm, Chat, Tap) is then used in every patient with a positive ROSIER, to identify a possible large vessel occlusion (LVO) stroke that may benefit from expedited endovascular thrombectomy (clot retrieval).",
-    "The guideline is written for paramedic practice in general, much of it metropolitan. On the Eyre Peninsula the Stroke Thrombolysis Services are Port Lincoln, Whyalla and Port Augusta, the RAH is always well over 60 minutes away, and there is no clinical support to call. You are the highest clinical level on the job, and the EOC Clinician is there for advice on any job."
+    "The guideline is written for paramedic practice in general, much of it metropolitan. On the Eyre Peninsula the Stroke Thrombolysis Services are Port Lincoln, Whyalla and Port Augusta, the RAH is always well over 60 minutes away, and there is no clinical support to call. The EOC Clinician is there for advice on any job."
   ],
 
   keyPointsTitle: "Key points",
@@ -61,7 +61,7 @@ window.MODULE = {
       "Code Stroke eligibility for ROSIER positive patients is extended to up to 9 hours from symptom onset",
       "A patient with ROSIER 0 or less may still have a subtle or posterior stroke: call for advice"
     ], note: "From the guideline's version history." },
-    { title: "Where the paramedic adds value", items: [
+    { title: "Your role on this job", items: [
       "ACT on every positive ROSIER: it spots a possible LVO and changes the destination to the RAH pathway",
       "A low BGL treated at paramedic level: IM glucagon or IV glucose 10%, then reassess",
       "The destination decision from a long way out, with the EOC Clinician when every stroke unit is over 60 minutes",
@@ -110,7 +110,7 @@ window.MODULE = {
       "Over 24 hrs from symptom onset, and/or ROSIER positive and ACT negative over 9 hours, and/or diminished pre-morbid independent living: transport to the closest CSU/STS (preferred) if under 60 mins travel time, or an ED (in a country area) if unsuitable to bypass"
     ] },
     { title: "In the regions: Paramedic First Response", tone: "warn", items: [
-      "You're the highest clinical level on the job. There's no clinical support to call; the EOC Clinician is there for advice on any job",
+      "There's no clinical support to call; the EOC Clinician is there for advice on any job",
       "You'll often travel with the transporting AO or AR crew. That's where the lines, the 12 lead and the reassessment happen",
       "Guidelines overlap. A stroke patient may need another guideline too (a low BGL, a seizure, the airway): use each one to the extent of your scope to give the right treatment",
       "The local hospital may want your help after handover: ongoing care while the patient waits, and the retrieval arrangements",

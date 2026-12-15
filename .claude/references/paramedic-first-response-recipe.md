@@ -37,3 +37,9 @@ unless the owner asks.
 - `node .claude/tools/stamp.js`, `git add -A`, then `node .claude/tools/check.js`.
 - Playwright at 390 px: no errors, no sideways scroll, no facilitator controls on the walk-through.
 - List everything DSY-wrote (story, quiz, EOC Clinician lines, practicals) for the owner to review.
+
+## Wording (owner, 15 Dec 2026)
+
+Do not use "highest clinical level" or "where you add value" (or "your value is") on the pages or in the videos.
+Use "Your role on this job" for the regional box title, and "the key parts are" in the walk-through's real-job line.
+The rule itself (the paramedic is the highest clinical level, no clinical support) still shapes the content.

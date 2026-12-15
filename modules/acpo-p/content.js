@@ -48,7 +48,7 @@ window.MODULE = {
         "TB181: two volunteer AOs with the ambulance, about 10 minutes behind you",
         "Tumby Bay Hospital: about 5 minutes",
         "Port Lincoln Hospital: about 50 minutes by road",
-        "No clinical support: you're the highest clinical level",
+        "No clinical support to request: the EOC Clinician is there for advice",
         "EOC Clinician: by phone, for advice on any job, and for the CPAP consult"
       ], note: "Travel times are DSY estimates for the scenario. Whether a first-response vehicle carries CPAP is for your lead instructor to confirm." } }
     ] },
@@ -207,7 +207,7 @@ window.MODULE = {
       ], note: "Scenario, written by DSY from the lead instructor's notes (15 Dec 2026): the hospital may benefit from the paramedic's help with ongoing care and retrieval." } },
       { breakpoint: { title: "Looking back", type: "Reflection",
         prompts: ["What did you do before the crew arrived?", "How did you check the GTN was safe?", "What made the CPAP consult quick?", "Which guidelines did you use, and where did they overlap?", "How did you help the hospital after handover?", "What would you do differently?"],
-        realJob: "On an ACPO job your value is posture, oxygen, the GTN rules and the monitoring, and a CPAP consult made with the criteria and the contraindications ready. Use every guideline the patient needs. And the job may not end at handover: ongoing care and the retrieval arrangements are part of what you bring."
+        realJob: "On an ACPO job the key parts are posture, oxygen, the GTN rules and the monitoring, and a CPAP consult made with the criteria and the contraindications ready. Use every guideline the patient needs. And the job may not end at handover: ongoing care and the retrieval arrangements are part of what you bring."
       } }
     ] }
   ]

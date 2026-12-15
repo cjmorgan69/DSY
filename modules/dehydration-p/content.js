@@ -47,7 +47,7 @@ window.MODULE = {
         "WU81: two volunteer AOs with the ambulance, about 10 minutes behind you",
         "Wudinna Hospital: about 20 minutes. A nurse on duty and a doctor on call",
         "Port Lincoln Hospital: about 2 and a half hours by road",
-        "No clinical support: you're the highest clinical level",
+        "No clinical support to request: the EOC Clinician is there for advice",
         "EOC Clinician: by phone, for advice on any job"
       ], note: "Travel times and the hospital's staffing are DSY estimates for the scenario." } }
     ] },
@@ -201,7 +201,7 @@ window.MODULE = {
       ], note: "Scenario, written by DSY from the lead instructor's notes (15 Dec 2026): the local hospital may benefit from the paramedic's help with ongoing care and retrieval." } },
       { breakpoint: { title: "Looking back", type: "Reflection",
         prompts: ["What did you start before the crew arrived?", "Which guidelines did you use, and where did they overlap?", "How did you know the fluids were working?", "What did you add that the crew couldn't?", "How did you help Wudinna Hospital after handover?", "What would you do differently?"],
-        realJob: "On a hot-day vomiting job, your value is the cause, the cooling, the fluids one aliquot at a time and the antiemetics, with the times written down. Use every guideline the patient needs, not just one. And at a small hospital the job may not end at handover: ongoing care and the retrieval arrangements are part of what you bring."
+        realJob: "On a hot-day vomiting job, the key parts are the cause, the cooling, the fluids one aliquot at a time and the antiemetics, with the times written down. Use every guideline the patient needs, not just one. And at a small hospital the job may not end at handover: ongoing care and the retrieval arrangements are part of what you bring."
       } }
     ] }
   ]
