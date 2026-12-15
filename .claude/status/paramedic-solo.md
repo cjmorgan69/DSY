@@ -13,6 +13,14 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
   (CPG-031-ICP). Live (PR #435, merged 15 Dec 2026). No module or intro video yet.
   Story, obs, AO crew and both EOC Clinician replies are DSY-written: owner to review. Owner (15 Dec 2026): no more
   saline at the 20 mL/kg consult; assume a stable GCS and a palpable radial pulse (the EOC reply says so).
+- Module `/microlearning/anaphylaxis-p/` "Anaphylaxis, on your own" (15 Dec 2026): CTL-045, adrenaline first with the
+  5 minute cycle tile row, the rest of CPG-004-P (bronchospasm per CPG-113-P, angioedema, saline 10 mL/kg aliquots to
+  20 mL/kg then consult, prednisolone, fexofenadine), Working alone (DSY), ICP awareness (CPG-031-ICP), adult checker
+  (dose and volume by weight, next dose due, saline left before the consult, ICP alert after 2 doses; tested on all six
+  scenarios and at SBP 99/100, 45/50 kg), doses, 12-question quiz, optional practical, two Resus Room anaphylaxis
+  episodes (both in the RSS feed: May 2026 and Nov 2020). On the paramedic list in `modules.js`. `draft: true` until
+  the video is built. Video script drafted in `video-src/script.json` (8 scenes, about 90 s), waiting for the owner's
+  approval before Mark narrates it. On a branch, not merged.
 - Uses the shared `studentOnly: true` switch (from the severe asthma work) with `expectedTitle`.
 - Source notes: CPG-004-P v4.2 (25 Nov 2021) shows no review date and points to an Appendix 1 table missing from the
   PDF (CTL-045 used). Its principle mentions IV adrenaline, which is ICP only in the app. Paramedic saline for

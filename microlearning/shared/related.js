@@ -107,6 +107,7 @@ window.RELATED = {
     { kind: "PCR trainer", title: "Write Jason's patient care record", href: "/tools/pcr/#job=jason", text: "After the walk-through: write the PCR on a copy of the card, including his rising pulse, falling BP and the secondary survey. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
   "CPG-004-P": [
+    { kind: "Microlearning module (paramedic single responder)", title: "Anaphylaxis, on your own", href: "/microlearning/anaphylaxis-p/", text: "The whole paramedic anaphylaxis guideline when you're alone: CTL-045, IM adrenaline first and every 5 minutes, the bronchospasm and the airway, saline to 20 mL/kg and the consult, the adjuncts, the AO crew and what the ICP adds, with a checker and quiz." },
     { kind: "Walk-through scenario (paramedic)", title: "Anaphylaxis - P: Leah, 43", href: "/modules/anaphylaxis-p/", text: "Single responder paramedic on a farm near Cleve: peanut anaphylaxis with hypotension and life-threatening bronchospasm that won't let go. Repeated IM adrenaline, the neb, saline to 20 mL/kg, the consult and the AO crew. Self-directed." }
   ],
   "CPG-113-P": [
