@@ -47,7 +47,7 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
 - **List clinical changes before making them** when correcting existing content, so the owner can approve them.
 - **Light layout.** Flow layout on every module. At most one swipe-tile row and about three single quick-check cards
   per module. Keep the full quiz. Do not add more tiles or cards without asking.
-- **Narration.** Lee (ElevenLabs, `eleven_v4`, `[calmly]` prefix, short conversational sentences). See `voice.json`.
+- **Narration.** Lee (ElevenLabs, `eleven_v4`, `[calmly]` prefix, short conversational sentences). See `voice.json`. Paramedic single responder videos use Mark instead (`paramedic_solo` in `voice.json`).
   Generation costs credits: one take per script, never regenerate without asking.
 - **Going live.** Work on the session branch, open a PR, and merge only when the owner says so ("merge it"). Then
   wait for the live site to update and check it in a fresh browser.
@@ -251,8 +251,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   backup for transport, self-directed (student pages only), no MDT or case cards, ICP awareness with treatment only on
   EOC Clinician / SAAS Medical Officer consult. Notes `.claude/status/paramedic-solo.md`, recipe
   `.claude/references/paramedic-solo-recipe.md`. First walk-through: anaphylaxis `/modules/anaphylaxis-p/` (Nadia, 43;
-  15 Dec 2026, on a branch, not merged). Intro videos in a different voice
-  (owner choosing it in ElevenLabs), centred on key interventions and treatments. Three questions open for the owner.
+  15 Dec 2026, on a branch, not merged). Intro videos in Mark - Natural Conversations
+  (owner, 15 Dec 2026; `voice.json` `paramedic_solo`), centred on key interventions and treatments. Two questions open for the owner.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

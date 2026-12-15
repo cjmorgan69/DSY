@@ -254,7 +254,7 @@ window.MODULE = {
         ["1348", "128", "88/56", "93%", "28", "IM adrenaline 6. Saline 750 mL in"],
         ["1352", "126", "92/58", "93%", "28", "Phrases now, nausea settled: prednisolone 50 mg oral"],
         ["1353", "126", "94/60", "94%", "26", "IM adrenaline 7. Saline 1100 mL in"],
-        ["1357", "124", "94/62", "94%", "26", "Saline 1400 mL in (20 mL/kg). Chest: wheeze, no crackles"]
+        ["1357", "124", "94/62", "94%", "26", "Saline 1400 mL in (20 mL/kg). Radial pulse palpable, GCS 15. Chest: wheeze, no crackles"]
       ] } } },
       { breakpoint: { title: "Steroid, antihistamine and the 20 mL/kg mark", type: "Decision making",
         prompts: [
@@ -271,7 +271,8 @@ window.MODULE = {
         ],
         teaching: [
           "Prednisolone and fexofenadine are adjuncts: they never replace or delay adrenaline (CPG-004-P principle)",
-          "Listen to the chest before each aliquot. Crackles mean stop"
+          "Listen to the chest before each aliquot. Crackles mean stop",
+          "In the scenario the EOC Clinician stops the saline at 20 mL/kg because her radial pulse is palpable and her GCS is stable, even though the SBP is 94 (the consult's decision, DSY-written)"
         ],
         realJob: "Count your doses and volumes as you go. \"Seven doses, three and a half milligrams, fourteen hundred mils\" is the sentence the EOC Clinician and the hospital need.",
         decisions: [
@@ -288,7 +289,7 @@ window.MODULE = {
         ],
         cards: [{ q: "When does fexofenadine fit in anaphylaxis?", a: "Only for persistent itch after the systemic signs have resolved: oral 180 mg, 12 years and over (CPG-004-P)." }]
       } },
-      { text: "1358, the consult. In the scenario, the EOC Clinician says: \"Thanks, that's a lot of adrenaline. Hold the saline at 20 mL/kg and keep listening for crackles. Keep the IM adrenaline going every 5 minutes if her pressure drops or the wheeze gets worse. The doctor is waiting for you at Cleve and MedSTAR is on its way there. Call me if anything changes before you arrive.\"", muted: true },
+      { text: "1358, the consult. In the scenario, the EOC Clinician says: \"Thanks, that's a lot of adrenaline. Her radial pulse is palpable and her GCS is steady at 15, so no more saline: stop at the 1400 mL. Keep listening for crackles. Keep the IM adrenaline going every 5 minutes if her pressure drops or the wheeze gets worse. The doctor is waiting for you at Cleve and MedSTAR is on its way there. Call me if anything changes before you arrive.\"", muted: true },
       { text: "1402: BP 102/66, HR 124, SpO2 95%, wheeze less, speaking in sentences of four or five words. No further adrenaline needed. 1404: third ipratropium (the last, 20 minutes after the second).", muted: true }
     ] },
 
@@ -298,7 +299,7 @@ window.MODULE = {
         ["I", "\"I'm [name], paramedic. This is Nadia Calloway, 43.\""],
         ["S", "\"Anaphylaxis to peanut at about 1245, with hypotension and life-threatening bronchospasm that didn't respond to the first two doses of adrenaline.\""],
         ["B", "\"Childhood peanut allergy, hives only. Asthma, salbutamol only, no steroids. About 70 kg. No EpiPen.\""],
-        ["A", "\"At 1322: BP 76/44, HR 134, SpO2 89% on air, RR 32, words only, loud wheeze, hives, lips swollen, vomited twice. Seven IM adrenaline doses of 500 microg from 1323 to 1353, 3.5 mg in all. Continuous salbutamol with oxygen since 1324, ipratropium 500 microg times three. 1400 mL saline, then held on EOC Clinician advice. Prednisolone 50 mg oral at 1352. Now BP 104/66, HR 122, SpO2 95%, RR 24, wheeze moderate.\""],
+        ["A", "\"At 1322: BP 76/44, HR 134, SpO2 89% on air, RR 32, words only, loud wheeze, hives, lips swollen, vomited twice. Seven IM adrenaline doses of 500 microg from 1323 to 1353, 3.5 mg in all. Continuous salbutamol with oxygen since 1324, ipratropium 500 microg times three. 1400 mL saline, then stopped on EOC Clinician advice: palpable radial pulse, GCS 15. Prednisolone 50 mg oral at 1352. Now BP 104/66, HR 122, SpO2 95%, RR 24, wheeze moderate.\""],
         ["R", "\"Last adrenaline 1353. Still wheezy on the continuous neb. No crackles. MedSTAR is on its way.\""]
       ] } } },
       { breakpoint: { title: "ISBAR handover", type: "Practical skill",
@@ -310,7 +311,7 @@ window.MODULE = {
         expected: [
           "Every adrenaline dose: number, total and the time of the last one",
           "Bronchodilators with doses and times, oxygen",
-          "The saline total and that it was held at 20 mL/kg on the EOC Clinician's advice",
+          "The saline total, and that the EOC Clinician stopped it at 20 mL/kg because she had a palpable radial pulse and a stable GCS",
           "Prednisolone and its time, so the hospital doesn't double it",
           "What still worries you: the ongoing wheeze"
         ],

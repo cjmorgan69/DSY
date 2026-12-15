@@ -9,8 +9,8 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
   CPG-004-P pathway (7 IM adrenaline doses, continuous salbutamol and 3 ipratropium per CPG-113-P, saline to 20 mL/kg,
   the consult, prednisolone; fexofenadine NOT given), CL81 AO crew (Kerry and Matt) at 1336, Cleve Hospital 1408,
   ICP awareness box (CPG-031-ICP). On a branch, not merged. No module or intro video yet (voice still to be chosen).
-  Story, obs, AO crew and both EOC Clinician replies are DSY-written: owner to review. EOC reply at 20 mL/kg holds
-  the saline and continues IM adrenaline (no beyond-scope treatment): owner to say if it should advise more.
+  Story, obs, AO crew and both EOC Clinician replies are DSY-written: owner to review. Owner (15 Dec 2026): no more
+  saline at the 20 mL/kg consult; assume a stable GCS and a palpable radial pulse (the EOC reply says so).
 - Template: `selfDirected: true` (with `levelLabel`) in a walk-through's content.js removes the Facilitator / Student
   switch and puts the expected reasoning and teaching points behind a "Compare your thinking" toggle at each break
   point. `check.js` treats `/modules/<name>-p/` walk-throughs as paramedic ones: only a `related.js` line is required.
@@ -29,7 +29,9 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
   stand-alone scope.
 - Session advice (15 Dec 2026): same website and repository, built in a new Claude session.
 - Intro videos (owner, 15 Dec 2026): yes, but in a DIFFERENT ElevenLabs voice from Lee, so these stand apart from the
-  AO modules. The owner is choosing the voice: ask for its name or voice ID before any narration (do not pick one).
+  AO modules. Voice chosen (owner, 15 Dec 2026): Mark (conversational) = "Mark - Natural Conversations", voice_id
+  UgBBYS2sOqTuMpoF3BR0 (in the owner's ElevenLabs workspace; young American, casual). Recorded in `voice.json`
+  under `paramedic_solo`. Test one short line first (new voice, model not yet tried).
   Tone: centred on the key interventions and treatments in the guideline (what the paramedic does and gives, and
   when to consult), rather than background.
 
@@ -38,7 +40,7 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
 1. Where it lives: inside `/microlearning/paramedic/` with the four paramedic modules already there (TBI, crush, faint
    or fit, asthma or COPD), or its own section and tile (for example "Single responder").
 2. Which guidelines first (a suggested order is below).
-3. Intro videos: answered (yes, a different voice, owner choosing it; see above).
+3. Intro videos: answered (yes, Mark - Natural Conversations; see above).
 4. Lessons in Supabase after each one goes live, as for AO topics?
 
 ## Sources
