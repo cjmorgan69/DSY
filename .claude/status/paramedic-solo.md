@@ -16,7 +16,7 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
 - Intro videos (owner, 15 Dec 2026): yes, but in a DIFFERENT ElevenLabs voice from Lee, so these stand apart from the
   AO modules. The voice is **Mark - Natural Conversations, voice ID `UgBBYS2sOqTuMpoF3BR0`** (owner, 15 Dec 2026),
   on `eleven_v4`; recorded under `paramedic_solo` in `microlearning/tools/video/voice.json` (Lee stays the default for
-  everything else). The videos use a maroon background (the paramedic page colour) instead of the AO green. Tone: centred on the key interventions and treatments in the guideline (what the paramedic does and gives, and
+  everything else). The videos use the same green as the AO content (owner, 15 Dec 2026; a first maroon version was changed back). Tone: centred on the key interventions and treatments in the guideline (what the paramedic does and gives, and
   when to consult), rather than background.
 
 ## Questions still open for the owner

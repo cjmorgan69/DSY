@@ -1,13 +1,13 @@
 <!doctype html><meta charset="utf-8">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:1280px;height:720px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#8a3646,#3e121c);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif}
+body{width:1280px;height:720px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#25694e,#123d2c);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif}
 svg{position:absolute;inset:0}
 </style>
 <svg id="v" width="1280" height="720" viewBox="0 0 1280 720"></svg>
 <script>
 const TL=TIMELINE, NS="http://www.w3.org/2000/svg";
-const C={gold:"#e3a712",red:"#e2574c",mint:"#8be0b1",ink:"#3e121c",card:"rgba(0,0,0,.30)",cardLine:"rgba(255,255,255,.16)",ok:"#3fae74"};
+const C={gold:"#e3a712",red:"#e2574c",mint:"#8be0b1",ink:"#123d2c",card:"rgba(0,0,0,.30)",cardLine:"rgba(255,255,255,.16)",ok:"#3fae74"};
 const cl=t=>Math.max(0,Math.min(1,t)), eo=t=>1-Math.pow(1-cl(t),3);
 const pr=(t,a,b)=>cl((t-a)/(b-a));
 function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||v).appendChild(e);return e}
@@ -25,8 +25,8 @@ function row(g,x,y,w,h,title,sub,a,col){
   const gg=grp(g,a);card(gg,x,y,w,h);
   el("rect",{x,y,width:8,height:h,rx:4,fill:col||C.gold},gg);
   txt(title,{x:x+34,y:y+(sub?(Array.isArray(sub)?h*.32:h*.42):h*.62),"font-size":32,"font-weight":700},gg);
-  if(Array.isArray(sub))sub.forEach((ln,k)=>txt(ln,{x:x+34,y:y+h*.62+k*30,"font-size":23,fill:"#f0d6dc"},gg));
-  else if(sub)txt(sub,{x:x+34,y:y+h*.76,"font-size":23,fill:"#f0d6dc"},gg);
+  if(Array.isArray(sub))sub.forEach((ln,k)=>txt(ln,{x:x+34,y:y+h*.62+k*30,"font-size":23,fill:"#cfe7da"},gg));
+  else if(sub)txt(sub,{x:x+34,y:y+h*.76,"font-size":23,fill:"#cfe7da"},gg);
   return gg}
 function bullets(g,x,y,items,t,starts,col){items.forEach((s,i)=>{const a=rv(t,starts[i]);const gg=grp(g,a);
   el("circle",{cx:x,cy:y+i*50-9,r:7,fill:col||C.gold},gg);txt(s,{x:x+24,y:y+i*50,"font-size":28},gg)})}
@@ -66,14 +66,14 @@ function scene(t,i){
       const hi=hiLast&&k===labels.length-1;
       const gg=grp(g,a);el("rect",{x,y,width:w,height:170,rx:26,fill:hi?C.gold:"rgba(0,0,0,.32)",stroke:C.cardLine,"stroke-width":2},gg);
       badgeNum(gg,x+46,y+50,p[0],hi?"#fff":C.gold);
-      txt(p[1],{x:x+w/2,y:y+113,"text-anchor":"middle","font-size":27,"font-weight":800,fill:hi?C.ink:"#fff"},gg);txt(p[2],{x:x+w/2,y:y+147,"text-anchor":"middle","font-size":22,fill:hi?C.ink:"#f0d6dc"},gg)});
+      txt(p[1],{x:x+w/2,y:y+113,"text-anchor":"middle","font-size":27,"font-weight":800,fill:hi?C.ink:"#fff"},gg);txt(p[2],{x:x+w/2,y:y+147,"text-anchor":"middle","font-size":22,fill:hi?C.ink:"#cfe7da"},gg)});
   const alarm=(y,s,a,col,line)=>{if(a<=0)return;const gg=grp(g,a);card(gg,70,y,1140,96,col||"rgba(226,87,76,.28)",line||"rgba(226,87,76,.7)");
       txt(s,{x:640,y:y+61,"text-anchor":"middle","font-size":33,"font-weight":800},gg)};
 
   if(i===0){
     txt("STROKE",{x:640,y:270,"text-anchor":"middle","font-size":110,"font-weight":800,"letter-spacing":"-3",opacity:rv(T,S[0].s,0.5)},g);
     txt("THE SINGLE RESPONDER",{x:640,y:345,"text-anchor":"middle","font-size":50,"font-weight":800,fill:C.gold,opacity:rv(T,frac(0,0.45),0.5)},g);
-    txt("Paramedic microlearning",{x:640,y:415,"text-anchor":"middle","font-size":34,fill:"#f6e3e7",opacity:rv(T,S[1].s,0.5)},g);
+    txt("Paramedic microlearning",{x:640,y:415,"text-anchor":"middle","font-size":34,fill:"#dff1e7",opacity:rv(T,S[1].s,0.5)},g);
     badge(g,"Do · call · go",640,490,rv(T,frac(1,0.5),0.5),"rgba(0,0,0,.35)");
   }
   if(i===1){
