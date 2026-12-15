@@ -1,44 +1,68 @@
 {
- "_note": "Narration script for the paramedic single responder module Severe asthma, on your own (CPG-113-P v3.0, CTL-049; ICP awareness from CPG-113-ICP). NOT YET NARRATED (15 Dec 2026): the paramedic single responder videos use a DIFFERENT ElevenLabs voice from Lee, chosen by the owner. Ask for the voice name or ID before generating; one take per script, never regenerate without asking. Centred on the key interventions and treatments. Plan two takes (scenes 1 to 4, then 5 to 8). Spell in the text sent to the voice: SpO2 'S P O 2', EOC and IM and IV and ICP as letters, mL 'mils', microg 'micrograms', ipratropium 'ip-ra-tro-pee-um'. Captions use the text here.",
+ "_note": "Narration script for the paramedic single responder module Severe asthma, on your own (CPG-113-P v3.0, CTL-049; ICP awareness from CPG-113-ICP). Voice: Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0, owner's choice for the paramedic single responder theme, 15 Dec 2026), eleven_v4, no audio tag prefix (conversational style). Two takes (scenes 1-4 then 5-8, 42.6 s and 45.5 s), both clean (noise floor about -88 dB), joined with 0.6 s of silence, loudnorm to about -19 LUFS. The text sent to the voice spelled numbers as words, SpO2 'S P O 2', EOC, IM, ICP and SAAS as letters, mL 'mils'; captions use the text here.",
  "lines": [
-  { "head": "Introduction", "sentences": [
+  {
+   "head": "Introduction",
+   "sentences": [
     "Severe asthma, on your own.",
     "For the paramedic single responder."
-  ] },
-  { "head": "Grade it fast", "sentences": [
-    "Words only? Working hard? S P O 2 ninety to ninety four in air? That's severe.",
-    "Drowsy, exhausted, cyanosed, or under ninety? Life-threatening.",
+   ]
+  },
+  {
+   "head": "Grade it fast",
+   "sentences": [
+    "Words only? Working hard? SpO2 90 to 94% in air? That's severe.",
+    "Drowsy, exhausted, cyanosed, or under 90%? Life-threatening.",
     "One sign is enough. And a quiet chest is a bad sign."
-  ] },
-  { "head": "Ask early", "sentences": [
+   ]
+  },
+  {
+   "head": "Ask early",
+   "sentences": [
     "High-flow oxygen, sitting up.",
     "Request clinical support now, not after the nebs fail.",
     "Ask the EOC how far away your crew is."
-  ] },
-  { "head": "Severe", "sentences": [
-    "Neb salbutamol fifteen milligrams, and ipratropium five hundred micrograms.",
-    "Repeat the salbutamol as you need. Ipratropium every twenty minutes, three doses at most.",
-    "Prednisolone fifty milligrams, if she can take it and hasn't had any today."
-  ] },
-  { "head": "Life-threatening", "sentences": [
+   ]
+  },
+  {
+   "head": "Severe",
+   "sentences": [
+    "Neb salbutamol 15 mg, and ipratropium 500 microg.",
+    "Repeat the salbutamol as you need. Ipratropium every 20 minutes, 3 doses at most.",
+    "Prednisolone 50 mg, if she can take it and hasn't had any today."
+   ]
+  },
+  {
+   "head": "Life-threatening",
+   "sentences": [
     "Not improving, or getting worse? Treat it as life-threatening.",
-    "Continuous salbutamol. Consider IM adrenaline, five hundred micrograms, every five minutes.",
-    "Saline in two fifty mil lots, up to twenty mils a kilo. Consult if you need more."
-  ] },
-  { "head": "If you have to bag", "sentences": [
+    "Continuous salbutamol. Consider IM adrenaline, 500 microg, every 5 minutes.",
+    "Saline in 250 mL lots, up to 20 mL/kg. Consult if you need more."
+   ]
+  },
+  {
+   "head": "If you have to bag",
+   "sentences": [
     "Keep the neb going inline.",
     "Small breaths. Slow rate.",
     "Let the chest empty before the next one."
-  ] },
-  { "head": "The crew and the ICP", "sentences": [
+   ]
+  },
+  {
+   "head": "The crew and the ICP",
+   "sentences": [
     "When the crew arrives, give each one a job. Obs, oxygen, the stretcher, the drive.",
     "Magnesium, hydrocortisone and an adrenaline infusion are ICP treatments.",
     "You give them only on consult with the EOC Clinician or a SAAS Medical Officer."
-  ] },
-  { "head": "Every case", "sentences": [
+   ]
+  },
+  {
+   "head": "Every case",
+   "sentences": [
     "Priority transport, and notify the hospital.",
     "Write down every dose, and every time.",
     "Now, try the checker on this page."
-  ] }
+   ]
+  }
  ]
 }

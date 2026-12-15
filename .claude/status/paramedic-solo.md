@@ -14,7 +14,8 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
   stand-alone scope.
 - Session advice (15 Dec 2026): same website and repository, built in a new Claude session.
 - Intro videos (owner, 15 Dec 2026): yes, but in a DIFFERENT ElevenLabs voice from Lee, so these stand apart from the
-  AO modules. The owner is choosing the voice: ask for its name or voice ID before any narration (do not pick one).
+  AO modules. The voice is Mark ("Mark - Natural Conversations", `UgBBYS2sOqTuMpoF3BR0`, owner, 15 Dec 2026), conversational
+  style: `paramedic_solo` in `voice.json`.
   Tone: centred on the key interventions and treatments in the guideline (what the paramedic does and gives, and
   when to consult), rather than background.
 
@@ -87,7 +88,8 @@ The owner asked for "a session on a patient with more severe to life threatening
   the box). `check.js` asks a studentOnly walk-through for a related.js line only (no topic, PCR job or /ao/ card).
 - Both pages are gated at student level (not on the OPEN list): the owner to say if they should be open like the
   older paramedic modules.
-- Intro video: script in `video-src/script.json`, NOT narrated. Waiting for the owner's voice name or ID.
+- Intro video (15 Dec 2026): narrated by Mark ("Mark - Natural Conversations", `UgBBYS2sOqTuMpoF3BR0`, the owner's voice
+  for this theme; see `paramedic_solo` in `voice.json`), two takes, 1:29. On a branch, not merged.
 - Sources: CPG-113-P v3.0 (16 June 2022, exported 31.08.2026; no review date shown), CTL-049, CPG-113-ICP (no
   version in the export), CPG-181-P Prolonged Care v1.0 (15 Jan 2026), SAAS app dose table. Documents differ:
   saline (PDF "250 mL aliquots", IV; app "10 mL/kg aliquots, max 250 mL", IV/IO), IM adrenaline (PDF 500 microg;

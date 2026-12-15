@@ -48,6 +48,7 @@ var M = window.MODULE = {
 
   panels: [
     { title: "Introduction", open: true, blocks: [
+      { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Severe asthma, on your own" } },
       { text: "Severe asthma kills when it's under-called and under-treated. The paramedic guideline is short: high-flow oxygen, big nebs, early clinical support, and adrenaline and fluids if it's life-threatening." },
       { text: "Working alone makes it harder. You're the one drawing up, watching the patient and making the calls, all at once. So decide early, and ask for help early." },
       { box: { title: "Two key ideas (CPG-113-P)", items: [
