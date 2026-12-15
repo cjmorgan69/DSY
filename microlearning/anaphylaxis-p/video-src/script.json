@@ -1,0 +1,67 @@
+{
+ "_note": "DRAFT narration script for the paramedic single responder module Anaphylaxis, on your own (CPG-004-P v4.2, CTL-045, CPG-113-P; ICP awareness from CPG-031-ICP). Voice: Mark - Natural Conversations (paramedic_solo in voice.json), eleven_v4, no audio tag prefix. Waiting for the owner's approval: NOT narrated yet. In the text sent to the voice, spell IM, EOC, ICP, SBP and SAAS as letters, mL as 'mils', microg as 'micrograms'; captions use the text here.",
+ "lines": [
+  {
+   "head": "Introduction",
+   "sentences": [
+    "Anaphylaxis, on your own.",
+    "For the paramedic single responder."
+   ]
+  },
+  {
+   "head": "Spot it",
+   "sentences": [
+    "Hives or swelling, and trouble breathing or a low blood pressure? That's anaphylaxis.",
+    "A known allergen and an SBP under 100 is enough on its own."
+   ]
+  },
+  {
+   "head": "Adrenaline first",
+   "sentences": [
+    "IM adrenaline before anything else. 10 microg per kilo, 500 microg at most.",
+    "For most adults, that's half a mL.",
+    "There's no absolute contraindication. Don't let anything else come first."
+   ]
+  },
+  {
+   "head": "Every 5 minutes",
+   "sentences": [
+    "Set a timer. Every 5 minutes, look again.",
+    "Still low, still wheezy, still swelling? Give it again.",
+    "There's no set number of doses. Write down every one."
+   ]
+  },
+  {
+   "head": "Breathing and airway",
+   "sentences": [
+    "Wheezing? Treat it like asthma, to the grade. Big nebs, and continuous salbutamol if it's life-threatening.",
+    "A hoarse voice or stridor? Add nebulised adrenaline, 5 mg.",
+    "And call early for clinical support."
+   ]
+  },
+  {
+   "head": "The blood pressure",
+   "sentences": [
+    "Still hypotensive? IV saline, 250 mL at a time, up to 20 mL per kilo.",
+    "Aim for an SBP of 100. Stop if there are signs of fluid overload.",
+    "Not there after 20 mL per kilo? Consult the EOC Clinician."
+   ]
+  },
+  {
+   "head": "The extras",
+   "sentences": [
+    "Still wheezy? Prednisolone 50 mg, if she can swallow it.",
+    "Itchy? Fexofenadine waits until everything else has settled.",
+    "These help. They never replace the adrenaline."
+   ]
+  },
+  {
+   "head": "The crew and the ICP",
+   "sentences": [
+    "When the crew arrives, give each one a job. Obs out loud, the log, the stretcher, the drive.",
+    "An adrenaline infusion is ICP treatment. Only on consult with the EOC Clinician or a SAAS Medical Officer.",
+    "Then prompt transport, and let the hospital know you're coming."
+   ]
+  }
+ ]
+}
