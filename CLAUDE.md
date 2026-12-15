@@ -255,6 +255,9 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   Severe asthma: module `/microlearning/severe-asthma/` and student-only walk-through `/modules/severe-asthma-p/`
   (live, PR #432); intro video narrated by Mark (live, PR #433); both added as lessons. Anaphylaxis: student-only walk-through `/modules/anaphylaxis-p/`
   (Leah, 43; live, PR #435, merged 15 Dec 2026); no module yet.
+  Multi-trauma, motorcycle v tree: module `/microlearning/motorcycle-trauma/` and student-only walk-through
+  `/modules/motorcycle-trauma-p/` (Matt, 29, west of Tumby Bay; the only paramedic for the whole job, TB81 AO/AR crew);
+  intro video by Mark. Live (PR #434, merged 15 Dec 2026); not yet lessons.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
