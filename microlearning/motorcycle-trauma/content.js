@@ -48,6 +48,7 @@ var M = window.MODULE = {
 
   panels: [
     { title: "Introduction", open: true, blocks: [
+      { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Multi-trauma: alone at the roadside" } },
       { text: "Multi-trauma gives you competing priorities. The bleeding wants a low blood pressure. The head injury wants a high one. The chest may need a needle. The spine wants you to move slowly, and the bleeding wants you to move fast." },
       { text: "Each SAAS guideline answers its own question. This module shows where they meet, and what the guidelines say to do when they pull in different directions." },
       { text: "Working alone adds one more layer: you have two hands until the volunteer crew arrive. Decide early what only you can do (IV access, TXA, a needle thoracostomy, opioids) and what the AO crew can take over." },

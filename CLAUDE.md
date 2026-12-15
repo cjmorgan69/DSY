@@ -48,6 +48,7 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
 - **Light layout.** Flow layout on every module. At most one swipe-tile row and about three single quick-check cards
   per module. Keep the full quiz. Do not add more tiles or cards without asking.
 - **Narration.** Lee (ElevenLabs, `eleven_v4`, `[calmly]` prefix, short conversational sentences). See `voice.json`.
+  Paramedic single responder pages use Mark - Natural Conversations instead (owner, 15 Dec 2026; `paramedic_solo`).
   Generation costs credits: one take per script, never regenerate without asking.
 - **Going live.** Work on the session branch, open a PR, and merge only when the owner says so ("merge it"). Then
   wait for the live site to update and check it in a fresh browser.
@@ -253,8 +254,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `.claude/references/paramedic-solo-recipe.md`; to be built in a new session. Intro videos in a different voice
   (owner choosing it in ElevenLabs), centred on key interventions and treatments. Three questions open for the owner.
   First topic: multi-trauma, motorcycle v tree (15 Dec 2026): module `/microlearning/motorcycle-trauma/` and
-  student-only walk-through `/modules/motorcycle-trauma-p/` (Matt, 29, west of Tumby Bay); video script drafted, not
-  narrated (voice still to choose). On a branch, not merged (PR #434).
+  student-only walk-through `/modules/motorcycle-trauma-p/` (Matt, 29, west of Tumby Bay); intro video narrated by
+  Mark - Natural Conversations (the theme's voice, `paramedic_solo` in `voice.json`). On a branch, not merged (PR #434).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

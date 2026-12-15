@@ -13,7 +13,8 @@ Started 15 Dec 2026 (owner). Status: first topic built (multi-trauma, below), on
   stand-alone scope.
 - Session advice (15 Dec 2026): same website and repository, built in a new Claude session.
 - Intro videos (owner, 15 Dec 2026): yes, but in a DIFFERENT ElevenLabs voice from Lee, so these stand apart from the
-  AO modules. The owner is choosing the voice: ask for its name or voice ID before any narration (do not pick one).
+  AO modules. Voice chosen (15 Dec 2026): Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0), eleven_v4, [calmly];
+  see `paramedic_solo` in `microlearning/tools/video/voice.json`.
   Tone: centred on the key interventions and treatments in the guideline (what the paramedic does and gives, and
   when to consult), rather than background.
 
@@ -88,7 +89,7 @@ On a branch, not merged (PR #434).
   (review Apr 2026 passed), -045 v1.0; ICP: Severe Haemorrhage v2.1, Chest Trauma, Pain (Adult), TBI v6.1,
   CPPRO-034 (review 2025 passed). TXA single dose, IN fentanyl 180 microg and IV fentanyl 25-50 microg from the
   SAAS app. No SAAS helmet removal procedure was found (DSY note on the page).
-- Intro video: script drafted (`video-src/script.json`), NOT narrated: waiting for the owner's new voice.
+- Intro video: narrated by Mark (two takes, 1:50) and built (`intro.mp4`, poster, `video-src/`), 15 Dec 2026.
 - Owner (15 Dec 2026): go to Tumby Bay Hospital; NO paramedic backup (no ICP, clinical support = MedSTAR via the EOC);
   the paramedic may be required to assist at the hospital after handover. Done the same day: ICP removed from the
   story, a ninth break point "After handover" (doctor leads, help within your scope, tell the EOC you are committed),
