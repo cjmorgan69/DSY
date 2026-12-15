@@ -49,7 +49,7 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
    or fit, asthma or COPD), or its own section and tile (for example "Single responder").
 2. Which guidelines first (a suggested order is below).
 3. Intro videos: answered (yes, Mark - Natural Conversations; see above).
-4. Lessons in Supabase after each one goes live, as for AO topics?
+4. Lessons in Supabase: answered for severe asthma (owner, 15 Dec 2026: yes, both pages added as lessons).
 
 ## Sources
 
@@ -114,6 +114,8 @@ The owner asked for "a session on a patient with more severe to life threatening
   older paramedic modules.
 - Intro video (15 Dec 2026): narrated by Mark ("Mark - Natural Conversations", `UgBBYS2sOqTuMpoF3BR0`, the owner's voice
   for this theme; see `paramedic_solo` in `voice.json`), two takes, 1:30. Live (PR #433, merged 15 Dec 2026).
+- Lessons (15 Dec 2026): "Severe asthma, on your own (Paramedic microlearning)" and "Severe asthma - paramedic single
+  responder walk-through" in `public.lessons`.
 - Sources: CPG-113-P v3.0 (16 June 2022, exported 31.08.2026; no review date shown), CTL-049, CPG-113-ICP (no
   version in the export), CPG-181-P Prolonged Care v1.0 (15 Jan 2026), SAAS app dose table. Documents differ:
   saline (PDF "250 mL aliquots", IV; app "10 mL/kg aliquots, max 250 mL", IV/IO), IM adrenaline (PDF 500 microg;
