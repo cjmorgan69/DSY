@@ -195,7 +195,7 @@ where to; AR box). Live (PR #415, merged 6 Dec 2026).
 `/stations/pph/` (6 Dec 2026): 1 is it PPH? counting the blood (soaked pads with set amounts), 2 the fundus (assess and
 massage, CPPRO-023; AR box: ARs don't massage), 3 the four Ts, the tear and the bladder, 4 the call, carbetocin on
 consult (AO, lead instructor's ruling) and going now; finish together with Megan's walk-through. AR boxes on each
-station. Cards and how-to-run notes are DSY. On a branch, not merged.
+station. Cards and how-to-run notes are DSY. Live (PR #424, merged 6 Dec 2026); lesson added.
 
 ## Pain management
 
@@ -203,4 +203,4 @@ station. Cards and how-to-run notes are DSY. On a branch, not merged.
 ibuprofen and methoxyflurane (last-dose checks; empty training kit), 3 IN fentanyl and the sedation score (authorised
 AOs; MAD primed with water), 4 ketamine, the EOC Clinician call, and an opioid patient whose breathing slows (CPP-011-AO);
 finish together with Gary's walk-through. AR boxes on each station (CPP-036-AR v3.0). Sources CPP-013-AO v7.2, CTL-097,
-CPPRO-013 (review date passed). Cards and how-to-run notes are DSY. On a branch, not merged.
+CPPRO-013 (review date passed). Cards and how-to-run notes are DSY. Live (PR #424, merged 6 Dec 2026); lesson added.

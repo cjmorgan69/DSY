@@ -88,4 +88,4 @@ Newborn job `newborn` (2 Dec 2026): Lucy, 31, 39 weeks, third baby, farmhouse so
 the baby is born flat after the crew arrives. Customiser link via `link('newborn', ...)`. Live (PR #415, merged 6 Dec 2026).
 
 PPH job `pph` (6 Dec 2026): Megan, 34, 38 weeks, fourth baby, house in Streaky Bay township, 1510 (SB81); a PPH after
-the crew-attended birth. Customiser link via `link('pph', ...)`. On a branch, not merged.
+the crew-attended birth. Customiser link via `link('pph', ...)`. Live (PR #424, merged 6 Dec 2026).
