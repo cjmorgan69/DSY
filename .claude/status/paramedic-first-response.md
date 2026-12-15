@@ -187,6 +187,7 @@ Topics where working alone in the regions with a volunteer crew for transport ch
   into "before the crew", an "After handover" box (helping the hospital until MedSTAR) in both walk-throughs, related
   links and lessons retitled, and a lesson added for the anaphylaxis walk-through. Severe asthma is under the heading
   on the Paramedic page; the anaphylaxis walk-through is a link there (`links` on a section, no module yet).
-- Severe asthma intro video still says "on your own", "for the paramedic single responder" and "request clinical
-  support now" (sentences 1, 2 and 7): owner asked about a short re-take of those lines.
+- Severe asthma intro video (owner, 15 Dec 2026): the opening ("Severe asthma. Paramedic First Response.") and sentence 7
+  ("There's no clinical support out here. Call the EOC Clinician now, not after the nebs fail.") re-recorded in one
+  short take (134 credits) and spliced in; title card and the "Ask early" scene redrawn; `intro.mp4?v=2` (1:33).
 - Multi-trauma (PR #434, another session's open PR) still to be brought in once it merges.

@@ -1,11 +1,11 @@
 {
- "_note": "Narration script for the paramedic single responder module Severe asthma, on your own (CPG-113-P v3.0, CTL-049; ICP awareness from CPG-113-ICP). Voice: Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0, owner's choice for the paramedic single responder theme, 15 Dec 2026), eleven_v4, no audio tag prefix (conversational style). Two takes (scenes 1-4 then 5-8, 42.6 s and 45.5 s), both clean (noise floor about -88 dB), joined with 0.6 s of silence, loudnorm to about -19 LUFS. The text sent to the voice spelled numbers as words, SpO2 'S P O 2', EOC, IM, ICP and SAAS as letters, mL 'mils'; captions use the text here.",
+ "_note": "Narration script for the Paramedic First Response module Severe asthma (first built as \"Severe asthma, on your own\" for the single responder theme) (CPG-113-P v3.0, CTL-049; ICP awareness from CPG-113-ICP). Voice: Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0, owner's choice for the paramedic single responder theme, 15 Dec 2026), eleven_v4, no audio tag prefix (conversational style). Two takes (scenes 1-4 then 5-8, 42.6 s and 45.5 s), both clean (noise floor about -88 dB), joined with 0.6 s of silence, loudnorm to about -19 LUFS. The text sent to the voice spelled numbers as words, SpO2 'S P O 2', EOC, IM, ICP and SAAS as letters, mL 'mils'; captions use the text here. Re-take 15 Dec 2026 (owner): sentences 1, 2 and 7 re-recorded in one short take and spliced in when the theme became Paramedic First Response.",
  "lines": [
   {
    "head": "Introduction",
    "sentences": [
-    "Severe asthma, on your own.",
-    "For the paramedic single responder."
+    "Severe asthma.",
+    "Paramedic First Response."
    ]
   },
   {
@@ -20,7 +20,7 @@
    "head": "Ask early",
    "sentences": [
     "High-flow oxygen, sitting up.",
-    "Request clinical support now, not after the nebs fail.",
+    "There's no clinical support out here. Call the EOC Clinician now, not after the nebs fail.",
     "Ask the EOC how far away your crew is."
    ]
   },

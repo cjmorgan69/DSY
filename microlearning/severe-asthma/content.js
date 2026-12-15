@@ -48,7 +48,7 @@ var M = window.MODULE = {
 
   panels: [
     { title: "Introduction", open: true, blocks: [
-      { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Severe asthma: Paramedic First Response" } },
+      { video: { src: "intro.mp4?v=2", poster: "intro-poster.jpg?v=2", title: "Severe asthma: Paramedic First Response" } },
       { text: "Severe asthma kills when it's under-called and under-treated. The paramedic guideline is short: high-flow oxygen, big nebs, early clinical support (out here, the EOC Clinician for advice), and adrenaline and fluids if it's life-threatening." },
       { text: "Until the crew arrives, it's just you: drawing up, watching the patient and making the calls, all at once. There's no clinical support to request, so decide early, and call the EOC Clinician early." },
       { box: { title: "Two key ideas (CPG-113-P)", items: [
