@@ -8,7 +8,8 @@
 window.MODULE = {
   flow: true,
   scenario: true,
-  studentOnly: true,                  // self-directed: no Facilitator / Student switch (see shared/module.js)
+  studentOnly: true,
+  studentOnlyNote: "Self-directed: answer each break point with the tiles and flash cards before you read on.",                  // self-directed: no Facilitator / Student switch (see shared/module.js)
   draft: false,
   title: "Stroke - Paramedic First Response",
   subtitle: "Walk-through scenario: Paramedic First Response with an AO crew",

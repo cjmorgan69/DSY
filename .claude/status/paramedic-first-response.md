@@ -164,3 +164,16 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 - Both under `CPG-001-P` in `related.js`.
 - For the owner: do first-response vehicles carry an oxygen-driven CPAP device? Review the DSY parts (checker
   scenarios, practical, the whole walk-through story, the GCS 12 reading).
+
+### Lessons, wording and the parallel sessions (15 Dec 2026)
+
+- Six lessons added in Supabase `public.lessons` (owner, 15 Dec 2026), before the merge: the three modules and three
+  walk-throughs, titled "<Topic> (Paramedic First Response)" and "<Topic> - Paramedic First Response walk-through".
+  Their links work once PR #431 is merged.
+- Wording (owner, 15 Dec 2026): "highest clinical level" and "where you add value" removed from every page of the
+  three topics (box title now "Your role on this job"); see the recipe.
+- Other sessions built paramedic pages on main under the old "single responder" name and brief (`paramedic-solo.md`):
+  severe asthma module and walk-through, anaphylaxis walk-through (Leah), and PR #434 multi-trauma (open). They are
+  gated and say "on your own"; severe asthma is listed under "More paramedic modules". Owner to say whether they join
+  Paramedic First Response (rename, open, the travel-with-the-crew rule). Main's `studentOnly` code (Compare your
+  thinking button) was kept in the merge; the three First Response walk-throughs set `studentOnlyNote`.
