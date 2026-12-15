@@ -108,7 +108,9 @@ window.RELATED = {
   ],
   "CPG-113-P": [
     { kind: "Microlearning module", title: "Asthma or COPD?", href: "/microlearning/asthma-copd/", text: "When both guidelines apply: grading the asthma, oxygen, magnesium, adrenaline and CPAP side by side, and a worked job." },
-    { kind: "Microlearning module (rural ED nursing)", title: "Asthma or COPD? In the rural ED", href: "/microlearning/asthma-copd-ed/", text: "The first hour in a rural ED: grading, the 88 to 92% oxygen target, nebs, steroids, magnesium, escalation and the ambulance handover." }
+    { kind: "Microlearning module (rural ED nursing)", title: "Asthma or COPD? In the rural ED", href: "/microlearning/asthma-copd-ed/", text: "The first hour in a rural ED: grading, the 88 to 92% oxygen target, nebs, steroids, magnesium, escalation and the ambulance handover." },
+    { kind: "Microlearning module (paramedic single responder)", title: "Severe asthma, on your own", href: "/microlearning/severe-asthma/", text: "Severe to life-threatening asthma for a single paramedic responder: grading, the paramedic treatment, IPPV, handing jobs to the AO crew, and ICP awareness." },
+    { kind: "Walk-through scenario", title: "Severe asthma - P: Nadia, 31", href: "/modules/severe-asthma-p/", text: "You're the only paramedic on a farm south of Cowell until the AO crew arrives: severe asthma turns life-threatening. Self-directed, student version only." }
   ],
   "CPP-006-AO": [
     { kind: "Microlearning module", title: "Burns", href: "/microlearning/burns/", text: "Airway burns first, 20 minutes of running water, hydrogel limits, chemical burns, covering and keeping warm, and the rule of nines.",
