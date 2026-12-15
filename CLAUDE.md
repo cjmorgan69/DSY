@@ -253,7 +253,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `.claude/references/paramedic-solo-recipe.md`; to be built in a new session. Intro videos in a different voice
   (owner choosing it in ElevenLabs), centred on key interventions and treatments. Three questions open for the owner.
   First topic: severe asthma (module `/microlearning/severe-asthma/`, student-only walk-through `/modules/severe-asthma-p/`,
-  15 Dec 2026; on a branch, not merged). Video script written, not narrated (voice to come).
+  15 Dec 2026; live, PR #432, merged 15 Dec 2026). Video script written, not narrated (voice to come).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

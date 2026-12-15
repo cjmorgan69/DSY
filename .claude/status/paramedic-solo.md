@@ -1,7 +1,7 @@
 # Paramedic single responder (regional) theme
 
 Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-recipe.md`. First topic built: severe asthma
-(15 Dec 2026, on a branch, not merged; see below).
+(15 Dec 2026, live: PR #432, merged 15 Dec 2026; see below).
 
 ## The theme (owner, 15 Dec 2026)
 
@@ -70,7 +70,7 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 
 ### Severe asthma, on your own (15 Dec 2026)
 
-The owner asked for "a session on a patient with more severe to life threatening asthma". On a branch, not merged.
+The owner asked for "a session on a patient with more severe to life threatening asthma". Live (PR #432, merged 15 Dec 2026; checked on the live site).
 
 - Module `/microlearning/severe-asthma/` (paramedic list in `modules.js`; open question 1 answered provisionally:
   it sits with the four paramedic modules until the owner says otherwise). Grade it fast (CTL-049), severe and
