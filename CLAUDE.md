@@ -263,7 +263,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   row on Learn on your own; RN modules to follow the same way. Lessons added (15 Dec 2026, before the merge).
   Severe asthma (module + walk-through, Nadia) and the anaphylaxis walk-through (Leah), first built by other sessions as
   "single responder" (next bullet), brought into the theme with the same rules and opened (owner, 15 Dec 2026; PR #431);
-  multi-trauma (PR #434, open) still to follow. The old notes `paramedic-solo.md` and its recipe point here now.
+  multi-trauma (merged from PR #434) brought in the same way (lessons added; its MedSTAR clinical support kept, owner asked whether to align). The old notes `paramedic-solo.md` and its recipe point here now.
 - Paramedic single responder theme (15 Dec 2026; now part of Paramedic First Response, above): paramedic guidelines, regional single responder with AO/AR crew
   backup for transport, self-directed (student pages only), no MDT or case cards, ICP awareness with treatment only on
   EOC Clinician / SAAS Medical Officer consult. Notes `.claude/status/paramedic-solo.md`, recipe
@@ -274,7 +274,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   (Leah, 43; live, PR #435, merged 15 Dec 2026); no module yet.
   Multi-trauma, motorcycle v tree: module `/microlearning/motorcycle-trauma/` and student-only walk-through
   `/modules/motorcycle-trauma-p/` (Matt, 29, west of Tumby Bay; the only paramedic for the whole job, TB81 AO/AR crew);
-  intro video by Mark. Live (PR #434, merged 15 Dec 2026); not yet lessons.
+  intro video by Mark. Live (PR #434, merged 15 Dec 2026); brought into Paramedic First Response on PR #431 (video re-cut, lessons added).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

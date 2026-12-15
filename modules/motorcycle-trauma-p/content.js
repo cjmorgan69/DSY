@@ -1,6 +1,6 @@
-/* Multi-trauma: motorcycle v tree - paramedic single responder walk-through (Matt, 29, Tumby Bay-Ungarra Road).
-   Student version only (self-directed, no facilitator view: studentOnly). Paramedic single responder theme
-   (.claude/status/paramedic-solo.md), built 15 Dec 2026 with /microlearning/motorcycle-trauma/.
+/* Multi-trauma: motorcycle v tree - Paramedic First Response walk-through (Matt, 29, Tumby Bay-Ungarra Road).
+   Student version only (self-directed, no facilitator view: studentOnly). Built 15 Dec 2026 as "paramedic
+   single responder" with /microlearning/motorcycle-trauma/; now Paramedic First Response (.claude/status/paramedic-first-response.md).
    Built on SAAS CPG-133-P Severe Haemorrhage - P v1.1, CPG-157-P Chest Trauma - P v1.0, CPG-144-P Traumatic or Hypoxic
    Brain Injury - P v1.0, CPG-024-P Spinal Injury - P v5.1, CPG-021-P Pain Management - P v6.3, CPG-137-P Universal Care
    v1.1, CPG-181-P Prolonged Care v1.0, CTL-042 Major Trauma Tool, CPPRO-004, CPPRO-027, CPPRO-045 (all exported
@@ -9,11 +9,11 @@
 window.MODULE = {
   flow: true,
   scenario: true,
-  studentOnly: true,                  // self-directed: no Facilitator / Student switch (paramedic single responder theme)
+  studentOnly: true,                  // self-directed: no Facilitator / Student switch (Paramedic First Response theme)
   studentOnlyNote: "Self-directed walk-through for paramedics: answer each break point with the tiles and flash cards, then read the debrief at the end.",
   draft: false,
-  title: "Multi-trauma: motorcycle v tree - P",
-  subtitle: "Walk-through scenario: paramedic single responder, volunteer AO/AR crew for transport",
+  title: "Multi-trauma: motorcycle v tree - Paramedic First Response",
+  subtitle: "Walk-through scenario: Paramedic First Response, volunteer AO/AR crew for transport",
   headline: "Matt, 29: motorcycle into a tree on a wet country road west of Tumby Bay, 1625",
   lead: "You are the only paramedic for the whole job, from the page to the hospital and after the handover. A rider has hit a sugar gum on a bend: an arterial bleed, a flail chest, a head injury and a sore pelvis. The Tumby Bay volunteer crew (AOs or ARs) are about 12 minutes behind you for transport. Nine break points.",
   minutes: 45,
@@ -36,9 +36,9 @@ window.MODULE = {
 
   panels: [
     { title: "Overview", blocks: [
-      { text: "A 29 year old man rides with a friend on a Sunday afternoon in May. On a wet bend on the Tumby Bay-Ungarra Road, about 12 km west of Tumby Bay, he runs wide and hits a roadside sugar gum. You are the paramedic single responder in Tumby Bay, and the only paramedic for the whole job. The Tumby Bay volunteer AO/AR crew (TB81) are paged at the same time for transport." },
+      { text: "A 29 year old man rides with a friend on a Sunday afternoon in May. On a wet bend on the Tumby Bay-Ungarra Road, about 12 km west of Tumby Bay, he runs wide and hits a roadside sugar gum. You are the paramedic in Tumby Bay, first on scene in the response vehicle, and the only paramedic for the whole job. The Tumby Bay volunteer AO/AR crew (TB81) are paged at the same time for transport." },
       { box: { title: "Learning objectives", items: [
-        "Work a multi-trauma patient alone: catastrophic bleeding, airway, breathing and circulation before anything else",
+        "Work a multi-trauma patient as the only paramedic: catastrophic bleeding, airway, breathing and circulation before anything else",
         "Apply damage control resuscitation from CPG-133-P: bleeding control, warmth, minimal movement, targeted fluids, rapid transport",
         "Choose the fluid target when bleeding meets a head injury, and decide on TXA against its criteria",
         "Recognise a flail chest and a tension pneumothorax, and decompress as per CPPRO-027",
@@ -48,7 +48,7 @@ window.MODULE = {
         "Work with a small rural hospital after handover, when there is no paramedic backup"
       ] } },
       { box: { title: "Resources (DSY scenario)", items: [
-        "You: paramedic single responder, Tumby Bay. Response vehicle with response bag, Corpuls3, oxygen, IV kit, drugs, SOF tourniquet, needle decompression kit, vented chest seals, foil blankets",
+        "You: the paramedic, first response from Tumby Bay. Response vehicle with response bag, Corpuls3, oxygen, IV kit, drugs, SOF tourniquet, needle decompression kit, vented chest seals, foil blankets",
         "TB81: the Tumby Bay volunteer crew (Jenny and Mick, AOs or ARs: the jobs in this story suit either), with the ambulance, stretcher, scoop, vacuum mattress and SAM Pelvic Sling II. About 12 minutes behind you",
         "Tumby Bay Hospital: about 12 minutes. Port Lincoln Hospital: about 50 minutes",
         "No paramedic backup: no ICP or second paramedic is available. Clinical support is MedSTAR, requested through the EOC",
@@ -58,9 +58,9 @@ window.MODULE = {
         "CPG-133-P Severe Haemorrhage, CPG-157-P Chest Trauma, CPG-144-P Traumatic or Hypoxic Brain Injury, CPG-024-P Spinal Injury, CPG-021-P Pain Management",
         "CPG-137-P Universal Care and Life Support, CPG-181-P Prolonged Care, CTL-042 Major Trauma Tool",
         "CPPRO-004 Arterial Tourniquet, CPPRO-027 Needle Thoracostomy, CPPRO-045 SAM Pelvic Sling II",
-        "New to these? Read the module first: Multi-trauma: alone at the roadside"
+        "New to these? Read the module first: Multi-trauma: Paramedic First Response"
       ] } },
-      { links: [{ label: "Module: Multi-trauma, alone at the roadside", href: "/microlearning/motorcycle-trauma/" }] }
+      { links: [{ label: "Module: Multi-trauma: Paramedic First Response", href: "/microlearning/motorcycle-trauma/" }] }
     ] },
 
     { title: "Dispatch and en route", blocks: [
@@ -78,7 +78,7 @@ window.MODULE = {
             why: "A rider into a tree at speed, bleeding and confused, is already a likely major trauma patient. CPG-133-P says request clinical support for severe haemorrhage, and CPG-144-P says consider it for a head injury. There is no paramedic backup, so clinical support means MedSTAR, and the retrieval clock starts when you ask. You can always stand them down." }
         ],
         cards: [{ q: "On the Major Trauma Tool (CTL-042), which Level 2 mechanism fits a motorcyclist?", a: "Cyclist (pedal or motor) struck, or fall from, at 30 km/h or more. Level 1 depends on what you find: physiology or injuries." }],
-        realJob: "A single responder's best early decision is often a phone call: clinical support requested early is the one resource that takes longest to arrive." } }
+        realJob: "The only paramedic's best early decision is often a phone call: clinical support requested early is the one resource that takes longest to arrive." } }
     ] },
 
     { title: "On scene: catastrophic bleeding", blocks: [
@@ -91,7 +91,7 @@ window.MODULE = {
             why: "Life-threatening limb bleeding that direct pressure won't control: a tourniquet (CPPRO-004). Tighten until the bleeding is controlled and the distal pulse is gone, write the time (1643) on the strap and the PCR, never cover it, never remove it. It also frees your hands: you are the only clinician here." }
         ],
         cards: [{ q: "Name the four things CPPRO-004 says a tourniquet must not be or have done.", a: "Not over a joint or the wound; not covered with bandage or clothing; not removed once fitted; and the time must be noted and handed over." }],
-        realJob: "Give Luke a job too: watching for traffic from a safe place, or holding Matt's head still. A calm bystander is a resource when you are alone." } }
+        realJob: "Give Luke a job too: watching for traffic from a safe place, or holding Matt's head still. A calm bystander is a resource before the crew arrives." } }
     ] },
 
     { title: "Primary survey", blocks: [

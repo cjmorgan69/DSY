@@ -72,9 +72,8 @@ function scene(t,i){
 
   if(i===0){
     txt("MULTI-TRAUMA",{x:640,y:270,"text-anchor":"middle","font-size":96,"font-weight":800,"letter-spacing":"-3",opacity:rv(T,S[0].s,0.5)},g);
-    txt("ALONE AT THE ROADSIDE",{x:640,y:350,"text-anchor":"middle","font-size":52,"font-weight":800,fill:C.gold,opacity:rv(T,S[1].s,0.5)},g);
-    txt("Paramedic single responder",{x:640,y:420,"text-anchor":"middle","font-size":34,fill:"#dff1e7",opacity:rv(T,frac(1,0.4),0.5)},g);
-    badge(g,"Bleeding · chest · head · spine · pain",640,495,rv(T,frac(1,0.7),0.5),"rgba(63,174,116,.55)");
+    txt("PARAMEDIC FIRST RESPONSE",{x:640,y:350,"text-anchor":"middle","font-size":52,"font-weight":800,fill:C.gold,opacity:rv(T,frac(0,0.45),0.5)},g);
+    badge(g,"Bleeding · chest · head · spine · pain",640,450,rv(T,frac(0,0.7),0.5),"rgba(63,174,116,.55)");
   }
   if(i===1){
     tiles([["1","Bleeding","an open leg"],["2","Flail","chest"],["3","Confused","head injury"]],[S[0].s,frac(1,0.4),frac(1,0.8)],150,false);
@@ -127,7 +126,7 @@ function render(t){
   const last=TL.lines[TL.lines.length-1].end;
   if(t>last+0.3){const a=eo(pr(t,last+0.3,last+0.9));
     el("rect",{x:0,y:0,width:1280,height:720,fill:C.ink,opacity:a*.94});
-    txt("Multi-trauma: alone at the roadside",{x:640,y:330,"text-anchor":"middle","font-size":58,"font-weight":800,opacity:a});
+    txt("Multi-trauma: Paramedic First Response",{x:640,y:330,"text-anchor":"middle","font-size":58,"font-weight":800,opacity:a});
     txt("SAAS CPG-133-P · CPG-157-P · CPG-144-P  ·  DSY Training",{x:640,y:385,"text-anchor":"middle","font-size":26,opacity:a*.75});}
 }
 </script>

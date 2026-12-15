@@ -173,7 +173,7 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 - Wording (owner, 15 Dec 2026): "highest clinical level" and "where you add value" removed from every page of the
   three topics (box title now "Your role on this job"); see the recipe.
 - Other sessions built paramedic pages on main under the old "single responder" name and brief (`paramedic-solo.md`):
-  severe asthma module and walk-through, anaphylaxis walk-through (Leah), and PR #434 multi-trauma (open). They are
+  severe asthma module and walk-through, anaphylaxis walk-through (Leah), and PR #434 multi-trauma (since merged). They were
   gated and say "on your own"; severe asthma is listed under "More paramedic modules". Owner to say whether they join
   Paramedic First Response (rename, open, the travel-with-the-crew rule). Main's `studentOnly` code (Compare your
   thinking button) was kept in the merge; the three First Response walk-throughs set `studentOnlyNote`.
@@ -190,4 +190,17 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 - Severe asthma intro video (owner, 15 Dec 2026): the opening ("Severe asthma. Paramedic First Response.") and sentence 7
   ("There's no clinical support out here. Call the EOC Clinician now, not after the nebs fail.") re-recorded in one
   short take (134 credits) and spliced in; title card and the "Ask early" scene redrawn; `intro.mp4?v=2` (1:33).
-- Multi-trauma (PR #434, another session's open PR) still to be brought in once it merges.
+- Multi-trauma: brought in later the same day (below).
+
+### Multi-trauma brought in (15 Dec 2026, PR #431, on a branch, not merged)
+
+- PR #434 merged into main and then into this branch. Module `/microlearning/motorcycle-trauma/` and Matt's walk-through
+  `/modules/motorcycle-trauma-p/` renamed ("Multi-trauma: Paramedic First Response"), opened (OPEN list), "Working alone"
+  became "The only paramedic", related links retitled.
+- Kept as the other session built it on the owner's instruction there: the only paramedic for the whole job (TB81
+  crew), clinical support = MedSTAR via the EOC, nearest ED Tumby Bay, help after handover until MedSTAR. This differs
+  from "no clinical support to request" in the other topics: owner asked whether to align.
+- Intro video (no new recording): "Alone at the roadside." cut, the narration raised 7 dB (now -19.5 LUFS), title and
+  end card now "Paramedic First Response"; `intro.mp4?v=3` (1:52).
+- Two lessons added in Supabase: "Multi-trauma (Paramedic First Response)" and "Multi-trauma - Paramedic First
+  Response walk-through".

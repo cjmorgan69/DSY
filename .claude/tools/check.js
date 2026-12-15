@@ -30,6 +30,7 @@ const OPEN = [
   "microlearning/stroke-p/index.html", "microlearning/dehydration-p/index.html", "microlearning/acpo-p/index.html",
   "modules/stroke-p/index.html", "modules/dehydration-p/index.html", "modules/acpo-p/index.html",
   "microlearning/severe-asthma/index.html", "modules/severe-asthma-p/index.html", "modules/anaphylaxis-p/index.html",
+  "microlearning/motorcycle-trauma/index.html", "modules/motorcycle-trauma-p/index.html",
   "feedback/index.html", "userguides/rosters/index.html", "userguides/start/index.html", "tools/roster-share/index.html",
   /* own sign-in (Supabase or Apps Script) */
   "training/index.html", "teams/index.html", "region/index.html", "dispatch/index.html", "course/index.html"

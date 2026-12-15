@@ -144,11 +144,11 @@ window.RELATED = {
   ],
   "CPG-144-P": [
     { kind: "Microlearning module", title: "Traumatic or hypoxic brain injury", href: "/microlearning/tbi/", text: "Secondary brain insults, SpO2 and blood pressure targets, the saline aliquot checker, venous return and the agitated patient." },
-    { kind: "Microlearning module", title: "Multi-trauma: alone at the roadside", href: "/microlearning/motorcycle-trauma/", text: "Paramedic single responder: damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain and the AO crew." }
+    { kind: "Microlearning module (Paramedic First Response)", title: "Multi-trauma: Paramedic First Response", href: "/microlearning/motorcycle-trauma/", text: "Damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain and the AO crew." }
   ],
   "CPG-133-P": [
-    { kind: "Microlearning module", title: "Multi-trauma: alone at the roadside", href: "/microlearning/motorcycle-trauma/", text: "Paramedic single responder: damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain and the AO crew." },
-    { kind: "Walk-through scenario", title: "Multi-trauma: motorcycle v tree - P: Matt, 29", href: "/modules/motorcycle-trauma-p/", text: "The only paramedic for the whole job, west of Tumby Bay: a tourniquet, a flail chest, a head injury, TXA, the TB81 AO/AR crew and a tension pneumothorax en route. Self-directed, student version only." }
+    { kind: "Microlearning module (Paramedic First Response)", title: "Multi-trauma: Paramedic First Response", href: "/microlearning/motorcycle-trauma/", text: "Damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain and the AO crew." },
+    { kind: "Walk-through scenario (Paramedic First Response)", title: "Multi-trauma: motorcycle v tree - Paramedic First Response: Matt, 29", href: "/modules/motorcycle-trauma-p/", text: "The only paramedic for the whole job, west of Tumby Bay: a tourniquet, a flail chest, a head injury, TXA, the TB81 AO/AR crew and a tension pneumothorax en route. Self-directed, student version only." }
   ],
   "CPP-047-AO": [
     { kind: "Microlearning module", title: "Nausea and vomiting", href: "/microlearning/nausea/", text: "Ondansetron ODT: indications, contraindications and precautions, doses by age, and when to consult.",

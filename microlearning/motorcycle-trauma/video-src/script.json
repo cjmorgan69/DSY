@@ -1,11 +1,10 @@
 {
- "_note": "Narration script for the paramedic single responder multi-trauma module (CPG-133-P, CPG-157-P, CPG-144-P, CPG-024-P, CPG-021-P; CPPRO-004, -027, -045). Narrated 15 Dec 2026 by Mark - Natural Conversations (voice_id UgBBYS2sOqTuMpoF3BR0, the owner's choice for the paramedic single responder theme, NOT Lee) on eleven_v4 with the [calmly] tag. Two takes (scenes 1-4 and 5-8, 41.2 s and 68.0 s), joined with 0.6 s of silence (see overrides.json). MAP, TXA, IV and EOC spelled as letters in the text sent to the voice; captions use the text here. Centred on the key interventions and treatments. Written by DSY for the owner to review. Sentence 5 re-recorded alone on 15 Dec 2026 (\"for the whole job\", owner) and spliced into take 1.",
+ "_note": "Narration script for the multi-trauma module (built for the paramedic single responder theme, now Paramedic First Response) (CPG-133-P, CPG-157-P, CPG-144-P, CPG-024-P, CPG-021-P; CPPRO-004, -027, -045). Narrated 15 Dec 2026 by Mark - Natural Conversations (voice_id UgBBYS2sOqTuMpoF3BR0, the owner's choice for the paramedic single responder theme, NOT Lee) on eleven_v4 with the [calmly] tag. Two takes (scenes 1-4 and 5-8, 41.2 s and 68.0 s), joined with 0.6 s of silence (see overrides.json). MAP, TXA, IV and EOC spelled as letters in the text sent to the voice; captions use the text here. Centred on the key interventions and treatments. Written by DSY for the owner to review. Sentence 5 re-recorded alone on 15 Dec 2026 (\"for the whole job\", owner) and spliced into take 1. Sentence 2 (\"Alone at the roadside.\") cut on 15 Dec 2026 when the theme became Paramedic First Response (no new recording).",
  "lines": [
   {
    "head": "Introduction",
    "sentences": [
-    "Multi-trauma.",
-    "Alone at the roadside."
+    "Multi-trauma."
    ]
   },
   {

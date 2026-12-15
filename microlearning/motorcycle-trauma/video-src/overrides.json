@@ -1,127 +1,123 @@
 {
- "_comment": "Sentence number (1-based) -> [silence_start, silence_end] it ends at. Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0) on eleven_v4 (15 Dec 2026), two takes (scenes 1-4, then 5-8, 41.2 s and 68.0 s), both clean (noise floor -85 dB or lower), loudness within 0.1 LU, joined with 0.6 s of silence. Take 1 from the word timings, take 2 from silencedetect (-45 dB, 0.25 s). Sentence 5 re-recorded on its own and spliced in (owner, 15 Dec 2026: the only paramedic for the whole job); later sentences moved 0.088 s.",
+ "_comment": "Sentence number (1-based) -> [silence_start, silence_end] it ends at. Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0) on eleven_v4 (15 Dec 2026), two takes (scenes 1-4, then 5-8, 41.2 s and 68.0 s), both clean (noise floor -85 dB or lower), loudness within 0.1 LU, joined with 0.6 s of silence. Take 1 from the word timings, take 2 from silencedetect (-45 dB, 0.25 s). Sentence 5 re-recorded on its own and spliced in (owner, 15 Dec 2026: the only paramedic for the whole job); later sentences moved 0.088 s. Paramedic First Response (owner, 15 Dec 2026): sentence 2 (\"Alone at the roadside.\") cut from the audio of the v2 video and replaced by 1.0 s of silence to hold the title; the rest moved -0.74 s and renumbered; the narration raised 7 dB with alimiter limit 0.7 level=false (was -25.9 LUFS).",
  "1": [
-  1.04,
-  1.68
+  2.6,
+  2.68
  ],
  "2": [
-  3.08,
-  3.36
+  4.3,
+  4.34
  ],
  "3": [
-  5.04,
-  5.08
+  8.54,
+  8.58
  ],
  "4": [
-  9.28,
-  9.32
+  11.67,
+  11.75
  ],
  "5": [
-  12.41,
-  12.49
+  15.43,
+  15.47
  ],
  "6": [
-  16.17,
-  16.21
+  18.39,
+  18.55
  ],
  "7": [
-  19.13,
-  19.29
+  20.87,
+  20.91
  ],
  "8": [
-  21.61,
-  21.65
+  23.43,
+  23.59
  ],
  "9": [
-  24.17,
-  24.33
+  28.07,
+  28.15
  ],
  "10": [
-  28.81,
-  28.89
+  29.67,
+  29.75
  ],
  "11": [
-  30.41,
-  30.49
+  32.07,
+  32.15
  ],
  "12": [
-  32.81,
-  32.89
+  35.03,
+  35.11
  ],
  "13": [
-  35.77,
-  35.85
+  38.79,
+  38.87
  ],
  "14": [
-  39.53,
-  39.61
+  40.6,
+  41.2
  ],
  "15": [
-  41.34,
-  41.94
+  45.73,
+  46.26
  ],
  "16": [
-  46.47,
-  47.0
+  49.22,
+  49.7
  ],
  "17": [
-  49.96,
-  50.44
+  52.83,
+  53.3
  ],
  "18": [
-  53.57,
-  54.04
+  56.04,
+  56.53
  ],
  "19": [
-  56.78,
-  57.27
+  64.57,
+  65.07
  ],
  "20": [
-  65.31,
-  65.81
+  68.22,
+  68.78
  ],
  "21": [
-  68.96,
-  69.52
+  72.17,
+  72.69
  ],
  "22": [
-  72.91,
-  73.43
+  77.53,
+  77.94
  ],
  "23": [
-  78.27,
-  78.68
+  82.53,
+  83.04
  ],
  "24": [
-  83.27,
-  83.78
+  85.06,
+  85.38
  ],
  "25": [
-  85.8,
-  86.12
+  87.43,
+  87.97
  ],
  "26": [
-  88.17,
-  88.71
+  91.77,
+  92.2
  ],
  "27": [
-  92.51,
-  92.94
+  94.64,
+  95.23
  ],
  "28": [
-  95.38,
-  95.97
+  98.09,
+  98.48
  ],
  "29": [
-  98.83,
-  99.22
+  102.01,
+  102.51
  ],
  "30": [
-  102.75,
-  103.25
- ],
- "31": [
-  105.94,
-  106.28
+  105.2,
+  105.54
  ]
 }
