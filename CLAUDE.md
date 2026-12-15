@@ -253,7 +253,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `.claude/references/paramedic-solo-recipe.md`. Intro videos in Mark - Natural Conversations (`UgBBYS2sOqTuMpoF3BR0`,
   `paramedic_solo` in `voice.json`), centred on key interventions and treatments. First topic Stroke (15 Dec 2026):
   module `/microlearning/stroke-p/` with video, student-only walk-through `/modules/stroke-p/` (Heather, 67, Cleve);
-  on a branch, not merged. Questions open for the owner: where it lives, lessons, sign-in (see the status file).
+  on a branch, not merged (PR #431). Questions open for the owner: where it lives, lessons, sign-in (see the status file).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

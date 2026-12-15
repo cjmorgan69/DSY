@@ -71,7 +71,7 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 
 ## Built
 
-### Stroke (15 Dec 2026, on a branch, not merged)
+### Stroke (15 Dec 2026, PR #431, on a branch, not merged)
 
 - Module `/microlearning/stroke-p/` "Stroke: the single responder": CPG-018-P Stroke - P v6.0 (25 June 2026,
   exported 31.08.2026; no review date shown), CPG-048-ICP v6.1 for the ICP box, CTL-066 ROSIER+ACT. Universal care,
