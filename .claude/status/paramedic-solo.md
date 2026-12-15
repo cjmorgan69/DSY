@@ -10,7 +10,8 @@
 
 
 Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-recipe.md`. Built so far: severe asthma
-(module and walk-through, live, PR #432; intro video, PR #433; see below) and the anaphylaxis walk-through (live, PR #435; next section).
+(module and walk-through, live, PR #432; intro video, PR #433; see below) the anaphylaxis walk-through (live, PR #435; next section) and multi-trauma, motorcycle v tree
+(module and walk-through, live, PR #434; below).
 
 ## Anaphylaxis walk-through
 
@@ -124,3 +125,40 @@ The owner asked for "a session on a patient with more severe to life threatening
 - Owner to review: everything marked DSY (story, obs, crew, EOC and EOC Clinician lines, Working alone, practical,
   quiz wording, checker scenarios).
 
+
+### Multi-trauma, motorcycle v tree (15 Dec 2026, owner's request)
+
+The owner asked for "a session on a patient with multi trauma following a motorcycle accident, roadside, vs tree".
+Built in a parallel session to severe asthma. Live (PR #434, merged 15 Dec 2026).
+
+- Module `/microlearning/motorcycle-trauma/` "Multi-trauma: alone at the roadside" (gated at student level, not on
+  the OPEN list). Added to `MODULE_LISTS.paramedic` as the default for open question 1 (owner may move it).
+  Damage control resuscitation, a fluid target and TXA checker (adults 16+: TBI target when bleeding and a head
+  injury are both suspected, haemorrhage target = appropriate response to verbal commands or radial pulse,
+  neurogenic shock MAP 80 / SBP 100 for isolated cord injury; TXA criteria tested at HR 120 / SBP 90 / 180 min),
+  chest (CPPRO-027 2MCL), spine and the helmet, pain, a "Working alone" box, an ICP awareness table, MTT and dose
+  tables, 11-question quiz, Resus Room "Trauma Primary Survey" and "Traumatic Pneumothorax" (both in the RSS feed).
+- Walk-through `/modules/motorcycle-trauma-p/` (Matt, 29, Tumby Bay-Ungarra Road, Sunday in May 1625, paramedic
+  single responder from Tumby Bay, TB81 AO crew Jenny and Mick, 9 break points, tension pneumothorax en route,
+  Tumby Bay Hospital with MedSTAR retrieving, no paramedic backup, staying to help after handover). Student version only (`studentOnly: true`, `studentOnlyNote`). Unlike severe asthma it has no
+  `expected` / `teaching` behind a Compare button: the answers are in the decision `why` lines, flash cards and a
+  debrief panel. Both sessions added `studentOnly`; main's version was kept at the merge.
+- related.js: new key `CPG-133-P` (module + walk-through); module also listed under `CPG-144-P`.
+- Sources: CPG-133-P v1.1, CPG-157-P v1.0, CPG-144-P v1.0, CPG-024-P v5.1, CPG-021-P v6.3, CPG-137-P v1.1,
+  CPG-181-P v1.0, CTL-042, CTL-069, CPPRO-004 v1.1, -024 v1.1 (review Mar 2023 passed), -027 v3.0 and -037 v1.0
+  (review Apr 2026 passed), -045 v1.0; ICP: Severe Haemorrhage v2.1, Chest Trauma, Pain (Adult), TBI v6.1,
+  CPPRO-034 (review 2025 passed). TXA single dose, IN fentanyl 180 microg and IV fentanyl 25-50 microg from the
+  SAAS app. No SAAS helmet removal procedure was found (DSY note on the page).
+- Intro video: narrated by Mark (two takes, 1:50) and built (`intro.mp4`, poster, `video-src/`), 15 Dec 2026.
+- Owner (15 Dec 2026): go to Tumby Bay Hospital; NO paramedic backup (no ICP, clinical support = MedSTAR via the EOC);
+  the paramedic may be required to assist at the hospital after handover. Done the same day: ICP removed from the
+  story, a ninth break point "After handover" (doctor leads, help within your scope, tell the EOC you are committed),
+  and an "After handover" box in the module's Working alone section. Use these as the default for later topics.
+- Owner (15 Dec 2026): the paramedic is the ONLY paramedic for the whole job, not just the first minutes; the
+  transport crew is a volunteer AO/AR crew. Module and walk-through wording changed the same day. Intro video fixed the same day:
+  sentence 5 re-recorded alone with Mark ("You're the only paramedic for the whole job", 53 credits), spliced into
+  take 1, the on-screen card changed and the video re-rendered (intro.mp4?v=2).
+- For the owner to review (DSY-written): the whole story and EOC Clinician replies, the Working alone box, the quiz,
+  the helmet note, stopping the vehicle for the needle, and the after-handover break point (destination approved).
+- Not done: lessons in Supabase (owner to ask), hub topic. Its video is not loudness-normalised (about -26 LUFS;
+  severe asthma was raised to about -19 LUFS).
