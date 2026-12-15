@@ -250,7 +250,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Paramedic single responder theme (15 Dec 2026): paramedic guidelines, regional single responder with AO/AR crew
   backup for transport, self-directed (student pages only), no MDT or case cards, ICP awareness with treatment only on
   EOC Clinician / SAAS Medical Officer consult. Notes `.claude/status/paramedic-solo.md`, recipe
-  `.claude/references/paramedic-solo-recipe.md`; to be built in a new session. Four questions open for the owner.
+  `.claude/references/paramedic-solo-recipe.md`; to be built in a new session. Intro videos in a different voice
+  (owner choosing it in ElevenLabs), centred on key interventions and treatments. Three questions open for the owner.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

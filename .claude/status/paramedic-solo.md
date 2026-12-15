@@ -12,13 +12,17 @@ Started 15 Dec 2026 (owner). Status: notes and recipe only; nothing built yet. B
   treatment happens only on consult with the EOC Clinician or a SAAS Medical Officer; never shown as paramedic
   stand-alone scope.
 - Session advice (15 Dec 2026): same website and repository, built in a new Claude session.
+- Intro videos (owner, 15 Dec 2026): yes, but in a DIFFERENT ElevenLabs voice from Lee, so these stand apart from the
+  AO modules. The owner is choosing the voice: ask for its name or voice ID before any narration (do not pick one).
+  Tone: centred on the key interventions and treatments in the guideline (what the paramedic does and gives, and
+  when to consult), rather than background.
 
 ## Questions still open for the owner
 
 1. Where it lives: inside `/microlearning/paramedic/` with the four paramedic modules already there (TBI, crush, faint
    or fit, asthma or COPD), or its own section and tile (for example "Single responder").
 2. Which guidelines first (a suggested order is below).
-3. A narrated intro video (Lee) for each module, like the AO modules?
+3. Intro videos: answered (yes, a different voice, owner choosing it; see above).
 4. Lessons in Supabase after each one goes live, as for AO topics?
 
 ## Sources
