@@ -257,7 +257,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   First topic Stroke (15 Dec 2026): module `/microlearning/stroke-p/` with video, student-only walk-through
   `/modules/stroke-p/` (Heather, 67, Cleve). Second topic Nausea, vomiting and dehydration (15 Dec 2026): module
   `/microlearning/dehydration-p/` with video, walk-through `/modules/dehydration-p/` (Val, 78, near Wudinna, 44 degrees).
-  Both on a branch, not merged (PR #431). Questions open for the owner: where it
+  Third topic Acute pulmonary oedema with CPAP on consult (15 Dec 2026): module `/microlearning/acpo-p/` with video,
+  walk-through `/modules/acpo-p/` (Barry, 74, Tumby Bay). All three on a branch, not merged (PR #431). Questions open for the owner: where it
   lives, lessons, sign-in (see the status file).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.

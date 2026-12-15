@@ -139,3 +139,24 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 - Both under `CPG-011-P` in `related.js`; `relatedCodes: ["CPG-016-P", "CPP-047-AO"]` (links to the AO nausea pages).
 - For the owner to review (DSY-written): the hot-day points in the regional box, planner scenarios, practical, the
   whole walk-through story (Wudinna Hospital staffing, the EOC Clinician's reply, the handover help).
+
+### Acute pulmonary oedema, CPAP on consult (15 Dec 2026, PR #431, on a branch, not merged)
+
+- Owner's brief: an APO job with a possible use of CPAP under consult.
+- Guidelines: CPG-001-P Acute Cardiogenic Pulmonary Oedema - P v4.2 (23 Apr 2020), CPG-028-ICP v5.5 (20 Oct 2020;
+  CPAP criteria and ICP awareness: CPAP is ICP scope, so on EOC Clinician / SAAS Medical Officer consult only),
+  CPPRO-014 CPAP v1.0 (8 Mar 2018; review date 1 Apr 2021 PASSED). App dose: DMO-014 GTN.
+- Module `/microlearning/acpo-p/`: where the paramedic adds value, universal care (quick check), SL GTN (quick check),
+  CPAP on consult, oxygen-driven CPAP set-up (the one tile row), not CPAP if, when to take it off, in the regions, ICP
+  awareness. GTN and CPAP checker (8 scenarios; tested at SBP 100/99 and 120/119, GCS 12/11, RVI, PDE-5 windows, on
+  CPAP at SBP 100, vomiting, other contraindication). "Adequate conscious state" is read as GCS 12 or more in the
+  checker (DSY simplification, for the owner to confirm). Reference tables, 12-question quiz, practical (DSY).
+  Intro video (1:47) in Mark's voice: two takes (57.5 s and 47.7 s, 1,591 credits, clean), raised 7 dB the same way
+  (-18.5 LUFS, peak -3.1 dBFS).
+- Walk-through `/modules/acpo-p/` (Barry, 74, Tumby Bay, 0250, TB181; wife Pam; sildenafil about 30 h before): two GTN,
+  CPAP consult (DSY: SAAS MO approves, 8 then 12 L/min), crew arrives, EOC Clinician sends him to Port Lincoln (DSY),
+  SBP 142 to 122 to 112 on the road (continue CPAP, hold GTN), handover at Port Lincoln ED with the paramedic staying
+  with the CPAP and helping with the retrieval to Adelaide. Eight break points.
+- Both under `CPG-001-P` in `related.js`.
+- For the owner: do first-response vehicles carry an oxygen-driven CPAP device? Review the DSY parts (checker
+  scenarios, practical, the whole walk-through story, the GCS 12 reading).

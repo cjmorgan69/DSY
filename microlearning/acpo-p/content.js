@@ -48,7 +48,7 @@ window.MODULE = {
     "The SAAS guidelines are written for generic paramedic practice. The regional notes (no clinical support, CPAP on consult, travelling with the crew, guideline overlap, helping the local hospital) are the lead instructor's. The checker scenarios and practical were written by DSY. Check them with your lead instructor."
   ],
 
-  video: null,
+  video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Acute pulmonary oedema: Paramedic First Response" },
   intro: [
     "Acute cardiogenic pulmonary oedema (ACPO) is pulmonary oedema due to increased capillary hydrostatic pressure secondary to elevated pulmonary venous pressure, as a result of cardiac dysfunction. It's most commonly related to fluid shifts, not fluid gains. Gas exchange becomes impaired and lung compliance decreases, and without prompt recognition and treatment the patient can deteriorate rapidly into fatigue and respiratory failure (CPG-001-P).",
     "ACPO is best treated by attention to oxygenation and posture. GTN is the most effective, predictable and rapidly acting medication for preload reduction if the blood pressure is adequate; sublingual GTN is the first line. CPAP decreases the work of breathing and stents the alveoli through the whole respiratory cycle: most studies show it reduces mortality and the need to intubate, and it should be used early (CPG-001-P).",
