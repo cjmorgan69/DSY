@@ -68,8 +68,10 @@ window.MODULE = {
       "A subtle or posterior stroke recognised even when ROSIER is 0 or less: call the CSU/STS to discuss",
       "The Code Stroke notification, including whether you have IV access",
       "Two 18 g cannulas and a 12 lead on the road, if they don't delay transport",
-      "Spotting deterioration and changing to the closest ED"
-    ], note: "A summary of CPG-018-P and CPG-009-P at paramedic level, put together by DSY." },
+      "Spotting deterioration and changing to the closest ED",
+      "Bringing in other guidelines when the patient needs them, as CPG-009-P is used here for a low BGL",
+      "After handover at a small local hospital: help with ongoing care and the retrieval arrangements if they need you"
+    ], note: "A summary of CPG-018-P and CPG-009-P at paramedic level, put together by DSY. The last two points are the lead instructor's (15 Dec 2026)." },
     { title: "Universal care first", check: { q: "What three things does CPG-018-P add to universal care in a suspected stroke?", a: "ROSIER and ACT; the BGL (below 3.5 mmol/L, treat as per CPG-009-P Hypoglycaemia); and, if clinically appropriate, a semi-recumbent posture to optimise cerebral perfusion and minimise cerebral oedema." }, items: [
       "ROSIER and ACT assessment (CTL-066)",
       "Assess the BGL, and treat if below 3.5 mmol/L as per Hypoglycaemia CPG-009-P",
@@ -110,11 +112,13 @@ window.MODULE = {
     { title: "In the regions: Paramedic First Response", tone: "warn", items: [
       "You're the highest clinical level on the job. There's no clinical support to call; the EOC Clinician is there for advice on any job",
       "You'll often travel with the transporting AO or AR crew. That's where the lines, the 12 lead and the reassessment happen",
+      "Guidelines overlap. A stroke patient may need another guideline too (a low BGL, a seizure, the airway): use each one to the extent of your scope to give the right treatment",
+      "The local hospital may want your help after handover: ongoing care while the patient waits, and the retrieval arrangements",
       "Use the minutes before the crew arrives: BGL, ROSIER and ACT, the onset or last-seen-well time, pre-morbid independence, and the ID and family phone number while the family is in the room",
       "Work out your travel times early: to the closest CSU/STS, and to the RAH if ACT is positive. Stable, eligible and over 60 minutes? Call the EOC Clinician while you wait for the crew, not after you load",
       "Hand the crew the carry chair and stretcher, the obs and the driving. Brief the driver on emergency driving for a Code Stroke patient",
       "If the patient becomes unstable on the road, the closest ED changes as you drive: know the hospitals on your route"
-    ], note: "The first two points are the lead instructor's (15 Dec 2026). The rest are DSY suggestions built on CPG-018-P: check them with your lead instructor." },
+    ], note: "The first four points are the lead instructor's (15 Dec 2026). The rest are DSY suggestions built on CPG-018-P: check them with your lead instructor." },
     { title: "Intensive care paramedic scope (awareness)", items: [
       "CPG-048-ICP Stroke - ICP (v6.1, 25 June 2026) has the same universal care, ROSIER and ACT pathways, Code Stroke steps and destinations as the paramedic guideline",
       "It adds no stroke medicine or procedure",

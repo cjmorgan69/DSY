@@ -250,7 +250,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Paramedic First Response theme (15 Dec 2026; first called "single responder"): paramedic guidelines brought into the
   regional context, self-directed (student pages only), no MDT or case cards. Owner's rules: the paramedic is the
   highest clinical level, may well travel with the transporting AO/AR crew, there is NO clinical support to request,
-  the EOC Clinician can be used for advice on any job, ICP treatment only on EOC Clinician / SAAS Medical Officer
+  the EOC Clinician can be used for advice on any job, guidelines may overlap, the local hospital may want help with ongoing care and retrieval, ICP treatment only on EOC Clinician / SAAS Medical Officer
   consult; each topic is a refresher of the key interventions and treatments. Notes
   `.claude/status/paramedic-first-response.md`, recipe `.claude/references/paramedic-first-response-recipe.md`. Intro
   videos in Mark - Natural Conversations (`UgBBYS2sOqTuMpoF3BR0`, `paramedic_first_response` in `voice.json`), AO green.

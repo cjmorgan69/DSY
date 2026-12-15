@@ -18,6 +18,10 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-first-re
   - The SAAS guidelines are written for generic (metro) paramedic practice: bring them into the regional context.
   - These paramedics have less workload and exposure, so each topic is a refresher of the key interventions and
     treatments (doses included, from the guideline or the SAAS app table, with the source named).
+  - Owner, 15 Dec 2026 (third message): guidelines may overlap to give the right treatment (for example stroke and
+    hypoglycaemia): show the paramedic using each guideline the patient needs. And the local hospital may benefit from
+    the paramedic's help with ongoing care and the retrieval arrangements after handover. Stroke: both added to the
+    module boxes and the walk-through's handover and reflection (text only; the intro video does not say them).
 - Modules are based on the SAAS paramedic guidelines (CPG-xxx-P) in the SAAS Clinical app.
 - For self-directed learning at first: student pages only, no facilitator version.
 - No MDT jobs and no case cards (PCR model cards) for these.

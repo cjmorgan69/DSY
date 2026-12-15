@@ -36,7 +36,8 @@ window.MODULE = {
         "Use the EOC Clinician for the transport plan when every stroke unit is over 60 minutes away",
         "Brief a volunteer crew and hand them tasks, then travel with them as the clinician in the back",
         "Complete the Code Stroke steps: details, notification by ISBAR (with IV access status), SAGRN arrival",
-        "Change the destination to the closest ED when the patient becomes unstable on the road, with no clinical support to call"
+        "Change the destination to the closest ED when the patient becomes unstable on the road, with no clinical support to call",
+        "Offer the local hospital your help after handover: ongoing care and the retrieval arrangements"
       ] } },
       { box: { title: "Resources (scenario)", items: [
         "You: paramedic response vehicle, monitor, BGL kit, cannulas, ROSIER+ACT card (CTL-066), phone",
@@ -218,12 +219,13 @@ window.MODULE = {
     { title: "Handover and reflection", blocks: [
       { box: { title: "What happened (scenario)", items: [
         "Cowell Hospital ED takes the ISBAR handover: onset 0910, ROSIER +4, ACT positive, the deterioration, one 18 g cannula, the 12 lead",
+        "Cowell has no stroke service, so Heather needs retrieval. The hospital asks you to stay: you help the nurses with her ongoing care (obs, airway, BGL) and with the retrieval arrangements, and give the retrieval team your history, ROSIER, ACT and onset time",
         "Ray arrives by car with her tablets; his phone number is already on the PCR",
         "The CL81 crew restocks and returns to Cleve"
-      ] } },
+      ], note: "Scenario, written by DSY from the lead instructor's notes (15 Dec 2026): the local hospital may benefit from the paramedic's help with ongoing care and retrieval." } },
       { breakpoint: { title: "Looking back", type: "Reflection",
-        prompts: ["What did you do in the four minutes before the crew arrived?", "When did ACT change the plan?", "What did you add that the crew couldn't?", "When did the destination change, and why?", "What would you do differently?"],
-        realJob: "As the highest clinical level on a country stroke job, your value is ACT and the destination, the low-sugar treatments if you need them, the Code Stroke call, the lines and 12 lead on the road, and spotting deterioration. Reassess the whole way, because the destination can change."
+        prompts: ["What did you do in the four minutes before the crew arrived?", "When did ACT change the plan?", "What did you add that the crew couldn't?", "Which other guidelines did you draw on, and why?", "When did the destination change, and why?", "How did you help Cowell Hospital after handover?", "What would you do differently?"],
+        realJob: "As the highest clinical level on a country stroke job, your value is ACT and the destination, the low-sugar treatments if you need them, the Code Stroke call, the lines and 12 lead on the road, and spotting deterioration. Reassess the whole way, because the destination can change. Use any guideline the patient needs, not just the stroke one. And at a small hospital the job may not end at handover: ongoing care and the retrieval arrangements are part of what you bring."
       } }
     ] }
   ]
