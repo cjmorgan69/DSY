@@ -1,0 +1,68 @@
+{
+ "_note": "CPG-018-P Stroke - P v6.0 (25 June 2026) and CPG-009-P Hypoglycaemia - P v5.1 (adult options). Paramedic First Response: Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0) on eleven_v4, no prompt prefix, two takes (scenes 1-4, 5-8). Re-narrated 15 Dec 2026 for the owner's regional notes (no clinical support, travelling with the crew, the EOC Clinician for advice, a refresher of key interventions and treatments). Captions use the text here; the text sent to the voice spells initialisms out (see tools/video/voice.json, paramedic_first_response). Sentence 2 of the introduction (highest clinical level, where you add value) was cut on the owner's request, 15 Dec 2026.",
+ "lines": [
+  {
+   "head": "Introduction",
+   "sentences": [
+    "Stroke. Paramedic First Response."
+   ]
+  },
+  {
+   "head": "Sugar first",
+   "sentences": [
+    "Start with universal care, and check the sugar.",
+    "Below 3.5? Oral glucose if their GCS allows. Or glucagon, 1 milligram IM. Or glucose 10% IV, titrated to their GCS and BGL.",
+    "Then reassess. And if it's appropriate, sit them semi-recumbent."
+   ]
+  },
+  {
+   "head": "ROSIER and ACT",
+   "sentences": [
+    "Next, ROSIER. One or more is positive.",
+    "Then ACT, on every positive ROSIER. Arm, Chat, Tap.",
+    "An arm that drops, plus a severe language problem, or the eyes turned away from the weak side.",
+    "That's a possible large vessel blockage. And it changes where they go."
+   ]
+  },
+  {
+   "head": "Where to go",
+   "sentences": [
+    "ACT negative? Code Stroke to the closest stroke unit or STS, if they were independent, it's under 9 hours from onset, and under 60 minutes away.",
+    "ACT positive? The aim is the RAH, within 24 hours. From out here, that's always over 60 minutes.",
+    "So consider going direct, or to an STS and retrieval.",
+    "Stable, eligible, and every stroke unit over an hour away? Bring in the EOC Clinician to plan it."
+   ]
+  },
+  {
+   "head": "Unstable?",
+   "sentences": [
+    "If they're unstable, go to the closest ED.",
+    "There's no clinical support to call. You are the clinical support.",
+    "The EOC Clinician is there for advice, on any job."
+   ]
+  },
+  {
+   "head": "Code Stroke",
+   "sentences": [
+    "For a Code Stroke, confirm their ID, and a phone number for family or a carer.",
+    "Notify the stroke coordinator using ISBAR. The criteria, your ETA, and whether you've got a line.",
+    "Confirm arrival on SAGRN. And consider emergency driving."
+   ]
+  },
+  {
+   "head": "On the road",
+   "sentences": [
+    "You'll often travel with the crew. That's where your skills count.",
+    "If it won't hold you up, two 18 gauge cannulas, one in each arm. And a 12 lead.",
+    "Keep reassessing. If they deteriorate, the closest ED changes as you drive."
+   ]
+  },
+  {
+   "head": "ICP and practice",
+   "sentences": [
+    "Intensive care paramedics follow the same pathway. Anything beyond your scope is on consult with the EOC Clinician or a Medical Officer.",
+    "Try the destination checker on this page."
+   ]
+  }
+ ]
+}

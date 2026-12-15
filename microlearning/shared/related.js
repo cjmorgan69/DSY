@@ -107,14 +107,14 @@ window.RELATED = {
     { kind: "PCR trainer", title: "Write Jason's patient care record", href: "/tools/pcr/#job=jason", text: "After the walk-through: write the PCR on a copy of the card, including his rising pulse, falling BP and the secondary survey. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
   "CPG-004-P": [
-    { kind: "Walk-through scenario (paramedic)", title: "Anaphylaxis - P: Leah, 43", href: "/modules/anaphylaxis-p/", text: "Single responder paramedic on a farm near Cleve: peanut anaphylaxis with hypotension and life-threatening bronchospasm that won't let go. Repeated IM adrenaline, the neb, saline to 20 mL/kg, the consult and the AO crew. Self-directed." }
+    { kind: "Walk-through scenario (Paramedic First Response)", title: "Anaphylaxis - Paramedic First Response: Leah, 43", href: "/modules/anaphylaxis-p/", text: "The paramedic first on scene on a farm near Cleve: peanut anaphylaxis with hypotension and life-threatening bronchospasm that won't let go. Repeated IM adrenaline, the neb, saline to 20 mL/kg, the consult and the AO crew. Self-directed." }
   ],
   "CPG-113-P": [
-    { kind: "Walk-through scenario (paramedic)", title: "Anaphylaxis - P: Leah, 43", href: "/modules/anaphylaxis-p/", text: "Single responder paramedic on a farm near Cleve: peanut anaphylaxis with hypotension and life-threatening bronchospasm that won't let go. Repeated IM adrenaline, the neb, saline to 20 mL/kg, the consult and the AO crew. Self-directed." },
+    { kind: "Walk-through scenario (Paramedic First Response)", title: "Anaphylaxis - Paramedic First Response: Leah, 43", href: "/modules/anaphylaxis-p/", text: "The paramedic first on scene on a farm near Cleve: peanut anaphylaxis with hypotension and life-threatening bronchospasm that won't let go. Repeated IM adrenaline, the neb, saline to 20 mL/kg, the consult and the AO crew. Self-directed." },
     { kind: "Microlearning module", title: "Asthma or COPD?", href: "/microlearning/asthma-copd/", text: "When both guidelines apply: grading the asthma, oxygen, magnesium, adrenaline and CPAP side by side, and a worked job." },
     { kind: "Microlearning module (rural ED nursing)", title: "Asthma or COPD? In the rural ED", href: "/microlearning/asthma-copd-ed/", text: "The first hour in a rural ED: grading, the 88 to 92% oxygen target, nebs, steroids, magnesium, escalation and the ambulance handover." },
-    { kind: "Microlearning module (paramedic single responder)", title: "Severe asthma, on your own", href: "/microlearning/severe-asthma/", text: "Severe to life-threatening asthma for a single paramedic responder: grading, the paramedic treatment, IPPV, handing jobs to the AO crew, and ICP awareness." },
-    { kind: "Walk-through scenario", title: "Severe asthma - P: Nadia, 31", href: "/modules/severe-asthma-p/", text: "You're the only paramedic on a farm south of Cowell until the AO crew arrives: severe asthma turns life-threatening. Self-directed, student version only." }
+    { kind: "Microlearning module (Paramedic First Response)", title: "Severe asthma: Paramedic First Response", href: "/microlearning/severe-asthma/", text: "Severe to life-threatening asthma for the paramedic first on scene: grading, the paramedic treatment, IPPV, handing jobs to the AO crew, and ICP awareness." },
+    { kind: "Walk-through scenario (Paramedic First Response)", title: "Severe asthma - Paramedic First Response: Nadia, 31", href: "/modules/severe-asthma-p/", text: "You're the paramedic, first on a farm south of Cowell until the AO crew arrives: severe asthma turns life-threatening. Self-directed, student version only." }
   ],
   "CPP-006-AO": [
     { kind: "Microlearning module", title: "Burns", href: "/microlearning/burns/", text: "Airway burns first, 20 minutes of running water, hydrogel limits, chemical burns, covering and keeping warm, and the rule of nines.",
@@ -124,6 +124,18 @@ window.RELATED = {
     { kind: "PCR trainer", title: "Write Daniel's patient care record", href: "/tools/pcr/#job=daniel", arHref: "/tools/pcr/#job=danielAR", text: "After the walk-through: write the PCR on a copy of the card, including the airway signs, the cooling time and the burn on the body chart. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
       arText: "After the AR walk-through: write the PCR, including the airway signs, the cooling time, the burn on the body chart, the pain relief and the EOC Clinician's advice. Tap any heading to see what goes there, then compare with the model card." }
   ],
+  "CPG-001-P": [
+    { kind: "Microlearning module (Paramedic First Response)", title: "Acute pulmonary oedema: Paramedic First Response", href: "/microlearning/acpo-p/", text: "A regional refresher: posture, oxygenation and the 12 lead, the SL GTN rules and PDE-5 windows, and CPAP on consult with the EOC Clinician, from set-up to removal, with a GTN and CPAP checker and quiz." },
+    { kind: "Walk-through scenario (Paramedic First Response)", title: "Acute pulmonary oedema - Paramedic First Response: Barry, 74", href: "/modules/acpo-p/", text: "First-response paramedic at Tumby Bay at 3 am, travelling with the AO crew: GTN after a sildenafil check, the CPAP consult, the o_two set-up, the destination question, and helping the hospital. Self-directed." }
+  ],
+  "CPG-011-P": [
+    { kind: "Microlearning module (Paramedic First Response)", title: "Nausea, vomiting and dehydration: Paramedic First Response", href: "/microlearning/dehydration-p/", text: "A regional refresher: ondansetron and droperidol, saline in 250 mL aliquots up to 20 mL/kg, cooling on a hot day, and where the sepsis guideline overlaps, with a fluids and antiemetic planner and quiz." },
+    { kind: "Walk-through scenario (Paramedic First Response)", title: "Nausea, vomiting and dehydration - Paramedic First Response: Val, 78", href: "/modules/dehydration-p/", text: "First-response paramedic on a 44 degree day near Wudinna, travelling with the AO crew: the cause, cooling, the fluids one aliquot at a time, a second antiemetic, and helping the local hospital. Self-directed." }
+  ],
+  "CPG-018-P": [
+    { kind: "Microlearning module (Paramedic First Response)", title: "Stroke: Paramedic First Response", href: "/microlearning/stroke-p/", text: "A regional refresher: ACT and the LVO pathway, the low-sugar treatments, the destination from a long way out, the Code Stroke call, and the lines and 12 lead on the road, with a destination checker and quiz." },
+    { kind: "Walk-through scenario (Paramedic First Response)", title: "Stroke - Paramedic First Response: Heather, 67", href: "/modules/stroke-p/", text: "First-response paramedic in Cleve, travelling with the AO crew: ACT positive with every stroke unit over an hour away, the EOC Clinician, the Code Stroke call, and a diversion when she deteriorates. Self-directed." }
+  ],
   "CPG-135-P": [
     { kind: "Microlearning module", title: "Crush syndrome", href: "/microlearning/crush/", text: "Who to worry about, saline before and after release, the ECG and hyperkalaemia, and what the ICP adds." }
   ],
@@ -132,11 +144,11 @@ window.RELATED = {
   ],
   "CPG-144-P": [
     { kind: "Microlearning module", title: "Traumatic or hypoxic brain injury", href: "/microlearning/tbi/", text: "Secondary brain insults, SpO2 and blood pressure targets, the saline aliquot checker, venous return and the agitated patient." },
-    { kind: "Microlearning module", title: "Multi-trauma: alone at the roadside", href: "/microlearning/motorcycle-trauma/", text: "Paramedic single responder: damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain and the AO crew." }
+    { kind: "Microlearning module (Paramedic First Response)", title: "Multi-trauma: Paramedic First Response", href: "/microlearning/motorcycle-trauma/", text: "Damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain and the AO crew." }
   ],
   "CPG-133-P": [
-    { kind: "Microlearning module", title: "Multi-trauma: alone at the roadside", href: "/microlearning/motorcycle-trauma/", text: "Paramedic single responder: damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain and the AO crew." },
-    { kind: "Walk-through scenario", title: "Multi-trauma: motorcycle v tree - P: Matt, 29", href: "/modules/motorcycle-trauma-p/", text: "The only paramedic for the whole job, west of Tumby Bay: a tourniquet, a flail chest, a head injury, TXA, the TB81 AO/AR crew and a tension pneumothorax en route. Self-directed, student version only." }
+    { kind: "Microlearning module (Paramedic First Response)", title: "Multi-trauma: Paramedic First Response", href: "/microlearning/motorcycle-trauma/", text: "Damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain and the AO crew." },
+    { kind: "Walk-through scenario (Paramedic First Response)", title: "Multi-trauma: motorcycle v tree - Paramedic First Response: Matt, 29", href: "/modules/motorcycle-trauma-p/", text: "The only paramedic for the whole job, west of Tumby Bay: a tourniquet, a flail chest, a head injury, TXA, the TB81 AO/AR crew and a tension pneumothorax en route. Self-directed, student version only." }
   ],
   "CPP-047-AO": [
     { kind: "Microlearning module", title: "Nausea and vomiting", href: "/microlearning/nausea/", text: "Ondansetron ODT: indications, contraindications and precautions, doses by age, and when to consult.",

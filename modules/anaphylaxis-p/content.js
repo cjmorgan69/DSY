@@ -1,6 +1,7 @@
-/* Anaphylaxis - P: paramedic single responder walk-through (Leah, 43, peanut, hypotension and life-threatening
+/* Anaphylaxis - Paramedic First Response walk-through (Leah, 43, peanut, hypotension and life-threatening
    bronchospasm that does not respond to the first treatment). Self-directed: student view only, no facilitator version,
-   no MDT job and no PCR case card (paramedic single responder theme, .claude/status/paramedic-solo.md).
+   no MDT job and no PCR case card. Built 15 Dec 2026 as "paramedic single responder", brought into Paramedic First
+   Response the same day (owner; .claude/status/paramedic-first-response.md).
    Sources: SAAS CPG-004-P Anaphylaxis and Allergy - P v4.2 (25 November 2021), CPG-113-P Asthma (Adult) - P v3.0
    (16 June 2022), CPG-011-P Fluid Resuscitation in Medical Emergencies - P v3.2 (25 November 2021), CTL-045 Anaphylaxis
    Diagnostic Criteria, CTL-049 Asthma Severity Classification, all exported 31.08.2026. Doses not in the PDFs (volumes,
@@ -15,10 +16,10 @@ window.MODULE = {
   studentOnly: true,                  // self-directed: no Facilitator / Student switch (module.js)
   expectedTitle: "What a paramedic would do",
   draft: false,
-  title: "Anaphylaxis - P",
-  subtitle: "Walk-through scenario: paramedic single responder, AO crew for transport",
+  title: "Anaphylaxis - Paramedic First Response",
+  subtitle: "Walk-through scenario: Paramedic First Response, AO crew for transport",
   headline: "Leah, 43: peanut anaphylaxis with hypotension and bronchospasm that won't let go, 1306",
-  lead: "You are the only paramedic. The first adrenaline doesn't fix it, and nor does the second. Work the whole of CPG-004-P: repeated IM adrenaline, bronchodilators to the life-threatening asthma pathway, saline to 20 mL/kg, the consult, prednisolone, and a volunteer AO crew to get her to hospital. Six break points: answer each one, then compare your thinking.",
+  lead: "You're the paramedic, first on scene. The first adrenaline doesn't fix it, and nor does the second. Work the whole of CPG-004-P: repeated IM adrenaline, bronchodilators to the life-threatening asthma pathway, saline to 20 mL/kg, the consult, prednisolone, and a volunteer AO crew to get her to hospital, with you in the back. Six break points: answer each one, then compare your thinking.",
   minutes: 45,
   relatedCodes: ["CPG-113-P"],
 
@@ -38,7 +39,7 @@ window.MODULE = {
 
   panels: [
     { title: "Overview", blocks: [
-      { text: "A 43 year old woman with asthma and a childhood peanut allergy has eaten leftover satay at home on a farm south-west of Cleve. Twenty minutes later she has hives, a loud wheeze and a blood pressure in the seventies. You are a single responder paramedic. The Cleve AO crew is paged for transport, but you will be on your own for the first quarter of an hour." },
+      { text: "A 43 year old woman with asthma and a childhood peanut allergy has eaten leftover satay at home on a farm south-west of Cleve. Twenty minutes later she has hives, a loud wheeze and a blood pressure in the seventies. You're the paramedic, first on scene in the response vehicle. The Cleve AO crew is paged for transport and you'll travel with them; until they arrive, about a quarter of an hour, it's just you." },
       { box: { title: "Learning objectives", items: [
         "Recognise anaphylaxis with CTL-045, and grade the bronchospasm with CTL-049",
         "Give IM adrenaline 10 microg/kg (single maximum 500 microg) first, and repeat it every 5 minutes while she needs it",
@@ -46,7 +47,7 @@ window.MODULE = {
         "Give IV saline in 250 mL aliquots up to 20 mL/kg, aiming for SBP of 100 or more, and stop for fluid overload",
         "Consult the EOC Clinician when 20 mL/kg has not reached the target",
         "Know when prednisolone and fexofenadine fit, and when they don't",
-        "Work alone in the right order, then hand tasks to a volunteer AO crew",
+        "Work in the right order before the crew arrives, then hand tasks to the volunteer AO crew",
         "Know what an intensive care paramedic adds, and that it happens only on consult"
       ] } },
       { box: { title: "Your kit", items: [
@@ -59,8 +60,8 @@ window.MODULE = {
         "Your response from Cleve: 16 minutes",
         "Cleve AO crew (CL81, two volunteers): on scene about 14 minutes after you",
         "Cleve Hospital: 25 minutes by road from the farm",
-        "Nearest intensive care paramedic: over an hour away",
-        "EOC Clinician: by phone"
+        "Clinical support: none in Paramedic First Response",
+        "EOC Clinician: by phone, for advice"
       ] } }
     ] },
 
@@ -74,7 +75,7 @@ window.MODULE = {
       { steps: [
         { t: "Universal care and life support" },
         { t: "IM adrenaline 10 microg/kg", text: "Single maximum dose 500 microg. Repeat every 5 minutes as needed. Prioritise early IM adrenaline over all other treatments." },
-        { t: "Request clinical support", text: "Adults: consider. Children: must request." },
+        { t: "Request clinical support", text: "Adults: consider. Children: must request. In Paramedic First Response there is none: call the EOC Clinician for advice (regional context, lead instructor)." },
         { t: "Bronchospasm", text: "Bronchodilators and ventilation support as per CPG-113-P Asthma (Adult)." },
         { t: "Upper airway angioedema", text: "Nebulised adrenaline 5 mg in 5 mL (6 months and over, including adults)." },
         { t: "Hypotension", text: "IV saline 10 mL/kg aliquots (max 250 mL) up to 20 mL/kg. Adults: aim for SBP of 100 mmHg or more. Stop if signs of fluid overload. Consult the EOC Clinician if the target isn't reached after 20 mL/kg." },
@@ -99,7 +100,7 @@ window.MODULE = {
         "Has asthma. Has used her Ventolin with no help. No EpiPen",
         "Caller: husband, on scene"
       ] } },
-      { breakpoint: { title: "On the way, alone", type: "Planning",
+      { breakpoint: { title: "On the way", type: "Planning",
         prompts: [
           "What are you expecting, and what does that mean for your first two minutes on scene?",
           "What do you want in your hands as you walk in, and what stays in the car for now?",
@@ -110,13 +111,13 @@ window.MODULE = {
           "Likely anaphylaxis with bronchospasm, and maybe hypotension: the first thing she gets is IM adrenaline (CPG-004-P)",
           "In your hands: drug kit with adrenaline, oxygen and the nebuliser, monitor. The IV kit and saline next trip, or with the crew (general teaching)",
           "Through the EOC: keep her lying down, don't let her stand or walk, unlock the gate, someone to meet you (general teaching)",
-          "Clinical support: for adults, consider (CPG-004-P); for severe or life-threatening asthma, request early (CPG-113-P). Call once the first dose is in"
+          "Clinical support: for adults, consider (CPG-004-P); for severe or life-threatening asthma, request early (CPG-113-P). Out here there is none, so call the EOC Clinician for advice once the first dose is in"
         ],
         teaching: [
-          "Working alone, decide the order now: adrenaline, oxygen and the neb, the call, then the IV",
+          "Before the crew arrives, decide the order now: adrenaline, oxygen and the neb, the call, then the IV",
           "The AO crew is coming for transport: plan what you will hand them"
         ],
-        realJob: "Volunteers need time to get to the station. Your first 15 minutes are yours alone, so know your first five actions before you open the car door.",
+        realJob: "Volunteers need time to get to the station. Your first 15 minutes are likely just you, so know your first five actions before you open the car door.",
         cards: [{ q: "In suspected anaphylaxis, what comes before every other treatment?", a: "Early IM adrenaline: CPG-004-P says prioritise it over all other treatments." }]
       } }
     ] },
@@ -159,11 +160,11 @@ window.MODULE = {
       { text: "1323: IM adrenaline 500 microg into the left lateral thigh.", muted: true }
     ] },
 
-    { title: "Working alone, 1323 to 1336", blocks: [
-      { box: { title: "Working alone: your next ten minutes", tiles: true, numbered: true, steps: [
+    { title: "Before the crew, 1323 to 1336", blocks: [
+      { box: { title: "Before the crew: your next ten minutes", tiles: true, numbered: true, steps: [
         { t: "Adrenaline, 1323", text: "In and timed. Set a 5 minute timer on your phone or watch." },
         { t: "Oxygen and the neb, 1324", text: "High-flow oxygen with continuous nebulised salbutamol, and ipratropium 500 microg in the first neb (CPG-113-P life-threatening)." },
-        { t: "The call, 1325", text: "EOC Clinician: request clinical support, give the obs and the dose times, check the AO crew's ETA." },
+        { t: "The call, 1325", text: "The EOC Clinician, for advice: give the obs and the dose times, check the AO crew's ETA." },
         { t: "Reassess, 1328", text: "Five minutes after the first dose: obs and the chest. Repeat the adrenaline if she still needs it." },
         { t: "IV access, 1330", text: "Between doses, while the neb runs. Saline in 250 mL aliquots." }
       ] } },
@@ -174,7 +175,7 @@ window.MODULE = {
         "If she tires and needs IPPV: inline nebulisation, small tidal volumes, slow rates, and let the chest deflate",
         "CPG-113-P also lists IM adrenaline 500 microg every 5 minutes and saline 250 mL aliquots up to 20 mL/kg: the same as CPG-004-P for her"
       ] } },
-      { text: "1325, the call. In the scenario, the EOC Clinician says: \"Thanks. The nearest intensive care paramedic is over an hour away, so I'm not sending one to you. I'll ask about MedSTAR and let Cleve Hospital know she's coming. CL81 are about 10 minutes from you. Keep the adrenaline going every 5 minutes as she needs it and call me back with any change.\"", muted: true },
+      { text: "1325, the call. In the scenario, the EOC Clinician says: \"Thanks. I'll ask about MedSTAR and let Cleve Hospital know she's coming. CL81 are about 10 minutes from you. Keep the adrenaline going every 5 minutes as she needs it and call me back with any change.\"", muted: true },
       { table: { title: "Observations", table: { head: ["", "1322", "1328 (5 min after dose 1)"], rows: [
         ["HR", "134", "138"], ["BP", "76/44", "80/48"], ["SpO2", "89% (air)", "91% (neb, oxygen)"], ["RR", "32", "30"],
         ["Wheeze", "Loud, quiet bases", "Loud, quiet bases"], ["Speech", "2 to 3 words", "2 to 3 words"], ["GCS", "14", "14"]
@@ -197,7 +198,7 @@ window.MODULE = {
           "No response to the first dose is common in severe anaphylaxis. It is the reason the guideline says repeat every 5 minutes",
           "The leak out of the vessels is why adrenaline alone may not lift the BP: the fluid fills the tank while the adrenaline tightens it"
         ],
-        realJob: "A timer is your partner when you work alone. Every time it goes off: obs, chest, dose, write it down.",
+        realJob: "A timer is your partner until the crew arrives. Every time it goes off: obs, chest, dose, write it down.",
         decisions: [
           { q: "1328: BP 80/48, wheeze unchanged. Five minutes since the first dose. What do you do?", options: [
             "Wait another 10 minutes for the first dose to work",
@@ -317,7 +318,12 @@ window.MODULE = {
         ],
         teaching: ["The total dose and the time of the last dose decide what the hospital does next", "Hand over what she still needs, not only what she had"],
         realJob: "The log a volunteer kept for you is gold at handover. Thank them for it."
-      } }
+      } },
+      { box: { title: "After handover (DSY)", items: [
+        "The Cleve doctor asks you to stay until MedSTAR arrives: Leah still needs watching: the wheeze is still there after seven doses of adrenaline",
+        "Tell the EOC you're staying to help with her ongoing care and the MedSTAR handover. CL81 can go back in service",
+        "Anything beyond your scope stays on consult with the EOC Clinician or a SAAS Medical Officer"
+      ] } }
     ] },
 
     { title: "Debrief", blocks: [
@@ -334,16 +340,16 @@ window.MODULE = {
         "Bronchospasm in anaphylaxis: CPG-113-P to the grade (here, life-threatening: high-flow oxygen, continuous salbutamol, ipratropium every 20 minutes up to 3)",
         "Hypotension: saline 250 mL aliquots up to 20 mL/kg, SBP 100 or more, stop for overload, then consult",
         "Prednisolone for persistent wheeze if tolerated; fexofenadine only once the systemic signs have gone",
-        "Alone: adrenaline, oxygen and neb, the call, then the IV. With the crew: give each person a named job",
+        "Before the crew: adrenaline, oxygen and neb, the call, then the IV. With the crew: give each person a named job",
         "Beyond paramedic scope only on consult with the EOC Clinician or a SAAS Medical Officer"
       ] } }
     ] },
 
     { title: "Scenario variations", optional: true, collapsed: true, chip: "Optional", blocks: [
-      { box: { title: "1. Her voice goes hoarse", text: "At 1330 her voice changes and you hear stridor. Upper airway angioedema: nebulised adrenaline 5 mg in 5 mL, after the IM dose (CPG-004-P; SAAS app DMO-002). The principle calls early airway oedema rapidly developing airway compromise: consider early clinical support and MedSTAR via the EOC Clinician." } },
+      { box: { title: "1. Her voice goes hoarse", text: "At 1330 her voice changes and you hear stridor. Upper airway angioedema: nebulised adrenaline 5 mg in 5 mL, after the IM dose (CPG-004-P; SAAS app DMO-002). The principle calls early airway oedema rapidly developing airway compromise and says consider early clinical support: out here, call the EOC Clinician straight away (MedSTAR is arranged through them)." } },
       { box: { title: "2. She tires", text: "At 1340 she stops talking, her breathing slows and the SpO2 falls to 84%. IPPV with inline nebulisation, small tidal volumes and slow rates, allowing the chest to deflate (CPG-113-P). Update the EOC Clinician straight away." } },
       { box: { title: "3. Crackles at 1000 mL", text: "Before the fifth aliquot you hear new crackles at both bases and her breathing is worse. Stop the saline (CPG-004-P) and consult the EOC Clinician." } },
-      { box: { title: "4. A 6 year old", text: "The same reaction in a 20 kg child: IM adrenaline 200 microg (10 microg/kg), and you must request clinical support. Saline 10 mL/kg aliquots (200 mL) up to 20 mL/kg, aiming for SBP at the lower end of normal for age on the RDR chart; prednisolone 1 mg/kg up to 50 mg (CPG-004-P). Bronchospasm by CPG-114-P Asthma (Paediatric)." } }
+      { box: { title: "4. A 6 year old", text: "The same reaction in a 20 kg child: IM adrenaline 200 microg (10 microg/kg), and the guideline says you must request clinical support: out here there is none, so call the EOC Clinician straight away. Saline 10 mL/kg aliquots (200 mL) up to 20 mL/kg, aiming for SBP at the lower end of normal for age on the RDR chart; prednisolone 1 mg/kg up to 50 mg (CPG-004-P). Bronchospasm by CPG-114-P Asthma (Paediatric)." } }
     ] }
   ]
 };

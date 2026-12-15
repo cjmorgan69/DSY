@@ -74,10 +74,10 @@ function scene(t,i){
       txt(p[0],{x:x+w/2,y:y+113,"text-anchor":"middle","font-size":27,"font-weight":800,fill:hi?C.ink:"#fff"},gg);txt(p[1],{x:x+w/2,y:y+147,"text-anchor":"middle","font-size":24,fill:hi?C.ink:"#cfe7da"},gg)});
 
   if(i===0){
-    txt("Severe asthma,",{x:640,y:270,"text-anchor":"middle","font-size":96,"font-weight":800,"letter-spacing":"-3",opacity:rv(T,S[0].s,0.5)},g);
-    txt("on your own",{x:640,y:370,"text-anchor":"middle","font-size":96,"font-weight":800,"letter-spacing":"-3",opacity:rv(T,frac(0,0.5),0.5)},g);
-    el("rect",{x:640-220*rv(T,S[0].s+0.2,0.7),y:400,width:440*rv(T,S[0].s+0.2,0.7),height:7,rx:3.5,fill:C.gold},g);
-    badge(g,"Paramedic single responder",640,480,rv(T,S[1].s,0.5),"rgba(63,174,116,.55)");
+    txt("Severe asthma",{x:640,y:270,"text-anchor":"middle","font-size":96,"font-weight":800,"letter-spacing":"-3",opacity:rv(T,S[0].s,0.5)},g);
+    txt("PARAMEDIC FIRST RESPONSE",{x:640,y:360,"text-anchor":"middle","font-size":48,"font-weight":800,fill:C.gold,opacity:rv(T,S[1].s,0.5)},g);
+    el("rect",{x:640-220*rv(T,S[0].s+0.2,0.7),y:300,width:440*rv(T,S[0].s+0.2,0.7),height:7,rx:3.5,fill:C.gold},g);
+    badge(g,"A regional refresher",640,470,rv(T,frac(1,0.6),0.5),"rgba(63,174,116,.55)");
   }
   if(i===1){
     badge(g,"CTL-049: any one sign is enough",640,165,rv(T,S[2].s,0.5),"rgba(227,167,18,.5)");
@@ -86,7 +86,7 @@ function scene(t,i){
   }
   if(i===2){
     row(g,70,170,1140,90,"High-flow oxygen, sitting up",null,rv(T,S[0].s),C.mint);
-    row(g,70,280,1140,90,"Request clinical support: now",null,rv(T,S[1].s),C.gold);
+    row(g,70,280,1140,90,"No clinical support: call the EOC Clinician now",null,rv(T,S[1].s),C.gold);
     row(g,70,390,1140,90,"EOC: how far away is the crew?",null,rv(T,S[2].s),C.mint);
   }
   if(i===3){
@@ -127,7 +127,8 @@ function render(t){
   const last=TL.lines[TL.lines.length-1].end;
   if(t>last+0.3){const a=eo(pr(t,last+0.3,last+0.9));
     el("rect",{x:0,y:0,width:1280,height:720,fill:C.ink,opacity:a*.94});
-    txt("Severe asthma, on your own",{x:640,y:330,"text-anchor":"middle","font-size":64,"font-weight":800,opacity:a});
-    txt("SAAS CPG-113-P  ·  CTL-049  ·  DSY Training",{x:640,y:385,"text-anchor":"middle","font-size":26,opacity:a*.75});}
+    txt("Severe asthma",{x:640,y:300,"text-anchor":"middle","font-size":64,"font-weight":800,opacity:a});
+    txt("Paramedic First Response",{x:640,y:350,"text-anchor":"middle","font-size":34,"font-weight":700,fill:C.gold,opacity:a});
+    txt("SAAS CPG-113-P  ·  CTL-049  ·  DSY Training",{x:640,y:400,"text-anchor":"middle","font-size":26,opacity:a*.75});}
 }
 </script>

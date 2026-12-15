@@ -6,7 +6,7 @@
      3 sign-in gate    every page loads /shared/gate.js first, unless it is on the OPEN list below
      4 topics          hub/topics.js entries point at real modules, walk-throughs, stations, decks, MDT and PCR jobs
      5 walk-throughs   each converted walk-through has a hub topic, a PCR job, a related.js line and a card on /ao/
-                       (studentOnly paramedic single responder walk-throughs: a related.js line only)
+                       (studentOnly self-directed paramedic walk-throughs: a related.js line only)
      6 microlearning   every module folder is on a list in modules.js and the other way round
      7 case nights     each case-night deck ends with a feedback slide
      8 search index    shared/search-index.js matches the pages (fix: node .claude/tools/stamp.js) */
@@ -26,6 +26,11 @@ const OPEN = [
   "microlearning/index.html", "microlearning/paramedic/index.html", "microlearning/rn/index.html",
   "microlearning/tbi/index.html", "microlearning/crush/index.html", "microlearning/faint-or-fit/index.html",
   "microlearning/asthma-copd/index.html", "microlearning/asthma-copd-ed/index.html", "microlearning/sepsis-nursing/index.html",
+  /* Paramedic First Response, open to paramedics without a DSY account (owner, 15 Dec 2026) */
+  "microlearning/stroke-p/index.html", "microlearning/dehydration-p/index.html", "microlearning/acpo-p/index.html",
+  "modules/stroke-p/index.html", "modules/dehydration-p/index.html", "modules/acpo-p/index.html",
+  "microlearning/severe-asthma/index.html", "modules/severe-asthma-p/index.html", "modules/anaphylaxis-p/index.html",
+  "microlearning/motorcycle-trauma/index.html", "modules/motorcycle-trauma-p/index.html",
   "feedback/index.html", "userguides/rosters/index.html", "userguides/start/index.html", "tools/roster-share/index.html",
   /* own sign-in (Supabase or Apps Script) */
   "training/index.html", "teams/index.html", "region/index.html", "dispatch/index.html", "course/index.html"
@@ -95,6 +100,11 @@ for (const w of walks) {
     continue;
   }
   const url = "/modules/" + w + "/", t = topics.find(x => x.walk && decodeURIComponent(x.walk) === url);
+  // self-directed Paramedic First Response walk-throughs (studentOnly): no hub topic, PCR job or /ao/ card, only related.js
+  if (exists("modules/" + w + "/content.js") && /\bstudentOnly:\s*true/.test(read("modules/" + w + "/content.js"))) {
+    if (!relatedText.includes(url)) bad("walk-throughs", url + " has no line in related.js");
+    continue;
+  }
   if (!t) bad("walk-throughs", url + " has no topic in hub/topics.js");
   else if (!t.pcr) bad("walk-throughs", url + " has no PCR job set on its topic");
   if (!relatedText.includes(url)) bad("walk-throughs", url + " has no line in related.js");

@@ -1,5 +1,6 @@
-/* Multi-trauma at the roadside: single paramedic responder. Content only: the layout lives in ../shared/module.js.
-   Paramedic single responder theme (.claude/status/paramedic-solo.md), built 15 Dec 2026.
+/* Multi-trauma at the roadside: Paramedic First Response. Content only: the layout lives in ../shared/module.js.
+   Built 15 Dec 2026 as "paramedic single responder"; brought into Paramedic First Response the same day (owner;
+   .claude/status/paramedic-first-response.md).
    Sources (all exported 31.08.2026 from the SAAS Clinical app; the guidelines show no review date):
      CPG-133-P Severe Haemorrhage - P v1.1 (30 June 2021)
      CPG-157-P Chest Trauma - P v1.0 (30 May 2023)
@@ -18,13 +19,13 @@
    Traumatic or Hypoxic Brain Injury - ICP v6.1, CPPRO-034 Finger Thoracostomy v1.0 (review date 2025 passed).
    Doses not in the guideline text (TXA single dose, IN fentanyl 180 microg as 0.3 mL per nostril, the 25-50 microg IV
    fentanyl range) are from the SAAS app dose table. Eyre Peninsula notification (local hospital or trauma bypass,
-   MedSTAR via the EOC) is the owner's local arrangement, as in the TBI module. The "Working alone" box, the worked
+   MedSTAR via the EOC) is the owner's local arrangement, as in the TBI module. The "only paramedic" box, the worked
    example and the quiz are written by DSY for the owner to review. */
 var M = window.MODULE = {
   flow: true,
   draft: false,
-  title: "Multi-trauma: alone at the roadside",
-  subtitle: "Paramedic microlearning: single responder",
+  title: "Multi-trauma: Paramedic First Response",
+  subtitle: "Paramedic microlearning: Paramedic First Response",
   headline: "Bleeding, a chest and a head: three guidelines, one patient, one paramedic",
   lead: "A motorcyclist hits a tree on a country road. You are the only paramedic for the whole job: there is no paramedic backup, and the transport crew are volunteer AOs or ARs. This module puts the paramedic trauma guidelines side by side: damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain, and what to hand to the crew.",
   minutes: 25,
@@ -43,15 +44,15 @@ var M = window.MODULE = {
     "Also used: CPG-137-P Universal Care and Life Support v1.1, CPG-181-P Prolonged Care v1.0, CTL-042 Major Trauma Tool, CTL-069 Secondary Survey Aide Memoire, and CPPRO-004, -024, -027, -037 and -045. CPPRO-024 (review date March 2023), CPPRO-027 and CPPRO-037 (review date April 2026) are past their review dates: check the SAAS Clinical app for newer versions.",
     "The TXA single dose, the IN fentanyl 180 microg (0.3 mL per nostril) and the IV fentanyl 25 to 50 microg range are from the SAAS Clinical app dose table. The guidelines give the rest.",
     "ICP content is shown so a paramedic knows what clinical support adds. It is not paramedic scope: any ICP treatment happens only on consult with the EOC Clinician or a SAAS Medical Officer.",
-    "Eyre Peninsula notification (local hospital or trauma bypass, MedSTAR via the EOC) is the DSY lead instructor's local arrangement. The \"Working alone\" box, the worked example and the quiz are written by DSY."
+    "Eyre Peninsula notification (local hospital or trauma bypass, MedSTAR via the EOC) is the DSY lead instructor's local arrangement. The \"only paramedic\" box, the worked example and the quiz are written by DSY."
   ],
 
   panels: [
     { title: "Introduction", open: true, blocks: [
-      { video: { src: "intro.mp4?v=2", poster: "intro-poster.jpg?v=2", title: "Multi-trauma: alone at the roadside" } },
+      { video: { src: "intro.mp4?v=3", poster: "intro-poster.jpg?v=3", title: "Multi-trauma: Paramedic First Response" } },
       { text: "Multi-trauma gives you competing priorities. The bleeding wants a low blood pressure. The head injury wants a high one. The chest may need a needle. The spine wants you to move slowly, and the bleeding wants you to move fast." },
       { text: "Each SAAS guideline answers its own question. This module shows where they meet, and what the guidelines say to do when they pull in different directions." },
-      { text: "Working alone adds one more layer: you are the only paramedic from the first minute to the handover, and probably after it. Until the volunteer AO or AR crew arrive you have two hands; after that you have helpers, not another paramedic. Decide early what only you can do (IV access, TXA, a needle thoracostomy, opioids) and what the AO crew can take over." },
+      { text: "Being the only paramedic adds one more layer: you are the only paramedic from the first minute to the handover, and probably after it. Until the volunteer AO or AR crew arrive you have two hands; after that you have helpers, not another paramedic. Decide early what only you can do (IV access, TXA, a needle thoracostomy, opioids) and what the AO crew can take over." },
       { box: { title: "Request clinical support early", tone: "warn", items: [
         "CPG-133-P: request clinical support for severe haemorrhage",
         "CPG-144-P: consider clinical support, for example ICP or MedSTAR, and an EOC Clinician consult",
@@ -252,8 +253,8 @@ var M = window.MODULE = {
       ] } }
     ] },
 
-    { title: "Working alone", blocks: [
-      { text: "Written by DSY for the single responder theme, from the guidelines above. Check it with your lead instructor and your local arrangements." },
+    { title: "The only paramedic", blocks: [
+      { text: "Written by DSY for the Paramedic First Response theme, from the guidelines above. Check it with your lead instructor and your local arrangements." },
       { boxes: [
         { title: "Before the crew arrive: only what saves life", items: [
           "Dynamic risk assessment: traffic, the bike, fuel, the weather, the light. Get a bystander to warn traffic if it is safe",

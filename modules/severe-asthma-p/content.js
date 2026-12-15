@@ -1,20 +1,21 @@
-/* Severe asthma - paramedic single responder walk-through (Nadia, 31). Content only: the layout lives in
+/* Severe asthma - Paramedic First Response walk-through (Nadia, 31). Content only: the layout lives in
    /microlearning/shared/module.js. Student version only (studentOnly: no Facilitator / Student switch); each break
    point has a "Compare your thinking" button that shows the expected reasoning and teaching points.
-   Built 15 Dec 2026 for the paramedic single responder theme (.claude/status/paramedic-solo.md) from SAAS
+   Built 15 Dec 2026 as "paramedic single responder", brought into Paramedic First Response the same day (owner;
+   .claude/status/paramedic-first-response.md), from SAAS
    CPG-113-P Asthma (Adult) - P v3.0 (16 June 2022), CTL-049 Asthma Severity Classification, CPG-181-P Prolonged
    Care - P v1.0, the SAAS Clinical app dose table, and CPG-113-ICP for awareness only. The patient, story, places,
    timings, observations, crew names and EOC and EOC Clinician lines are a training scenario written by DSY. */
 window.MODULE = {
   flow: true,
   scenario: true,
-  studentOnly: true,                  // self-directed: no facilitator version (paramedic single responder theme)
+  studentOnly: true,                  // self-directed: no facilitator version (Paramedic First Response theme)
   expectedTitle: "What a paramedic would do",
   draft: false,
-  title: "Severe asthma - P",
-  subtitle: "Walk-through scenario: paramedic single responder, AO crew for transport",
+  title: "Severe asthma - Paramedic First Response",
+  subtitle: "Walk-through scenario: Paramedic First Response, AO crew for transport",
   headline: "Nadia, 31: severe asthma on a farm south of Cowell, 2312",
-  lead: "You're the only paramedic for a long way. A young woman with asthma can't get her breath, and the volunteer AO crew is 15 minutes behind you. Work through nine break points on your own: grade it, treat it, hand jobs to the crew, and get her to hospital.",
+  lead: "You're the paramedic, first on scene in the response vehicle. A young woman with asthma can't get her breath, and the volunteer AO crew is 15 minutes behind you: you'll travel with them. Work through nine break points: grade it, treat it, hand jobs to the crew, and get her to hospital.",
   minutes: 40,
 
   protocol: {
@@ -32,8 +33,8 @@ window.MODULE = {
     { title: "Overview", blocks: [
       { box: { title: "Learning objectives", items: [
         "Grade asthma from the doorway with the severity table (CTL-049): any one sign is enough",
-        "Give the severe asthma treatment in CPG-113-P on your own, in a sensible order",
-        "Request early clinical support, and know what the ICP guideline adds and that it needs a consult",
+        "Give the severe asthma treatment in CPG-113-P before the crew arrives, in a sensible order",
+        "Call the EOC Clinician early (there's no clinical support to request), and know what the ICP guideline adds and that it needs a consult",
         "Recognise life-threatening asthma and act: continuous salbutamol, IM adrenaline, saline to 20 mL/kg",
         "Ventilate a life-threatening asthmatic the way the guideline says: inline neb, small, slow, let the chest empty",
         "Use the volunteer AO crew well: one clear job each",
@@ -47,14 +48,14 @@ window.MODULE = {
         "Phone for the EOC and EOC Clinician"
       ] } },
       { box: { title: "Resources tonight (DSY)", items: [
-        "You: the single paramedic responder, in a response vehicle from Cowell. No stretcher",
+        "You: the paramedic, first response in a response vehicle from Cowell. No stretcher. You'll travel in with the crew",
         "AO crew CW181 (Cowell, night): paged with you, about 15 minutes behind you",
         "Cowell hospital: about 25 minutes from the farm",
-        "Clinical support: requested through the EOC. The nearest ICP is more than an hour away tonight",
-        "EOC Clinician: by phone"
+        "Clinical support: none in Paramedic First Response",
+        "EOC Clinician: by phone, for advice"
       ] } },
       { box: { title: "The paramedic guideline in one look (CPG-113-P)", tone: "warn", items: [
-        "Severe: high-flow oxygen; request early clinical support; neb salbutamol 15 mg and ipratropium 500 microg (salbutamol prn, ipratropium every 20 min, total max 3); prednisolone 50 mg if tolerated and none in 24 hrs; treat as life-threatening if no better; transport and notify",
+        "Severe: high-flow oxygen; request early clinical support (out here, the EOC Clinician for advice); neb salbutamol 15 mg and ipratropium 500 microg (salbutamol prn, ipratropium every 20 min, total max 3); prednisolone 50 mg if tolerated and none in 24 hrs; treat as life-threatening if no better; transport and notify",
         "Life-threatening: high-flow oxygen; early clinical support; continuous salbutamol (IPPV: inline, small volumes, slow rates, let the chest deflate); ipratropium 500 microg every 20 min (max 3); consider IM adrenaline 500 microg every 5 min prn and IV saline 250 mL aliquots up to 20 mL/kg (consult if more); priority transport and notify"
       ] } }
     ] },
@@ -66,22 +67,22 @@ window.MODULE = {
         "Known asthmatic. Ventolin \"isn't working\". Can't talk on the phone: the partner is calling",
         "Farmhouse, gravel drive, gate open. Partner will put the outside lights on"
       ] } },
-      { breakpoint: { title: "On the road, alone", type: "Planning",
+      { breakpoint: { title: "On the road", type: "Planning",
         prompts: ["What are you expecting? What's the worst case?", "What do you want from the EOC while you drive?", "What do you take in from the vehicle first?"],
         expected: [
           "A reliever that isn't working and a patient who can't talk on the phone: plan for severe or life-threatening asthma",
-          "Ask the EOC for CW181's ETA and tell them it's likely severe asthma. Flag that you may need clinical support: you'll request it as soon as you've graded her",
+          "Ask the EOC for CW181's ETA and tell them it's likely severe asthma. Ask for the EOC Clinician to call you as soon as you've graded her",
           "First in: oxygen, the neb kit with salbutamol and ipratropium, the monitor. Adrenaline, IV kit and the BVM in the bag too",
           "You have no stretcher: the crew brings the carry chair and stretcher"
         ],
-        teaching: ["The drive is your only planning time. With no partner, say the plan out loud to yourself", "Tell the crew early what it is, so they come ready to carry, not walk, the patient"],
+        teaching: ["The drive is your only planning time. With no partner yet, say the plan out loud to yourself", "Tell the crew early what it is, so they come ready to carry, not walk, the patient"],
         teachingNote: "General teaching (DSY).",
         realJob: "In the regions you're often the first and only clinician for a while. A one-line message to the EOC from the road (likely severe asthma, ETA of the crew please) costs nothing and buys time later.",
         decisions: [{ q: "What's the most useful thing to tell the EOC on the way?", options: [
           "Nothing until you've seen her",
-          "Likely severe asthma: what's the crew's ETA, and you may need clinical support",
+          "Likely severe asthma: what's the crew's ETA, and you'll want the EOC Clinician",
           "Cancel the AO crew until you know more" ], answer: 1,
-          why: "Severe and life-threatening asthma both call for early clinical support (CPG-113-P). Flagging it early, and knowing when the crew will arrive, shapes everything you do in the first 15 minutes." }]
+          why: "Severe and life-threatening asthma both call for early clinical support (CPG-113-P). Out here there is none, so line up the EOC Clinician (regional context, lead instructor). Flagging it early, and knowing when the crew will arrive, shapes everything you do in the first 15 minutes." }]
       } }
     ] },
 
@@ -113,29 +114,29 @@ window.MODULE = {
     ] },
 
     { title: "The first five minutes", blocks: [
-      { text: "You're on your own with Nadia and Liam. The crew is about 15 minutes away." },
+      { text: "It's you, Nadia and Liam until the crew arrives, about 15 minutes away." },
       { breakpoint: { title: "What goes on first?", type: "Treatment",
         prompts: ["What do you do in the first two minutes?", "What's the neb dose?", "Who do you call, and when?"],
         expected: [
           "High-flow oxygen, through a neb mask: nebulised salbutamol 15 mg (three 5 mg nebules) and ipratropium 500 microg, running by 2338",
-          "Request early clinical support through the EOC now, at 2337, as soon as she's graded severe",
+          "Ask the EOC for the EOC Clinician now, at 2337, as soon as she's graded severe: the guideline's early clinical support, and there's none out here",
           "Keep her upright. Monitor on while the neb runs. Liam can find her inhalers and her asthma plan",
           "Write down the times: ipratropium 1 at 2338 means the next is due at 2358"
         ],
-        teaching: ["Severe asthma is 15 mg of salbutamol, not 5 mg", "Clinical support is requested early, not after the treatment fails"],
+        teaching: ["Severe asthma is 15 mg of salbutamol, not 5 mg", "The EOC Clinician is called early, not after the treatment fails"],
         teachingNote: "CPG-113-P; the order of tasks is a DSY suggestion.",
-        realJob: "Alone, the neb is your best friend: once it's running, it treats her while you make the call and set up the monitor.",
+        realJob: "Before the crew arrives, the neb is your best friend: once it's running, it treats her while you make the call and set up the monitor.",
         decisions: [
           { q: "Which neb do you give Nadia first?", options: ["Salbutamol 5 mg and ipratropium 500 microg", "Salbutamol 15 mg and ipratropium 500 microg", "Salbutamol 15 mg on its own"], answer: 1,
             why: "Severe asthma (CPG-113-P): nebulised salbutamol 15 mg and ipratropium 500 microg, with high-flow oxygen. 5 mg is the moderate dose." },
-          { q: "When do you request clinical support?", options: ["Now, as soon as she's graded severe", "If the first neb doesn't work", "When the crew arrives"], answer: 0,
-            why: "CPG-113-P: request early clinical support for severe and life-threatening asthma. Out here it may be a long way off, so ask early." }
+          { q: "When do you call the EOC Clinician?", options: ["Now, as soon as she's graded severe", "If the first neb doesn't work", "When the crew arrives"], answer: 0,
+            why: "CPG-113-P: request early clinical support for severe and life-threatening asthma. In Paramedic First Response there is none, so call the EOC Clinician early for advice (regional context, lead instructor)." }
         ],
         cards: [{ q: "How many 5 mg/2.5 mL salbutamol nebules make 15 mg?", a: "Three (SAAS app, DMO-028)." }]
       } },
       { box: { title: "The EOC, 2340 (DSY)", items: [
         "CW181 is 12 minutes away",
-        "Clinical support: the nearest ICP is more than an hour away tonight. The EOC Clinician will call you"
+        "The EOC Clinician will call you back"
       ] } }
     ] },
 
@@ -214,7 +215,7 @@ window.MODULE = {
     { title: "The EOC Clinician", blocks: [
       { text: "2356. The EOC Clinician calls back while the crew gets the stretcher in. You give a short ISBAR." },
       { box: { title: "The EOC Clinician (DSY)", items: [
-        "\"Thanks. Agree, life-threatening asthma. The nearest ICP can't get to you quickly, so don't wait on scene.\"",
+        "\"Thanks. Agree, life-threatening asthma. Don't wait on scene.\"",
         "\"Priority to Cowell hospital, and notify them. I'll talk to MedSTAR about what happens from there.\"",
         "\"Keep going with your guideline. Call me before the saline goes past 20 mL/kg, or if anything changes.\""
       ] } },
@@ -222,12 +223,12 @@ window.MODULE = {
         prompts: ["What would an ICP give Nadia that you can't?", "Can you give magnesium because she's this sick?", "What do you repeat back to the EOC Clinician?"],
         expected: [
           "The ICP guideline (CPG-113-ICP) adds IV hydrocortisone 250 mg, IV or IO magnesium 10 mmol over 20 minutes, and an IV or IO adrenaline infusion",
-          "Those are ICP treatments. A paramedic gives them only on consult with the EOC Clinician or a SAAS Medical Officer. It's fine to ask; it's not fine to give them on your own",
+          "Those are ICP treatments. A paramedic gives them only on consult with the EOC Clinician or a SAAS Medical Officer. It's fine to ask; it's not fine to give them without the consult",
           "Repeat back: priority to Cowell, notify them, call before 1300 mL of saline or if anything changes"
         ],
-        teaching: ["Knowing the ICP options helps you ask the right question early", "Repeat consult advice back, and write down who advised what, and when"],
+        teaching: ["Knowing the ICP options helps you ask the EOC Clinician the right question early", "Repeat consult advice back, and write down who advised what, and when"],
         teachingNote: "CPG-113-ICP (awareness only) and the theme rule; the consult lines are DSY-written.",
-        realJob: "When help is an hour away, the phone is your clinical support. Be ready with the dose times, the obs trend and the weight.",
+        realJob: "Out here, the EOC Clinician on the phone is your advice. Be ready with the dose times, the obs trend and the weight.",
         decisions: [{ q: "You know magnesium helps severe asthma. What's right?", options: [
           "It's in the asthma guideline, so draw it up and give it",
           "It's ICP scope: raise it on the consult, and give it only if the EOC Clinician or a SAAS Medical Officer advises it",
@@ -278,12 +279,17 @@ window.MODULE = {
         realJob: "Write the times as you go. At handover you won't remember 2354 from 2358.",
         decisions: [{ q: "Which is the most important thing to include?", options: ["Her address", "Every medicine with its dose and time, and that ipratropium is at its max", "The road conditions"], answer: 1,
           why: "The hospital decides its next doses from yours. Ipratropium has had its 3 doses, and they need the adrenaline and steroid times (DSY)." }]
-      } }
+      } },
+      { box: { title: "After handover (DSY)", items: [
+        "The doctor asks you to stay: one doctor and two nurses, an asthmatic still needing assisted breaths, and MedSTAR still on the way",
+        "Tell the EOC you're staying to help with Nadia's ongoing care and the MedSTAR handover. CW181 can go back in service",
+        "Use any guideline Nadia needs, not just the asthma one, and keep anything beyond your scope on consult"
+      ] } }
     ] },
 
     { title: "Debrief", blocks: [
       { box: { title: "Think back (DSY)", items: [
-        "When did you request clinical support? Could it have been sooner?",
+        "When did you call the EOC Clinician? Could it have been sooner?",
         "Were the drugs and kit for the next step out before you needed them?",
         "How did you use Pat and Shaun? What would you change?",
         "What would you have done if she'd had hives and swelling? (Anaphylaxis guideline, CPG-004-P: early adrenaline)",
@@ -292,7 +298,7 @@ window.MODULE = {
       { table: { title: "The time line (DSY)", table: { head: ["Time", "What"], rows: [
         ["2312", "Paged with CW181"],
         ["2334", "On scene: severe (words only, SpO2 91% in air)"],
-        ["2337", "Early clinical support requested"],
+        ["2337", "EOC Clinician call requested"],
         ["2338", "Oxygen; neb salbutamol 15 mg and ipratropium 500 microg (1)"],
         ["2343", "Prednisolone 50 mg; salbutamol 15 mg again"],
         ["2348", "Life-threatening: continuous salbutamol"],
@@ -309,7 +315,7 @@ window.MODULE = {
         ["0030", "Handover at Cowell hospital"]
       ] } } },
       { links: [
-        { label: "Back to the module: Severe asthma, on your own", href: "/microlearning/severe-asthma/" }
+        { label: "Back to the module: Severe asthma: Paramedic First Response", href: "/microlearning/severe-asthma/" }
       ] }
     ] }
   ]

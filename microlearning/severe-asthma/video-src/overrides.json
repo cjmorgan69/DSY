@@ -1,91 +1,91 @@
 {
- "_comment": "Sentence number (1-based) -> [silence_start, silence_end] it ends at, from the ElevenLabs word timings. Narration is two takes (Mark, eleven_v4) joined with 0.6 s of silence (take 1 = scenes 1-4, 42.6 s).",
+ "_comment": "Sentence number (1-based) -> [silence_start, silence_end] it ends at, from the ElevenLabs word timings. Narration is two takes (Mark, eleven_v4) joined with 0.6 s of silence (take 1 = scenes 1-4, 42.6 s). Re-take 15 Dec 2026 (Paramedic First Response): sentences 1-2 and 7 from a new 9.1 s take (134 credits, -23.2 LUFS raw, +4 dB with alimiter limit 0.7 level=false), spliced at pauses into the audio of the earlier video (-19.2 LUFS); then 1.2 s of silence after sentence 2 to hold the title card; the new joined narration is 91.0 s, -19.6 LUFS, peak -2.4 dBFS. Times after the splice shifted by -1.13 s (sentences 3-6) and +1.12 s (8-22).",
  "1": [
-  2.2,
-  2.4
+  1.22,
+  1.75
  ],
  "2": [
-  4.4,
-  4.64
+  4.35,
+  4.71
  ],
  "3": [
-  10.72,
-  10.96
+  10.79,
+  11.03
  ],
  "4": [
-  15.8,
-  16.0
+  15.87,
+  16.07
  ],
  "5": [
-  19.68,
-  20.08
+  19.75,
+  20.15
  ],
  "6": [
-  21.84,
-  22.0
+  21.77,
+  22.11
  ],
  "7": [
-  25.36,
-  25.52
+  27.51,
+  27.81
  ],
  "8": [
-  27.84,
-  28.24
+  30.16,
+  30.56
  ],
  "9": [
-  32.64,
-  32.8
+  34.96,
+  35.12
  ],
  "10": [
-  38.16,
-  38.48
+  40.48,
+  40.8
  ],
  "11": [
-  42.62,
-  43.206
+  44.94,
+  45.526
  ],
  "12": [
-  47.366,
-  47.606
+  49.686,
+  49.926
  ],
  "13": [
-  53.206,
-  53.606
+  55.526,
+  55.926
  ],
  "14": [
-  58.526,
-  58.726
+  60.846,
+  61.046
  ],
  "15": [
-  60.246,
-  60.406
+  62.566,
+  62.726
  ],
  "16": [
-  62.326,
-  62.486
+  64.646,
+  64.806
  ],
  "17": [
-  64.486,
-  64.886
+  66.806,
+  67.206
  ],
  "18": [
-  70.486,
-  70.726
+  72.806,
+  73.046
  ],
  "19": [
-  75.486,
-  75.686
+  77.806,
+  78.006
  ],
  "20": [
-  80.926,
-  81.126
+  83.246,
+  83.446
  ],
  "21": [
-  83.446,
-  83.846
+  85.766,
+  86.166
  ],
  "22": [
-  86.446,
-  86.726
+  88.766,
+  89.046
  ]
 }

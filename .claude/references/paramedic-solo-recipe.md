@@ -1,5 +1,14 @@
 # Building a paramedic single-responder topic
 
+> **Superseded (owner, 15 Dec 2026): this theme is now Paramedic First Response.** Read
+> `.claude/status/paramedic-first-response.md` and `.claude/references/paramedic-first-response-recipe.md` and follow
+> their rules: the paramedic may well travel with the transporting AO/AR crew, there is NO clinical support to request
+> (the EOC Clinician for advice on any job), guidelines may overlap, the local hospital may want help with ongoing care
+> and retrieval, ICP treatment only on consult, pages open (no sign-in), and do not write "on your own", "single
+> responder", "highest clinical level" or "where you add value". The severe asthma and anaphylaxis pages below were
+> brought into the theme on 15 Dec 2026 (PR #431). This file is kept for its build history.
+
+
 For the theme in `.claude/status/paramedic-solo.md` (owner, 15 Dec 2026). Lighter than the AO recipe
 (`new-topic-recipe.md`): no facilitator version, no MDT job, no PCR case card, no AR version, no stations or deck
 unless the owner asks.

@@ -132,7 +132,7 @@ working in before changing anything there; do not load them all.
 | `rosters.md` | Roster Apps Script backend and the decisions for the Supabase roster move |
 | `ar-course.md` | Ambulance Responder course page, bookings, Day 6 stations and slides |
 | `tools.md` | Obstetric companion, treatment simulator |
-| `paramedic-solo.md` | Paramedic single responder (regional) theme: rules, open questions, suggested order |
+| `paramedic-first-response.md` | Paramedic First Response (regional) theme: rules, open questions, suggested order |
 | `vehicle-check.md` | Vehicle check app (`/vehicle-check/`), FRM-384 checklist data, stock-to-order list, Supabase tables |
 
 What exists for each topic (module, walk-through, MDT job, customiser, stations, PCR job, slides) is listed in
@@ -247,7 +247,24 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   Owner: PPH story and station cards OK (7 Dec 2026); ending C carbetocin given under consult, and the module and
   stations keep teaching it (15 Dec 2026; live, PR #429). Owner approved (6 Dec 2026): surnames Westbrook, Marlowe, Whitfield, Ashdown; the "ARs likewise" wording; crew
   plans in the ambulance endings, newborn DSY content, Cleve as closest ED, the CPP-035-AR BGL flag, cardiac arrest scope.
-- Paramedic single responder theme (15 Dec 2026): paramedic guidelines, regional single responder with AO/AR crew
+- Paramedic First Response theme (15 Dec 2026; first called "single responder"): paramedic guidelines brought into the
+  regional context, self-directed (student pages only), no MDT or case cards. Owner's rules: the paramedic is the
+  highest clinical level, may well travel with the transporting AO/AR crew, there is NO clinical support to request,
+  the EOC Clinician can be used for advice on any job, guidelines may overlap, the local hospital may want help with ongoing care and retrieval, ICP treatment only on EOC Clinician / SAAS Medical Officer
+  consult; each topic is a refresher of the key interventions and treatments. Notes
+  `.claude/status/paramedic-first-response.md`, recipe `.claude/references/paramedic-first-response-recipe.md`. Intro
+  videos in Mark - Natural Conversations (`UgBBYS2sOqTuMpoF3BR0`, `paramedic_first_response` in `voice.json`), AO green.
+  First topic Stroke (15 Dec 2026): module `/microlearning/stroke-p/` with video, student-only walk-through
+  `/modules/stroke-p/` (Heather, 67, Cleve). Second topic Nausea, vomiting and dehydration (15 Dec 2026): module
+  `/microlearning/dehydration-p/` with video, walk-through `/modules/dehydration-p/` (Val, 78, near Wudinna, 44 degrees).
+  Third topic Acute pulmonary oedema with CPAP on consult (15 Dec 2026): module `/microlearning/acpo-p/` with video,
+  walk-through `/modules/acpo-p/` (Barry, 74, Tumby Bay). All three on a branch, not merged (PR #431). Owner (15 Dec 2026): open, no sign-in;
+  a heading on `/microlearning/paramedic/`, a "Paramedics and nurses" tile on the main page and an "Other clinicians"
+  row on Learn on your own; RN modules to follow the same way. Lessons added (15 Dec 2026, before the merge).
+  Severe asthma (module + walk-through, Nadia) and the anaphylaxis walk-through (Leah), first built by other sessions as
+  "single responder" (next bullet), brought into the theme with the same rules and opened (owner, 15 Dec 2026; PR #431);
+  multi-trauma (merged from PR #434) brought in the same way (lessons added; its MedSTAR clinical support kept, owner asked whether to align). The old notes `paramedic-solo.md` and its recipe point here now.
+- Paramedic single responder theme (15 Dec 2026; now part of Paramedic First Response, above): paramedic guidelines, regional single responder with AO/AR crew
   backup for transport, self-directed (student pages only), no MDT or case cards, ICP awareness with treatment only on
   EOC Clinician / SAAS Medical Officer consult. Notes `.claude/status/paramedic-solo.md`, recipe
   `.claude/references/paramedic-solo-recipe.md`. Intro videos in Mark - Natural Conversations (owner, 15 Dec 2026;
@@ -257,7 +274,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   (Leah, 43; live, PR #435, merged 15 Dec 2026); no module yet.
   Multi-trauma, motorcycle v tree: module `/microlearning/motorcycle-trauma/` and student-only walk-through
   `/modules/motorcycle-trauma-p/` (Matt, 29, west of Tumby Bay; the only paramedic for the whole job, TB81 AO/AR crew);
-  intro video by Mark. Live (PR #434, merged 15 Dec 2026); not yet lessons.
+  intro video by Mark. Live (PR #434, merged 15 Dec 2026); brought into Paramedic First Response on PR #431 (video re-cut, lessons added).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

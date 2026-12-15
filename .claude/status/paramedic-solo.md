@@ -1,5 +1,14 @@
 # Paramedic single responder (regional) theme
 
+> **Superseded (owner, 15 Dec 2026): this theme is now Paramedic First Response.** Read
+> `.claude/status/paramedic-first-response.md` and `.claude/references/paramedic-first-response-recipe.md` and follow
+> their rules: the paramedic may well travel with the transporting AO/AR crew, there is NO clinical support to request
+> (the EOC Clinician for advice on any job), guidelines may overlap, the local hospital may want help with ongoing care
+> and retrieval, ICP treatment only on consult, pages open (no sign-in), and do not write "on your own", "single
+> responder", "highest clinical level" or "where you add value". The severe asthma and anaphylaxis pages below were
+> brought into the theme on 15 Dec 2026 (PR #431). This file is kept for its build history.
+
+
 Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-recipe.md`. Built so far: severe asthma
 (module and walk-through, live, PR #432; intro video, PR #433; see below) the anaphylaxis walk-through (live, PR #435; next section) and multi-trauma, motorcycle v tree
 (module and walk-through, live, PR #434; below).

@@ -1,0 +1,43 @@
+{
+ "_note": "CPG-001-P Acute Cardiogenic Pulmonary Oedema - P v4.2, CPG-028-ICP v5.5 (CPAP criteria, ICP awareness), CPPRO-014 CPAP v1.0. Paramedic First Response: Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0) on eleven_v4, no prompt prefix, two takes (scenes 1-4, 5-8). Captions use the text here; the text sent to the voice spells initialisms out and says CPAP as \"See-pap\" (see tools/video/voice.json, paramedic_first_response).",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Acute pulmonary oedema. Paramedic First Response.",
+    "Woken at night, sitting bolt upright, and drowning."
+  ] },
+  { "head": "Universal care", "sentences": [
+    "Start with universal care. Sit them up. Oxygen. And a 12 lead.",
+    "Morphine and IV fluids aren't recommended."
+  ] },
+  { "head": "GTN", "sentences": [
+    "Then GTN. 300 micrograms under the tongue, every 5 minutes as needed.",
+    "Only if the systolic is 100 or more, and their conscious state is adequate.",
+    "Ask about erectile dysfunction tablets. Sildenafil, vardenafil or avanafil in the last 24 hours? Tadalafil in the last 48? No GTN.",
+    "And get the ECG and a manual BP every 3 minutes running first."
+  ] },
+  { "head": "CPAP on consult", "sentences": [
+    "The guideline asks for early clinical support for CPAP. Out here, there isn't any.",
+    "CPAP is intensive care paramedic scope. So it's a consult with the EOC Clinician.",
+    "Have it ready. A systolic of 120 or more. Awake, and able to work with the mask. And no contraindications."
+  ] },
+  { "head": "Not CPAP if", "sentences": [
+    "Not if they're vomiting. Not with a pneumothorax, chest trauma, or cardiogenic shock. And not if they're unconscious."
+  ] },
+  { "head": "Setting it up", "sentences": [
+    "Start at 8 litres. That's about 5 centimetres of water.",
+    "For pulmonary oedema, go to 12 litres. About 10.",
+    "Never the high flow meter. It can push 25.",
+    "Need more GTN? Release the lower straps and lift the mask."
+  ] },
+  { "head": "On the road", "sentences": [
+    "Systolic under 100? Take the CPAP off.",
+    "You'll often travel with the crew. Keep them sitting up the whole way.",
+    "The guideline's destinations are for Adelaide. Ask the EOC Clinician where to go.",
+    "And the hospital may want your help after handover."
+  ] },
+  { "head": "ICP and practice", "sentences": [
+    "Intensive care paramedics add an IV GTN infusion. Anything beyond your scope is on consult with the EOC Clinician or a Medical Officer.",
+    "Try the checker on this page."
+  ] }
+ ]
+}

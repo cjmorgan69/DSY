@@ -1,0 +1,44 @@
+{
+ "_note": "CPG-011-P Fluid Resuscitation in Medical Emergencies - P v3.2, CPG-016-P Nausea and Vomiting - P v6.1, CPG-143-P Sepsis (Adult) - P v2.0 (overlap only). Paramedic First Response: Mark - Natural Conversations (UgBBYS2sOqTuMpoF3BR0) on eleven_v4, no prompt prefix, two takes (scenes 1-4, 5-8). Captions use the text here; the text sent to the voice spells initialisms out and says mL as \"mils\" (see tools/video/voice.json, paramedic_first_response).",
+ "lines": [
+  { "head": "Introduction", "sentences": [
+    "Nausea, vomiting and dehydration. Paramedic First Response.",
+    "A hot day. A patient who can't keep anything down. And a low blood pressure."
+  ] },
+  { "head": "Cause first", "sentences": [
+    "Start with universal care. Then ask why they're hypotensive.",
+    "A bleed? That's the severe haemorrhage guideline. Sepsis? The sepsis guideline.",
+    "A primary cardiac cause isn't covered by the fluid guideline at all.",
+    "Symptomatic dehydration with hypotension? That's the general approach to fluids."
+  ] },
+  { "head": "Fluids", "sentences": [
+    "For adults, saline in 250 mL aliquots, up to 20 mL per kilo.",
+    "Reassess after each one. Signs of fluid overload? Stop.",
+    "For children, 10 mL per kilo aliquots, no more than 250 each, up to 20 mL per kilo.",
+    "20 mL per kilo and no better? Consult the EOC Clinician."
+  ] },
+  { "head": "From the heat", "sentences": [
+    "If the heat's the cause, cool them.",
+    "Take off the extra clothing. Wet the skin and let it evaporate. And cold packs in the groin and armpits, if you have them."
+  ] },
+  { "head": "Ondansetron", "sentences": [
+    "For the nausea, ondansetron 4 mg. As a dissolving tablet, IM, or IV slowly, over at least a minute.",
+    "You can repeat it once. That's 8 mg in total."
+  ] },
+  { "head": "Droperidol", "sentences": [
+    "Still vomiting? Consider droperidol. 250 to 500 micrograms IV, slowly.",
+    "It needs diluting. 10 mg in a 100 mL bag, then draw off 2.5 to 5 mL.",
+    "Run an ECG. And over 65, go carefully, with a smaller dose."
+  ] },
+  { "head": "On the road", "sentences": [
+    "Guidelines overlap. Fever and a low BP? The sepsis guideline uses the same aliquots, with a blood pressure target.",
+    "You'll often travel with the crew. Count every aliquot, and write the times down.",
+    "There's no clinical support to call. The EOC Clinician is there for advice, on any job.",
+    "And at a small hospital, they may want your help after handover."
+  ] },
+  { "head": "ICP and practice", "sentences": [
+    "Intensive care paramedics have the same doses. Anything beyond your scope is on consult with the EOC Clinician or a Medical Officer.",
+    "Try the planner on this page."
+  ] }
+ ]
+}
