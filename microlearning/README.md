@@ -116,9 +116,10 @@ Set `scenario: true` for the Facilitator / Student switch at the top (the link k
 - Every scenario page has a **Print or save as PDF** button under the Facilitator / Student switch. It prints the
   version shown: all toggles open, no videos, buttons or flash cards, decision tiles as tick boxes (print styles at the end
   of `module.css`). The customiser's preview pages get it too.
-- `selfDirected: true` (paramedic single responder walk-throughs): no Facilitator / Student switch; each break point's
-  `expected` and `teaching` sit behind a "Compare your thinking" toggle, titled with `levelLabel` ("What a paramedic would do").
 - `{ decision: {...} }` on its own, and `only: "student"` or `only: "facilitator"` on any block.
+- Self-directed walk-throughs (paramedic single responder): `studentOnly: true` drops the switch and shows the student
+  view only; each break point gets a **Compare your thinking** button showing `expected` and `teaching`
+  (`expectedTitle` names that box). First used on `/modules/severe-asthma-p/`.
 
 - Alternative endings: give a panel or block `ending: "a"` ("b", "c"...). With `?ending=b` in the link only that
   ending shows; without it all show. A `links` block can point at one with `href: "?ending=b"` (`"?ending="` for all):

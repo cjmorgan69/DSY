@@ -406,20 +406,21 @@
     }
     (B.decisions || []).forEach(function (d) { wrap.appendChild(only(decision(d), "student")); });
     if (B.cards && B.cards.length) wrap.appendChild(only(cards({ quick: true, title: "Flash card" + (B.cards.length > 1 ? "s" : ""), items: B.cards }), "student"));
-    if (M.selfDirected) {
-      /* self-directed pages (no facilitator): the expected reasoning sits behind a toggle after the learner's own answer */
-      if (B.expected || B.teaching) {
-        var cmp = panel("Compare your thinking", { numbered: false, cls: "bp-compare" });
-        if (B.expected) cmp.body.appendChild(box({ title: "What " + (M.levelLabel || "the crew") + " would do", items: B.expected }));
-        if (B.teaching) cmp.body.appendChild(box({ title: "Key teaching points", items: B.teaching, note: B.teachingNote }));
-        wrap.appendChild(cmp);
-      }
-    } else {
-      if (B.expected) wrap.appendChild(only(box({ title: "Expected " + (SCOPE === "ar" ? "AR" : "AO") + " reasoning", items: B.expected }), "facilitator"));
-      if (B.teaching) wrap.appendChild(only(box({ title: "Key teaching points", items: B.teaching, note: B.teachingNote }), "facilitator"));
-    }
+    if (M.studentOnly && (B.expected || B.teaching)) wrap.appendChild(compare(B));
+    if (B.expected) wrap.appendChild(only(box({ title: "Expected " + (SCOPE === "ar" ? "AR" : "AO") + " reasoning", items: B.expected }), "facilitator"));
+    if (B.teaching) wrap.appendChild(only(box({ title: "Key teaching points", items: B.teaching, note: B.teachingNote }), "facilitator"));
     if (B.realJob) wrap.appendChild(box({ title: "Real-job translation", tone: "warn", text: B.realJob }));
     return wrap;
+  }
+  /* self-directed pages (studentOnly): the expected reasoning and teaching points sit behind a button */
+  function compare(B) {
+    var w = el("div", "stack compare"), b = el("button", "btn ghost", "Compare your thinking"); b.type = "button";
+    var inner = el("div", "stack"); inner.hidden = true;
+    if (B.expected) inner.appendChild(box({ title: M.expectedTitle || "What we'd expect", items: B.expected }));
+    if (B.teaching) inner.appendChild(box({ title: "Key teaching points", items: B.teaching, note: B.teachingNote }));
+    b.addEventListener("click", function () { inner.hidden = !inner.hidden; b.textContent = inner.hidden ? "Compare your thinking" : "Hide"; });
+    window.addEventListener("beforeprint", function () { inner.hidden = false; });
+    add(w, b, inner); return w;
   }
   function only(n, who) { if (who) n.classList.add(who === "student" ? "stu-only" : "fac-only"); return n; }
 
@@ -516,7 +517,11 @@
   }
 
   /* scenario pages: switch between the facilitator and student versions (kept in the link as ?mode=student) */
-  if (M.scenario) {
+  if (M.scenario && M.studentOnly) {   /* self-directed walk-through: student version only, no switch */
+    document.body.classList.add("mode-student");
+    intro.appendChild(el("p", "small muted", M.studentOnlyNote || "Self-directed: answer each break point with the tiles and flash cards, then tap Compare your thinking."));
+  }
+  if (M.scenario && !M.studentOnly) {
     var bar = el("div", "mode-toggle"), modes = [["facilitator", "Facilitator"], ["student", "Student"]];
     bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Version");
     var cur = /[?&]mode=student\b/.test(location.search) ? "student" : "facilitator";
@@ -525,22 +530,22 @@
     var setMode = function (m, push) {
       cur = m; document.body.classList.toggle("mode-student", m === "student"); document.body.classList.toggle("mode-facilitator", m !== "student");
       mbtn.forEach(function (b, k) { b.setAttribute("aria-pressed", String(modes[k][0] === m)); });
-      mnote.textContent = M.selfDirected ? "Self-directed walk-through: answer each break point, then open Compare your thinking." : m === "student" ? "Student version: answer each break point with the tiles and flash cards, then compare at the debrief." : "Facilitator version: prompts, expected " + (SCOPE === "ar" ? "AR" : "AO") + " reasoning and teaching points at every break point.";
+      mnote.textContent = m === "student" ? "Student version: answer each break point with the tiles and flash cards, then compare at the debrief." : "Facilitator version: prompts, expected " + (SCOPE === "ar" ? "AR" : "AO") + " reasoning and teaching points at every break point.";
       if (push && window.history && history.replaceState) {
         var q = new URLSearchParams(location.search); if (m === "student") q.set("mode", "student"); else q.delete("mode");
         var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
       }
     };
-    if (M.selfDirected) {   /* one version only: no switch, always the learner's view */
-      intro.appendChild(mnote); setMode("student", false); bar = el("div");
-    } else { intro.appendChild(bar); intro.appendChild(mnote); setMode(cur, false); }
+    intro.appendChild(bar); intro.appendChild(mnote); setMode(cur, false);
     /* students (approved, signed in) only get the student version; the site gate says who is a facilitator */
     var modeBar = bar;   /* `bar` is reused further down this function */
     if (window.DSY_GATE && window.DSY_GATE.ready) window.DSY_GATE.ready.then(function (g) { if (!g.facilitator) { modeBar.style.display = "none"; setMode("student", false); } });
+  }
+  if (M.scenario) {
     /* print the version on screen (or save it as a PDF from the print screen) */
     var prow = el("div", "row print-row"), pbtn = el("button", "btn print-btn", "Print or save as PDF"); pbtn.type = "button";
     pbtn.addEventListener("click", function () { openForPrint(); window.print(); });
-    prow.appendChild(pbtn); prow.appendChild(el("span", "small muted", "Prints the version shown above. On an iPhone or iPad, tap Print, then the Share button at the top of the print screen to save a PDF."));
+    prow.appendChild(pbtn); prow.appendChild(el("span", "small muted", M.studentOnly ? "On an iPhone or iPad, tap Print, then the Share button at the top of the print screen to save a PDF." : "Prints the version shown above. On an iPhone or iPad, tap Print, then the Share button at the top of the print screen to save a PDF."));
     intro.appendChild(prow);
   }
   /* printing opens every toggle so nothing is left out, then closes them again */

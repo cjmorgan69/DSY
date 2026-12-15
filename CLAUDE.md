@@ -250,9 +250,11 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Paramedic single responder theme (15 Dec 2026): paramedic guidelines, regional single responder with AO/AR crew
   backup for transport, self-directed (student pages only), no MDT or case cards, ICP awareness with treatment only on
   EOC Clinician / SAAS Medical Officer consult. Notes `.claude/status/paramedic-solo.md`, recipe
-  `.claude/references/paramedic-solo-recipe.md`. First walk-through: anaphylaxis `/modules/anaphylaxis-p/` (Nadia, 43;
-  15 Dec 2026, on a branch, not merged). Intro videos in Mark - Natural Conversations
-  (owner, 15 Dec 2026; `voice.json` `paramedic_solo`), centred on key interventions and treatments. Two questions open for the owner.
+  `.claude/references/paramedic-solo-recipe.md`. Intro videos in Mark - Natural Conversations (owner, 15 Dec 2026;
+  `voice.json` `paramedic_solo`), centred on key interventions and treatments. Two questions open for the owner.
+  Severe asthma: module `/microlearning/severe-asthma/` and student-only walk-through `/modules/severe-asthma-p/`
+  (live, PR #432); video script written, not narrated. Anaphylaxis: student-only walk-through `/modules/anaphylaxis-p/`
+  (Leah, 43; live, PR #435, merged 15 Dec 2026); no module yet.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

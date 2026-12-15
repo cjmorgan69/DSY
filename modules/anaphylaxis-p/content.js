@@ -1,4 +1,4 @@
-/* Anaphylaxis - P: paramedic single responder walk-through (Nadia, 43, peanut, hypotension and life-threatening
+/* Anaphylaxis - P: paramedic single responder walk-through (Leah, 43, peanut, hypotension and life-threatening
    bronchospasm that does not respond to the first treatment). Self-directed: student view only, no facilitator version,
    no MDT job and no PCR case card (paramedic single responder theme, .claude/status/paramedic-solo.md).
    Sources: SAAS CPG-004-P Anaphylaxis and Allergy - P v4.2 (25 November 2021), CPG-113-P Asthma (Adult) - P v3.0
@@ -12,12 +12,12 @@
 window.MODULE = {
   flow: true,
   scenario: true,
-  selfDirected: true,                 // one version only: no Facilitator / Student switch (module.js)
-  levelLabel: "a paramedic",
+  studentOnly: true,                  // self-directed: no Facilitator / Student switch (module.js)
+  expectedTitle: "What a paramedic would do",
   draft: false,
   title: "Anaphylaxis - P",
   subtitle: "Walk-through scenario: paramedic single responder, AO crew for transport",
-  headline: "Nadia, 43: peanut anaphylaxis with hypotension and bronchospasm that won't let go, 1306",
+  headline: "Leah, 43: peanut anaphylaxis with hypotension and bronchospasm that won't let go, 1306",
   lead: "You are the only paramedic. The first adrenaline doesn't fix it, and nor does the second. Work the whole of CPG-004-P: repeated IM adrenaline, bronchodilators to the life-threatening asthma pathway, saline to 20 mL/kg, the consult, prednisolone, and a volunteer AO crew to get her to hospital. Six break points: answer each one, then compare your thinking.",
   minutes: 45,
   relatedCodes: ["CPG-113-P"],
@@ -122,7 +122,7 @@ window.MODULE = {
     ] },
 
     { title: "On scene, 1322", blocks: [
-      { text: "The husband meets you at the gate. Nadia is on the kitchen floor, propped against a cupboard. She tried to stand and nearly fainted. She is flushed and blotchy, her lips are puffy, and she gasps two or three words at a time. There is vomit in the sink." },
+      { text: "The husband meets you at the gate. Leah is on the kitchen floor, propped against a cupboard. She tried to stand and nearly fainted. She is flushed and blotchy, her lips are puffy, and she gasps two or three words at a time. There is vomit in the sink." },
       { table: { title: "First look, 1322", table: { head: ["", "Finding"], rows: [
         ["Airway", "Talking in 2 to 3 words. Voice normal, no stridor. Lips mildly swollen, tongue normal"],
         ["Breathing", "RR 32, accessory muscle use, loud expiratory wheeze, quiet at both bases. SpO2 89% on air"],
@@ -150,7 +150,7 @@ window.MODULE = {
         ],
         realJob: "You don't need every observation before the first dose. Skin signs, a wheeze and a soft radial pulse after peanuts is enough.",
         decisions: [
-          { q: "Nadia weighs about 70 kg. What IM adrenaline dose?", options: ["700 microg (0.7 mL)", "500 microg (0.5 mL)", "300 microg (0.3 mL)"], answer: 1,
+          { q: "Leah weighs about 70 kg. What IM adrenaline dose?", options: ["700 microg (0.7 mL)", "500 microg (0.5 mL)", "300 microg (0.3 mL)"], answer: 1,
             why: "10 microg/kg x 70 kg = 700 microg, above the single maximum of 500 microg, so 500 microg: 0.5 mL of adrenaline 1 mg in 1 mL (CPG-004-P; SAAS app DMO-002)." },
           { q: "Her SpO2 is 89% on air and she talks in words. How does CTL-049 grade the asthma?", options: ["Moderate", "Severe", "Life-threatening"], answer: 2,
             why: "Any one life-threatening feature is enough: drowsy, collapsed, exhausted, cyanosed, poor respiratory effort, or SpO2 below 90% (CTL-049)." }
@@ -223,7 +223,7 @@ window.MODULE = {
       { breakpoint: { title: "Handing tasks to the AO crew", type: "Teamwork",
         prompts: [
           "What do you give Kerry and Matt, and what do you keep?",
-          "How do you get Nadia to the ambulance?",
+          "How do you get Leah to the ambulance?",
           "Who drives, who is in the back, and who tells the hospital?",
           "Do you stay on scene until the BP is up?"
         ],
@@ -242,10 +242,10 @@ window.MODULE = {
         decisions: [{ q: "Kerry asks what she should do first. Which is the most useful job?", options: [
           "Draw up the next adrenaline dose on her own",
           "Obs every 5 minutes, called out loud, and a written log of every dose and time",
-          "Ring Nadia's GP for her medication list" ], answer: 1,
+          "Ring Leah's GP for her medication list" ], answer: 1,
           why: "The drugs stay with the paramedic. A second set of eyes on the obs, and a written log of doses and times, frees you to treat and keeps the handover accurate (general teaching)." }]
       } },
-      { text: "1338: fourth IM adrenaline (BP 84/52). The first 250 mL is in; the second is running. 1342: Nadia is lifted onto the stretcher and loaded. 1343: leaving for Cleve Hospital, Matt driving, Kerry and you in the back.", muted: true }
+      { text: "1338: fourth IM adrenaline (BP 84/52). The first 250 mL is in; the second is running. 1342: Leah is lifted onto the stretcher and loaded. 1343: leaving for Cleve Hospital, Matt driving, Kerry and you in the back.", muted: true }
     ] },
 
     { title: "En route, 1343 to 1408", blocks: [
@@ -296,7 +296,7 @@ window.MODULE = {
     { title: "Handover at Cleve Hospital, 1408", blocks: [
       { table: { title: "Last observations, 1405", table: { head: ["HR", "BP", "SpO2", "RR", "Wheeze", "Skin", "GCS"], rows: [["122", "104/66", "95% (neb, oxygen)", "24", "Moderate, better air entry", "Hives fading, lips less swollen", "15"]] } } },
       { table: { title: "ISBAR", table: { head: ["", "Example"], rows: [
-        ["I", "\"I'm [name], paramedic. This is Nadia Calloway, 43.\""],
+        ["I", "\"I'm [name], paramedic. This is Leah Calloway, 43.\""],
         ["S", "\"Anaphylaxis to peanut at about 1245, with hypotension and life-threatening bronchospasm that didn't respond to the first two doses of adrenaline.\""],
         ["B", "\"Childhood peanut allergy, hives only. Asthma, salbutamol only, no steroids. About 70 kg. No EpiPen.\""],
         ["A", "\"At 1322: BP 76/44, HR 134, SpO2 89% on air, RR 32, words only, loud wheeze, hives, lips swollen, vomited twice. Seven IM adrenaline doses of 500 microg from 1323 to 1353, 3.5 mg in all. Continuous salbutamol with oxygen since 1324, ipratropium 500 microg times three. 1400 mL saline, then stopped on EOC Clinician advice: palpable radial pulse, GCS 15. Prednisolone 50 mg oral at 1352. Now BP 104/66, HR 122, SpO2 95%, RR 24, wheeze moderate.\""],
