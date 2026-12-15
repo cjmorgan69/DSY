@@ -2,6 +2,12 @@
 // Woken by a trigger when an email is queued, and every 15 minutes while anything is unsent (3 tries each).
 // From "<Team> Team Roster" <EProsters@dsytraining.com> through Resend (secret RESEND_API_KEY).
 // Wording follows sendHardCopyChangeNotifications in modules/rosters/backend/Code.gs.
+// The area manager gets ONE digest a day (mode "digest", cron job roster-digest) instead of an alert per change (28 Nov 2026 plan: Resend 100 a day).
+// Team roster managers still get each alert.
+// Country Rostering (owner, 14 Dec 2026): a change is HELD for the twice-daily summary (07:00 and 19:00 Adelaide, mode
+// "cr-summary", cron job roster-cr-summary) when the shift starts 24 hours or more after that summary; one email PER CLUSTER
+// (owner, 14 Dec 2026), grouped by team then person. A shift starting sooner (but more than 24 hours out) is emailed straight
+// away as before; within 24 hours the crew phones.
 // While a cluster is on trial (no "live from" date, or before it) everything goes ONLY to its trial address, marked TRIAL.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -11,6 +17,10 @@ const FROM = "EProsters@dsytraining.com";
 const TZ = "Australia/Adelaide";
 const HOUR = 3600000;
 const CR_MIN_HOURS = 24;
+const SUMMARY_HOURS = ["07", "19"]; // Adelaide time
+// Holding changes for the summary is ON (owner, 14 Dec 2026). To switch it off, set the function secret CR_SUMMARY to
+// "off": every change then goes straight to Country Rostering as before (changes already held are still sent in the summary).
+const SUMMARY_ON = (Deno.env.get("CR_SUMMARY") || "on").toLowerCase() !== "off";
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 function parts(d: Date) {
@@ -23,6 +33,17 @@ const fmt = (d: Date) => { const p = parts(d); return `${p.weekday} ${p.day} ${p
 const hhmm = (d: Date) => { const p = parts(d); return `${p.hour}:${p.minute}`; };
 const dayKey = (d: Date) => { const p = parts(d); return `${p.year}${p.month}${p.day}`; };
 const adelaideToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date()); // YYYY-MM-DD
+
+// The next Country Rostering summary time (07:00 or 19:00 Adelaide) after `after`. Adelaide is UTC+9:30 or +10:30,
+// so its whole hours fall on UTC half hours: step through the half hours.
+function nextSummary(after = new Date()): Date {
+  let t = Math.floor(after.getTime() / (HOUR / 2)) * (HOUR / 2) + HOUR / 2;
+  for (let i = 0; i < 100; i++, t += HOUR / 2) {
+    const p = parts(new Date(t));
+    if (p.minute === "00" && SUMMARY_HOURS.includes(p.hour)) return new Date(t);
+  }
+  throw new Error("No summary time found");
+}
 
 function codeLabel(c: string) {
   if (c === "NC") return "NC (no crew)";
@@ -46,7 +67,54 @@ function restrictionLines(p: any) {
   }).join("\n") + "\n";
 }
 
-async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string }) {
+// Compact wording for Country Rostering (owner, 14 Dec 2026): team, person with ID, date, start, finish, restriction.
+// No "change made" time. Used by both the single straight-away email and the twice-daily summary.
+const shortDay = (d: Date) => { const p = parts(d); return `${p.weekday} ${p.day} ${p.month}`; };
+function shortRange(a: Date, b: Date) {
+  return `${shortDay(a)} ${hhmm(a)} to ${dayKey(a) === dayKey(b) ? "" : shortDay(b) + " "}${hhmm(b)}`;
+}
+const personLine = (p: any) => `${p.member} (${p.staff_id ? `ID ${p.staff_id}, ` : ""}${p.level || "level unknown"})`;
+const actionWord = (a: string) => String(a || "Change").replace(/^Booking\s+/i, "").replace(/^./, (c) => c.toUpperCase());
+function restrictionShort(p: any) {
+  const from = Date.parse(p.from), before: string[] = p.before || [], after: string[] = p.after || [];
+  const blocks: { s: number; e: number; a: string }[] = [];
+  for (let i = 0; i < after.length; i++) {
+    if (after[i] === before[i]) continue; // only the hours that change
+    const s = from + i * HOUR, last = blocks[blocks.length - 1];
+    if (last && last.e === s && last.a === after[i]) last.e = s + HOUR; else blocks.push({ s, e: s + HOUR, a: after[i] });
+  }
+  if (!blocks.length) return "Restriction: no change";
+  if (blocks.length === 1 && blocks[0].s === from && blocks[0].e === Date.parse(p.to)) return `Restriction: ${codeLabel(blocks[0].a)}`;
+  return "Restriction: " + blocks.map((k) => `${codeLabel(k.a)} for ${shortRange(new Date(k.s), new Date(k.e))}`).join("; ");
+}
+// One person's changes under a subheading per type (owner, 14 Dec 2026): Added, Cancelled, Changed, each by shift date.
+function changeBlock(list: any[]) {
+  const groups: string[] = [];
+  for (const word of ["Added", "Cancelled", "Changed"]) {
+    const these = list.filter((p) => actionWord(p.action) === word)
+      .sort((a, b) => Date.parse(a.start) - Date.parse(b.start) || Date.parse(a.made_at) - Date.parse(b.made_at));
+    if (!these.length) continue;
+    // a blank line between each shift (owner, 14 Dec 2026)
+    const shifts = these.map((p) => {
+      const was = p.prev_start && p.prev_end ? ` (was ${shortRange(new Date(p.prev_start), new Date(p.prev_end))})` : "";
+      return `  ${shortRange(new Date(p.start), new Date(p.end))}${was}\n  ${restrictionShort(p)}\n`;
+    });
+    groups.push(`${word}\n${shifts.join("\n")}`);
+  }
+  return groups.join("\n");
+}
+
+// Every roster change email also goes as HTML so the person (name, ID) can be bold (owner, 15 Dec 2026): Country Rostering,
+// the manager alerts and the area manager digest.
+// Same text and layout as the plain version, which stays as the fallback.
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function toHtml(text: string, bolds: string[]) {
+  let h = esc(text);
+  for (const b of [...new Set(bolds.filter(Boolean))].sort((x, y) => y.length - x.length)) { const e = esc(b); h = h.split(e).join(`<strong>${e}</strong>`); }
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;white-space:pre-wrap">${h}</div>`;
+}
+
+async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string; html?: string }) {
   if (!RESEND) throw new Error("RESEND_API_KEY is not set");
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" }, body: JSON.stringify(msg),
@@ -88,15 +156,20 @@ async function handle(job: any) {
   const hoursUntil = (notice.getTime() - Date.now()) / HOUR;
   const outside = hoursUntil > CR_MIN_HOURS;
   const cr = (contact?.country_rostering_email || "").trim();
+  // Held for the next Country Rostering summary when the shift starts 24 hours or more after it.
+  const due = nextSummary();
+  const hold = SUMMARY_ON && outside && !!cr && (notice.getTime() - due.getTime()) / HOUR >= CR_MIN_HOURS;
+  const heldLine = `Country Rostering will get this change in the roster summary at ${fmt(due)} (summaries go at 07:00 and 19:00).`;
+  if (hold) await sb.from("roster_email_queue").update({ cr_due_at: due.toISOString() }).eq("id", job.id);
 
   const shiftDetails =
     `Change: ${p.action}\nTeam: ${teamName}\nCrew member: ${p.member}\nClinical level: ${p.level || "Unknown"}\n` +
     `Shift start: ${fmt(start)}\nShift finish: ${fmt(end)}\n` +
     (p.prev_start && p.prev_end ? `Previously: ${fmt(new Date(p.prev_start))} to ${fmt(new Date(p.prev_end))}\n` : "") +
     restrictionLines(p) + `Change made: ${fmt(new Date(p.made_at))} (Adelaide time)`;
-  const crSubject = `Roster change: ${p.action} — ${teamName} — ${p.member} — ${fmt(start)}`;
-  const crBody = `Hello Country Rostering,\n\nCould you please update the roster already submitted for ${teamName}.\n\n${shiftDetails}\n\n` +
-    `Thanks heaps.\nKind regards,\n${teamName} Crew\n\nThis email was sent automatically by the ${teamName} Team Roster.`;
+  const crSubject = `Roster change: ${teamName} — ${p.member}${p.staff_id ? ` (ID ${p.staff_id})` : ""} — ${shortDay(start)}`;
+  const crBody = `Hello Country Rostering,\n\nPlease update the ${teamName} roster. Times are Adelaide time.\n\n` +
+    `${teamName.toUpperCase()}\n${personLine(p)}\n${changeBlock([p])}\nThanks,\n${teamName} Team Roster (sent automatically)`;
   const mgrSubject = `[Roster Alert] ${p.action} in hard-copy period — ${teamName} — ${p.member}`;
   const mgrBody = (status: string) => `A change has been made within the roster already submitted to Country Rostering.\n\n${shiftDetails}\n` +
     `Hours until shift start: ${hoursUntil.toFixed(1)}\n\nCountry Rostering notification:\n${status}\n\n` +
@@ -104,37 +177,200 @@ async function handle(job: any) {
 
   if (trial) {
     if (!trialTo.length) throw new Error(`No trial address set for ${cluster}`);
-    const crPart = outside
+    const crPart = hold
+      ? `Country Rostering would get this change in the roster summary at ${fmt(due)} (a TRIAL copy of that summary comes to this address).`
+      : outside
       ? `Country Rostering would get this email${cr ? ` (to ${cr})` : " (no Country Rostering address is set yet)"}:\n\nSubject: ${crSubject}\n\n${crBody}`
       : `Country Rostering would NOT be emailed: the shift starts within ${CR_MIN_HOURS} hours, so the crew member would be asked to phone.`;
-    await send({ from: sender, to: trialTo, subject: `TRIAL — ${mgrSubject}`,
-      text: `TRIAL: ${cluster} is not live on the new roster yet, so this went only to the trial address. Nothing was sent to Country Rostering or the managers.\n\n` +
-        `------------------------------\n${crPart}\n------------------------------\n\nThe team manager${managerTo.length ? ` (${managerTo.join(", ")})` : ""} and area manager would get:\n\n` +
-        `Subject: ${mgrSubject}\n\n${mgrBody(outside ? "Country Rostering HAS been emailed automatically." : `The shift starts within ${CR_MIN_HOURS} hours, so Country Rostering was NOT emailed. The crew member was asked to phone Country Rostering.`)}` });
+    const trialText = `TRIAL: ${cluster} is not live on the new roster yet, so this went only to the trial address. Nothing was sent to Country Rostering or the managers.\n\n` +
+        `------------------------------\n${crPart}\n------------------------------\n\nThe team manager${managerTo.length ? ` (${managerTo.join(", ")})` : ""} would get this alert (the area manager gets a daily digest instead):\n\n` +
+        `Subject: ${mgrSubject}\n\n${mgrBody(hold ? heldLine : outside ? "Country Rostering HAS been emailed automatically." : `The shift starts within ${CR_MIN_HOURS} hours, so Country Rostering was NOT emailed. The crew member was asked to phone Country Rostering.`)}`;
+    await send({ from: sender, to: trialTo, subject: `TRIAL — ${mgrSubject}`, text: trialText, html: toHtml(trialText, [personLine(p), `Crew member: ${p.member}`]) });
     return;
   }
 
   let crSent = false, crError = "";
-  if (outside && cr) {
+  if (outside && cr && !hold) {
     try {
-      await send({ from: sender, to: [cr], cc: uniq([contact?.country_rostering_cc]), reply_to: managerTo.length ? managerTo : undefined, subject: crSubject, text: crBody });
+      await send({ from: sender, to: [cr], cc: uniq([contact?.country_rostering_cc]), reply_to: managerTo.length ? managerTo : undefined, subject: crSubject, text: crBody, html: toHtml(crBody, [personLine(p)]) });
       crSent = true;
     } catch (e) { crError = String((e as Error).message || e); }
   }
-  const status = crSent ? `Country Rostering HAS been emailed automatically (${cr}).`
+  const status = hold ? heldLine : crSent ? `Country Rostering HAS been emailed automatically (${cr}).`
     : !outside ? `The shift starts within ${CR_MIN_HOURS} hours, so Country Rostering was NOT emailed. The crew member was asked to phone Country Rostering.`
     : !cr ? "Country Rostering was NOT emailed because no Country Rostering address is set on the roster settings page. The crew member was asked to phone Country Rostering."
     : "The Country Rostering email FAILED to send. The crew member was asked to phone Country Rostering. Please confirm they have been notified.";
-  const alertTo = uniq([...managerTo, contact?.area_manager_email]);
+  const alertTo = managerTo; // the area manager is covered by the daily digest
   // Not retried after this point, so Country Rostering is never emailed twice; the managers are told if it failed.
   if (crError) console.error("Country Rostering email failed: " + crError);
   if (alertTo.length) {
-    try { await send({ from: sender, to: alertTo, subject: mgrSubject, text: mgrBody(status) }); }
+    try { await send({ from: sender, to: alertTo, subject: mgrSubject, text: mgrBody(status), html: toHtml(mgrBody(status), [`Crew member: ${p.member}`]) }); }
     catch (e) { if (!crSent) throw e; console.error("Manager alert failed after Country Rostering was emailed: " + e); }
   }
 }
 
-Deno.serve(async () => {
+// Daily digest for the area manager: every change emailed since the last digest, one email per live cluster.
+async function digest() {
+  const { data: rows, error } = await sb.from("roster_email_queue").select("id,cluster,group_id,created_at,payload,cr_due_at")
+    .eq("kind", "change").not("sent_at", "is", null).is("digest_sent_at", null).order("id");
+  if (error) throw new Error(error.message);
+  if (!rows?.length) return { clusters: 0, changes: 0 };
+  const { data: groups } = await sb.from("groups").select("id,name,type").in("id", [...new Set(rows.map((r: any) => r.group_id))]);
+  const gmap = new Map((groups || []).map((g: any) => [g.id, g]));
+  const out: unknown[] = [];
+  for (const cluster of [...new Set(rows.map((r: any) => r.cluster))]) {
+    const mine = rows.filter((r: any) => r.cluster === cluster);
+    const ids = mine.map((r: any) => r.id);
+    const [{ data: contact }, { data: cl }] = await Promise.all([
+      sb.from("roster_contacts").select("*").eq("cluster", cluster).maybeSingle(),
+      sb.from("roster_clusters").select("live_from").eq("cluster", cluster).maybeSingle(),
+    ]);
+    const live = !!cl?.live_from && adelaideToday() >= cl.live_from;
+    const to = uniq([contact?.area_manager_email]);
+    const real = mine.filter((r: any) => gmap.get(r.group_id)?.type !== "test");
+    if (live && to.length && real.length) {
+      const cr = (contact?.country_rostering_email || "").trim();
+      const byTeam = new Map<string, any[]>();
+      for (const r of real) { const n = gmap.get(r.group_id)?.name || "Team"; byTeam.set(n, [...(byTeam.get(n) || []), r]); }
+      let body = `${real.length} roster change${real.length === 1 ? "" : "s"} made within the roster already submitted to Country Rostering, since the last digest.\n\n`;
+      for (const [team, list] of [...byTeam.entries()].sort()) {
+        body += `${team} (${list.length})\n`;
+        for (const r of list) {
+          const p = r.payload, outside = (Date.parse(p.notice) - Date.parse(r.created_at)) / HOUR > CR_MIN_HOURS;
+          const crNote = r.cr_due_at ? `in the Country Rostering summary at ${hhmm(new Date(r.cr_due_at))}` : outside ? (cr ? "Country Rostering emailed" : "no Country Rostering address set") : "within 24 hours, crew asked to phone";
+          body += `  - ${fmt(new Date(p.made_at))}: ${p.action}, ${p.member}, shift ${fmt(new Date(p.start))} to ${hhmm(new Date(p.end))} (${crNote})\n`;
+        }
+        body += "\n";
+      }
+      body += "Team roster managers received each alert as it happened. This digest is sent automatically once a day when there are changes.";
+      await send({ from: `${cluster} Team Roster <${FROM}>`, to, subject: `[Roster digest] ${cluster}: ${real.length} change${real.length === 1 ? "" : "s"}`, text: body, html: toHtml(body, real.map((r: any) => r.payload.member)) });
+      out.push({ cluster, changes: real.length });
+    } else out.push({ cluster, skipped: true });
+    // mark done only after a send (or when nothing can be sent for this cluster: trial, test team, no address)
+    await sb.from("roster_email_queue").update({ digest_sent_at: new Date().toISOString() }).in("id", ids);
+  }
+  return out;
+}
+
+
+// Country Rostering summary (owner, 14 Dec 2026): every held change now due, one email PER CLUSTER (Lower Eyre, Central Eyre,
+// West Coast: each from its own cluster, with its own CC and Reply-To), grouped by team then person, compact (team, person with ID, date, start, finish, restriction). Live clusters go to
+// Country Rostering (CC that cluster's CC address, replies to that cluster's area manager); trial clusters and the test team go to the trial address marked TRIAL.
+// Run hourly by cron job roster-cr-summary: sends only what is due, so a failed send is retried the next hour.
+// Sample mode ({"mode":"cr-summary","sample_hours":N}): builds the summary Country Rostering WOULD have got from the
+// real changes of the last N hours and sends it only to the Lower Eyre trial address, marked SAMPLE. Marks nothing.
+
+const personKey = (p: any) => (p.staff_id ? "id:" + p.staff_id : "name:" + String(p.member || "").toLowerCase());
+
+
+function summaryBody(rows: any[], gmap: Map<string, any>, at: Date, cluster: string) {
+  const byTeam = new Map<string, any[]>();
+  for (const r of rows) { const g = gmap.get(r.group_id); const k = g?.name || "Team"; byTeam.set(k, [...(byTeam.get(k) || []), r]); }
+  let body = `Hello Country Rostering,\n\nPlease update the ${cluster} rosters below. Times are Adelaide time.\n`;
+  for (const team of [...byTeam.keys()].sort()) {
+    body += `\n==============================\n${team.toUpperCase()}\n==============================\n`;
+    const byPerson = new Map<string, any[]>();
+    for (const r of byTeam.get(team)!) { const k = personKey(r.payload); byPerson.set(k, [...(byPerson.get(k) || []), r]); }
+    const people = [...byPerson.values()].sort((a, b) => String(a[0].payload.member).localeCompare(String(b[0].payload.member)));
+    for (const changes of people) {
+      body += `\n${personLine(changes[0].payload)}\n${changeBlock(changes.map((r: any) => r.payload))}`;
+    }
+  }
+  body += `\n------------------------------\nThanks,\n${cluster} Team Rosters\n\n` +
+    `Sent automatically ${fmt(at)}. Summaries go at 07:00 and 19:00. Urgent changes are emailed separately.`;
+  return body;
+}
+
+async function crSummary(sampleHours = 0) {
+  const now = new Date();
+  let q = sb.from("roster_email_queue").select("id,cluster,group_id,created_at,payload,cr_due_at").eq("kind", "change").order("id");
+  q = sampleHours
+    ? q.gte("created_at", new Date(now.getTime() - sampleHours * HOUR).toISOString()).not("sent_at", "is", null)
+    : q.not("cr_due_at", "is", null).is("cr_summary_at", null).lte("cr_due_at", new Date(now.getTime() + 5 * 60000).toISOString());
+  const { data: rows0, error } = await q;
+  if (error) throw new Error(error.message);
+  if (!rows0?.length) return { changes: 0 };
+  const [{ data: contacts }, { data: clusters }, { data: groups }] = await Promise.all([
+    sb.from("roster_contacts").select("*"),
+    sb.from("roster_clusters").select("cluster,live_from"),
+    sb.from("groups").select("id,name,type").in("id", [...new Set(rows0.map((r: any) => r.group_id))]),
+  ]);
+  const cmap = new Map((contacts || []).map((c: any) => [c.cluster, c]));
+  const live = (cl: string) => { const k = (clusters || []).find((x: any) => x.cluster === cl); return !!k?.live_from && adelaideToday() >= k.live_from; };
+  const gmap = new Map((groups || []).map((g: any) => [g.id, g]));
+  for (const r of rows0) { const g = gmap.get(r.group_id); if (g) g.cluster = r.cluster; }
+  const isReal = (r: any) => live(r.cluster) && gmap.get(r.group_id)?.type !== "test";
+
+  let rows = rows0;
+  if (sampleHours) { // what the summary would have held: live, real teams, shift starting 24 h or more after the summary
+    rows = rows0.filter((r: any) => {
+      if (!isReal(r) || !(cmap.get(r.cluster)?.country_rostering_email || "").trim()) return false;
+      const due = nextSummary(new Date(r.created_at));
+      return (Date.parse(r.payload.notice) - due.getTime()) / HOUR >= CR_MIN_HOURS;
+    });
+    const to = uniq([cmap.get("Lower Eyre")?.trial_email]);
+    if (!to.length) throw new Error("No Lower Eyre trial address set");
+    if (!rows.length) return { sample: true, changes: 0 };
+    // one sample per cluster, all to the Lower Eyre trial address (the owner's)
+    const sent: unknown[] = [];
+    for (const cluster of [...new Set(rows.map((r: any) => r.cluster))].sort()) {
+      const list = rows.filter((r: any) => r.cluster === cluster);
+      const text = `SAMPLE: this is the ${cluster} summary Country Rostering would have got for the real ${cluster} changes of the last ${sampleHours} hours ` +
+        `that would have been held (shift starting 24 hours or more after the summary). Nothing was sent to Country Rostering.\n\n` +
+        `------------------------------\n\n` + summaryBody(list, gmap, now, cluster as string);
+      await send({ from: `${cluster} Team Rosters <${FROM}>`, to, subject: `SAMPLE — ${cluster} roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`,
+        text, html: toHtml(text, list.map((r: any) => personLine(r.payload))) });
+      sent.push({ cluster, changes: list.length, teams: new Set(list.map((r: any) => r.group_id)).size });
+    }
+    return { sample: true, emails: sent };
+  }
+
+  const out: unknown[] = [];
+  const both = (text: string, list: any[]) => ({ text, html: toHtml(text, list.map((r: any) => personLine(r.payload))) });
+  const mark = (ids: number[]) => sb.from("roster_email_queue").update({ cr_summary_at: new Date().toISOString() }).in("id", ids);
+  // Live: one email per cluster, from that cluster, to Country Rostering (CC and Reply-To are that cluster's own).
+  const real = rows.filter(isReal);
+  for (const cluster of [...new Set(real.map((r: any) => r.cluster))].sort()) {
+    const list = real.filter((r: any) => r.cluster === cluster);
+    const c = cmap.get(cluster), cr = (c?.country_rostering_email || "").trim();
+    if (!cr) continue; // handled below
+    const cc = uniq([c?.country_rostering_cc]);
+    const replyTo = uniq([c?.area_manager_email]);
+    const teams = new Set(list.map((r: any) => r.group_id)).size;
+    await send({ from: `${cluster} Team Rosters <${FROM}>`, to: [cr], cc: cc.length ? cc : undefined, reply_to: replyTo.length ? replyTo : undefined,
+      subject: `Roster changes: ${cluster} — ${list.length} change${list.length === 1 ? "" : "s"}, ${teams} team${teams === 1 ? "" : "s"} — ${fmt(now)}`,
+      ...both(summaryBody(list, gmap, now, cluster as string), list) });
+    await mark(list.map((r: any) => r.id));
+    out.push({ to: "country rostering", cluster, changes: list.length, teams });
+  }
+  // A live change whose cluster has lost its Country Rostering address: nothing to send to, mark it done.
+  const orphan = real.filter((r: any) => !(cmap.get(r.cluster)?.country_rostering_email || "").trim());
+  if (orphan.length) { await mark(orphan.map((r: any) => r.id)); out.push({ orphaned: orphan.length }); }
+  // Trial clusters and the test team: a TRIAL copy to each cluster's trial address.
+  const trial = rows.filter((r: any) => !isReal(r));
+  for (const cluster of [...new Set(trial.map((r: any) => r.cluster))].sort()) {
+    const list = trial.filter((r: any) => r.cluster === cluster);
+    const t = (cmap.get(cluster)?.trial_email || "").trim();
+    if (t) await send({ from: `${cluster} Team Rosters <${FROM}>`, to: [t],
+      subject: `TRIAL — ${cluster} roster changes for Country Rostering: ${list.length} change${list.length === 1 ? "" : "s"}`,
+      ...both(`TRIAL: these changes are on a trial or test roster, so this summary came only to the trial address. Nothing was sent to Country Rostering.\n\n` +
+        `------------------------------\n\n` + summaryBody(list, gmap, now, cluster as string), list) });
+    await mark(list.map((r: any) => r.id));
+    out.push({ to: t ? "trial" : "nobody (no trial address)", cluster, changes: list.length });
+  }
+  return out;
+}
+
+Deno.serve(async (req) => {
+  let mode = "", body: any = {};
+  try { body = (await req.json()) || {}; mode = body.mode || ""; } catch (_) { /* wake calls send {} */ }
+  if (mode === "digest") {
+    try { return json({ digest: await digest() }); } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }
+  }
+  if (mode === "cr-summary") {
+    const h = Math.min(Math.max(Number(body.sample_hours) || 0, 0), 72);
+    try { return json({ summary: await crSummary(h) }); } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }
+  }
   const { data: jobs, error } = await sb.rpc("roster_email_claim");
   if (error) return json({ error: error.message }, 500);
   const results: unknown[] = [];

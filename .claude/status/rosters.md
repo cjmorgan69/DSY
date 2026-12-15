@@ -592,3 +592,56 @@ Every team (3 Dec 2026, owner: "give tap to book to all teams"; live, PR #421): 
 NEW_ROSTER_FEATURES, so all 13 rosters (12 teams and Summer Bay) have View to Book / Book a Shift on Home, the
 tappable Timeline and 7-day sheet, and the booking panel. The roster user guide (`/userguides/rosters/`) still
 now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
+- Page change on a branch, not merged. Edge function `roster-send` (index.ts, pdf.ts) to be deployed by Claude when
+  the PR merges (deployed version 5 matched main before the change; without notes the PDF and email are unchanged).
+
+## Daily digest for the area manager (9 Dec 2026)
+- Resend free plan is 100 emails a day and each roster change was 2 to 3 emails. The area manager no longer gets an alert per change.
+- Team roster managers still get each alert; Country Rostering still gets each change more than 24 hours out.
+- Edge function `roster-email` has a `digest` mode (body `{"mode":"digest"}`): one email per live cluster to `roster_contacts.area_manager_email`,
+  listing every change sent since the last digest, grouped by team. No changes, no email. Trial clusters and the test team are marked done without sending.
+- Column `roster_email_queue.digest_sent_at`; cron job `roster-digest` at 20:37 UTC (about 7:07 am Adelaide in summer). SQL: `supabase/roster-digest.sql`.
+- Existing rows were marked digested when this went in, so no old changes are re-sent.
+
+## Country Rostering summary, twice a day (14 Dec 2026)
+
+- Owner asked: Country Rostering were getting too many change emails; send about 07:00 and 19:00 one email for all
+  three clusters, grouped by team then person. Owner approved Claude's plan (14 Dec 2026):
+  - a change is held for the next summary when its shift starts 24 hours or more after that summary;
+  - a sooner change (but more than 24 hours out) is still emailed straight away on its own; within 24 hours the crew phones;
+  - team roster managers still get each [Roster Alert] as it happens (the alert says which summary the change is in);
+  - each team heading lists its roster managers' emails; Reply-To is the area managers of the clusters in the summary;
+    CC is each included cluster's Country Rostering CC address. Sender "Eyre Peninsula Team Rosters".
+  - The ambulance ID IS shown beside each name, e.g. "Name (ID 800907, AO)", in the summary AND the single straight-away
+    emails to Country Rostering (owner, 14 Dec 2026: several team members can share a name). An exception to the 16 Nov rule.
+  - Compact wording (owner, 14 Dec 2026: read by a staff member doing their own data entry): only team, person (ID,
+    level), date, start, finish, restriction; "(was ...)" for a changed shift; NO "change made" time. Restriction lists
+    only the hours that change ("Restriction: D", or "D for Thu 17 Dec 07:00 to 08:00"; "no change" when none).
+    Team managers' emails are no longer listed under each team heading. Manager alerts and digests keep the full wording.
+    Live in function version 9 for the single emails (14 Dec 2026).
+  - Subheadings (owner, 14 Dec 2026): under each person, Added, Cancelled, Changed (only those present), each listing that
+    type's shifts by date, then restriction, with a blank line between shifts. Same layout in the single straight-away
+    email. Function version 11.
+- `roster-email` function: mode `cr-summary` (hourly cron job `roster-cr-summary` at minute 31 UTC = :01 Adelaide; sends
+  only what is due, so 07:01 and 19:01 summer or winter, and a failed send retries the next hour). Columns
+  `roster_email_queue.cr_due_at` (held, due at) and `cr_summary_at` (sent). SQL: `supabase/roster-cr-summary.sql`
+  (migration `roster_cr_summary`, applied 14 Dec 2026). Trial clusters and the test team get a TRIAL copy at the trial address.
+- SWITCHED ON (owner, 14 Dec 2026, function version 13): holding is on by default. To switch it off, set the function
+  secret `CR_SUMMARY` to `off` (Supabase dashboard, Edge Functions, Secrets; Claude's secret tool needs the owner to type
+  the value there); changes already held still go in the next summary.
+- Sample: `{"mode":"cr-summary","sample_hours":24}` builds the summary from the real changes of the last N hours and
+  sends it to the Lower Eyre trial address only, marked SAMPLE (marks nothing). Sent 14 Dec 2026: 6 changes, 3 teams;
+  sent again with the IDs (version 8), and again in the compact wording with a single-email example (version 9).
+- Last 14 days (to 14 Dec 2026): 126 changes emailed to Country Rostering one by one; with the summary about 116 would
+  have been held and about 10 sent straight away (52 more were within 24 hours: crew phoned).
+- Crew message now "Country Rostering will be notified by email" (true for held and straight-away changes); roster guide updated.
+- One summary PER CLUSTER (owner, 14 Dec 2026, replacing "one email for all three"): Lower Eyre, Central Eyre and West
+  Coast each get their own email at 07:00 and 19:00 when they have changes (so up to 3 per run, 6 a day). Each comes from
+  "<Cluster> Team Rosters", subject "Roster changes: <Cluster> - N changes, M teams", greeting "Please update the <Cluster>
+  rosters below", signed "<Cluster> Team Rosters", with that cluster's own CC and Reply-To (its area manager). Sample mode
+  now sends one SAMPLE email per cluster to the Lower Eyre trial address. Function version 12.
+- Bold name and ID (owner, 15 Dec 2026, function version 14): the Country Rostering emails (summaries, single
+  straight-away emails, TRIAL and SAMPLE copies) now go with an HTML part, the same text and layout, with the person line
+  "Name (ID x, level)" in bold. The plain text stays as the fallback. Version 15 (owner, 15 Dec 2026: "all the live
+  emails"): the team manager alerts ("Crew member: Name" in bold) and the area manager digest (names in bold) also get
+  an HTML part; they still carry no ID (16 Nov rule). Sample sent 15 Dec 2026 (48 hours: Central Eyre 11, Lower Eyre 1, West Coast 21 changes).
