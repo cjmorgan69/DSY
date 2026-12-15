@@ -106,7 +106,11 @@ window.RELATED = {
       arTitle: "High-speed MVA - AR: Jason, 34", arText: "Two-person AR crew near Cummins: a rollover, a patient who climbed out, a baseline set of obs, a trend that turns from white to red, the EOC Clinician consult and an RV with the paramedics. Facilitator and student versions." },
     { kind: "PCR trainer", title: "Write Jason's patient care record", href: "/tools/pcr/#job=jason", text: "After the walk-through: write the PCR on a copy of the card, including his rising pulse, falling BP and the secondary survey. Tap any heading to see what goes there and a possible entry, then compare with the model card." }
   ],
+  "CPG-004-P": [
+    { kind: "Walk-through scenario (paramedic)", title: "Anaphylaxis - P: Leah, 43", href: "/modules/anaphylaxis-p/", text: "Single responder paramedic on a farm near Cleve: peanut anaphylaxis with hypotension and life-threatening bronchospasm that won't let go. Repeated IM adrenaline, the neb, saline to 20 mL/kg, the consult and the AO crew. Self-directed." }
+  ],
   "CPG-113-P": [
+    { kind: "Walk-through scenario (paramedic)", title: "Anaphylaxis - P: Leah, 43", href: "/modules/anaphylaxis-p/", text: "Single responder paramedic on a farm near Cleve: peanut anaphylaxis with hypotension and life-threatening bronchospasm that won't let go. Repeated IM adrenaline, the neb, saline to 20 mL/kg, the consult and the AO crew. Self-directed." },
     { kind: "Microlearning module", title: "Asthma or COPD?", href: "/microlearning/asthma-copd/", text: "When both guidelines apply: grading the asthma, oxygen, magnesium, adrenaline and CPAP side by side, and a worked job." },
     { kind: "Microlearning module (rural ED nursing)", title: "Asthma or COPD? In the rural ED", href: "/microlearning/asthma-copd-ed/", text: "The first hour in a rural ED: grading, the 88 to 92% oxygen target, nebs, steroids, magnesium, escalation and the ambulance handover." },
     { kind: "Microlearning module (paramedic single responder)", title: "Severe asthma, on your own", href: "/microlearning/severe-asthma/", text: "Severe to life-threatening asthma for a single paramedic responder: grading, the paramedic treatment, IPPV, handing jobs to the AO crew, and ICP awareness." },

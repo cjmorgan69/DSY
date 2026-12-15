@@ -1,7 +1,22 @@
 # Paramedic single responder (regional) theme
 
-Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-recipe.md`. First topic built: severe asthma
-(15 Dec 2026, on a branch, not merged; see below).
+Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-recipe.md`. Built so far: severe asthma
+(module and walk-through, live, PR #432; see below) and the anaphylaxis walk-through (live, PR #435; next section).
+
+## Anaphylaxis walk-through
+
+- `/modules/anaphylaxis-p/` (15 Dec 2026, owner asked for it directly): Leah, 43 (renamed from Nadia: the severe asthma
+  walk-through has a Nadia), peanut, farm 30 km south-west of
+  Cleve, hypotension and life-threatening bronchospasm that does not respond; the full CPG-004-P pathway (7 IM
+  adrenaline doses, continuous salbutamol and 3 ipratropium per CPG-113-P, saline to 20 mL/kg, the consult,
+  prednisolone; fexofenadine NOT given), CL81 AO crew (Kerry and Matt) at 1336, Cleve Hospital 1408, ICP awareness box
+  (CPG-031-ICP). Live (PR #435, merged 15 Dec 2026). No module or intro video yet.
+  Story, obs, AO crew and both EOC Clinician replies are DSY-written: owner to review. Owner (15 Dec 2026): no more
+  saline at the 20 mL/kg consult; assume a stable GCS and a palpable radial pulse (the EOC reply says so).
+- Uses the shared `studentOnly: true` switch (from the severe asthma work) with `expectedTitle`.
+- Source notes: CPG-004-P v4.2 (25 Nov 2021) shows no review date and points to an Appendix 1 table missing from the
+  PDF (CTL-045 used). Its principle mentions IV adrenaline, which is ICP only in the app. Paramedic saline for
+  anaphylaxis is IV only in the app (IV/IO is the ICP line).
 
 ## The theme (owner, 15 Dec 2026)
 
@@ -14,7 +29,9 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
   stand-alone scope.
 - Session advice (15 Dec 2026): same website and repository, built in a new Claude session.
 - Intro videos (owner, 15 Dec 2026): yes, but in a DIFFERENT ElevenLabs voice from Lee, so these stand apart from the
-  AO modules. The owner is choosing the voice: ask for its name or voice ID before any narration (do not pick one).
+  AO modules. Voice chosen (owner, 15 Dec 2026): Mark (conversational) = "Mark - Natural Conversations", voice_id
+  UgBBYS2sOqTuMpoF3BR0 (in the owner's ElevenLabs workspace; young American, casual). Recorded in `voice.json`
+  under `paramedic_solo`. Test one short line first (new voice, model not yet tried).
   Tone: centred on the key interventions and treatments in the guideline (what the paramedic does and gives, and
   when to consult), rather than background.
 
@@ -23,7 +40,7 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
 1. Where it lives: inside `/microlearning/paramedic/` with the four paramedic modules already there (TBI, crush, faint
    or fit, asthma or COPD), or its own section and tile (for example "Single responder").
 2. Which guidelines first (a suggested order is below).
-3. Intro videos: answered (yes, a different voice, owner choosing it; see above).
+3. Intro videos: answered (yes, Mark - Natural Conversations; see above).
 4. Lessons in Supabase after each one goes live, as for AO topics?
 
 ## Sources
@@ -70,7 +87,7 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 
 ### Severe asthma, on your own (15 Dec 2026)
 
-The owner asked for "a session on a patient with more severe to life threatening asthma". On a branch, not merged.
+The owner asked for "a session on a patient with more severe to life threatening asthma". Live (PR #432, merged 15 Dec 2026).
 
 - Module `/microlearning/severe-asthma/` (paramedic list in `modules.js`; open question 1 answered provisionally:
   it sits with the four paramedic modules until the owner says otherwise). Grade it fast (CTL-049), severe and
@@ -87,7 +104,7 @@ The owner asked for "a session on a patient with more severe to life threatening
   the box). `check.js` asks a studentOnly walk-through for a related.js line only (no topic, PCR job or /ao/ card).
 - Both pages are gated at student level (not on the OPEN list): the owner to say if they should be open like the
   older paramedic modules.
-- Intro video: script in `video-src/script.json`, NOT narrated. Waiting for the owner's voice name or ID.
+- Intro video: script in `video-src/script.json`, NOT narrated. Voice now chosen: Mark - Natural Conversations (see above).
 - Sources: CPG-113-P v3.0 (16 June 2022, exported 31.08.2026; no review date shown), CTL-049, CPG-113-ICP (no
   version in the export), CPG-181-P Prolonged Care v1.0 (15 Jan 2026), SAAS app dose table. Documents differ:
   saline (PDF "250 mL aliquots", IV; app "10 mL/kg aliquots, max 250 mL", IV/IO), IM adrenaline (PDF 500 microg;
