@@ -47,8 +47,7 @@ Travel Diary page, URL in the README), read `.claude/vehicle-log/README.md`, run
 - **List clinical changes before making them** when correcting existing content, so the owner can approve them.
 - **Light layout.** Flow layout on every module. At most one swipe-tile row and about three single quick-check cards
   per module. Keep the full quiz. Do not add more tiles or cards without asking.
-- **Narration.** Lee (ElevenLabs, `eleven_v4`, `[calmly]` prefix, short conversational sentences). See `voice.json`.
-  Paramedic single responder videos: Mark ("Mark - Natural Conversations", conversational, no prefix; owner, 15 Dec 2026).
+- **Narration.** Lee (ElevenLabs, `eleven_v4`, `[calmly]` prefix, short conversational sentences). See `voice.json`. Paramedic single responder videos use Mark instead (`paramedic_solo` in `voice.json`).
   Generation costs credits: one take per script, never regenerate without asking.
 - **Going live.** Work on the session branch, open a PR, and merge only when the owner says so ("merge it"). Then
   wait for the live site to update and check it in a fresh browser.
@@ -251,11 +250,11 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Paramedic single responder theme (15 Dec 2026): paramedic guidelines, regional single responder with AO/AR crew
   backup for transport, self-directed (student pages only), no MDT or case cards, ICP awareness with treatment only on
   EOC Clinician / SAAS Medical Officer consult. Notes `.claude/status/paramedic-solo.md`, recipe
-  `.claude/references/paramedic-solo-recipe.md`; to be built in a new session. Intro videos in a different voice
-  (owner choosing it in ElevenLabs), centred on key interventions and treatments. Three questions open for the owner.
-  First topic: severe asthma (module `/microlearning/severe-asthma/`, student-only walk-through `/modules/severe-asthma-p/`,
-  15 Dec 2026; live, PR #432, merged 15 Dec 2026). Intro video narrated by Mark (the theme's voice, `voice.json`
-  `paramedic_solo`), on a branch, not merged.
+  `.claude/references/paramedic-solo-recipe.md`. Intro videos in Mark - Natural Conversations (owner, 15 Dec 2026;
+  `voice.json` `paramedic_solo`), centred on key interventions and treatments. Two questions open for the owner.
+  Severe asthma: module `/microlearning/severe-asthma/` and student-only walk-through `/modules/severe-asthma-p/`
+  (live, PR #432); intro video narrated by Mark (live, PR #433). Anaphylaxis: student-only walk-through `/modules/anaphylaxis-p/`
+  (Leah, 43; live, PR #435, merged 15 Dec 2026); no module yet.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
