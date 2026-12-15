@@ -6,7 +6,7 @@
      3 sign-in gate    every page loads /shared/gate.js first, unless it is on the OPEN list below
      4 topics          hub/topics.js entries point at real modules, walk-throughs, stations, decks, MDT and PCR jobs
      5 walk-throughs   each converted walk-through has a hub topic, a PCR job, a related.js line and a card on /ao/
-                       (paramedic single responder ones, modules/<name>-p/, need only the related.js line)
+                       (studentOnly paramedic single responder walk-throughs: a related.js line only)
      6 microlearning   every module folder is on a list in modules.js and the other way round
      7 case nights     each case-night deck ends with a feedback slide
      8 search index    shared/search-index.js matches the pages (fix: node .claude/tools/stamp.js) */
@@ -90,9 +90,11 @@ for (const t of topics) {
 const aoPage = exists("ao/index.html") ? read("ao/index.html").replace(/%20/g, " ") : "";
 const walks = pages.filter(f => /^modules\/[^/]+\/index\.html$/.test(f) && /microlearning\/shared\/module\.js/.test(read(f))).map(f => f.split("/")[1]);
 for (const w of walks) {
+  if (/studentOnly:\s*true/.test(read("modules/" + w + "/content.js"))) {   // paramedic single responder: no topic, PCR job or /ao/ card
+    if (!relatedText.includes("/modules/" + w + "/")) bad("walk-throughs", "/modules/" + w + "/ has no line in related.js");
+    continue;
+  }
   const url = "/modules/" + w + "/", t = topics.find(x => x.walk && decodeURIComponent(x.walk) === url);
-  // paramedic single responder walk-throughs (modules/<name>-p/): self-directed, no hub topic, PCR job or /ao/ card by design
-  if (/-p$/.test(w)) { if (!relatedText.includes(url)) bad("walk-throughs", url + " has no line in related.js"); continue; }
   if (!t) bad("walk-throughs", url + " has no topic in hub/topics.js");
   else if (!t.pcr) bad("walk-throughs", url + " has no PCR job set on its topic");
   if (!relatedText.includes(url)) bad("walk-throughs", url + " has no line in related.js");

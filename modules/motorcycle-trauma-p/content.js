@@ -10,7 +10,7 @@ window.MODULE = {
   flow: true,
   scenario: true,
   studentOnly: true,                  // self-directed: no Facilitator / Student switch (paramedic single responder theme)
-  studentNote: "Self-directed walk-through for paramedics: answer each break point with the tiles and flash cards, then read the debrief at the end.",
+  studentOnlyNote: "Self-directed walk-through for paramedics: answer each break point with the tiles and flash cards, then read the debrief at the end.",
   draft: false,
   title: "Multi-trauma: motorcycle v tree - P",
   subtitle: "Walk-through scenario: paramedic single responder, volunteer AO/AR crew for transport",
