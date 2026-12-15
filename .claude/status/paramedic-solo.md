@@ -78,8 +78,8 @@ On a branch, not merged (PR #434).
   chest (CPPRO-027 2MCL), spine and the helmet, pain, a "Working alone" box, an ICP awareness table, MTT and dose
   tables, 11-question quiz, Resus Room "Trauma Primary Survey" and "Traumatic Pneumothorax" (both in the RSS feed).
 - Walk-through `/modules/motorcycle-trauma-p/` (Matt, 29, Tumby Bay-Ungarra Road, Sunday in May 1625, paramedic
-  single responder from Tumby Bay, TB81 AO crew Jenny and Mick, 8 break points, tension pneumothorax en route,
-  Tumby Bay Hospital with MedSTAR retrieving and the ICP meeting there). Student version only: new `studentOnly: true`
+  single responder from Tumby Bay, TB81 AO crew Jenny and Mick, 9 break points, tension pneumothorax en route,
+  Tumby Bay Hospital with MedSTAR retrieving, no paramedic backup, staying to help after handover). Student version only: new `studentOnly: true`
   option in `module.js` (no Facilitator / Student switch). `check.js` now lets `modules/<name>-p/` walk-throughs go
   without a hub topic, PCR job or /ao/ card (they still need a related.js line).
 - related.js: new key `CPG-133-P` (module + walk-through); module also listed under `CPG-144-P`.
@@ -89,6 +89,10 @@ On a branch, not merged (PR #434).
   CPPRO-034 (review 2025 passed). TXA single dose, IN fentanyl 180 microg and IV fentanyl 25-50 microg from the
   SAAS app. No SAAS helmet removal procedure was found (DSY note on the page).
 - Intro video: script drafted (`video-src/script.json`), NOT narrated: waiting for the owner's new voice.
+- Owner (15 Dec 2026): go to Tumby Bay Hospital; NO paramedic backup (no ICP, clinical support = MedSTAR via the EOC);
+  the paramedic may be required to assist at the hospital after handover. Done the same day: ICP removed from the
+  story, a ninth break point "After handover" (doctor leads, help within your scope, tell the EOC you are committed),
+  and an "After handover" box in the module's Working alone section. Use these as the default for later topics.
 - For the owner to review (DSY-written): the whole story and EOC Clinician replies, the Working alone box, the quiz,
-  the helmet note, stopping the vehicle for the needle, and the destination (Tumby Bay vs Port Lincoln).
+  the helmet note, stopping the vehicle for the needle, and the after-handover break point (destination approved).
 - Not done: lessons in Supabase (open question 4), hub topic.

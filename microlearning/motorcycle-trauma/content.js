@@ -258,7 +258,7 @@ var M = window.MODULE = {
           "Dynamic risk assessment: traffic, the bike, fuel, the weather, the light. Get a bystander to warn traffic if it is safe",
           "Catastrophic bleeding first: direct pressure, then a tourniquet if a limb bleed won't stop. A tourniquet frees your hands",
           "Airway and breathing: high-flow oxygen from a reservoir mask, look-listen-feel the chest, decompress a tension pneumothorax",
-          "Request clinical support and update the EOC early: the clock for MedSTAR starts when they are asked, not when you finish",
+          "Request clinical support and update the EOC early. There may be no paramedic backup: then clinical support is MedSTAR, and its clock starts when they are asked, not when you finish",
           "IV access, TXA if the criteria are met, the first aliquot. Warmth: a foil blanket between him and the wet ground"
         ] },
         { title: "Hand to the AO crew", items: [
@@ -273,6 +273,12 @@ var M = window.MODULE = {
           "Obs at least every 15 minutes, more often in a trigger zone (CPG-181-P). Write the times: tourniquet, TXA, each aliquot",
           "Know what you will do if he deteriorates: stop the vehicle for a needle thoracostomy",
           "Early ISBAR notification with a detailed description of the haemorrhage"
+        ] },
+        { title: "After handover", items: [
+          "A small rural hospital may ask you to stay and help until the retrieval team arrive",
+          "The doctor leads. Help under their direction, within your own scope and training",
+          "Tell the EOC you are committed at the hospital: while you are there, the district may have no paramedic",
+          "Have your times ready for MedSTAR: injury, tourniquet, TXA, any needle, fluids, opioids"
         ] }
       ] }
     ] },

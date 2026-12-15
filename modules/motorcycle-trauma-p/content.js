@@ -15,7 +15,7 @@ window.MODULE = {
   title: "Multi-trauma: motorcycle v tree - P",
   subtitle: "Walk-through scenario: paramedic single responder, volunteer AO crew for transport",
   headline: "Matt, 29: motorcycle into a tree on a wet country road west of Tumby Bay, 1625",
-  lead: "You are the only paramedic for the first 12 minutes. A rider has hit a sugar gum on a bend: an arterial bleed, a flail chest, a head injury and a sore pelvis. The Tumby Bay AO crew are on their way. Eight break points take you from the page to the hospital doors.",
+  lead: "You are the only paramedic for the first 12 minutes. A rider has hit a sugar gum on a bend: an arterial bleed, a flail chest, a head injury and a sore pelvis. The Tumby Bay AO crew are on their way. There is no paramedic backup. Nine break points take you from the page to the hospital, and past the handover.",
   minutes: 45,
 
   protocol: {
@@ -44,13 +44,14 @@ window.MODULE = {
         "Recognise a flail chest and a tension pneumothorax, and decompress as per CPPRO-027",
         "Choose spinal precautions when a collar is contraindicated, and extricate a time-critical patient",
         "Give analgesia safely to a shocked, head-injured patient",
-        "Hand tasks to the volunteer AO crew, request clinical support early, and notify the hospital with a clear ISBAR"
+        "Hand tasks to the volunteer AO crew, request clinical support early, and notify the hospital with a clear ISBAR",
+        "Work with a small rural hospital after handover, when there is no paramedic backup"
       ] } },
       { box: { title: "Resources (DSY scenario)", items: [
         "You: paramedic single responder, Tumby Bay. Response vehicle with response bag, Corpuls3, oxygen, IV kit, drugs, SOF tourniquet, needle decompression kit, vented chest seals, foil blankets",
         "TB81: two volunteer AOs from Tumby Bay (Jenny and Mick), with the ambulance, stretcher, scoop, vacuum mattress and SAM Pelvic Sling II. About 12 minutes behind you",
         "Tumby Bay Hospital: about 12 minutes. Port Lincoln Hospital: about 50 minutes",
-        "Clinical support: an ICP is about 50 minutes away; MedSTAR on request through the EOC",
+        "No paramedic backup: no ICP or second paramedic is available. Clinical support is MedSTAR, requested through the EOC",
         "EOC Clinician: by phone"
       ] } },
       { box: { title: "The guidelines behind it", items: [
@@ -73,8 +74,8 @@ window.MODULE = {
       { breakpoint: { title: "Twelve minutes to plan", type: "Planning",
         prompts: ["What is likely, from the mechanism alone?", "What can you only do yourself, and what can wait for the AO crew?", "What do you ask the EOC for now, before you arrive?", "Where will you park, and what kit is in your hands when you walk up?"],
         decisions: [
-          { q: "What do you ask the EOC for while you are still driving?", options: ["Nothing yet: assess first, then call", "Clinical support (ICP or MedSTAR) now, and confirm TB81 is responding", "Ask SAPOL to close the road, then decide", "Ask for a second paramedic to take the patient"], answer: 1,
-            why: "A rider into a tree at speed, bleeding and confused, is already a likely major trauma patient. CPG-133-P says request clinical support for severe haemorrhage, and CPG-144-P says consider it for a head injury. The ICP is 50 minutes away: the clock starts when you ask. You can always stand them down." }
+          { q: "What do you ask the EOC for while you are still driving?", options: ["Nothing yet: assess first, then call", "Clinical support (MedSTAR) now, and confirm TB81 is responding", "Ask SAPOL to close the road, then decide", "Ask for a second paramedic to take the patient"], answer: 1,
+            why: "A rider into a tree at speed, bleeding and confused, is already a likely major trauma patient. CPG-133-P says request clinical support for severe haemorrhage, and CPG-144-P says consider it for a head injury. There is no paramedic backup, so clinical support means MedSTAR, and the retrieval clock starts when you ask. You can always stand them down." }
         ],
         cards: [{ q: "On the Major Trauma Tool (CTL-042), which Level 2 mechanism fits a motorcyclist?", a: "Cyclist (pedal or motor) struck, or fall from, at 30 km/h or more. Level 1 depends on what you find: physiology or injuries." }],
         realJob: "A single responder's best early decision is often a phone call: clinical support requested early is the one resource that takes longest to arrive." } }
@@ -120,7 +121,7 @@ window.MODULE = {
         decisions: [
           { q: "What is your fluid target?", options: ["Permissive hypotension: the minimum saline for a response to voice", "The TBI target: MAP 90 or more, or SBP 110 or more, with 250 mL aliquots up to 20 mL/kg (1600 mL)", "A radial pulse", "SBP 100, as for neurogenic shock"], answer: 1,
             why: "CPG-133-P: permissive hypotension is not appropriate with a suspected TBI. Where both are suspected, aim the fluid at the TBI (CPG-144-P). Reassess after each 250 mL." },
-          { q: "TXA?", options: ["Not yet: wait for the ICP", "Yes: 1 g IV slow push over 2 to 3 minutes. He is 29, 25 minutes from injury, HR 128 and SBP 88", "No: TXA is contraindicated with a head injury", "Only once the bleeding has stopped"], answer: 1,
+          { q: "TXA?", options: ["Not yet: wait for MedSTAR", "Yes: 1 g IV slow push over 2 to 3 minutes. He is 29, 25 minutes from injury, HR 128 and SBP 88", "No: TXA is contraindicated with a head injury", "Only once the bleeding has stopped"], answer: 1,
             why: "16 or over, under 3 hours, HR above 120 and/or SBP below 90: he meets all of them. A single dose (SAAS app). It must not delay bleeding control or transport, and the time (1651) goes in the handover." }
         ],
         cards: [{ q: "Why does CPG-133-P warn against unnecessary crystalloid?", a: "It can worsen all three parts of the lethal triad: dilution (coagulopathy), cold fluid (hypothermia) and acidosis. Give the minimum to meet the target, and keep him warm." }],
@@ -148,8 +149,8 @@ window.MODULE = {
         decisions: [
           { q: "Which analgesia fits best right now?", options: ["IV morphine 5 mg for the long run", "IV fentanyl 25 microg, slowly, repeated every 5 minutes if needed, with sedation scores, RR, SpO2, HR and BP", "Methoxyflurane: it doesn't affect the BP", "No analgesia with a head injury"], answer: 1,
             why: "Morphine is out: SBP below 100 (CPG-021-P). Methoxyflurane needs a patient who can self-administer: a confused man on a reservoir mask can't do that reliably. IV fentanyl is in scope with caution for physiological abnormality: small doses, every 5 minutes as needed, stop if the sedation score reaches 2. Pain on breathing makes his chest worse, so treating it matters." },
-          { q: "The EOC Clinician asks where you want to go. The MTT says unstable = closest trauma service or nearest ED. What do you say?", options: ["Port Lincoln, 50 minutes, because it has a surgeon", "Discuss it: unstable Level 1 patient; nearest ED is Tumby Bay, 12 minutes; ask about clinical support meeting you and the retrieval", "Wait on scene for the ICP", "Adelaide by road"], answer: 1,
-            why: "This is a consult, not a solo call. CTL-042 says an unstable patient goes to the closest trauma service or nearest ED with early notification. In this story the EOC Clinician sends you to Tumby Bay Hospital, has the on-call doctor called in, tasks MedSTAR to retrieve from there, and diverts the ICP to meet you at the hospital (DSY example)." }
+          { q: "The EOC Clinician asks where you want to go. The MTT says unstable = closest trauma service or nearest ED. What do you say?", options: ["Port Lincoln, 50 minutes, because it has a surgeon", "Discuss it: unstable Level 1 patient; nearest ED is Tumby Bay, 12 minutes; ask about clinical support meeting you and the retrieval", "Wait on scene for MedSTAR", "Adelaide by road"], answer: 1,
+            why: "This is a consult, not a solo call. CTL-042 says an unstable patient goes to the closest trauma service or nearest ED with early notification. In this story the EOC Clinician sends you to Tumby Bay Hospital, has the on-call doctor called in, and tasks MedSTAR to retrieve from there (DSY example). There is no ICP to meet you." }
         ],
         cards: [{ q: "What makes a patient 'physiologically abnormal' in CPG-021-P?", a: "One or two red, or three yellow, criteria on the RDR chart (excluding pain) after standard treatment. Use opioids with caution, and consider calling the EOC Clinician." }],
         realJob: "IV fentanyl 25 microg at 1702 and 25 microg at 1708 (DSY example). Notify Tumby Bay Hospital early with a detailed description of the bleeding, so they can prepare (CPG-133-P)." } }
@@ -170,7 +171,7 @@ window.MODULE = {
     ] },
 
     { title: "Handover", blocks: [
-      { text: "1724. Tumby Bay Hospital. The on-call doctor and two nurses meet you at the door; the ICP is 15 minutes away, MedSTAR about an hour." },
+      { text: "1724. Tumby Bay Hospital. The on-call doctor and two nurses meet you at the door. MedSTAR is about an hour away." },
       { table: { title: "Observations (DSY scenario)", table: { head: ["Time", "HR", "BP (MAP)", "RR", "SpO2", "GCS", "Notes"], rows: [
         ["1644", "128", "88/56 (67)", "30", "89% air", "13", "Tourniquet 1643"],
         ["1654", "124", "94/60 (71)", "30", "93% NRB", "13", "250 mL 1649, TXA 1 g 1651"],
@@ -185,30 +186,43 @@ window.MODULE = {
           { q: "Which detail is most important to hand over clearly, according to the guidelines?", options: ["The make of the motorcycle", "The TXA (dose and time) and the tourniquet time", "Luke's phone number", "The weather"], answer: 1,
             why: "CPG-133-P says the pre-hospital TXA must be clearly handed over, and CPPRO-004 says the tourniquet time must be noted and handed over. The needle thoracostomy, the fluids and the opioids follow." }
         ],
-        cards: [{ q: "Give the ISBAR in 30 seconds.", a: "I: Matt, 29, motorcyclist v tree at about 80 km/h, 1625. S: Level 1 major trauma, unstable. B: no history known. A: arterial bleed right shin, tourniquet 1643; left flail chest, tension decompressed 1713 left 2MCL; GCS 13, head injury; pelvic pain, sling on; HR 122, BP 100/64, SpO2 93%, temp 35.4. R: TXA 1 g at 1651, saline 1000 mL, fentanyl 50 microg total; ICP 15 minutes, MedSTAR tasked. (DSY example.)" }] } }
+        cards: [{ q: "Give the ISBAR in 30 seconds.", a: "I: Matt, 29, motorcyclist v tree at about 80 km/h, 1625. S: Level 1 major trauma, unstable. B: no history known. A: arterial bleed right shin, tourniquet 1643; left flail chest, tension decompressed 1713 left 2MCL; GCS 13, head injury; pelvic pain, sling on; HR 122, BP 100/64, SpO2 93%, temp 35.4. R: TXA 1 g at 1651, saline 1000 mL, fentanyl 50 microg total; MedSTAR tasked, about an hour. (DSY example.)" }] } }
+    ] },
+
+    { title: "After handover", blocks: [
+      { text: "1735. Matt is on the hospital trolley. The doctor has your handover, the nurses have a second IV in, and MedSTAR is still about 50 minutes away. The doctor asks you to stay and help until the retrieval team arrive. Jenny and Mick have restocked the ambulance and are waiting outside." },
+      { breakpoint: { title: "Staying to help", type: "Discussion",
+        prompts: ["Who is in charge of Matt's care now?", "What do you tell the EOC, and why does it matter for the district?", "What could you usefully do in a small rural ED for the next hour?", "What do TB81 do now?"],
+        decisions: [
+          { q: "After handover, the doctor asks you to stay and help. How do you work?", options: ["You keep running the resuscitation: you know him best", "The doctor leads. You help under their direction, within your own scope and training, and keep the EOC informed that you are committed at the hospital", "You leave: the job finished at handover", "You start ICP treatments because MedSTAR is delayed"], answer: 1,
+            why: "Once care is handed over, the hospital leads. A small hospital may need another pair of experienced hands until MedSTAR arrives: obs, reassessing the chest and the tourniquet, helping move him, keeping the times. Tell the EOC: you are the only paramedic in the area, so while you are at the hospital, the district has no paramedic. (DSY example: follow local arrangements.)" }
+        ],
+        cards: [{ q: "What will MedSTAR want to know when they arrive?", a: "The same times again: crash 1625, tourniquet 1643, TXA 1651, needle thoracostomy 1713, the fluid totals, the opioids, and every set of obs since. Your PCR and your notes are their history." }],
+        realJob: "Note in your PCR when you handed over and that you stayed to assist afterwards. Look after yourself and the crew too: a job like this deserves a check-in afterwards." } }
     ] },
 
     { title: "Debrief", blocks: [
       { box: { title: "What went right in this story", items: [
-        "Clinical support requested before arrival",
+        "Clinical support (MedSTAR) requested before arrival, knowing there was no paramedic backup",
         "Catastrophic bleeding first: a tourniquet freed the only paramedic's hands",
         "The TBI fluid target, not permissive hypotension, because bleeding and a head injury were both suspected",
         "TXA inside the criteria, without delaying anything else",
         "No collar with a head injury: manual stabilisation, then the vacuum mattress",
         "The AO crew got the jobs AOs do well: the pelvic sling, the head, warmth, obs, driving",
         "Small doses of IV fentanyl, not morphine, with an SBP below 100",
-        "The tension pneumothorax was expected, recognised and decompressed with the vehicle stopped"
+        "The tension pneumothorax was expected, recognised and decompressed with the vehicle stopped",
+        "After handover, you stayed to help the hospital until MedSTAR arrived, and the EOC knew where you were"
       ] } },
       { box: { title: "Questions to ask yourself", items: [
         "If TB81 had been 40 minutes away, what would you have done differently?",
-        "If the ICP had arrived at the roadside first, what would they add (see the ICP box in the module)? Remember: ICP treatment for a paramedic is only on consult",
+        "There was no ICP. What would one have added (see the ICP box in the module)? Remember: ICP treatment for a paramedic is only on consult",
         "He was cold at 35.4. What else could have kept him warm?",
         "What would make you choose Port Lincoln over Tumby Bay, and who decides?"
       ] } },
       { box: { title: "Written by DSY: please check", tone: "warn", items: [
         "The whole story: Matt, Luke, Jenny and Mick, the place, the times, the observations, the injuries and the EOC Clinician's decisions",
         "The helmet removal (no SAAS procedure was found) and stopping the vehicle for the needle",
-        "The destination: Tumby Bay Hospital with MedSTAR retrieving and the ICP meeting there is an example, not a rule"
+        "Staying to help at the hospital after handover: what you do there, and what you tell the EOC"
       ] } },
       { links: [{ label: "Back to the module", href: "/microlearning/motorcycle-trauma/" }, { label: "SAAS Clinical app", href: "https://clinical.saambulance.sa.gov.au" }] }
     ] }
