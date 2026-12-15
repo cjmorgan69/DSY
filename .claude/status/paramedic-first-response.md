@@ -177,3 +177,16 @@ Topics where working alone in the regions with a volunteer crew for transport ch
   gated and say "on your own"; severe asthma is listed under "More paramedic modules". Owner to say whether they join
   Paramedic First Response (rename, open, the travel-with-the-crew rule). Main's `studentOnly` code (Compare your
   thinking button) was kept in the merge; the three First Response walk-throughs set `studentOnlyNote`.
+
+### Severe asthma and anaphylaxis brought in (15 Dec 2026, PR #431, on a branch, not merged)
+
+- Owner: yes, bring the parallel "single responder" pages into Paramedic First Response. Done for the severe asthma
+  module (`/microlearning/severe-asthma/`), Nadia's walk-through (`/modules/severe-asthma-p/`) and Leah's anaphylaxis
+  walk-through (`/modules/anaphylaxis-p/`): renamed, opened (OPEN list), "request clinical support" turned into the
+  EOC Clinician for advice (guideline wording kept where it is quoted, with the regional line), "working alone" turned
+  into "before the crew", an "After handover" box (helping the hospital until MedSTAR) in both walk-throughs, related
+  links and lessons retitled, and a lesson added for the anaphylaxis walk-through. Severe asthma is under the heading
+  on the Paramedic page; the anaphylaxis walk-through is a link there (`links` on a section, no module yet).
+- Severe asthma intro video still says "on your own", "for the paramedic single responder" and "request clinical
+  support now" (sentences 1, 2 and 7): owner asked about a short re-take of those lines.
+- Multi-trauma (PR #434, another session's open PR) still to be brought in once it merges.

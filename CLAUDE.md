@@ -261,9 +261,10 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   walk-through `/modules/acpo-p/` (Barry, 74, Tumby Bay). All three on a branch, not merged (PR #431). Owner (15 Dec 2026): open, no sign-in;
   a heading on `/microlearning/paramedic/`, a "Paramedics and nurses" tile on the main page and an "Other clinicians"
   row on Learn on your own; RN modules to follow the same way. Lessons added (15 Dec 2026, before the merge).
-  Parallel sessions built more paramedic pages under the old "single responder" name and brief (next bullet); owner to
-  say whether they join Paramedic First Response.
-- Paramedic single responder theme (15 Dec 2026): paramedic guidelines, regional single responder with AO/AR crew
+  Severe asthma (module + walk-through, Nadia) and the anaphylaxis walk-through (Leah), first built by other sessions as
+  "single responder" (next bullet), brought into the theme with the same rules and opened (owner, 15 Dec 2026; PR #431);
+  multi-trauma (PR #434, open) still to follow. The old notes `paramedic-solo.md` and its recipe point here now.
+- Paramedic single responder theme (15 Dec 2026; now part of Paramedic First Response, above): paramedic guidelines, regional single responder with AO/AR crew
   backup for transport, self-directed (student pages only), no MDT or case cards, ICP awareness with treatment only on
   EOC Clinician / SAAS Medical Officer consult. Notes `.claude/status/paramedic-solo.md`, recipe
   `.claude/references/paramedic-solo-recipe.md`. Intro videos in Mark - Natural Conversations (owner, 15 Dec 2026;

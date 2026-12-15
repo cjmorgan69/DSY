@@ -2,7 +2,7 @@
      hub: [{ href, eyebrow, title, text, list, tone, soon, chip, go }]  shows group tiles instead of a module list
        (chip and go replace the module count and the "Open" label, for a tile that is not a module group)
      modules: ["slug", ...]   the modules to list (default window.MODULE_LIST); base: path prefix to the module folders
-     sections: [{ title, text, modules: ["slug", ...] }] shows those modules under a heading first, the rest under restTitle
+     sections: [{ title, text, modules: ["slug", ...], links: [{ label, href }] }] shows those modules under a heading first, the rest under restTitle
      title, subtitle, intro, logo, back: { href, label }, empty, footer: ["line", ...]
    A module list is built by loading each module's content.js. */
 (function () {
@@ -115,7 +115,7 @@
       var used = [];
       groups = cfg.sections.map(function (sec) {
         used = used.concat(sec.modules || []);
-        return { title: sec.title, text: sec.text, list: ok.filter(function (r) { return (sec.modules || []).indexOf(r.slug) > -1; }) };
+        return { title: sec.title, text: sec.text, links: sec.links, list: ok.filter(function (r) { return (sec.modules || []).indexOf(r.slug) > -1; }) };
       });
       groups.push({ title: cfg.restTitle || "More modules", list: ok.filter(function (r) { return used.indexOf(r.slug) < 0; }) });
     }
@@ -126,6 +126,7 @@
       if (gr.title) sec.appendChild(el("h2", null, gr.title));
       if (gr.text) sec.appendChild(el("p", "muted", gr.text));
       var cards = el("div", "cards"); sec.appendChild(cards); holder.appendChild(sec);
+      (gr.links || []).forEach(function (l) { var p = el("p"), a = el("a", "link", l.label); a.href = l.href; p.appendChild(a); sec.appendChild(p); });
       gr.list.forEach(function (r) {
         var c = card(r); cards.appendChild(c);
         items.push({ el: c, sec: sec, text: (r.m.title + " " + r.m.headline + " " + ((r.m.protocol || {}).code || "")).toLowerCase() });
