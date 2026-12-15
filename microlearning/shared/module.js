@@ -506,7 +506,7 @@
   }
 
   /* scenario pages: switch between the facilitator and student versions (kept in the link as ?mode=student) */
-  /* studentOnly: a self-directed walk-through (paramedic single responder theme) with no facilitator version */
+  /* studentOnly: a self-directed walk-through (Paramedic First Response theme) with no facilitator version */
   if (M.scenario && M.studentOnly) {
     document.body.classList.add("mode-student");
     intro.appendChild(el("p", "small muted", "Self-directed: answer each break point with the tiles and flash cards before you read on."));

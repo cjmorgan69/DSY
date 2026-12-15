@@ -1,53 +1,59 @@
-/* Stroke - paramedic single responder walk-through (Heather, 67, Cleve). Paramedic single responder theme (owner,
-   15 Dec 2026; see .claude/status/paramedic-solo.md): self-directed, student page only (studentOnly), no MDT job or
-   PCR card. Content only: the layout lives in /microlearning/shared/module.js.
+/* Stroke - Paramedic First Response walk-through (Heather, 67, Cleve). Paramedic First Response theme (owner,
+   15 Dec 2026; see .claude/status/paramedic-first-response.md): self-directed, student page only (studentOnly), no MDT
+   job or PCR card. Regional context from the owner: the paramedic is the highest clinical level, often travels with the
+   transporting crew, has no clinical support to call, and can use the EOC Clinician for advice on any job. Content only: the layout lives in /microlearning/shared/module.js.
    Clinical content from SAAS CPG-018-P Stroke - P v6.0 (25 June 2026) and CTL-066 ROSIER+ACT Assessment Screening
-   Tool, both exported 31.08.2026. The story, people, observations, travel times, crew actions and EOC Clinician lines
+   Tool, and CPG-009-P Hypoglycaemia - P v5.1 (22 March 2022), all exported 31.08.2026. The story, people, observations, travel times, crew actions and EOC Clinician lines
    are a training scenario written by DSY; points marked "general teaching" are not guideline text. */
 window.MODULE = {
   flow: true,
   scenario: true,
   studentOnly: true,                  // self-directed: no Facilitator / Student switch (see shared/module.js)
   draft: false,
-  title: "Stroke - paramedic single responder",
-  subtitle: "Walk-through scenario: paramedic single responder with an AO crew",
+  title: "Stroke - Paramedic First Response",
+  subtitle: "Walk-through scenario: Paramedic First Response with an AO crew",
   headline: "Heather, 67: left-sided weakness at breakfast, Cleve",
-  lead: "You're the single responder paramedic. A volunteer AO crew is coming to transport. Heather's ROSIER and ACT point to the RAH, which is hours away, and so is every stroke unit. Eight break points along the way.",
+  lead: "You're the paramedic: the highest clinical level on this job. A volunteer AO crew is coming to transport, and you'll travel with them. Heather's ROSIER and ACT point to the RAH, which is hours away, and so is every stroke unit. Eight break points to refresh the key interventions and decisions.",
   minutes: 40,
 
   protocol: {
     code: "CPG-018-P", name: "Stroke - P", version: "v6.0 (25 June 2026)", exported: "31 August 2026",
-    also: [{ code: "CTL-066", name: "ROSIER+ACT Assessment Screening Tool", version: "exported 31 August 2026" }]
+    also: [
+      { code: "CTL-066", name: "ROSIER+ACT Assessment Screening Tool", version: "exported 31 August 2026" },
+      { code: "CPG-009-P", name: "Hypoglycaemia - P", version: "v5.1 (22 March 2022)" }
+    ]
   },
   relatedCodes: ["CPP-016-AO"],
-  footerNotes: ["The patient, story, observations, travel times, crew actions and EOC Clinician replies are a training scenario written by DSY. Points marked \"general teaching\" are not guideline text. Check it with your lead instructor."],
+  footerNotes: ["The patient, story, observations, travel times, crew actions and EOC Clinician replies are a training scenario written by DSY. Points marked \"general teaching\" are not guideline text. The regional context (no clinical support, travelling with the crew, the EOC Clinician for advice) is the lead instructor's. Check it with your lead instructor."],
 
   panels: [
     { title: "Overview", blocks: [
-      { text: "A weekday morning in Cleve. Heather, 67, dropped her mug at breakfast; her husband Ray says her face \"went funny\" and she couldn't get her words out. You're the paramedic on your own in the response vehicle. The Cleve AO crew (CL81) is paged to transport." },
+      { text: "A weekday morning in Cleve. Heather, 67, dropped her mug at breakfast; her husband Ray says her face \"went funny\" and she couldn't get her words out. You're the paramedic, first on scene in the response vehicle and the highest clinical level on the job. The Cleve AO crew (CL81) is paged to transport, and you'll travel with them." },
       { box: { title: "Learning objectives", items: [
         "Use the minutes before the crew arrives: BGL, ROSIER, ACT, the onset time and pre-morbid function",
+        "Recall the paramedic treatments for a low BGL (CPG-009-P)",
         "Follow the ROSIER positive, ACT positive pathway when the RAH is well over 60 minutes away",
         "Use the EOC Clinician for the transport plan when every stroke unit is over 60 minutes away",
-        "Brief a volunteer crew and hand them tasks, so you're free for the patient",
+        "Brief a volunteer crew and hand them tasks, then travel with them as the clinician in the back",
         "Complete the Code Stroke steps: details, notification by ISBAR (with IV access status), SAGRN arrival",
-        "Change the destination to the closest ED when the patient becomes unstable on the road"
+        "Change the destination to the closest ED when the patient becomes unstable on the road, with no clinical support to call"
       ] } },
       { box: { title: "Resources (scenario)", items: [
-        "You: single responder vehicle, monitor, BGL kit, ROSIER+ACT card (CTL-066), phone",
+        "You: paramedic response vehicle, monitor, BGL kit, cannulas, ROSIER+ACT card (CTL-066), phone",
         "CL81: two volunteer AOs with the ambulance, about 12 minutes behind you",
         "Cleve Hospital (ED): about 5 minutes",
         "Whyalla Hospital (STS): about 1 hour 40 minutes by road",
         "Port Lincoln Hospital (STS): about 1 hour 45 minutes by road",
         "Royal Adelaide Hospital (CSU): about 5 and a half hours by road",
-        "EOC Clinician: by phone"
+        "No clinical support: you're the highest clinical level",
+        "EOC Clinician: by phone, for advice on any job"
       ], note: "Travel times are DSY estimates for the scenario." } }
     ] },
 
     { title: "Before you start: CPG-018-P in brief", blocks: [
       { steps: [
-        { t: "Universal care", text: "ROSIER and ACT. BGL: below 3.5 mmol/L, treat as per CPG-009-P. Semi-recumbent if clinically appropriate." },
-        { t: "Unstable?", text: "Closest ED for initial treatment, and request clinical support." },
+        { t: "Universal care", text: "ROSIER and ACT. BGL: below 3.5 mmol/L, treat as per CPG-009-P (adult: oral glucose 15 g if GCS allows, IM glucagon 1 mg, or IV glucose 10% titrated against GCS and BGL). Semi-recumbent if clinically appropriate." },
+        { t: "Unstable?", text: "Closest ED for initial treatment. The guideline adds \"request clinical support\": out here there is none, so call the EOC Clinician if you need advice." },
         { t: "ROSIER positive, ACT negative", text: "Code Stroke if independent, under 9 hrs onset to arrival at the closest CSU/STS, and under 60 mins travel. Over 60 mins: consider direct to the CSU/STS (Code Stroke activation), or an alternate destination, e.g. country ED, and retrieval." },
         { t: "ROSIER positive, ACT positive", text: "The aim is the RAH. Code Stroke if independent, under 24 hrs onset to RAH arrival, and under 60 mins travel. Over 60 mins: consider direct to the RAH (Code Stroke activation), or an alternate destination (CSU/STS preferred) and retrieval." },
         { t: "Not met", text: "Closest CSU/STS (preferred) if under 60 mins, or an ED in a country area if unsuitable to bypass. ROSIER 0 or less but worried about a posterior stroke: call the CSU/STS to discuss." },
@@ -84,7 +90,12 @@ window.MODULE = {
           { q: "What do you measure before you decide the stroke pathway?", options: ["Temperature", "BGL", "Peak flow"], answer: 1,
             why: "CPG-018-P universal care: assess the BGL and treat if below 3.5 mmol/L as per Hypoglycaemia CPG-009-P. CTL-066: if not 3.5 or more, treat and reassess." },
           { q: "Which posture does CPG-018-P suggest, if clinically appropriate?", options: ["Flat supine", "Semi-recumbent, to optimise cerebral perfusion and minimise cerebral oedema", "Prone"], answer: 1,
-            why: "Universal care: if clinically appropriate, posture semi-recumbent to optimise cerebral perfusion and minimise cerebral oedema." }
+            why: "Universal care: if clinically appropriate, posture semi-recumbent to optimise cerebral perfusion and minimise cerebral oedema." },
+          { q: "Say Heather's BGL had been 2.6, with a GCS of 13 and a slurred, weak swallow. Which paramedic options does CPG-009-P give?", options: [
+            "IM glucagon 1 mg, or IV glucose 10% titrated against GCS and BGL (after a saline flush, then IV saline 100 mL)",
+            "Oral glucose only",
+            "None: wait for hospital" ], answer: 0,
+            why: "CPG-009-P (adult): oral glucose 15 g if GCS allows, or IM glucagon 1 mg, or IV glucose 10% titrated against GCS and BGL. With a weak swallow, think before giving anything by mouth (general teaching). Then reassess for stroke." }
         ],
         cards: [{ q: "What does Ray know that nobody else will?", a: "The onset time, whether she was independent before, her ID details and his phone number: all needed for the pathway and the Code Stroke steps." }],
         realJob: "The four minutes before the crew arrives are yours: BGL, ROSIER, ACT and the onset time. The lifting can wait for the crew."
@@ -147,7 +158,7 @@ window.MODULE = {
     ] },
 
     { title: "The crew arrives", blocks: [
-      { text: "CL81 pulls up. Two volunteer AOs come in with the carry chair. One will drive; the other will help you in the back." },
+      { text: "CL81 pulls up. Two volunteer AOs come in with the carry chair. One will drive; the other will help you in the back. You travel with Heather: your response vehicle stays in Cleve (scenario)." },
       { breakpoint: { title: "Splitting the work", type: "Teamwork",
         prompts: ["Brief the crew in 30 seconds: what's the job, where are you going, what do you need?", "What do you hand to each AO?", "When do the cannulas and the 12 lead happen?"],
         decisions: [
@@ -163,7 +174,7 @@ window.MODULE = {
             why: "CPG-018-P: for a Code Stroke patient, confirm the patient's identification details and a phone number for the substitute decision maker, or a close relative or carer. The timing is a DSY suggestion." }
         ],
         cards: [{ q: "A 30-second crew brief (example)", a: "\"Heather, 67, stroke since 0910, Code Stroke to Whyalla, emergency driving. Driver: chair, stretcher, then drive. Second AO: monitor and obs in the back with me, and Ray's phone number. I'll do the lines on the road.\" (DSY example)" }],
-        realJob: "A volunteer crew works best with a clear job each. Say it once, say it early, then let them do it."
+        realJob: "A volunteer crew works best with a clear job each. Say it once, say it early, then let them do it. In the back is where you add the most: the lines, the 12 lead and the reassessment."
       } }
     ] },
 
@@ -192,16 +203,16 @@ window.MODULE = {
       { breakpoint: { title: "She's getting worse", type: "Decision making",
         prompts: ["Is Heather still stable?", "Where is she going now?", "Who needs to know?", "What do you tell your driver?"],
         decisions: [
-          { q: "Heather is now unstable. What does CPG-018-P say?", options: [
+          { q: "Heather is now unstable. What does CPG-018-P say, out here?", options: [
             "Keep going to Whyalla: it's a stroke unit",
-            "Transport to the closest ED for initial treatment, and request clinical support",
+            "Transport to the closest ED for initial treatment. There's no clinical support to request: call the EOC Clinician if you need advice",
             "Pull over and wait for retrieval" ], answer: 1,
-            why: "Unstable, clinically suspected stroke patients: transport to the closest ED for initial treatment, and request clinical support." }
+            why: "CPG-018-P: unstable, clinically suspected stroke patients go to the closest ED for initial treatment. The guideline adds \"request clinical support\"; in Paramedic First Response there is none, and you are the highest clinical level (lead instructor)." }
         ],
         cards: [{ q: "What makes a stroke patient \"unstable\" in CPG-018-P?", a: "Physiological abnormality (one or two RDR Red flags, or any 3 Yellow, excluding pain, after standard pre-hospital treatment) with signs of physiological deterioration or significant fluctuations after standard pre-hospital treatment." }],
-        realJob: "The closest ED moves as you drive. Out here it's Cowell now, not Whyalla. Tell the driver, the EOC Clinician and the stroke coordinator."
+        realJob: "The closest ED moves as you drive. Out here it's Cowell now, not Whyalla. Nobody else is coming: tell the driver, and let the EOC Clinician and the stroke coordinator know."
       } },
-      { text: "In the scenario, you divert to Cowell Hospital, about 5 minutes away, request clinical support, and update the EOC Clinician and Whyalla's stroke coordinator.", muted: true }
+      { text: "In the scenario, you divert to Cowell Hospital, about 5 minutes away, and update the EOC Clinician and Whyalla's stroke coordinator.", muted: true }
     ] },
 
     { title: "Handover and reflection", blocks: [
@@ -211,8 +222,8 @@ window.MODULE = {
         "The CL81 crew restocks and returns to Cleve"
       ] } },
       { breakpoint: { title: "Looking back", type: "Reflection",
-        prompts: ["What did you do in the four minutes before the crew arrived?", "When did ACT change the plan?", "What did the crew need from you to work well?", "When did the destination change, and why?", "What would you do differently?"],
-        realJob: "Single responder stroke care is mostly time and destination: the onset, ROSIER and ACT, the right call to the right person, and a crew who knows their jobs. Reassess the whole way, because the destination can change."
+        prompts: ["What did you do in the four minutes before the crew arrived?", "When did ACT change the plan?", "What did you add that the crew couldn't?", "When did the destination change, and why?", "What would you do differently?"],
+        realJob: "As the highest clinical level on a country stroke job, your value is ACT and the destination, the low-sugar treatments if you need them, the Code Stroke call, the lines and 12 lead on the road, and spotting deterioration. Reassess the whole way, because the destination can change."
       } }
     ] }
   ]

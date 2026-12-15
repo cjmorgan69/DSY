@@ -1,11 +1,23 @@
-# Paramedic single responder (regional) theme
+# Paramedic First Response (regional) theme
 
-Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-recipe.md`. First topic: Stroke (owner's pick,
+Named "Paramedic First Response" by the owner (15 Dec 2026; first called "paramedic single responder").
+
+Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-first-response-recipe.md`. First topic: Stroke (owner's pick,
 15 Dec 2026), on a branch, not merged (see "Built" below).
 
 ## The theme (owner, 15 Dec 2026)
 
-- A single paramedic responder in a regional setting, with a volunteer AO or AR crew as backup for transport.
+- A paramedic first on scene in a regional setting, with a volunteer AO or AR crew for transport.
+- Owner's regional rules (15 Dec 2026, second message), for every topic:
+  - The paramedic may well travel with the transporting crew.
+  - There is NO clinical support to request. Where a guideline says "request clinical support", say so and add that
+    in Paramedic First Response there is none: the paramedic is the clinical support.
+  - The EOC Clinician can be used for advice on any job.
+  - Focus on how the paramedic adds value to the full extent of their guideline: they are the highest clinical level
+    available.
+  - The SAAS guidelines are written for generic (metro) paramedic practice: bring them into the regional context.
+  - These paramedics have less workload and exposure, so each topic is a refresher of the key interventions and
+    treatments (doses included, from the guideline or the SAAS app table, with the source named).
 - Modules are based on the SAAS paramedic guidelines (CPG-xxx-P) in the SAAS Clinical app.
 - For self-directed learning at first: student pages only, no facilitator version.
 - No MDT jobs and no case cards (PCR model cards) for these.
@@ -15,18 +27,18 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
 - Session advice (15 Dec 2026): same website and repository, built in a new Claude session.
 - Intro videos (owner, 15 Dec 2026): yes, but in a DIFFERENT ElevenLabs voice from Lee, so these stand apart from the
   AO modules. The voice is **Mark - Natural Conversations, voice ID `UgBBYS2sOqTuMpoF3BR0`** (owner, 15 Dec 2026),
-  on `eleven_v4`; recorded under `paramedic_solo` in `microlearning/tools/video/voice.json` (Lee stays the default for
+  on `eleven_v4`; recorded under `paramedic_first_response` in `microlearning/tools/video/voice.json` (Lee stays the default for
   everything else). The videos use the same green as the AO content (owner, 15 Dec 2026; a first maroon version was changed back). Tone: centred on the key interventions and treatments in the guideline (what the paramedic does and gives, and
   when to consult), rather than background.
 
 ## Questions still open for the owner
 
 1. Where it lives (stroke is on the paramedic list for now, first in the list; easy to move): inside `/microlearning/paramedic/` with the four paramedic modules already there (TBI, crush, faint
-   or fit, asthma or COPD), or its own section and tile (for example "Single responder").
+   or fit, asthma or COPD), or its own section and tile (for example "Paramedic First Response").
 2. Which guidelines first (a suggested order is below). Stroke first (owner, 15 Dec 2026).
 3. Intro videos: answered (yes, Mark; see above).
 4. Lessons in Supabase after each one goes live, as for AO topics?
-5. Sign-in: the four older paramedic modules are open to everyone (OPEN list in `check.js`); the single responder
+5. Sign-in: the four older paramedic modules are open to everyone (OPEN list in `check.js`); the Paramedic First Response
    pages are gated (student sign-in) until the owner says they should be open.
 
 ## Sources
@@ -52,7 +64,7 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
 
 Topics where working alone in the regions with a volunteer crew for transport changes the job most:
 
-1. Universal Care and Life Support, with Prolonged Care: the single responder's frame (what to do before the crew
+1. Universal Care and Life Support, with Prolonged Care: the first-response paramedic's frame (what to do before the crew
    arrives, handing tasks to AOs and ARs, long transports).
 2. Transfer of Patients Exceeding Paramedic ATP: when the patient needs more than the paramedic, and travelling with
    an AO crew.
@@ -67,27 +79,30 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 ## Already built at paramedic level (before this theme)
 
 `/microlearning/tbi/`, `/microlearning/crush/`, `/microlearning/faint-or-fit/`, `/microlearning/asthma-copd/` (see
-`microlearning.md`). They were not written for a single responder; owner to say whether they join the theme.
+`microlearning.md`). They were not written for Paramedic First Response; owner to say whether they join the theme.
 
 ## Built
 
 ### Stroke (15 Dec 2026, PR #431, on a branch, not merged)
 
-- Module `/microlearning/stroke-p/` "Stroke: the single responder": CPG-018-P Stroke - P v6.0 (25 June 2026,
-  exported 31.08.2026; no review date shown), CPG-048-ICP v6.1 for the ICP box, CTL-066 ROSIER+ACT. Universal care,
-  unstable to the closest ED, the ROSIER+/ACT- and ROSIER+/ACT+ pathways with their over-60-minutes options, Code
-  Stroke steps (ID and contact, ISBAR notification with IV status, SAGRN, two 18 g cannulas and a 12 lead if no delay,
-  emergency driving), criteria not met (posterior stroke: call the CSU/STS), Working alone box (DSY), ICP awareness box,
-  destination checker (8 scenarios, tested at 9 h, 24 h, 60 min and BGL 3.5), ROSIER/ACT and facility tables,
-  12-question quiz, practical (DSY). Intro video in Mark's voice (2:23). On the paramedic list in `modules.js`.
+- Module `/microlearning/stroke-p/` "Stroke: Paramedic First Response", rewritten the same day for the owner's
+  regional rules: CPG-018-P Stroke - P v6.0 (25 June 2026, exported 31.08.2026; no review date shown), CPG-009-P
+  Hypoglycaemia - P v5.1 (22 March 2022) with the adult doses from the SAAS app table (glucose gel 40% up to 15 g PO
+  if GCS allows, glucagon 1 mg IM, glucose 10% IV/IO up to 25 g titrated to GCS and BGL), CPG-048-ICP v6.1 for the ICP
+  box, CTL-066 ROSIER+ACT. Boxes: what changed in v6.0, where the paramedic adds value, universal care, low BGL
+  options, unstable (closest ED; "request clinical support" shown with the note that there is none), the two ROSIER
+  positive pathways, Code Stroke steps (the one tile row), criteria not met, "In the regions: Paramedic First
+  Response", ICP awareness. Destination checker (8 scenarios, tested at 9 h, 24 h, 60 min and BGL 3.5), ROSIER/ACT,
+  hypoglycaemia dose, facility and definition tables, 12-question quiz, practical (DSY). Intro video (2:03) in Mark's
+  voice, AO green, re-narrated for the rewrite. On the paramedic list in `modules.js`.
 - ICP differences found (CPG-048-ICP): no "request clinical support" line for unstable patients, and no over-60-minutes
   options for ACT positive patients going to the RAH. Same pathway otherwise; no stroke medicines at any level.
-- Walk-through `/modules/stroke-p/` (Heather, 67, Cleve, CL81 AO crew): student only (`studentOnly: true` in
-  content.js: no Facilitator / Student switch; `check.js` asks only for a related.js line for these). ROSIER +4, ACT
-  positive, every stroke unit over an hour away, EOC Clinician sends her to Whyalla STS (DSY-written reply), crew
-  brief, Code Stroke call with one cannula, deterioration near Cowell and diversion to the closest ED. Eight break
+- Walk-through `/modules/stroke-p/` "Stroke - Paramedic First Response" (Heather, 67, Cleve, CL81 AO crew): student
+  only (`studentOnly: true`: no Facilitator / Student switch; `check.js` asks only for a related.js line). ROSIER +4,
+  ACT positive, every stroke unit over an hour away, EOC Clinician sends her to Whyalla STS (DSY-written reply), a
+  low-BGL decision tile (CPG-009-P options), crew brief, the paramedic travels in the back, Code Stroke call with one
+  cannula, deterioration near Cowell and diversion to the closest ED with no clinical support to call. Eight break
   points.
 - Both under `CPG-018-P` in `related.js`, with `relatedCodes: ["CPP-016-AO"]` so they link to the AO stroke pages.
-- For the owner to review (DSY-written): the Working alone box, the checker scenarios and travel times, the
+- For the owner to review (DSY-written): the regional box's DSY points, the checker scenarios and travel times, the
   practical, the whole walk-through story including the EOC Clinician's reply and the Cowell diversion.
-

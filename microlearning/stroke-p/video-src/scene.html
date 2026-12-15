@@ -71,45 +71,43 @@ function scene(t,i){
       txt(s,{x:640,y:y+61,"text-anchor":"middle","font-size":33,"font-weight":800},gg)};
 
   if(i===0){
-    txt("STROKE",{x:640,y:270,"text-anchor":"middle","font-size":110,"font-weight":800,"letter-spacing":"-3",opacity:rv(T,S[0].s,0.5)},g);
-    txt("THE SINGLE RESPONDER",{x:640,y:345,"text-anchor":"middle","font-size":50,"font-weight":800,fill:C.gold,opacity:rv(T,frac(0,0.45),0.5)},g);
-    txt("Paramedic microlearning",{x:640,y:415,"text-anchor":"middle","font-size":34,fill:"#dff1e7",opacity:rv(T,S[1].s,0.5)},g);
-    badge(g,"Do · call · go",640,490,rv(T,frac(1,0.5),0.5),"rgba(0,0,0,.35)");
+    txt("STROKE",{x:640,y:260,"text-anchor":"middle","font-size":110,"font-weight":800,"letter-spacing":"-3",opacity:rv(T,S[0].s,0.5)},g);
+    txt("PARAMEDIC FIRST RESPONSE",{x:640,y:335,"text-anchor":"middle","font-size":48,"font-weight":800,fill:C.gold,opacity:rv(T,frac(0,0.4),0.5)},g);
+    txt("A regional refresher",{x:640,y:405,"text-anchor":"middle","font-size":34,fill:"#dff1e7",opacity:rv(T,S[1].s,0.5)},g);
+    badge(g,"The highest clinical level on the job",640,480,rv(T,frac(1,0.4),0.5),"rgba(0,0,0,.35)");
   }
   if(i===1){
-    tiles([["1","BGL","below 3.5: treat"],["2","Posture","semi-recumbent"],["3","The time","onset or last well"]],[S[0].s,S[2].s,S[3].s],150,false);
-    row(g,70,355,1140,86,"Hypoglycaemia: CPG-009-P, then reassess",null,rv(T,S[1].s),C.gold);
-    row(g,70,460,1140,86,"Cerebral perfusion up, cerebral oedema down","if clinically appropriate",rv(T,S[2].s),C.mint);
+    row(g,70,140,1140,80,"Universal care, then the BGL",null,rv(T,S[0].s),C.mint);
+    tiles([["1","Oral glucose","15 g, if GCS allows"],["2","Glucagon","1 mg IM"],["3","Glucose 10%","IV, titrate to GCS, BGL"]],[frac(1,0.15),frac(1,0.45),frac(1,0.7)],245,false);
+    row(g,70,435,1140,86,"Then reassess","semi-recumbent, if clinically appropriate",rv(T,S[2].s),C.gold);
   }
   if(i===2){
     tiles([["R","ROSIER","1 or more = positive"],["A","Arm","drops in 10 s"],["C","Chat","severe deficit"],["T","Tap","gaze deviation"]],[S[0].s,S[1].s,frac(1,0.6),frac(1,0.8)],150,false);
     row(g,70,350,1140,86,"ACT positive: Arm AND (Chat or Tap)",null,rv(T,S[2].s),C.gold);
-    row(g,70,455,1140,86,"Possible large vessel occlusion (LVO)","may benefit from clot retrieval",rv(T,S[3].s),C.mint);
+    row(g,70,455,1140,86,"Possible large vessel occlusion (LVO)","it changes the destination",rv(T,S[3].s),C.mint);
   }
   if(i===3){
-    alarm(160,"Unstable: the closest ED",rv(T,S[0].s,0.5));
-    row(g,70,276,1140,86,"Request clinical support",null,rv(T,frac(0,0.6)),C.gold);
-    row(g,70,382,1140,96,"RDR flags, and deteriorating","after standard pre-hospital treatment",rv(T,S[1].s),C.mint);
+    row(g,70,140,1140,86,"ACT negative: closest CSU/STS","independent · under 9 h onset to arrival · under 60 min",rv(T,S[0].s),C.mint);
+    row(g,70,240,1140,86,"ACT positive: the aim is the RAH","independent · under 24 h · under 60 min",rv(T,S[1].s),C.gold);
+    row(g,70,340,1140,86,"Over 60 minutes: consider","direct (Code Stroke), or CSU/STS and retrieval",rv(T,S[2].s),C.gold);
+    alarm(442,"Every stroke unit over an hour? EOC Clinician",rv(T,S[3].s,0.5),"rgba(227,167,18,.30)","rgba(227,167,18,.8)");
   }
   if(i===4){
-    tiles([["1","Independent","before"],["2","Under 9 hours","onset to arrival"],["3","Under 60 min","to the CSU/STS"]],[S[1].s,frac(1,0.35),frac(1,0.75)],150,false);
-    row(g,70,355,1140,86,"All three: Code Stroke to the closest CSU/STS",null,rv(T,frac(0,0.6)),C.mint);
-    row(g,70,460,1140,96,"Over 60 min: consider","direct (Code Stroke), or a country ED and retrieval",rv(T,S[2].s),C.gold);
+    alarm(160,"Unstable: the closest ED",rv(T,S[0].s,0.5));
+    row(g,70,276,1140,86,"No clinical support to call","you are the clinical support",rv(T,S[1].s),C.gold);
+    row(g,70,382,1140,86,"EOC Clinician","advice on any job",rv(T,S[2].s),C.mint);
   }
   if(i===5){
-    tiles([["1","Independent","before"],["2","Under 24 hours","onset to RAH"],["3","Under 60 min","to the RAH"]],[S[1].s,frac(1,0.4),frac(1,0.75)],150,false);
-    row(g,70,355,1140,96,"Over 60 min: consider","direct to the RAH (Code Stroke), or CSU/STS and retrieval",rv(T,S[2].s),C.gold);
-    alarm(462,"Every stroke unit over an hour? EOC Clinician",rv(T,S[3].s,0.5),"rgba(227,167,18,.30)","rgba(227,167,18,.8)");
+    tiles([["1","Confirm","ID, family phone"],["2","Notify","ISBAR, ETA, IV?"],["3","SAGRN","confirm arrival"],["4","Drive","consider emergency"]],[S[0].s,S[1].s,S[2].s,frac(2,0.55)],170,false);
   }
   if(i===6){
-    tiles([["1","Confirm","ID and a phone no."],["2","Notify","ISBAR, ETA, IV?"],["3","SAGRN","confirm arrival"],["4","No delay?","2 × 18 g, 12 lead"]],[S[0].s,S[1].s,S[2].s,S[3].s],150,false);
-    row(g,70,360,1140,86,"Consider emergency driving",null,rv(T,S[4].s),C.gold);
+    row(g,70,145,1140,86,"Travelling with the crew","where your skills count",rv(T,S[0].s),C.mint);
+    row(g,70,251,1140,86,"2 × 18 g cannulas and a 12 lead","if they don't delay transport",rv(T,S[1].s),C.gold);
+    alarm(357,"Deteriorating? The closest ED changes as you drive",rv(T,S[2].s,0.5));
   }
   if(i===7){
-    row(g,70,145,1140,90,"Before the crew: BGL, ROSIER, ACT, the time",null,rv(T,S[0].s),C.gold);
-    row(g,70,250,1140,90,"The crew: lifting, obs, driving","you stay with the patient",rv(T,S[1].s),C.mint);
-    alarm(355,"ICP: same pathway. Beyond scope: on consult",rv(T,S[2].s,0.5),"rgba(0,0,0,.35)","rgba(255,255,255,.3)");
-    badge(g,"Try the destination checker on this page",640,510,rv(T,S[3].s,0.5),"rgba(0,0,0,.35)");
+    alarm(170,"ICP: same pathway. Beyond scope: on consult",rv(T,S[0].s,0.5),"rgba(0,0,0,.35)","rgba(255,255,255,.3)");
+    badge(g,"Try the destination checker on this page",640,380,rv(T,S[1].s,0.5),"rgba(0,0,0,.35)");
   }
 }
 function badge(g,s,x,y,a,col){
@@ -125,7 +123,7 @@ function render(t){
   const last=TL.lines[TL.lines.length-1].end;
   if(t>last+0.3){const a=eo(pr(t,last+0.3,last+0.9));
     el("rect",{x:0,y:0,width:1280,height:720,fill:C.ink,opacity:a*.94});
-    txt("Stroke: the single responder",{x:640,y:330,"text-anchor":"middle","font-size":64,"font-weight":800,opacity:a});
+    txt("Stroke: Paramedic First Response",{x:640,y:330,"text-anchor":"middle","font-size":64,"font-weight":800,opacity:a});
     txt("SAAS CPG-018-P  ·  DSY Training",{x:640,y:385,"text-anchor":"middle","font-size":26,opacity:a*.75});}
 }
 </script>

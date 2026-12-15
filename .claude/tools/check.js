@@ -6,7 +6,7 @@
      3 sign-in gate    every page loads /shared/gate.js first, unless it is on the OPEN list below
      4 topics          hub/topics.js entries point at real modules, walk-throughs, stations, decks, MDT and PCR jobs
      5 walk-throughs   each converted walk-through has a hub topic, a PCR job, a related.js line and a card on /ao/
-                       (studentOnly paramedic single responder ones: a related.js line only)
+                       (studentOnly Paramedic First Response ones: a related.js line only)
      6 microlearning   every module folder is on a list in modules.js and the other way round
      7 case nights     each case-night deck ends with a feedback slide
      8 search index    shared/search-index.js matches the pages (fix: node .claude/tools/stamp.js) */
@@ -91,7 +91,7 @@ const aoPage = exists("ao/index.html") ? read("ao/index.html").replace(/%20/g, "
 const walks = pages.filter(f => /^modules\/[^/]+\/index\.html$/.test(f) && /microlearning\/shared\/module\.js/.test(read(f))).map(f => f.split("/")[1]);
 for (const w of walks) {
   const url = "/modules/" + w + "/", t = topics.find(x => x.walk && decodeURIComponent(x.walk) === url);
-  // self-directed paramedic single responder walk-throughs (studentOnly): no hub topic, PCR job or /ao/ card, only related.js
+  // self-directed Paramedic First Response walk-throughs (studentOnly): no hub topic, PCR job or /ao/ card, only related.js
   if (exists("modules/" + w + "/content.js") && /\bstudentOnly:\s*true/.test(read("modules/" + w + "/content.js"))) {
     if (!relatedText.includes(url)) bad("walk-throughs", url + " has no line in related.js");
     continue;

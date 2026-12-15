@@ -118,7 +118,7 @@ Set `scenario: true` for the Facilitator / Student switch at the top (the link k
   of `module.css`). The customiser's preview pages get it too.
 - `{ decision: {...} }` on its own, and `only: "student"` or `only: "facilitator"` on any block.
 - `studentOnly: true` (with `scenario: true`): a self-directed walk-through with no Facilitator / Student switch; the
-  page always shows the student view (paramedic single responder theme, first used on `/modules/stroke-p/`). Leave out
+  page always shows the student view (Paramedic First Response theme, first used on `/modules/stroke-p/`). Leave out
   `expected` and `teaching` on its break points: they would never show.
 
 - Alternative endings: give a panel or block `ending: "a"` ("b", "c"...). With `?ending=b` in the link only that
