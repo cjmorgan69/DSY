@@ -1,5 +1,5 @@
 {
- "_note": "DRAFT narration script for the paramedic single responder module Anaphylaxis, on your own (CPG-004-P v4.2, CTL-045, CPG-113-P; ICP awareness from CPG-031-ICP). Voice: Mark - Natural Conversations (paramedic_solo in voice.json), eleven_v4, no audio tag prefix. Waiting for the owner's approval: NOT narrated yet. In the text sent to the voice, spell IM, EOC, ICP, SBP and SAAS as letters, mL as 'mils', microg as 'micrograms'; captions use the text here.",
+ "_note": "Narration script for the paramedic single responder module Anaphylaxis, on your own (CPG-004-P v4.2, CTL-045, CPG-113-P; ICP awareness from CPG-031-ICP). Voice: Mark - Natural Conversations (paramedic_solo in voice.json), eleven_v4, no audio tag prefix. Approved by the owner and narrated 15 Dec 2026 in two takes (scenes 1-4, 5-8) joined with 0.6 s of silence; overrides.json holds the sentence ends. In the text sent to the voice, spell IM, EOC, ICP, SBP and SAAS as letters, mL as 'mils', microg as 'micrograms'; captions use the text here.",
  "lines": [
   {
    "head": "Introduction",

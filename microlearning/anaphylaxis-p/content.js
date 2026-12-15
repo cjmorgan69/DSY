@@ -20,7 +20,7 @@ function apValues(v) {                  // a scenario's answers: every yes/no "n
 
 var M = window.MODULE = {
   flow: true,
-  draft: true,                        // intro video slot shows "coming soon" until the video is built
+  draft: false,
   title: "Anaphylaxis, on your own",
   subtitle: "Paramedic microlearning: single responder",
   headline: "Anaphylaxis that doesn't settle, when you're the only paramedic",
@@ -45,7 +45,7 @@ var M = window.MODULE = {
 
   panels: [
     { title: "Introduction", open: true, blocks: [
-      { video: { src: "", title: "Anaphylaxis, on your own", notes: "Narrated intro video on the way." } },
+      { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Anaphylaxis, on your own" } },
       { text: "Anaphylaxis responds best early, before shock sets in. The paramedic guideline is built around one drug: IM adrenaline, given first and repeated every 5 minutes while it's needed." },
       { text: "Working alone, it's easy to get busy with everything else. The neb, the cannula, the phone. So put the adrenaline in first, set a timer, and let the rest fit around it." },
       { box: { title: "From the principles (CPG-004-P)", tone: "warn", items: [

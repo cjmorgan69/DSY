@@ -254,8 +254,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `voice.json` `paramedic_solo`), centred on key interventions and treatments. Two questions open for the owner.
   Severe asthma: module `/microlearning/severe-asthma/` and student-only walk-through `/modules/severe-asthma-p/`
   (live, PR #432); intro video narrated by Mark (live, PR #433); both added as lessons. Anaphylaxis: student-only walk-through `/modules/anaphylaxis-p/`
-  (Leah, 43; live, PR #435, merged 15 Dec 2026); module `/microlearning/anaphylaxis-p/` built, video script waiting
-  for the owner (15 Dec 2026, on a branch, not merged).
+  (Leah, 43; live, PR #435, merged 15 Dec 2026); module `/microlearning/anaphylaxis-p/` built with an intro
+  video narrated by Mark (15 Dec 2026, PR #437, on a branch, not merged).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

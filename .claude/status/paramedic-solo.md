@@ -18,9 +18,9 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-rec
   20 mL/kg then consult, prednisolone, fexofenadine), Working alone (DSY), ICP awareness (CPG-031-ICP), adult checker
   (dose and volume by weight, next dose due, saline left before the consult, ICP alert after 2 doses; tested on all six
   scenarios and at SBP 99/100, 45/50 kg), doses, 12-question quiz, optional practical, two Resus Room anaphylaxis
-  episodes (both in the RSS feed: May 2026 and Nov 2020). On the paramedic list in `modules.js`. `draft: true` until
-  the video is built. Video script drafted in `video-src/script.json` (8 scenes, about 90 s), waiting for the owner's
-  approval before Mark narrates it. On a branch, not merged.
+  episodes (both in the RSS feed: May 2026 and Nov 2020). On the paramedic list in `modules.js`. Intro video
+  (1:36): script approved by the owner, narrated by Mark (two takes, 15 Dec 2026), `intro.mp4` and poster from 3 s,
+  `draft: false`. PR #437, on a branch, not merged.
 - Uses the shared `studentOnly: true` switch (from the severe asthma work) with `expectedTitle`.
 - Source notes: CPG-004-P v4.2 (25 Nov 2021) shows no review date and points to an Appendix 1 table missing from the
   PDF (CTL-045 used). Its principle mentions IV adrenaline, which is ICP only in the app. Paramedic saline for
