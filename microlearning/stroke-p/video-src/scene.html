@@ -72,9 +72,8 @@ function scene(t,i){
 
   if(i===0){
     txt("STROKE",{x:640,y:260,"text-anchor":"middle","font-size":110,"font-weight":800,"letter-spacing":"-3",opacity:rv(T,S[0].s,0.5)},g);
-    txt("PARAMEDIC FIRST RESPONSE",{x:640,y:335,"text-anchor":"middle","font-size":48,"font-weight":800,fill:C.gold,opacity:rv(T,frac(0,0.4),0.5)},g);
-    txt("A regional refresher",{x:640,y:405,"text-anchor":"middle","font-size":34,fill:"#dff1e7",opacity:rv(T,S[1].s,0.5)},g);
-    badge(g,"The highest clinical level on the job",640,480,rv(T,frac(1,0.4),0.5),"rgba(0,0,0,.35)");
+    txt("PARAMEDIC FIRST RESPONSE",{x:640,y:335,"text-anchor":"middle","font-size":48,"font-weight":800,fill:C.gold,opacity:rv(T,frac(0,0.3),0.5)},g);
+    txt("A regional refresher",{x:640,y:405,"text-anchor":"middle","font-size":34,fill:"#dff1e7",opacity:rv(T,S[0].e+0.2,0.5)},g);
   }
   if(i===1){
     row(g,70,140,1140,80,"Universal care, then the BGL",null,rv(T,S[0].s),C.mint);

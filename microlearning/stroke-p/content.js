@@ -48,7 +48,7 @@ window.MODULE = {
     "The SAAS guidelines are written for generic paramedic practice. The regional notes (no clinical support, travelling with the crew, the EOC Clinician for advice) are the lead instructor's. The checker scenarios, travel times and practical were written by DSY. Check them with your lead instructor."
   ],
 
-  video: { src: "intro.mp4?v=2", poster: "intro-poster.jpg", title: "Stroke: Paramedic First Response" },
+  video: { src: "intro.mp4?v=3", poster: "intro-poster.jpg", title: "Stroke: Paramedic First Response" },
   intro: [
     "Rapid early assessment and intervention in stroke are associated with significant improvement in patient outcome, especially if managed in a Comprehensive Stroke Unit (CSU). Stroke Thrombolysis Services (STS) are country hospitals that have CT capabilities and also offer a range of acute stroke intervention services. A hospital with stroke inpatient services is the preferred destination for all patients with symptoms of a previously undiagnosed stroke, irrespective of the time since onset.",
     "ROSIER is the preferred stroke recognition tool in South Australia. ACT (Arm, Chat, Tap) is then used in every patient with a positive ROSIER, to identify a possible large vessel occlusion (LVO) stroke that may benefit from expedited endovascular thrombectomy (clot retrieval).",
