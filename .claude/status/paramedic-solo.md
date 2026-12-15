@@ -68,7 +68,7 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 ## Topic 1: Multi-trauma, motorcycle v tree (15 Dec 2026, owner's request)
 
 The owner asked for "a session on a patient with multi trauma following a motorcycle accident, roadside, vs tree".
-On a branch, not merged (PR to be opened from `claude/intelligent-dijkstra-pjsgi7`).
+On a branch, not merged (PR #434).
 
 - Module `/microlearning/motorcycle-trauma/` "Multi-trauma: alone at the roadside" (gated at student level, not on
   the OPEN list). Added to `MODULE_LISTS.paramedic` as the default for open question 1 (owner may move it).
