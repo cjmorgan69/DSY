@@ -406,8 +406,18 @@
     }
     (B.decisions || []).forEach(function (d) { wrap.appendChild(only(decision(d), "student")); });
     if (B.cards && B.cards.length) wrap.appendChild(only(cards({ quick: true, title: "Flash card" + (B.cards.length > 1 ? "s" : ""), items: B.cards }), "student"));
-    if (B.expected) wrap.appendChild(only(box({ title: "Expected " + (SCOPE === "ar" ? "AR" : "AO") + " reasoning", items: B.expected }), "facilitator"));
-    if (B.teaching) wrap.appendChild(only(box({ title: "Key teaching points", items: B.teaching, note: B.teachingNote }), "facilitator"));
+    if (M.selfDirected) {
+      /* self-directed pages (no facilitator): the expected reasoning sits behind a toggle after the learner's own answer */
+      if (B.expected || B.teaching) {
+        var cmp = panel("Compare your thinking", { numbered: false, cls: "bp-compare" });
+        if (B.expected) cmp.body.appendChild(box({ title: "What " + (M.levelLabel || "the crew") + " would do", items: B.expected }));
+        if (B.teaching) cmp.body.appendChild(box({ title: "Key teaching points", items: B.teaching, note: B.teachingNote }));
+        wrap.appendChild(cmp);
+      }
+    } else {
+      if (B.expected) wrap.appendChild(only(box({ title: "Expected " + (SCOPE === "ar" ? "AR" : "AO") + " reasoning", items: B.expected }), "facilitator"));
+      if (B.teaching) wrap.appendChild(only(box({ title: "Key teaching points", items: B.teaching, note: B.teachingNote }), "facilitator"));
+    }
     if (B.realJob) wrap.appendChild(box({ title: "Real-job translation", tone: "warn", text: B.realJob }));
     return wrap;
   }
@@ -515,13 +525,15 @@
     var setMode = function (m, push) {
       cur = m; document.body.classList.toggle("mode-student", m === "student"); document.body.classList.toggle("mode-facilitator", m !== "student");
       mbtn.forEach(function (b, k) { b.setAttribute("aria-pressed", String(modes[k][0] === m)); });
-      mnote.textContent = m === "student" ? "Student version: answer each break point with the tiles and flash cards, then compare at the debrief." : "Facilitator version: prompts, expected " + (SCOPE === "ar" ? "AR" : "AO") + " reasoning and teaching points at every break point.";
+      mnote.textContent = M.selfDirected ? "Self-directed walk-through: answer each break point, then open Compare your thinking." : m === "student" ? "Student version: answer each break point with the tiles and flash cards, then compare at the debrief." : "Facilitator version: prompts, expected " + (SCOPE === "ar" ? "AR" : "AO") + " reasoning and teaching points at every break point.";
       if (push && window.history && history.replaceState) {
         var q = new URLSearchParams(location.search); if (m === "student") q.set("mode", "student"); else q.delete("mode");
         var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
       }
     };
-    intro.appendChild(bar); intro.appendChild(mnote); setMode(cur, false);
+    if (M.selfDirected) {   /* one version only: no switch, always the learner's view */
+      intro.appendChild(mnote); setMode("student", false); bar = el("div");
+    } else { intro.appendChild(bar); intro.appendChild(mnote); setMode(cur, false); }
     /* students (approved, signed in) only get the student version; the site gate says who is a facilitator */
     var modeBar = bar;   /* `bar` is reused further down this function */
     if (window.DSY_GATE && window.DSY_GATE.ready) window.DSY_GATE.ready.then(function (g) { if (!g.facilitator) { modeBar.style.display = "none"; setMode("student", false); } });

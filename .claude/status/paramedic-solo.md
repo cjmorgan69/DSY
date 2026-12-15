@@ -1,6 +1,22 @@
 # Paramedic single responder (regional) theme
 
-Started 15 Dec 2026 (owner). Status: notes and recipe only; nothing built yet. Build steps: `.claude/references/paramedic-solo-recipe.md`.
+Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-solo-recipe.md`.
+
+## Built
+
+- Anaphylaxis walk-through `/modules/anaphylaxis-p/` (15 Dec 2026, owner asked for it directly): Nadia, 43, peanut,
+  farm 30 km south-west of Cleve, hypotension and life-threatening bronchospasm that does not respond; the full
+  CPG-004-P pathway (7 IM adrenaline doses, continuous salbutamol and 3 ipratropium per CPG-113-P, saline to 20 mL/kg,
+  the consult, prednisolone; fexofenadine NOT given), CL81 AO crew (Kerry and Matt) at 1336, Cleve Hospital 1408,
+  ICP awareness box (CPG-031-ICP). On a branch, not merged. No module or intro video yet (voice still to be chosen).
+  Story, obs, AO crew and both EOC Clinician replies are DSY-written: owner to review. EOC reply at 20 mL/kg holds
+  the saline and continues IM adrenaline (no beyond-scope treatment): owner to say if it should advise more.
+- Template: `selfDirected: true` (with `levelLabel`) in a walk-through's content.js removes the Facilitator / Student
+  switch and puts the expected reasoning and teaching points behind a "Compare your thinking" toggle at each break
+  point. `check.js` treats `/modules/<name>-p/` walk-throughs as paramedic ones: only a `related.js` line is required.
+- Source notes: CPG-004-P v4.2 (25 Nov 2021) shows no review date and points to an Appendix 1 table missing from the
+  PDF (CTL-045 used). Its principle mentions IV adrenaline, which is ICP only in the app. Paramedic saline for
+  anaphylaxis is IV only in the app (IV/IO is the ICP line).
 
 ## The theme (owner, 15 Dec 2026)
 

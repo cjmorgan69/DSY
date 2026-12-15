@@ -90,6 +90,8 @@ const aoPage = exists("ao/index.html") ? read("ao/index.html").replace(/%20/g, "
 const walks = pages.filter(f => /^modules\/[^/]+\/index\.html$/.test(f) && /microlearning\/shared\/module\.js/.test(read(f))).map(f => f.split("/")[1]);
 for (const w of walks) {
   const url = "/modules/" + w + "/", t = topics.find(x => x.walk && decodeURIComponent(x.walk) === url);
+  // paramedic single responder walk-throughs (<name>-p): self-directed, no hub topic, PCR job or /ao/ card (owner, 15 Dec 2026)
+  if (w.endsWith("-p")) { if (!relatedText.includes(url)) bad("walk-throughs", url + " has no line in related.js"); continue; }
   if (!t) bad("walk-throughs", url + " has no topic in hub/topics.js");
   else if (!t.pcr) bad("walk-throughs", url + " has no PCR job set on its topic");
   if (!relatedText.includes(url)) bad("walk-throughs", url + " has no line in related.js");
