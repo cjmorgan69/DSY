@@ -1,5 +1,5 @@
 {
- "_note": "Narration script for the paramedic single responder multi-trauma module (CPG-133-P, CPG-157-P, CPG-144-P, CPG-024-P, CPG-021-P; CPPRO-004, -027, -045). Narrated 15 Dec 2026 by Mark - Natural Conversations (voice_id UgBBYS2sOqTuMpoF3BR0, the owner's choice for the paramedic single responder theme, NOT Lee) on eleven_v4 with the [calmly] tag. Two takes (scenes 1-4 and 5-8, 41.2 s and 68.0 s), joined with 0.6 s of silence (see overrides.json). MAP, TXA, IV and EOC spelled as letters in the text sent to the voice; captions use the text here. Centred on the key interventions and treatments. Written by DSY for the owner to review.",
+ "_note": "Narration script for the paramedic single responder multi-trauma module (CPG-133-P, CPG-157-P, CPG-144-P, CPG-024-P, CPG-021-P; CPPRO-004, -027, -045). Narrated 15 Dec 2026 by Mark - Natural Conversations (voice_id UgBBYS2sOqTuMpoF3BR0, the owner's choice for the paramedic single responder theme, NOT Lee) on eleven_v4 with the [calmly] tag. Two takes (scenes 1-4 and 5-8, 41.2 s and 68.0 s), joined with 0.6 s of silence (see overrides.json). MAP, TXA, IV and EOC spelled as letters in the text sent to the voice; captions use the text here. Centred on the key interventions and treatments. Written by DSY for the owner to review. Sentence 5 re-recorded alone on 15 Dec 2026 (\"for the whole job\", owner) and spliced into take 1.",
  "lines": [
   {
    "head": "Introduction",
@@ -13,7 +13,7 @@
    "sentences": [
     "A rider hits a tree.",
     "He's bleeding, his chest is moving the wrong way, and he's confused.",
-    "You're the only paramedic for the next fifteen minutes.",
+    "You're the only paramedic for the whole job.",
     "So do what only you can do. And ask for help early."
    ]
   },
