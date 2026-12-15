@@ -26,7 +26,7 @@ var M = window.MODULE = {
   title: "Multi-trauma: alone at the roadside",
   subtitle: "Paramedic microlearning: single responder",
   headline: "Bleeding, a chest and a head: three guidelines, one patient, one paramedic",
-  lead: "A motorcyclist hits a tree on a country road. You are the only paramedic for the first 15 minutes, and the transport crew are volunteers. This module puts the paramedic trauma guidelines side by side: damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain, and what to hand to the AO crew.",
+  lead: "A motorcyclist hits a tree on a country road. You are the only paramedic for the whole job: there is no paramedic backup, and the transport crew are volunteer AOs or ARs. This module puts the paramedic trauma guidelines side by side: damage control resuscitation, the fluid target when bleeding meets a head injury, TXA, the chest, the spine, pain, and what to hand to the crew.",
   minutes: 25,
 
   protocol: {
@@ -51,7 +51,7 @@ var M = window.MODULE = {
       { video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Multi-trauma: alone at the roadside" } },
       { text: "Multi-trauma gives you competing priorities. The bleeding wants a low blood pressure. The head injury wants a high one. The chest may need a needle. The spine wants you to move slowly, and the bleeding wants you to move fast." },
       { text: "Each SAAS guideline answers its own question. This module shows where they meet, and what the guidelines say to do when they pull in different directions." },
-      { text: "Working alone adds one more layer: you have two hands until the volunteer crew arrive. Decide early what only you can do (IV access, TXA, a needle thoracostomy, opioids) and what the AO crew can take over." },
+      { text: "Working alone adds one more layer: you are the only paramedic from the first minute to the handover, and probably after it. Until the volunteer AO or AR crew arrive you have two hands; after that you have helpers, not another paramedic. Decide early what only you can do (IV access, TXA, a needle thoracostomy, opioids) and what the AO crew can take over." },
       { box: { title: "Request clinical support early", tone: "warn", items: [
         "CPG-133-P: request clinical support for severe haemorrhage",
         "CPG-144-P: consider clinical support, for example ICP or MedSTAR, and an EOC Clinician consult",
@@ -262,15 +262,15 @@ var M = window.MODULE = {
           "Request clinical support and update the EOC early. There may be no paramedic backup: then clinical support is MedSTAR, and its clock starts when they are asked, not when you finish",
           "IV access, TXA if the criteria are met, the first aliquot. Warmth: a foil blanket between him and the wet ground"
         ] },
-        { title: "Hand to the AO crew", items: [
+        { title: "Hand to the AO or AR crew", items: [
           "Manual stabilisation of the head while you work, and the vacuum mattress",
           "The SAM Pelvic Sling II (AOs and ARs can apply it)",
           "Direct pressure on wounds, oxygen, a full set of obs every 15 minutes, the Corpuls3",
           "Warming the ambulance, cutting off wet clothing, blankets",
-          "Driving, and calling ahead for a rendezvous point if one is set"
+          "Driving, and the radio to the EOC while your hands are busy"
         ] },
         { title: "On the road", items: [
-          "You travel in the back with one AO. The second AO drives",
+          "You travel in the back with one crew member. The other drives. There is no second paramedic to call on",
           "Obs at least every 15 minutes, more often in a trigger zone (CPG-181-P). Write the times: tourniquet, TXA, each aliquot",
           "Know what you will do if he deteriorates: stop the vehicle for a needle thoracostomy",
           "Early ISBAR notification with a detailed description of the haemorrhage"

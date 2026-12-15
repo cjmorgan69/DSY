@@ -13,9 +13,9 @@ window.MODULE = {
   studentNote: "Self-directed walk-through for paramedics: answer each break point with the tiles and flash cards, then read the debrief at the end.",
   draft: false,
   title: "Multi-trauma: motorcycle v tree - P",
-  subtitle: "Walk-through scenario: paramedic single responder, volunteer AO crew for transport",
+  subtitle: "Walk-through scenario: paramedic single responder, volunteer AO/AR crew for transport",
   headline: "Matt, 29: motorcycle into a tree on a wet country road west of Tumby Bay, 1625",
-  lead: "You are the only paramedic for the first 12 minutes. A rider has hit a sugar gum on a bend: an arterial bleed, a flail chest, a head injury and a sore pelvis. The Tumby Bay AO crew are on their way. There is no paramedic backup. Nine break points take you from the page to the hospital, and past the handover.",
+  lead: "You are the only paramedic for the whole job, from the page to the hospital and after the handover. A rider has hit a sugar gum on a bend: an arterial bleed, a flail chest, a head injury and a sore pelvis. The Tumby Bay volunteer crew (AOs or ARs) are about 12 minutes behind you for transport. Nine break points.",
   minutes: 45,
 
   protocol: {
@@ -36,7 +36,7 @@ window.MODULE = {
 
   panels: [
     { title: "Overview", blocks: [
-      { text: "A 29 year old man rides with a friend on a Sunday afternoon in May. On a wet bend on the Tumby Bay-Ungarra Road, about 12 km west of Tumby Bay, he runs wide and hits a roadside sugar gum. You are the paramedic single responder in Tumby Bay. The Tumby Bay volunteer AO crew (TB81) are paged at the same time for transport." },
+      { text: "A 29 year old man rides with a friend on a Sunday afternoon in May. On a wet bend on the Tumby Bay-Ungarra Road, about 12 km west of Tumby Bay, he runs wide and hits a roadside sugar gum. You are the paramedic single responder in Tumby Bay, and the only paramedic for the whole job. The Tumby Bay volunteer AO/AR crew (TB81) are paged at the same time for transport." },
       { box: { title: "Learning objectives", items: [
         "Work a multi-trauma patient alone: catastrophic bleeding, airway, breathing and circulation before anything else",
         "Apply damage control resuscitation from CPG-133-P: bleeding control, warmth, minimal movement, targeted fluids, rapid transport",
@@ -44,12 +44,12 @@ window.MODULE = {
         "Recognise a flail chest and a tension pneumothorax, and decompress as per CPPRO-027",
         "Choose spinal precautions when a collar is contraindicated, and extricate a time-critical patient",
         "Give analgesia safely to a shocked, head-injured patient",
-        "Hand tasks to the volunteer AO crew, request clinical support early, and notify the hospital with a clear ISBAR",
+        "Hand tasks to the volunteer AO or AR crew, request clinical support early, and notify the hospital with a clear ISBAR",
         "Work with a small rural hospital after handover, when there is no paramedic backup"
       ] } },
       { box: { title: "Resources (DSY scenario)", items: [
         "You: paramedic single responder, Tumby Bay. Response vehicle with response bag, Corpuls3, oxygen, IV kit, drugs, SOF tourniquet, needle decompression kit, vented chest seals, foil blankets",
-        "TB81: two volunteer AOs from Tumby Bay (Jenny and Mick), with the ambulance, stretcher, scoop, vacuum mattress and SAM Pelvic Sling II. About 12 minutes behind you",
+        "TB81: the Tumby Bay volunteer crew (Jenny and Mick, AOs or ARs: the jobs in this story suit either), with the ambulance, stretcher, scoop, vacuum mattress and SAM Pelvic Sling II. About 12 minutes behind you",
         "Tumby Bay Hospital: about 12 minutes. Port Lincoln Hospital: about 50 minutes",
         "No paramedic backup: no ICP or second paramedic is available. Clinical support is MedSTAR, requested through the EOC",
         "EOC Clinician: by phone"
@@ -72,7 +72,7 @@ window.MODULE = {
         "TB81 also paged for transport"
       ] } },
       { breakpoint: { title: "Twelve minutes to plan", type: "Planning",
-        prompts: ["What is likely, from the mechanism alone?", "What can you only do yourself, and what can wait for the AO crew?", "What do you ask the EOC for now, before you arrive?", "Where will you park, and what kit is in your hands when you walk up?"],
+        prompts: ["What is likely, from the mechanism alone?", "You are the only paramedic for the whole job. What can only you do, and what can the volunteer crew take over when they arrive?", "What do you ask the EOC for now, before you arrive?", "Where will you park, and what kit is in your hands when you walk up?"],
         decisions: [
           { q: "What do you ask the EOC for while you are still driving?", options: ["Nothing yet: assess first, then call", "Clinical support (MedSTAR) now, and confirm TB81 is responding", "Ask SAPOL to close the road, then decide", "Ask for a second paramedic to take the patient"], answer: 1,
             why: "A rider into a tree at speed, bleeding and confused, is already a likely major trauma patient. CPG-133-P says request clinical support for severe haemorrhage, and CPG-144-P says consider it for a head injury. There is no paramedic backup, so clinical support means MedSTAR, and the retrieval clock starts when you ask. You can always stand them down." }
@@ -129,13 +129,13 @@ window.MODULE = {
     ] },
 
     { title: "The crew arrive", blocks: [
-      { text: "1653. TB81 pulls up: Jenny and Mick, two volunteer AOs from Tumby Bay. Obs at 1654: HR 124, BP 94/60 (MAP 71), RR 30, SpO2 93% on the mask, GCS 13." },
+      { text: "1653. TB81 pulls up: Jenny and Mick, the Tumby Bay volunteers. You are still the only paramedic, and you will be for the rest of the job. Obs at 1654: HR 124, BP 94/60 (MAP 71), RR 30, SpO2 93% on the mask, GCS 13." },
       { breakpoint: { title: "Two more pairs of hands", type: "Teamwork",
         prompts: ["What do you hand to Jenny, and what to Mick?", "How does the helmet come off, and what replaces it?", "How do you get him from the wet grass into the ambulance with the least movement?"],
         decisions: [
           { q: "The helmet is off (two-person technique, Mick holding the head). What spinal precaution do you choose?", options: ["A semi-rigid collar, then the scoop", "No collar: concern about raised intracranial pressure. Manual stabilisation, then a vacuum mattress (or a modified towel roll)", "No precautions: he is moving all four limbs", "Controlled self-extrication: ask him to roll onto the stretcher"], answer: 1,
             why: "CPG-024-P: a collar is contraindicated when there is concern about raised intracranial pressure. A vacuum mattress suits a suspected cord injury when the patient's condition allows. He is time critical: rapid extrication, and spinal immobilisation must not delay it." },
-          { q: "Which job fits the AO crew best right now?", options: ["Jenny cuts off the wet leathers and applies the SAM Pelvic Sling II with you; Mick holds the head, then readies the vacuum mattress and warms the ambulance", "The AOs give the TXA while you do the obs", "Both AOs wait in the ambulance until you are ready", "Mick drives to the hospital to warn them"], answer: 0,
+          { q: "Which job fits the volunteer crew best right now?", options: ["Jenny cuts off the wet leathers and applies the SAM Pelvic Sling II with you; Mick holds the head, then readies the vacuum mattress and warms the ambulance", "The AOs give the TXA while you do the obs", "Both AOs wait in the ambulance until you are ready", "Mick drives to the hospital to warn them"], answer: 0,
             why: "AOs and ARs can apply the SAM Pelvic Sling II (CPPRO-045). Clothing off, sling on the skin, no springing the pelvis. You keep the tasks only a paramedic can do: drugs, IV, decompression." }
         ],
         cards: [{ q: "When does CPG-024-P say to consider another method than controlled self-extrication?", a: "Significant distracting injuries, drugs or alcohol, reduced GCS or uncooperative, thoracolumbar pain, new motor or sensory deficits, previous spinal injury or disease, or any high-risk factor on the C-spine tool. Matt has several." }],
@@ -208,13 +208,13 @@ window.MODULE = {
         "The TBI fluid target, not permissive hypotension, because bleeding and a head injury were both suspected",
         "TXA inside the criteria, without delaying anything else",
         "No collar with a head injury: manual stabilisation, then the vacuum mattress",
-        "The AO crew got the jobs AOs do well: the pelvic sling, the head, warmth, obs, driving",
+        "The volunteer crew got the jobs AOs and ARs do well: the pelvic sling, the head, warmth, obs, driving",
         "Small doses of IV fentanyl, not morphine, with an SBP below 100",
         "The tension pneumothorax was expected, recognised and decompressed with the vehicle stopped",
         "After handover, you stayed to help the hospital until MedSTAR arrived, and the EOC knew where you were"
       ] } },
       { box: { title: "Questions to ask yourself", items: [
-        "If TB81 had been 40 minutes away, what would you have done differently?",
+        "If TB81 had been 40 minutes away, what would you have done differently? And if the crew were ARs, what would change in the jobs you handed over?",
         "There was no ICP. What would one have added (see the ICP box in the module)? Remember: ICP treatment for a paramedic is only on consult",
         "He was cold at 35.4. What else could have kept him warm?",
         "What would make you choose Port Lincoln over Tumby Bay, and who decides?"

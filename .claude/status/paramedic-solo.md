@@ -94,6 +94,9 @@ On a branch, not merged (PR #434).
   the paramedic may be required to assist at the hospital after handover. Done the same day: ICP removed from the
   story, a ninth break point "After handover" (doctor leads, help within your scope, tell the EOC you are committed),
   and an "After handover" box in the module's Working alone section. Use these as the default for later topics.
+- Owner (15 Dec 2026): the paramedic is the ONLY paramedic for the whole job, not just the first minutes; the
+  transport crew is a volunteer AO/AR crew. Module and walk-through wording changed the same day. The intro video
+  still says "for the next fifteen minutes" (sentence 5 and its on-screen card) until the owner approves a re-take.
 - For the owner to review (DSY-written): the whole story and EOC Clinician replies, the Working alone box, the quiz,
   the helmet note, stopping the vehicle for the needle, and the after-handover break point (destination approved).
 - Not done: lessons in Supabase (open question 4), hub topic.
