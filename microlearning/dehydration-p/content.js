@@ -44,7 +44,7 @@ window.MODULE = {
     "The SAAS guidelines are written for generic paramedic practice. The regional notes (no clinical support, travelling with the crew, the EOC Clinician for advice, guideline overlap, helping the local hospital) are the lead instructor's. The hot-day notes, planner scenarios and practical were written by DSY. Check them with your lead instructor."
   ],
 
-  video: null,
+  video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Nausea, vomiting and dehydration: Paramedic First Response" },
   intro: [
     "Nausea and vomiting can indicate significant underlying illness. Control of nausea and vomiting may assist patient comfort and safe transport. Routine administration of anti-emetics as prophylaxis is not recommended: treatment should be based on clinical indications and the potential risks of any intervention (CPG-016-P).",
     "Fluid resuscitation should be used to treat hypovolaemia in conjunction with other treatments such as universal care, posture and, where possible, treatment of the cause. The fluid guideline does not apply to hypotension from a primary cardiac cause, and transport to hospital is the desired outcome in all cases (CPG-011-P).",

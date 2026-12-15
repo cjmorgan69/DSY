@@ -110,3 +110,32 @@ Topics where working alone in the regions with a volunteer crew for transport ch
 - Both under `CPG-018-P` in `related.js`, with `relatedCodes: ["CPP-016-AO"]` so they link to the AO stroke pages.
 - For the owner to review (DSY-written): the regional box's DSY points, the checker scenarios and travel times, the
   practical, the whole walk-through story including the EOC Clinician's reply and the Cowell diversion.
+- Owner, 15 Dec 2026 (fourth message): drop "highest clinical level" and "here's where you add value" from the
+  video's opening. Done by cutting sentence 2 out of the existing narration (no new credits): narration 0-2.71 s,
+  1.4 s of silence to hold the title card, then 7.84 s on; overrides shifted and renumbered; video tag `intro.mp4?v=3`
+  (1:59). The pages still use both phrases (only the video was asked about).
+
+### Nausea, vomiting and dehydration (15 Dec 2026, PR #431, on a branch, not merged)
+
+- Owner's brief: a patient with nausea, vomiting and hypotension (assume dehydration) on a warm to hot day.
+- Guidelines: CPG-011-P Fluid Resuscitation in Medical Emergencies - P v3.2 (25 Nov 2021: old, no review date shown),
+  CPG-016-P Nausea and Vomiting - P v6.1 (4 June 2025), CPG-143-P Sepsis (Adult) - P v2.0 (overlap box), ICP
+  awareness from CPG-045-ICP v6.0 and CPG-178-ICP v1.0 (adds caution with physiological compensation and the
+  permissive hypotension principle). App doses: DMO-025 ondansetron, DMO-008 droperidol (nausea row 16 to under 65,
+  "consider smaller dose 65 and over"), DMO-029 saline. There is no heat illness guideline at paramedic level: the
+  cooling steps are CPG-011-P's "dehydration secondary to hyperthermia".
+- Module `/microlearning/dehydration-p/`: where the paramedic adds value, universal care and the cause (quick check),
+  ondansetron adults (quick check), droperidol, ondansetron children, the fluid steps (the one tile row), the heat,
+  sepsis overlap, "In the regions", ICP awareness. Fluids and antiemetic planner (8 scenarios; tested at exactly
+  20 mL/kg, age 16/15, 65/64, under 1, 2 to 5 and 6 years, settling vs persisting); dose and volume tables; 12-question
+  quiz; practical (DSY). Intro video (about 2 min) in Mark's voice, two takes (56.1 s and 59.2 s, 1,769 credits, noise
+  floor about -88 dB), raised 7 dB with `alimiter=limit=0.7:level=false` (about -18.9 LUFS, peak -3.2 dBFS; the
+  limiter's default level=true had pushed the peak to -0.1).
+- Walk-through `/modules/dehydration-p/` (Val, 78, farm near Wudinna, 44 degrees, broken cooler, WU81 AO crew, Wudinna
+  Hospital 20 min): cooling first, cause (sepsis considered: same first steps), 60 kg so 1200 mL, ondansetron IV,
+  crew brief, EOC Clinician advice call (DSY reply), still vomiting (repeat ondansetron or droperidol with the over-65
+  caution), handover at Wudinna Hospital with the paramedic staying to help with ongoing care and any retrieval.
+  Seven break points.
+- Both under `CPG-011-P` in `related.js`; `relatedCodes: ["CPG-016-P", "CPP-047-AO"]` (links to the AO nausea pages).
+- For the owner to review (DSY-written): the hot-day points in the regional box, planner scenarios, practical, the
+  whole walk-through story (Wudinna Hospital staffing, the EOC Clinician's reply, the handover help).
