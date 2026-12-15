@@ -1,0 +1,62 @@
+# Paramedic single responder (regional) theme
+
+Started 15 Dec 2026 (owner). Status: notes and recipe only; nothing built yet. Build steps: `.claude/references/paramedic-solo-recipe.md`.
+
+## The theme (owner, 15 Dec 2026)
+
+- A single paramedic responder in a regional setting, with a volunteer AO or AR crew as backup for transport.
+- Modules are based on the SAAS paramedic guidelines (CPG-xxx-P) in the SAAS Clinical app.
+- For self-directed learning at first: student pages only, no facilitator version.
+- No MDT jobs and no case cards (PCR model cards) for these.
+- Intensive care paramedic (ICP) scope: include awareness of the ICP guideline (CPG-xxx-ICP) where it helps. Any ICP
+  treatment happens only on consult with the EOC Clinician or a SAAS Medical Officer; never shown as paramedic
+  stand-alone scope.
+- Session advice (15 Dec 2026): same website and repository, built in a new Claude session.
+
+## Questions still open for the owner
+
+1. Where it lives: inside `/microlearning/paramedic/` with the four paramedic modules already there (TBI, crush, faint
+   or fit, asthma or COPD), or its own section and tile (for example "Single responder").
+2. Which guidelines first (a suggested order is below).
+3. A narrated intro video (Lee) for each module, like the AO modules?
+4. Lessons in Supabase after each one goes live, as for AO topics?
+
+## Sources
+
+- Paramedic guideline PDFs: `https://clinical.saambulance.sa.gov.au/assets/pdf/home/<Title> - P.pdf` (any "/" in the
+  title dropped; see CLAUDE.md). Postpartum Haemorrhage - P and Severe Head Injury - P have no PDF ("Missing doc").
+- ICP guidelines: the same pattern with ` - ICP.pdf` (63 ICP titles in the app data, 15 Dec 2026).
+- Most P PDFs have no doses: take them from the SAAS app dose table in `main.*.js` (scope per level: p, icp,
+  "Y" or "Consult"), and say where each dose comes from.
+- The app lists 50 paramedic guidelines (15 Dec 2026): Acute Behavioural Disturbance; Acute Cardiogenic Pulmonary
+  Oedema; Amputations; Anaphylaxis and Allergy; Asthma (Adult); Asthma (Paediatric); Burns; Button Battery Ingestion;
+  Cardiac Arrest (Adult); Cardiac Arrest (Paediatric); Chest Pain/Acute Coronary Syndromes; Chest Trauma; COPD; Croup;
+  Crush Syndrome; Declaration of Life Extinct; Envenomation; Falls; Fluid Resuscitation in Medical Emergencies;
+  Headache; Hypoglycaemia; Joint Dislocations; Major Trauma: Limestone Coast; Major Trauma: Metropolitan and
+  Metropolitan Fringe; Metropolitan ED Destination Triage; Narcotic Overdose; Nausea and Vomiting; Newborn Care and
+  Resuscitation; Non-Initiation of CPR; Normal Labour and Delivery; Obstetric Emergencies and Complicated Pregnancies;
+  Pain Management; Palliative Care; Post-ROSC Management; Postpartum Haemorrhage; Prolonged Care; Refusal Against
+  Advice; Seizures; Sepsis (Adult); Sepsis (Paediatric); Severe Haemorrhage; Severe Head Injury; Severe Hypothermia;
+  Spinal Injury; Stroke; Transfer of Patients Exceeding Paramedic ATP; Transfer of Patients with Blood or Blood Product
+  Infusion in Progress; Traumatic or Hypoxic Brain Injury; Treat and Refer; Universal Care and Life Support.
+
+## Suggested build order (DSY suggestion, owner to choose)
+
+Topics where working alone in the regions with a volunteer crew for transport changes the job most:
+
+1. Universal Care and Life Support, with Prolonged Care: the single responder's frame (what to do before the crew
+   arrives, handing tasks to AOs and ARs, long transports).
+2. Transfer of Patients Exceeding Paramedic ATP: when the patient needs more than the paramedic, and travelling with
+   an AO crew.
+3. Chest Pain/Acute Coronary Syndromes (with ICP awareness).
+4. Sepsis (Adult), with Fluid Resuscitation in Medical Emergencies.
+5. Severe Haemorrhage and Chest Trauma.
+6. Cardiac Arrest (Adult) and Post-ROSC Management.
+7. Stroke.
+8. Pain Management.
+9. Treat and Refer, and Refusal Against Advice.
+
+## Already built at paramedic level (before this theme)
+
+`/microlearning/tbi/`, `/microlearning/crush/`, `/microlearning/faint-or-fit/`, `/microlearning/asthma-copd/` (see
+`microlearning.md`). They were not written for a single responder; owner to say whether they join the theme.
