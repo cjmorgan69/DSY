@@ -506,7 +506,14 @@
   }
 
   /* scenario pages: switch between the facilitator and student versions (kept in the link as ?mode=student) */
-  if (M.scenario) {
+  /* studentOnly: a self-directed walk-through (paramedic single responder theme) with no facilitator version */
+  if (M.scenario && M.studentOnly) {
+    document.body.classList.add("mode-student");
+    intro.appendChild(el("p", "small muted", "Self-directed: answer each break point with the tiles and flash cards before you read on."));
+    var sprow = el("div", "row print-row"), spbtn = el("button", "btn print-btn", "Print or save as PDF"); spbtn.type = "button";
+    spbtn.addEventListener("click", function () { openForPrint(); window.print(); });
+    sprow.appendChild(spbtn); intro.appendChild(sprow);
+  } else if (M.scenario) {
     var bar = el("div", "mode-toggle"), modes = [["facilitator", "Facilitator"], ["student", "Student"]];
     bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Version");
     var cur = /[?&]mode=student\b/.test(location.search) ? "student" : "facilitator";

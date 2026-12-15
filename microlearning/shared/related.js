@@ -118,6 +118,10 @@ window.RELATED = {
     { kind: "PCR trainer", title: "Write Daniel's patient care record", href: "/tools/pcr/#job=daniel", arHref: "/tools/pcr/#job=danielAR", text: "After the walk-through: write the PCR on a copy of the card, including the airway signs, the cooling time and the burn on the body chart. Tap any heading to see what goes there and a possible entry, then compare with the model card.",
       arText: "After the AR walk-through: write the PCR, including the airway signs, the cooling time, the burn on the body chart, the pain relief and the EOC Clinician's advice. Tap any heading to see what goes there, then compare with the model card." }
   ],
+  "CPG-018-P": [
+    { kind: "Microlearning module (paramedic single responder)", title: "Stroke: the single responder", href: "/microlearning/stroke-p/", text: "Universal care, ROSIER and ACT, the over-60-minutes options, the Code Stroke steps, and splitting the work with a volunteer crew, with a destination checker and quiz." },
+    { kind: "Walk-through scenario (paramedic single responder)", title: "Stroke - paramedic: Heather, 67", href: "/modules/stroke-p/", text: "Single responder paramedic in Cleve with an AO crew: ACT positive with every stroke unit over an hour away, the EOC Clinician, the Code Stroke call, and a diversion when she deteriorates. Self-directed." }
+  ],
   "CPG-135-P": [
     { kind: "Microlearning module", title: "Crush syndrome", href: "/microlearning/crush/", text: "Who to worry about, saline before and after release, the ECG and hyperkalaemia, and what the ICP adds." }
   ],
