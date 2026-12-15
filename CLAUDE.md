@@ -253,7 +253,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `.claude/references/paramedic-solo-recipe.md`. Intro videos in Mark - Natural Conversations (owner, 15 Dec 2026;
   `voice.json` `paramedic_solo`), centred on key interventions and treatments. Two questions open for the owner.
   Severe asthma: module `/microlearning/severe-asthma/` and student-only walk-through `/modules/severe-asthma-p/`
-  (live, PR #432); intro video narrated by Mark (live, PR #433). Anaphylaxis: student-only walk-through `/modules/anaphylaxis-p/`
+  (live, PR #432); intro video narrated by Mark (live, PR #433); both added as lessons. Anaphylaxis: student-only walk-through `/modules/anaphylaxis-p/`
   (Leah, 43; live, PR #435, merged 15 Dec 2026); no module yet.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
