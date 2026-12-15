@@ -16,7 +16,7 @@ leader, `mdt` = student only for `#...self=1`, `stations` = facilitator for `#se
 page until the check passes, redirects to `/signin/?next=...`, and shows "Facilitators only" otherwise. Student
 gate: microlearning for AO (the AO group page, the 15 AO modules and the game; the microlearning home page, the
 Paramedic and RN group pages and their 6 modules are OPEN, owner's split of 7 Nov 2026 so they can be sent to
-anyone), `/hub/learn/`, `/modules/*` (not rosters), `/ao/`, stations, `/tools/pcr`, `/tools/obstetric`,
+anyone; the Paramedic First Response modules and walk-throughs, `*-p`, are open too, owner 15 Dec 2026), `/hub/learn/`, `/modules/*` (not rosters), `/ao/`, stations, `/tools/pcr`, `/tools/obstetric`,
 `/scenarios/view/`. Facilitator gate: `/hub/run/`, `/scenarios/`, `/classroom/*`, `/userguides/mdt/`, MDT setup.
 Walk-through pages show the Facilitator/Student toggle only to facilitators (`module.js`). On Run a session the
 "Copy the student link" button copies only the microlearning link, not the walk-through, MDT drill or PCR trainer

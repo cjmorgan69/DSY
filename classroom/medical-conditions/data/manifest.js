@@ -15,6 +15,6 @@ window.DRIVE_SECTIONS = [];
     'part10-close.js'
   ];
   files.forEach(function (f) {
-    document.write('<script src="data/' + f + '?v=20261215k" charset="utf-8"><\/script>');
+    document.write('<script src="data/' + f + '?v=20261215l" charset="utf-8"><\/script>');
   });
 })();

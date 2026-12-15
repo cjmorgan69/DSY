@@ -2,6 +2,7 @@
      hub: [{ href, eyebrow, title, text, list, tone, soon, chip, go }]  shows group tiles instead of a module list
        (chip and go replace the module count and the "Open" label, for a tile that is not a module group)
      modules: ["slug", ...]   the modules to list (default window.MODULE_LIST); base: path prefix to the module folders
+     sections: [{ title, text, modules: ["slug", ...] }] shows those modules under a heading first, the rest under restTitle
      title, subtitle, intro, logo, back: { href, label }, empty, footer: ["line", ...]
    A module list is built by loading each module's content.js. */
 (function () {
@@ -108,15 +109,33 @@
       search = el("input"); search.type = "search"; search.placeholder = "Search modules"; search.setAttribute("aria-label", "Search modules");
       holder.appendChild(search);
     }
-    var cards = el("div", "cards"); holder.appendChild(cards);
-    var items = ok.map(function (r) {
-      var c = card(r); cards.appendChild(c);
-      return { el: c, text: (r.m.title + " " + r.m.headline + " " + ((r.m.protocol || {}).code || "")).toLowerCase() };
+    /* sections: [{ title, text, modules }] puts those modules under a heading first; the rest follow under restTitle. */
+    var groups = [{ list: ok }];
+    if (cfg.sections) {
+      var used = [];
+      groups = cfg.sections.map(function (sec) {
+        used = used.concat(sec.modules || []);
+        return { title: sec.title, text: sec.text, list: ok.filter(function (r) { return (sec.modules || []).indexOf(r.slug) > -1; }) };
+      });
+      groups.push({ title: cfg.restTitle || "More modules", list: ok.filter(function (r) { return used.indexOf(r.slug) < 0; }) });
+    }
+    var items = [];
+    groups.forEach(function (gr) {
+      if (!gr.list.length) return;
+      var sec = el("section", "stack");
+      if (gr.title) sec.appendChild(el("h2", null, gr.title));
+      if (gr.text) sec.appendChild(el("p", "muted", gr.text));
+      var cards = el("div", "cards"); sec.appendChild(cards); holder.appendChild(sec);
+      gr.list.forEach(function (r) {
+        var c = card(r); cards.appendChild(c);
+        items.push({ el: c, sec: sec, text: (r.m.title + " " + r.m.headline + " " + ((r.m.protocol || {}).code || "")).toLowerCase() });
+      });
     });
     var none = el("div", "panel empty", "No modules match."); none.hidden = true; holder.appendChild(none);
     if (search) search.addEventListener("input", function () {
       var q = search.value.trim().toLowerCase(), shown = 0;
       items.forEach(function (i) { var on = !q || i.text.indexOf(q) > -1; i.el.hidden = !on; if (on) shown++; });
+      items.forEach(function (i) { i.sec.hidden = !items.some(function (j) { return j.sec === i.sec && !j.el.hidden; }); });
       none.hidden = shown > 0;
     });
     rs.filter(function (r) { return r.error; }).forEach(function (r) { console.warn("Module failed to load:", r.slug); });

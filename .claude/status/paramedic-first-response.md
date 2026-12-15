@@ -37,13 +37,17 @@ Started 15 Dec 2026 (owner). Build steps: `.claude/references/paramedic-first-re
 
 ## Questions still open for the owner
 
-1. Where it lives (stroke is on the paramedic list for now, first in the list; easy to move): inside `/microlearning/paramedic/` with the four paramedic modules already there (TBI, crush, faint
-   or fit, asthma or COPD), or its own section and tile (for example "Paramedic First Response").
+1. Where it lives: answered (owner, 15 Dec 2026). A "Paramedic First Response" heading at the top of the open
+   `/microlearning/paramedic/` page (`MODULE_SECTIONS.paramedic` in `modules.js`, `sections` in `landing.js`), the
+   older paramedic modules under "More paramedic modules". Linked from a "Paramedics and nurses" tile on the main page
+   (to `/microlearning/`) and an "Other clinicians" row at the bottom of Learn on your own (Paramedic and RN pages).
+   RN modules are to follow on `/microlearning/rn/` the same way.
 2. Which guidelines first (a suggested order is below). Stroke first (owner, 15 Dec 2026).
 3. Intro videos: answered (yes, Mark; see above).
 4. Lessons in Supabase after each one goes live, as for AO topics?
-5. Sign-in: the four older paramedic modules are open to everyone (OPEN list in `check.js`); the Paramedic First Response
-   pages are gated (student sign-in) until the owner says they should be open.
+5. Sign-in: answered (owner, 15 Dec 2026): kept outside the DSY sign-in for now. The three modules and three
+   walk-throughs are on the OPEN list in `check.js`, like the older paramedic and RN modules. Their related cards still
+   link to the AO pages, which ask for a sign-in.
 
 ## Sources
 
