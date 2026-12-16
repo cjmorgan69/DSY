@@ -670,4 +670,4 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
 - Cluster PDF (16 Dec 2026, function version 20, owner): replaces the per-station PDF. With PDF on, the 07:00 / 19:00
   summary is ONE email per cluster with a short body only ("Please see the attached PDF ... Stations: Cleve (2), ...")
   and one PDF holding a separate table per station (station name and count above each table). Single straight-away
-  emails unchanged. Still OFF until the owner approves (secret CR_PDF=on). Sample sent to the owner (3 clusters).
+  emails unchanged. Still OFF until the owner approves (secret CR_PDF=on). Sample sent to the owner and Campbell (3 clusters).
