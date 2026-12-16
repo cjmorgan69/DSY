@@ -645,3 +645,11 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   "Name (ID x, level)" in bold. The plain text stays as the fallback. Version 15 (owner, 15 Dec 2026: "all the live
   emails"): the team manager alerts ("Crew member: Name" in bold) and the area manager digest (names in bold) also get
   an HTML part; they still carry no ID (16 Nov rule). Sample sent 15 Dec 2026 (48 hours: Central Eyre 11, Lower Eyre 1, West Coast 21 changes).
+- OP&R feedback (16 Dec 2026): the cluster summaries were hard to process; they asked for one email per station with a
+  table, one row per change, and consultation before changes. Built the "station" layout (function version 16): one email
+  per team at 07:00 and 19:00, table columns Action (ADD/CANCEL/CHANGE), Name, ID, Level, Date, Start, Finish,
+  Restriction, Previous shift (only when a row is a changed shift); plain-text fallback numbers each change. Single
+  straight-away emails use a one-row table. Live replies go to the team's roster managers (and the area manager).
+  NOT LIVE: `CR_LAYOUT` stays "cluster" until OP&R approve a sample; then set secret CR_LAYOUT=station (or change the
+  default in the code) and redeploy. Sample: `{"mode":"cr-summary","sample_hours":48,"layout":"station"}` (sent 16 Dec
+  2026: Cleve 5, Cowell 7, Cummins 1, Elliston 2, Kimba 1, Tumby Bay 3). A draft reply to OP&R was given to the owner.

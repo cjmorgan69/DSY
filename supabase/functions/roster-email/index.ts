@@ -21,6 +21,10 @@ const SUMMARY_HOURS = ["07", "19"]; // Adelaide time
 // Holding changes for the summary is ON (owner, 14 Dec 2026). To switch it off, set the function secret CR_SUMMARY to
 // "off": every change then goes straight to Country Rostering as before (changes already held are still sent in the summary).
 const SUMMARY_ON = (Deno.env.get("CR_SUMMARY") || "on").toLowerCase() !== "off";
+// Layout of the Country Rostering emails. "station" (OP&R feedback, 16 Dec 2026): one email per station (team), each change a
+// row in a table. "cluster": the 14 Dec layout (one email per cluster, text blocks). Stays "cluster" until OP&R approve a
+// station sample; then set the secret CR_LAYOUT=station, or change the default here and redeploy.
+const CR_LAYOUT = (Deno.env.get("CR_LAYOUT") || "cluster").toLowerCase() === "station" ? "station" : "cluster";
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 function parts(d: Date) {
@@ -114,6 +118,55 @@ function toHtml(text: string, bolds: string[]) {
   return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;white-space:pre-wrap">${h}</div>`;
 }
 
+// Station layout (OP&R, 16 Dec 2026): one email per station, a table with one row per change.
+// Columns: Action, Name, ID, Level, Date, Start, Finish, Restriction, and Previous shift when any row is a changed shift.
+const ACTION = (a: string) => ({ Added: "ADD", Cancelled: "CANCEL", Changed: "CHANGE" } as Record<string, string>)[actionWord(a)] || actionWord(a).toUpperCase();
+function stationRow(p: any) {
+  const s = new Date(p.start), e = new Date(p.end);
+  const r = restrictionShort(p).replace(/^Restriction: /, "");
+  return {
+    action: ACTION(p.action), name: String(p.member || ""), id: p.staff_id ? String(p.staff_id) : "", level: p.level || "",
+    date: shortDay(s), start: hhmm(s), finish: dayKey(s) === dayKey(e) ? hhmm(e) : `${shortDay(e)} ${hhmm(e)}`, range: shortRange(s, e),
+    restriction: r === "no change" ? "No change" : r,
+    previous: p.prev_start && p.prev_end ? shortRange(new Date(p.prev_start), new Date(p.prev_end)) : "",
+  };
+}
+const byShift = (a: any, b: any) => Date.parse(a.start) - Date.parse(b.start) ||
+  String(a.member).localeCompare(String(b.member)) || Date.parse(a.made_at) - Date.parse(b.made_at);
+// Returns the plain text and HTML of one station email. `list` holds payloads.
+function stationEmail(team: string, list: any[], at: Date, opts: { single?: boolean; banner?: string } = {}) {
+  const rows = [...list].sort(byShift).map(stationRow);
+  const withPrev = rows.some((r) => r.previous);
+  const n = rows.length, many = `${n} change${n === 1 ? "" : "s"}`;
+  const intro = `Hello Country Rostering,\n\nPlease update the ${team} roster: ${many} below. Times are Adelaide time.`;
+  const outro = `Thanks,\n${team} Team Roster\n\n` + (opts.single
+    ? `Sent automatically ${fmt(at)}. This shift starts soon, so it was sent straight away instead of in the 07:00 or 19:00 summary.`
+    : `Sent automatically ${fmt(at)}. Summaries go at 07:00 and 19:00. Changes to shifts starting sooner are emailed separately.`);
+  const textRows = rows.map((r, i) => `${i + 1}. ${r.action}  ${r.name}${r.id ? ` (ID ${r.id}` : " ("}${r.id && r.level ? ", " : ""}${r.level})\n` +
+    `   ${r.range}\n   Restriction: ${r.restriction}` + (r.previous ? `\n   Previous shift: ${r.previous}` : "")).join("\n\n");
+  const banner = opts.banner ? opts.banner + "\n\n------------------------------\n\n" : "";
+  const text = `${banner}${intro}\n\n${team.toUpperCase()}\n\n${textRows}\n\n${outro}`;
+  const head = ["Action", "Name", "ID", "Level", "Date", "Start", "Finish", "Restriction", ...(withPrev ? ["Previous shift"] : [])];
+  const th = (t: string) => `<th style="border:1px solid #8a9bb0;background:#dfe7f1;padding:6px 8px;text-align:left;white-space:nowrap">${esc(t)}</th>`;
+  const td = (t: string, extra = "") => `<td style="border:1px solid #8a9bb0;padding:6px 8px;vertical-align:top;${extra}">${esc(t)}</td>`;
+  const colour: Record<string, string> = { ADD: "#1d6b2f", CANCEL: "#a11d1d", CHANGE: "#8a5a00" };
+  const body = rows.map((r, i) => `<tr style="background:${i % 2 ? "#f6f8fb" : "#ffffff"}">` +
+    `<td style="border:1px solid #8a9bb0;padding:6px 8px;font-weight:bold;color:${colour[r.action] || "#000"};white-space:nowrap">${esc(r.action)}</td>` +
+    td(r.name, "font-weight:bold;white-space:nowrap") + td(r.id, "font-weight:bold;white-space:nowrap") + td(r.level, "white-space:nowrap") +
+    td(r.date, "white-space:nowrap") + td(r.start, "white-space:nowrap") + td(r.finish, "white-space:nowrap") + td(r.restriction) +
+    (withPrev ? td(r.previous) : "") + "</tr>").join("");
+  const p = (t: string) => `<p style="margin:0 0 12px">${esc(t).replace(/\n/g, "<br>")}</p>`;
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;color:#111">` +
+    (opts.banner ? `<p style="margin:0 0 12px;padding:8px;background:#fff4d6;border:1px solid #e0c060">${esc(opts.banner)}</p>` : "") +
+    intro.split("\n\n").map(p).join("") +
+    `<p style="margin:16px 0 6px;font-size:16px;font-weight:bold">${esc(team)}</p>` +
+    `<table style="border-collapse:collapse;font-size:14px;margin:0 0 16px">` + `<tr>${head.map(th).join("")}</tr>${body}</table>` +
+    outro.split("\n\n").map(p).join("") + `</div>`;
+  return { text, html, subject: opts.single
+    ? `Roster change: ${team} — ${list[0].member}${list[0].staff_id ? ` (ID ${list[0].staff_id})` : ""} — ${shortDay(new Date(list[0].start))}`
+    : `Roster changes: ${team} — ${many} — ${fmt(at)}` };
+}
+
 async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string; html?: string }) {
   if (!RESEND) throw new Error("RESEND_API_KEY is not set");
   const r = await fetch("https://api.resend.com/emails", {
@@ -167,9 +220,11 @@ async function handle(job: any) {
     `Shift start: ${fmt(start)}\nShift finish: ${fmt(end)}\n` +
     (p.prev_start && p.prev_end ? `Previously: ${fmt(new Date(p.prev_start))} to ${fmt(new Date(p.prev_end))}\n` : "") +
     restrictionLines(p) + `Change made: ${fmt(new Date(p.made_at))} (Adelaide time)`;
-  const crSubject = `Roster change: ${teamName} — ${p.member}${p.staff_id ? ` (ID ${p.staff_id})` : ""} — ${shortDay(start)}`;
-  const crBody = `Hello Country Rostering,\n\nPlease update the ${teamName} roster. Times are Adelaide time.\n\n` +
+  const station = CR_LAYOUT === "station" ? stationEmail(teamName, [p], new Date(), { single: true }) : null;
+  const crSubject = station ? station.subject : `Roster change: ${teamName} — ${p.member}${p.staff_id ? ` (ID ${p.staff_id})` : ""} — ${shortDay(start)}`;
+  const crBody = station ? station.text : `Hello Country Rostering,\n\nPlease update the ${teamName} roster. Times are Adelaide time.\n\n` +
     `${teamName.toUpperCase()}\n${personLine(p)}\n${changeBlock([p])}\nThanks,\n${teamName} Team Roster (sent automatically)`;
+  const crHtml = station ? station.html : toHtml(crBody, [personLine(p)]);
   const mgrSubject = `[Roster Alert] ${p.action} in hard-copy period — ${teamName} — ${p.member}`;
   const mgrBody = (status: string) => `A change has been made within the roster already submitted to Country Rostering.\n\n${shiftDetails}\n` +
     `Hours until shift start: ${hoursUntil.toFixed(1)}\n\nCountry Rostering notification:\n${status}\n\n` +
@@ -192,7 +247,7 @@ async function handle(job: any) {
   let crSent = false, crError = "";
   if (outside && cr && !hold) {
     try {
-      await send({ from: sender, to: [cr], cc: uniq([contact?.country_rostering_cc]), reply_to: managerTo.length ? managerTo : undefined, subject: crSubject, text: crBody, html: toHtml(crBody, [personLine(p)]) });
+      await send({ from: sender, to: [cr], cc: uniq([contact?.country_rostering_cc]), reply_to: managerTo.length ? managerTo : undefined, subject: crSubject, text: crBody, html: crHtml });
       crSent = true;
     } catch (e) { crError = String((e as Error).message || e); }
   }
@@ -259,6 +314,7 @@ async function digest() {
 // Run hourly by cron job roster-cr-summary: sends only what is due, so a failed send is retried the next hour.
 // Sample mode ({"mode":"cr-summary","sample_hours":N}): builds the summary Country Rostering WOULD have got from the
 // real changes of the last N hours and sends it only to the Lower Eyre trial address, marked SAMPLE. Marks nothing.
+// Add "layout":"station" or "cluster" to a sample (or a live run) to pick the layout; otherwise CR_LAYOUT decides.
 
 const personKey = (p: any) => (p.staff_id ? "id:" + p.staff_id : "name:" + String(p.member || "").toLowerCase());
 
@@ -281,7 +337,7 @@ function summaryBody(rows: any[], gmap: Map<string, any>, at: Date, cluster: str
   return body;
 }
 
-async function crSummary(sampleHours = 0) {
+async function crSummary(sampleHours = 0, layout = CR_LAYOUT) {
   const now = new Date();
   let q = sb.from("roster_email_queue").select("id,cluster,group_id,created_at,payload,cr_due_at").eq("kind", "change").order("id");
   q = sampleHours
@@ -311,8 +367,18 @@ async function crSummary(sampleHours = 0) {
     const to = uniq([cmap.get("Lower Eyre")?.trial_email]);
     if (!to.length) throw new Error("No Lower Eyre trial address set");
     if (!rows.length) return { sample: true, changes: 0 };
-    // one sample per cluster, all to the Lower Eyre trial address (the owner's)
     const sent: unknown[] = [];
+    if (layout === "station") { // one sample per station, all to the Lower Eyre trial address (the owner's)
+      for (const gid of [...new Set(rows.map((r: any) => r.group_id))].sort((a, b) => String(gmap.get(a)?.name).localeCompare(String(gmap.get(b)?.name)))) {
+        const list = rows.filter((r: any) => r.group_id === gid), team = gmap.get(gid)?.name || "Team";
+        const m = stationEmail(team, list.map((r: any) => r.payload), now, { banner:
+          `SAMPLE for review: the ${team} email Country Rostering would have got for the real ${team} changes of the last ${sampleHours} hours. Nothing was sent to Country Rostering.` });
+        await send({ from: `${team} Team Roster <${FROM}>`, to, subject: `SAMPLE — ${m.subject}`, text: m.text, html: m.html });
+        sent.push({ team, changes: list.length });
+      }
+      return { sample: true, layout, emails: sent };
+    }
+    // one sample per cluster, all to the Lower Eyre trial address (the owner's)
     for (const cluster of [...new Set(rows.map((r: any) => r.cluster))].sort()) {
       const list = rows.filter((r: any) => r.cluster === cluster);
       const text = `SAMPLE: this is the ${cluster} summary Country Rostering would have got for the real ${cluster} changes of the last ${sampleHours} hours ` +
@@ -328,6 +394,32 @@ async function crSummary(sampleHours = 0) {
   const out: unknown[] = [];
   const both = (text: string, list: any[]) => ({ text, html: toHtml(text, list.map((r: any) => personLine(r.payload))) });
   const mark = (ids: number[]) => sb.from("roster_email_queue").update({ cr_summary_at: new Date().toISOString() }).in("id", ids);
+  if (layout === "station") {
+    // Live: one email per station to Country Rostering (CC the cluster's CC address, replies to the team's roster managers).
+    const real = rows.filter(isReal), trial = rows.filter((r: any) => !isReal(r));
+    const { data: mgrs } = await sb.from("roster_managers").select("group_id,notify_email").in("group_id", [...new Set(rows.map((r: any) => r.group_id))]);
+    for (const gid of [...new Set(rows.map((r: any) => r.group_id))]) {
+      const team = gmap.get(gid)?.name || "Team";
+      for (const [kind, set] of [["live", real], ["trial", trial]] as const) {
+        const list = set.filter((r: any) => r.group_id === gid);
+        if (!list.length) continue;
+        const cluster = list[0].cluster, c = cmap.get(cluster);
+        const m = stationEmail(team, list.map((r: any) => r.payload), now, kind === "trial"
+          ? { banner: "TRIAL: these changes are on a trial or test roster, so this email came only to the trial address. Nothing was sent to Country Rostering." } : {});
+        const to = kind === "live" ? (c?.country_rostering_email || "").trim() : (c?.trial_email || "").trim();
+        if (to) {
+          const replyTo = uniq([...(mgrs || []).filter((x: any) => x.group_id === gid).map((x: any) => x.notify_email), c?.area_manager_email]);
+          const cc = kind === "live" ? uniq([c?.country_rostering_cc]) : [];
+          await send({ from: `${team} Team Roster <${FROM}>`, to: [to], cc: cc.length ? cc : undefined,
+            reply_to: kind === "live" && replyTo.length ? replyTo : undefined,
+            subject: kind === "trial" ? `TRIAL — ${m.subject}` : m.subject, text: m.text, html: m.html });
+        }
+        await mark(list.map((r: any) => r.id)); // no address: nothing to send to, mark it done
+        out.push({ to: to ? kind : "nobody (no address)", team, changes: list.length });
+      }
+    }
+    return out;
+  }
   // Live: one email per cluster, from that cluster, to Country Rostering (CC and Reply-To are that cluster's own).
   const real = rows.filter(isReal);
   for (const cluster of [...new Set(real.map((r: any) => r.cluster))].sort()) {
@@ -369,7 +461,8 @@ Deno.serve(async (req) => {
   }
   if (mode === "cr-summary") {
     const h = Math.min(Math.max(Number(body.sample_hours) || 0, 0), 72);
-    try { return json({ summary: await crSummary(h) }); } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }
+    const layout = body.layout === "station" || body.layout === "cluster" ? body.layout : CR_LAYOUT;
+    try { return json({ summary: await crSummary(h, layout) }); } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }
   }
   const { data: jobs, error } = await sb.rpc("roster_email_claim");
   if (error) return json({ error: error.message }, 500);
