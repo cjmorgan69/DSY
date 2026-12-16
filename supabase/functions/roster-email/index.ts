@@ -314,6 +314,7 @@ async function digest() {
 // Run hourly by cron job roster-cr-summary: sends only what is due, so a failed send is retried the next hour.
 // Sample mode ({"mode":"cr-summary","sample_hours":N}): builds the summary Country Rostering WOULD have got from the
 // real changes of the last N hours and sends it only to the Lower Eyre trial address, marked SAMPLE. Marks nothing.
+// Add "sample_to" (an address already in roster_contacts) to send a sample there instead.
 // Add "layout":"station" or "cluster" to a sample (or a live run) to pick the layout; otherwise CR_LAYOUT decides.
 
 const personKey = (p: any) => (p.staff_id ? "id:" + p.staff_id : "name:" + String(p.member || "").toLowerCase());
@@ -337,7 +338,7 @@ function summaryBody(rows: any[], gmap: Map<string, any>, at: Date, cluster: str
   return body;
 }
 
-async function crSummary(sampleHours = 0, layout = CR_LAYOUT) {
+async function crSummary(sampleHours = 0, layout = CR_LAYOUT, sampleTo = "") {
   const now = new Date();
   let q = sb.from("roster_email_queue").select("id,cluster,group_id,created_at,payload,cr_due_at").eq("kind", "change").order("id");
   q = sampleHours
@@ -364,7 +365,12 @@ async function crSummary(sampleHours = 0, layout = CR_LAYOUT) {
       const due = nextSummary(new Date(r.created_at));
       return (Date.parse(r.payload.notice) - due.getTime()) / HOUR >= CR_MIN_HOURS;
     });
-    const to = uniq([cmap.get("Lower Eyre")?.trial_email]);
+    let to = uniq([cmap.get("Lower Eyre")?.trial_email]);
+    if (sampleTo) { // a sample may also go to an address already in the roster contacts (owner, 16 Dec 2026: the area manager)
+      const known = (contacts || []).flatMap((c: any) => [c.area_manager_email, c.country_rostering_cc, c.trial_email]).map((x: any) => String(x || "").trim().toLowerCase());
+      if (!known.includes(sampleTo.trim().toLowerCase())) throw new Error("sample_to must be an address already in the roster contacts");
+      to = [sampleTo.trim()];
+    }
     if (!to.length) throw new Error("No Lower Eyre trial address set");
     if (!rows.length) return { sample: true, changes: 0 };
     const sent: unknown[] = [];
@@ -462,7 +468,8 @@ Deno.serve(async (req) => {
   if (mode === "cr-summary") {
     const h = Math.min(Math.max(Number(body.sample_hours) || 0, 0), 72);
     const layout = body.layout === "station" || body.layout === "cluster" ? body.layout : CR_LAYOUT;
-    try { return json({ summary: await crSummary(h, layout) }); } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }
+    const sampleTo = h && typeof body.sample_to === "string" ? body.sample_to : "";
+    try { return json({ summary: await crSummary(h, layout, sampleTo) }); } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }
   }
   const { data: jobs, error } = await sb.rpc("roster_email_claim");
   if (error) return json({ error: error.message }, 500);

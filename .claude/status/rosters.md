@@ -653,3 +653,5 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   NOT LIVE: `CR_LAYOUT` stays "cluster" until OP&R approve a sample; then set secret CR_LAYOUT=station (or change the
   default in the code) and redeploy. Sample: `{"mode":"cr-summary","sample_hours":48,"layout":"station"}` (sent 16 Dec
   2026: Cleve 5, Cowell 7, Cummins 1, Elliston 2, Kimba 1, Tumby Bay 3). A draft reply to OP&R was given to the owner.
+- Samples can go to an address already in `roster_contacts` with `"sample_to"` (function version 17). The six station
+  samples were sent to Campbell (Central Eyre area manager) on 16 Dec 2026 at the owner's request.
