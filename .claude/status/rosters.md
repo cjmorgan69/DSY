@@ -674,3 +674,6 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
 - Cluster PDF SWITCHED ON 16 Dec 2026 (function version 21, owner: "switch on now"): `CR_PDF` now defaults to on, so
   the 07:00 / 19:00 summaries go as one email per cluster with the PDF. Secret CR_PDF=off switches back to the station
   emails. Single straight-away emails stay in the station layout (plain-text blocks plus HTML table).
+- Single straight-away email tidied (16 Dec 2026, function version 22, owner: "as easy to read as possible"): intro
+  "Please update the <team> roster.", one block headed "CHANGE SHIFT" / "ADD SHIFT" / "CANCEL SHIFT" with Station, Name,
+  ID, Level, Date, Start, Finish, Restriction and "Previous shift" (was "Was"); shorter footer.

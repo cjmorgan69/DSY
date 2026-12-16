@@ -143,19 +143,22 @@ function stationEmail(team: string, list: any[], at: Date, opts: { single?: bool
   const rows = [...list].sort(byShift).map(stationRow);
   const withPrev = rows.some((r) => r.previous);
   const n = rows.length, many = `${n} change${n === 1 ? "" : "s"}`;
-  const intro = `Hello Country Rostering,\n\nPlease update the ${team} roster: ${many} below. Times are Adelaide time.`;
+  const intro = opts.single ? `Hello Country Rostering,\n\nPlease update the ${team} roster. Times are Adelaide time.`
+    : `Hello Country Rostering,\n\nPlease update the ${team} roster: ${many} below. Times are Adelaide time.`;
   const outro = `Thanks,\n${team} Team Roster\n\n` + (opts.single
-    ? `Sent automatically ${fmt(at)}. This shift starts soon, so it was sent straight away instead of in the 07:00 or 19:00 summary.`
+    ? `Sent automatically ${fmt(at)}. This shift starts soon, so it was sent straight away.`
     : `Sent automatically ${fmt(at)}. Summaries go at 07:00 and 19:00. Changes to shifts starting sooner are emailed separately.`);
   // Plain text is what OP&R's ticketing system shows (16 Dec 2026), so each change is its own block with one labelled
   // detail per line: readable in any font, no reliance on columns lining up.
   const rule = "----------------------------------------";
-  const textRows = rows.map((r, i) => `${rule}\nCHANGE ${i + 1} of ${n}: ${r.action}\n${rule}\n` +
-    `Name:         ${r.name}\nID:           ${r.id || "-"}\nLevel:        ${r.level || "-"}\nDate:         ${r.date}\n` +
-    `Start:        ${r.start}\nFinish:       ${r.finish}\nRestriction:  ${r.restriction}` +
-    (r.previous ? `\nWas:          ${r.previous}` : "")).join("\n\n");
+  // A single change (owner, 16 Dec 2026: as easy to read as possible): "CHANGE SHIFT" heading, the station as the first line.
+  const textRows = rows.map((r, i) => `${rule}\n${opts.single ? `${r.action} SHIFT` : `CHANGE ${i + 1} of ${n}: ${r.action} SHIFT`}\n${rule}\n` +
+    (opts.single ? `Station:         ${team}\n` : "") +
+    `Name:            ${r.name}\nID:              ${r.id || "-"}\nLevel:           ${r.level || "-"}\nDate:            ${r.date}\n` +
+    `Start:           ${r.start}\nFinish:          ${r.finish}\nRestriction:     ${r.restriction}` +
+    (r.previous ? `\nPrevious shift:  ${r.previous}` : "")).join("\n\n");
   const banner = opts.banner ? opts.banner + "\n\n------------------------------\n\n" : "";
-  const text = `${banner}${intro}\n\nSTATION: ${team.toUpperCase()}\n\n${textRows}\n${rule}\n\n${outro}`;
+  const text = `${banner}${intro}\n\n${opts.single ? "" : `STATION: ${team.toUpperCase()}\n\n`}${textRows}\n${rule}\n\n${outro}`;
   const head = ["Action", "Name", "ID", "Level", "Date", "Start", "Finish", "Restriction", ...(withPrev ? ["Previous shift"] : [])];
   const th = (t: string) => `<th style="border:1px solid #8a9bb0;background:#dfe7f1;padding:6px 8px;text-align:left;white-space:nowrap">${esc(t)}</th>`;
   const td = (t: string, extra = "") => `<td style="border:1px solid #8a9bb0;padding:6px 8px;vertical-align:top;${extra}">${esc(t)}</td>`;
