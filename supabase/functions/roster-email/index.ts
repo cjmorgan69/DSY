@@ -403,18 +403,41 @@ async function digest() {
       const cr = (contact?.country_rostering_email || "").trim();
       const byTeam = new Map<string, any[]>();
       for (const r of real) { const n = gmap.get(r.group_id)?.name || "Team"; byTeam.set(n, [...(byTeam.get(n) || []), r]); }
-      let body = `${real.length} roster change${real.length === 1 ? "" : "s"} made within the roster already submitted to Country Rostering, since the last digest.\n\n`;
-      for (const [team, list] of [...byTeam.entries()].sort()) {
-        body += `${team} (${list.length})\n`;
-        for (const r of list) {
-          const p = r.payload, outside = (Date.parse(p.notice) - Date.parse(r.created_at)) / HOUR > CR_MIN_HOURS;
-          const crNote = r.cr_due_at ? `in the Country Rostering summary at ${hhmm(new Date(r.cr_due_at))}` : outside ? (cr ? "Country Rostering emailed" : "no Country Rostering address set") : "within 24 hours, crew asked to phone";
-          body += `  - ${fmt(new Date(p.made_at))}: ${p.action}, ${p.member}, shift ${fmt(new Date(p.start))} to ${hhmm(new Date(p.end))} (${crNote})\n`;
+      // Tidied (owner, 16 Dec 2026): one section per station; each change a labelled block (plain text) or a table row (HTML).
+      const crNote = (r: any) => {
+        const p = r.payload, outside = (Date.parse(p.notice) - Date.parse(r.created_at)) / HOUR > CR_MIN_HOURS;
+        return r.cr_due_at ? `In the ${hhmm(new Date(r.cr_due_at))} summary` : outside ? (cr ? "Emailed straight away" : "Not emailed (no address set)") : "Within 24 hours: crew asked to phone";
+      };
+      const rule = "----------------------------------------";
+      const teams = [...byTeam.entries()].sort((x, y) => x[0].localeCompare(y[0]));
+      let body = `${real.length} roster change${real.length === 1 ? "" : "s"} made within the roster already submitted to Country Rostering, since the last digest. Times are Adelaide time.\n`;
+      for (const [team, list] of teams) {
+        body += `\n${team.toUpperCase()} (${list.length})\n`;
+        for (const r of [...list].sort((x: any, y: any) => byShift(x.payload, y.payload))) {
+          const w = stationRow(r.payload);
+          const rows: [string, string][] = [["Name", w.name], ["ID", w.id || "-"], ["Level", w.level || "-"], ["Date", w.date], ["Start", w.start],
+            ["Finish", w.finish], ["Restriction", w.restriction], ...(w.previous ? [["Previous shift", w.previous] as [string, string]] : []),
+            ["Change made", fmt(new Date(r.payload.made_at))], ["Country Rostering", crNote(r)]];
+          body += `${rule}\n${w.action} SHIFT\n${rule}\n` + rows.map(([k, v]) => `${(k + ":").padEnd(19)}${v}`).join("\n") + "\n";
         }
-        body += "\n";
+        body += `${rule}\n`;
       }
-      body += "Team roster managers received each alert as it happened. This digest is sent automatically once a day when there are changes.";
-      await send({ from: `${cluster} Team Roster <${FROM}>`, to, subject: `[Roster digest] ${cluster}: ${real.length} change${real.length === 1 ? "" : "s"}`, text: body, html: toHtml(body, real.map((r: any) => r.payload.member)) });
+      body += "\nTeam roster managers received each alert as it happened. This digest is sent automatically once a day when there are changes.";
+      const colour: Record<string, string> = { ADD: "#1d6b2f", CANCEL: "#a11d1d", CHANGE: "#8a5a00" };
+      const cell = (t: string, extra = "") => `<td style="border:1px solid #8a9bb0;padding:5px 8px;vertical-align:top;${extra}">${esc(t)}</td>`;
+      const head = ["Action", "Name", "ID", "Level", "Date", "Start", "Finish", "Restriction", "Previous shift", "Change made", "Country Rostering"]
+        .map((h) => `<th style="border:1px solid #8a9bb0;background:#dfe7f1;padding:5px 8px;text-align:left;white-space:nowrap">${h}</th>`).join("");
+      const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;color:#111">` +
+        `<p style="margin:0 0 12px">${real.length} roster change${real.length === 1 ? "" : "s"} made within the roster already submitted to Country Rostering, since the last digest. Times are Adelaide time.</p>` +
+        teams.map(([team, list]) => `<p style="margin:16px 0 6px;font-size:16px;font-weight:bold">${esc(team)} <span style="font-weight:normal;color:#555;font-size:13px">${list.length} change${list.length === 1 ? "" : "s"}</span></p>` +
+          `<table style="border-collapse:collapse;font-size:13px"><tr>${head}</tr>` +
+          [...list].sort((x: any, y: any) => byShift(x.payload, y.payload)).map((r: any, i: number) => { const w = stationRow(r.payload);
+            return `<tr style="background:${i % 2 ? "#f6f8fb" : "#fff"}">` + cell(w.action, `font-weight:bold;color:${colour[w.action] || "#111"}`) +
+              cell(w.name, "font-weight:bold;white-space:nowrap") + cell(w.id, "font-weight:bold") + cell(w.level) + cell(w.date, "white-space:nowrap") +
+              cell(w.start) + cell(w.finish, "white-space:nowrap") + cell(w.restriction) + cell(w.previous) +
+              cell(fmt(new Date(r.payload.made_at)), "white-space:nowrap") + cell(crNote(r)) + "</tr>"; }).join("") + `</table>`).join("") +
+        `<p style="margin:16px 0 0;color:#555">Team roster managers received each alert as it happened. This digest is sent automatically once a day when there are changes.</p></div>`;
+      await send({ from: `${cluster} Team Roster <${FROM}>`, to, subject: `[Roster digest] ${cluster}: ${real.length} change${real.length === 1 ? "" : "s"}`, text: body, html });
       out.push({ cluster, changes: real.length });
     } else out.push({ cluster, skipped: true });
     // mark done only after a send (or when nothing can be sent for this cluster: trial, test team, no address)

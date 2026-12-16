@@ -679,5 +679,8 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   ID, Level, Date, Start, Finish, Restriction and "Previous shift" (was "Was"); shorter footer.
 - Roster manager alerts tidied (16 Dec 2026, function version 23, owner: they were one plain block): "CHANGE SHIFT"
   heading, labelled lines (Station, Name, ID, Level, Date, Start, Finish, Restriction, Previous shift, Change made,
-  Shift starts in), then a COUNTRY ROSTERING line saying what happened; HTML is a two-column table. The area manager
-  digest is unchanged.
+  Shift starts in), then a COUNTRY ROSTERING line saying what happened; HTML is a two-column table.
+- Area manager digest tidied (16 Dec 2026, function version 24, owner): one section per station ("CLEVE (2)"); each
+  change a labelled block in plain text (Name, ID, Level, Date, Start, Finish, Restriction, Previous shift, Change made,
+  Country Rostering: "In the 07:00 summary" / "Emailed straight away" / "Within 24 hours: crew asked to phone"); HTML
+  is a table per station with the same columns.
