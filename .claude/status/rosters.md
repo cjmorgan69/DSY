@@ -677,3 +677,7 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
 - Single straight-away email tidied (16 Dec 2026, function version 22, owner: "as easy to read as possible"): intro
   "Please update the <team> roster.", one block headed "CHANGE SHIFT" / "ADD SHIFT" / "CANCEL SHIFT" with Station, Name,
   ID, Level, Date, Start, Finish, Restriction and "Previous shift" (was "Was"); shorter footer.
+- Roster manager alerts tidied (16 Dec 2026, function version 23, owner: they were one plain block): "CHANGE SHIFT"
+  heading, labelled lines (Station, Name, ID, Level, Date, Start, Finish, Restriction, Previous shift, Change made,
+  Shift starts in), then a COUNTRY ROSTERING line saying what happened; HTML is a two-column table. The area manager
+  digest is unchanged.

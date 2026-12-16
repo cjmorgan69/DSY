@@ -315,20 +315,36 @@ async function handle(job: any) {
   const heldLine = `Country Rostering will get this change in the roster summary at ${fmt(due)} (summaries go at 07:00 and 19:00).`;
   if (hold) await sb.from("roster_email_queue").update({ cr_due_at: due.toISOString() }).eq("id", job.id);
 
-  const shiftDetails =
-    `Change: ${p.action}\nTeam: ${teamName}\nCrew member: ${p.member}\nClinical level: ${p.level || "Unknown"}\n` +
-    `Shift start: ${fmt(start)}\nShift finish: ${fmt(end)}\n` +
-    (p.prev_start && p.prev_end ? `Previously: ${fmt(new Date(p.prev_start))} to ${fmt(new Date(p.prev_end))}\n` : "") +
-    restrictionLines(p) + `Change made: ${fmt(new Date(p.made_at))} (Adelaide time)`;
   const station = CR_LAYOUT === "station" ? stationEmail(teamName, [p], new Date(), { single: true }) : null;
   const crSubject = station ? station.subject : `Roster change: ${teamName} — ${p.member}${p.staff_id ? ` (ID ${p.staff_id})` : ""} — ${shortDay(start)}`;
   const crBody = station ? station.text : `Hello Country Rostering,\n\nPlease update the ${teamName} roster. Times are Adelaide time.\n\n` +
     `${teamName.toUpperCase()}\n${personLine(p)}\n${changeBlock([p])}\nThanks,\n${teamName} Team Roster (sent automatically)`;
   const crHtml = station ? station.html : toHtml(crBody, [personLine(p)]);
   const mgrSubject = `[Roster Alert] ${p.action} in hard-copy period — ${teamName} — ${p.member}`;
-  const mgrBody = (status: string) => `A change has been made within the roster already submitted to Country Rostering.\n\n${shiftDetails}\n` +
-    `Hours until shift start: ${hoursUntil.toFixed(1)}\n\nCountry Rostering notification:\n${status}\n\n` +
-    `This email was sent automatically by the ${teamName} Team Roster.`;
+  // Roster manager alert (owner, 16 Dec 2026: easy to read, not one block): the same labelled lines as the Country
+  // Rostering email, then what happened with Country Rostering. HTML gets a two-column table; plain text stays readable.
+  const r0 = stationRow(p);
+  const mgrRows: [string, string][] = [
+    ["Station", teamName], ["Name", r0.name], ["ID", r0.id || "-"], ["Level", r0.level || "-"], ["Date", r0.date],
+    ["Start", r0.start], ["Finish", r0.finish], ["Restriction", r0.restriction],
+    ...(r0.previous ? [["Previous shift", r0.previous] as [string, string]] : []),
+    ["Change made", fmt(new Date(p.made_at))], ["Shift starts in", `${Math.max(0, Math.round(hoursUntil))} hours`],
+  ];
+  const mrule = "----------------------------------------";
+  const mgrBody = (status: string) => `A change has been made within the roster already submitted to Country Rostering. Times are Adelaide time.\n\n` +
+    `${mrule}\n${r0.action} SHIFT\n${mrule}\n` + mgrRows.map(([k, v]) => `${(k + ":").padEnd(17)}${v}`).join("\n") + `\n${mrule}\n\n` +
+    `COUNTRY ROSTERING\n${status}\n\nSent automatically by the ${teamName} Team Roster.`;
+  const mgrHtml = (status: string) => {
+    const colour: Record<string, string> = { ADD: "#1d6b2f", CANCEL: "#a11d1d", CHANGE: "#8a5a00" };
+    const tr = ([k, v]: [string, string]) => `<tr><td style="border:1px solid #8a9bb0;background:#f1f4f8;padding:5px 10px;font-weight:bold;white-space:nowrap">${esc(k)}</td>` +
+      `<td style="border:1px solid #8a9bb0;padding:5px 10px;${k === "Name" || k === "ID" ? "font-weight:bold;" : ""}">${esc(v)}</td></tr>`;
+    return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;color:#111">` +
+      `<p style="margin:0 0 12px">A change has been made within the roster already submitted to Country Rostering. Times are Adelaide time.</p>` +
+      `<p style="margin:0 0 6px;font-size:16px;font-weight:bold;color:${colour[r0.action] || "#111"}">${esc(r0.action)} SHIFT</p>` +
+      `<table style="border-collapse:collapse;font-size:14px;margin:0 0 16px">${mgrRows.map(tr).join("")}</table>` +
+      `<p style="margin:0 0 4px;font-weight:bold">Country Rostering</p><p style="margin:0 0 12px">${esc(status)}</p>` +
+      `<p style="margin:0;color:#555">Sent automatically by the ${esc(teamName)} Team Roster.</p></div>`;
+  };
 
   if (trial) {
     if (!trialTo.length) throw new Error(`No trial address set for ${cluster}`);
@@ -359,7 +375,7 @@ async function handle(job: any) {
   // Not retried after this point, so Country Rostering is never emailed twice; the managers are told if it failed.
   if (crError) console.error("Country Rostering email failed: " + crError);
   if (alertTo.length) {
-    try { await send({ from: sender, to: alertTo, subject: mgrSubject, text: mgrBody(status), html: toHtml(mgrBody(status), [`Crew member: ${p.member}`]) }); }
+    try { await send({ from: sender, to: alertTo, subject: mgrSubject, text: mgrBody(status), html: mgrHtml(status) }); }
     catch (e) { if (!crSent) throw e; console.error("Manager alert failed after Country Rostering was emailed: " + e); }
   }
 }
