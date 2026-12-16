@@ -655,3 +655,6 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   2026: Cleve 5, Cowell 7, Cummins 1, Elliston 2, Kimba 1, Tumby Bay 3). A draft reply to OP&R was given to the owner.
 - Samples can go to an address already in `roster_contacts` with `"sample_to"` (function version 17). The six station
   samples were sent to Campbell (Central Eyre area manager) on 16 Dec 2026 at the owner's request.
+- Owner's standing instruction (16 Dec 2026): switch on the station layout as soon as the owner says OP&R have approved
+  it (no further check needed). To switch: change the `CR_LAYOUT` default in `roster-email/index.ts` to "station",
+  redeploy (full file), send a station sample to the owner to confirm, update these notes and CLAUDE.md, commit.
