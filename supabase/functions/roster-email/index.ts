@@ -27,9 +27,9 @@ const SUMMARY_ON = (Deno.env.get("CR_SUMMARY") || "on").toLowerCase() !== "off";
 // after OP&R's ticketing system showed the cluster emails as plain text). Secret CR_LAYOUT=cluster switches back.
 const CR_LAYOUT = (Deno.env.get("CR_LAYOUT") || "station").toLowerCase() === "cluster" ? "cluster" : "station";
 // PDF summaries (owner, 16 Dec 2026): the 07:00 / 19:00 summary goes as ONE email per cluster with a short body and one PDF
-// holding a separate table per station. Off until the owner approves a sample: secret CR_PDF=on switches it on (it then
-// replaces the station emails for the summaries; single straight-away emails are unchanged). Samples get it with "pdf": true.
-const CR_PDF = (Deno.env.get("CR_PDF") || "off").toLowerCase() === "on";
+// holding a separate table per station. Switched on 16 Dec 2026 (owner); it replaces the station emails for the summaries
+// (single straight-away emails are unchanged). Secret CR_PDF=off switches it off. Samples: "pdf": true or false.
+const CR_PDF = (Deno.env.get("CR_PDF") || "on").toLowerCase() !== "off";
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 function parts(d: Date) {

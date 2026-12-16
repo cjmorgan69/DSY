@@ -671,3 +671,6 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   summary is ONE email per cluster with a short body only ("Please see the attached PDF ... Stations: Cleve (2), ...")
   and one PDF holding a separate table per station (station name and count above each table). Single straight-away
   emails unchanged. Still OFF until the owner approves (secret CR_PDF=on). Sample sent to the owner and Campbell (3 clusters).
+- Cluster PDF SWITCHED ON 16 Dec 2026 (function version 21, owner: "switch on now"): `CR_PDF` now defaults to on, so
+  the 07:00 / 19:00 summaries go as one email per cluster with the PDF. Secret CR_PDF=off switches back to the station
+  emails. Single straight-away emails stay in the station layout (plain-text blocks plus HTML table).
