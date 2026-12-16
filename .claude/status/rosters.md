@@ -658,3 +658,8 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
 - Owner's standing instruction (16 Dec 2026): switch on the station layout as soon as the owner says OP&R have approved
   it (no further check needed). To switch: change the `CR_LAYOUT` default in `roster-email/index.ts` to "station",
   redeploy (full file), send a station sample to the owner to confirm, update these notes and CLAUDE.md, commit.
+- Switched on 16 Dec 2026 (function version 18), at the owner's request: OP&R's ticketing system (Jira) showed only the
+  plain-text part, so the plain text is now one labelled block per change (CHANGE n of N: ADD, then Name, ID, Level,
+  Date, Start, Finish, Restriction, Was) under "STATION: <TEAM>". `CR_LAYOUT` now defaults to "station" for the summaries
+  and the straight-away single emails; secret CR_LAYOUT=cluster switches back. The only OP&R address in
+  `roster_contacts` is the shared Country Rostering inbox. 24-hour sample sent to the owner (5 station emails).

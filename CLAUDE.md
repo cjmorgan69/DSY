@@ -199,7 +199,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   change (Resend 100 a day limit); see `rosters.md`. Live (PR #426, merged 9 Dec 2026).
 - Country Rostering summary (14 Dec 2026): one email per cluster at about 07:00 and 19:00, grouped by team
   then person; urgent changes still straight away; compact wording with IDs (see `rosters.md`). Switched on
-  14 Dec 2026 (function version 13; secret `CR_SUMMARY=off` switches it off). Name and ID in bold (HTML part) since 15 Dec 2026, version 14; manager alerts and the digest bold the name too (version 15; PR #428, merged 15 Dec 2026). Guide and crew wording live (PR #427, merged 14 Dec 2026). OP&R asked (16 Dec 2026) for one email per station with a table: built as the "station" layout (version 16), samples sent to the owner, NOT live until OP&R approve (see `rosters.md`).
+  14 Dec 2026 (function version 13; secret `CR_SUMMARY=off` switches it off). Name and ID in bold (HTML part) since 15 Dec 2026, version 14; manager alerts and the digest bold the name too (version 15; PR #428, merged 15 Dec 2026). Guide and crew wording live (PR #427, merged 14 Dec 2026). OP&R asked (16 Dec 2026) for one email per station with a table: built as the "station" layout (version 16), samples sent to the owner and Campbell. Switched on 16 Dec 2026 (version 18, owner's request after OP&R's ticketing system showed only the plain text): plain text is one labelled block per change; secret `CR_LAYOUT=cluster` switches back (see `rosters.md`).
 - Larger case-night slide text (28 Nov 2026): bigger dot points, busy slides split in two (see `classroom.md`).
   Live (PR #388, merged 28 Nov 2026). Same for drive mindset, manual tasks and medical conditions:
   live (PR #389, merged 28 Nov 2026).

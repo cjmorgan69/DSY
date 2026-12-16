@@ -22,9 +22,9 @@ const SUMMARY_HOURS = ["07", "19"]; // Adelaide time
 // "off": every change then goes straight to Country Rostering as before (changes already held are still sent in the summary).
 const SUMMARY_ON = (Deno.env.get("CR_SUMMARY") || "on").toLowerCase() !== "off";
 // Layout of the Country Rostering emails. "station" (OP&R feedback, 16 Dec 2026): one email per station (team), each change a
-// row in a table. "cluster": the 14 Dec layout (one email per cluster, text blocks). Stays "cluster" until OP&R approve a
-// station sample; then set the secret CR_LAYOUT=station, or change the default here and redeploy.
-const CR_LAYOUT = (Deno.env.get("CR_LAYOUT") || "cluster").toLowerCase() === "station" ? "station" : "cluster";
+// row in a table. "cluster": the 14 Dec layout (one email per cluster, text blocks). Station switched on 16 Dec 2026 (owner,
+// after OP&R's ticketing system showed the cluster emails as plain text). Secret CR_LAYOUT=cluster switches back.
+const CR_LAYOUT = (Deno.env.get("CR_LAYOUT") || "station").toLowerCase() === "cluster" ? "cluster" : "station";
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 function parts(d: Date) {
@@ -142,10 +142,15 @@ function stationEmail(team: string, list: any[], at: Date, opts: { single?: bool
   const outro = `Thanks,\n${team} Team Roster\n\n` + (opts.single
     ? `Sent automatically ${fmt(at)}. This shift starts soon, so it was sent straight away instead of in the 07:00 or 19:00 summary.`
     : `Sent automatically ${fmt(at)}. Summaries go at 07:00 and 19:00. Changes to shifts starting sooner are emailed separately.`);
-  const textRows = rows.map((r, i) => `${i + 1}. ${r.action}  ${r.name}${r.id ? ` (ID ${r.id}` : " ("}${r.id && r.level ? ", " : ""}${r.level})\n` +
-    `   ${r.range}\n   Restriction: ${r.restriction}` + (r.previous ? `\n   Previous shift: ${r.previous}` : "")).join("\n\n");
+  // Plain text is what OP&R's ticketing system shows (16 Dec 2026), so each change is its own block with one labelled
+  // detail per line: readable in any font, no reliance on columns lining up.
+  const rule = "----------------------------------------";
+  const textRows = rows.map((r, i) => `${rule}\nCHANGE ${i + 1} of ${n}: ${r.action}\n${rule}\n` +
+    `Name:         ${r.name}\nID:           ${r.id || "-"}\nLevel:        ${r.level || "-"}\nDate:         ${r.date}\n` +
+    `Start:        ${r.start}\nFinish:       ${r.finish}\nRestriction:  ${r.restriction}` +
+    (r.previous ? `\nWas:          ${r.previous}` : "")).join("\n\n");
   const banner = opts.banner ? opts.banner + "\n\n------------------------------\n\n" : "";
-  const text = `${banner}${intro}\n\n${team.toUpperCase()}\n\n${textRows}\n\n${outro}`;
+  const text = `${banner}${intro}\n\nSTATION: ${team.toUpperCase()}\n\n${textRows}\n${rule}\n\n${outro}`;
   const head = ["Action", "Name", "ID", "Level", "Date", "Start", "Finish", "Restriction", ...(withPrev ? ["Previous shift"] : [])];
   const th = (t: string) => `<th style="border:1px solid #8a9bb0;background:#dfe7f1;padding:6px 8px;text-align:left;white-space:nowrap">${esc(t)}</th>`;
   const td = (t: string, extra = "") => `<td style="border:1px solid #8a9bb0;padding:6px 8px;vertical-align:top;${extra}">${esc(t)}</td>`;
