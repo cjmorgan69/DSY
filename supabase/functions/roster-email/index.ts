@@ -10,6 +10,7 @@
 // away as before; within 24 hours the crew phones.
 // While a cluster is on trial (no "live from" date, or before it) everything goes ONLY to its trial address, marked TRIAL.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { PDFDocument, StandardFonts, rgb } from "npm:pdf-lib@1.17.1";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const RESEND = Deno.env.get("RESEND_API_KEY") || "";
@@ -25,6 +26,9 @@ const SUMMARY_ON = (Deno.env.get("CR_SUMMARY") || "on").toLowerCase() !== "off";
 // row in a table. "cluster": the 14 Dec layout (one email per cluster, text blocks). Station switched on 16 Dec 2026 (owner,
 // after OP&R's ticketing system showed the cluster emails as plain text). Secret CR_LAYOUT=cluster switches back.
 const CR_LAYOUT = (Deno.env.get("CR_LAYOUT") || "station").toLowerCase() === "cluster" ? "cluster" : "station";
+// PDF of the station table attached to each 07:00 / 19:00 station email (owner, 16 Dec 2026). Off until the owner approves a
+// sample: secret CR_PDF=on switches it on for the live summaries. Samples get it with "pdf": true.
+const CR_PDF = (Deno.env.get("CR_PDF") || "off").toLowerCase() === "on";
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 function parts(d: Date) {
@@ -134,11 +138,12 @@ function stationRow(p: any) {
 const byShift = (a: any, b: any) => Date.parse(a.start) - Date.parse(b.start) ||
   String(a.member).localeCompare(String(b.member)) || Date.parse(a.made_at) - Date.parse(b.made_at);
 // Returns the plain text and HTML of one station email. `list` holds payloads.
-function stationEmail(team: string, list: any[], at: Date, opts: { single?: boolean; banner?: string } = {}) {
+function stationEmail(team: string, list: any[], at: Date, opts: { single?: boolean; banner?: string; pdf?: boolean } = {}) {
   const rows = [...list].sort(byShift).map(stationRow);
   const withPrev = rows.some((r) => r.previous);
   const n = rows.length, many = `${n} change${n === 1 ? "" : "s"}`;
-  const intro = `Hello Country Rostering,\n\nPlease update the ${team} roster: ${many} below. Times are Adelaide time.`;
+  const intro = `Hello Country Rostering,\n\nPlease update the ${team} roster: ${many} below. Times are Adelaide time.` +
+    (opts.pdf ? " The same table is attached as a PDF." : "");
   const outro = `Thanks,\n${team} Team Roster\n\n` + (opts.single
     ? `Sent automatically ${fmt(at)}. This shift starts soon, so it was sent straight away instead of in the 07:00 or 19:00 summary.`
     : `Sent automatically ${fmt(at)}. Summaries go at 07:00 and 19:00. Changes to shifts starting sooner are emailed separately.`);
@@ -172,7 +177,80 @@ function stationEmail(team: string, list: any[], at: Date, opts: { single?: bool
     : `Roster changes: ${team} — ${many} — ${fmt(at)}` };
 }
 
-async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string; html?: string }) {
+// One landscape A4 PDF of a station's changes: title, the same table as the email, page numbers. Returns base64.
+// Standard Helvetica only covers Latin-1, so other characters are swapped for close ones or "?".
+const latin = (t: string) => String(t ?? "").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
+  .replace(/[\u2013\u2014]/g, "-").replace(/\u2026/g, "...").replace(/[^\x20-\x7E\xA0-\xFF]/g, "?");
+async function stationPdf(team: string, list: any[], at: Date, banner = "") {
+  const rows = [...list].sort(byShift).map(stationRow);
+  const withPrev = rows.some((r) => r.previous);
+  const doc = await PDFDocument.create();
+  doc.setTitle(latin(`Roster changes: ${team} - ${fmt(at)}`)); doc.setAuthor(latin(`${team} Team Roster`));
+  const f = await doc.embedFont(StandardFonts.Helvetica), fb = await doc.embedFont(StandardFonts.HelveticaBold);
+  const W = 842, H = 595, M = 32, size = 10, lh = 13, pad = 5;
+  const cols: { h: string; k: string; w: number; bold?: boolean }[] = [
+    { h: "Action", k: "action", w: 58 }, { h: "Name", k: "name", w: withPrev ? 125 : 140, bold: true }, { h: "ID", k: "id", w: 58, bold: true },
+    { h: "Level", k: "level", w: 46 }, { h: "Date", k: "date", w: 76 }, { h: "Start", k: "start", w: 42 }, { h: "Finish", k: "finish", w: 92 },
+  ];
+  const left = W - 2 * M - cols.reduce((a, c) => a + c.w, 0);
+  if (withPrev) cols.push({ h: "Restriction", k: "restriction", w: left - 145 }, { h: "Previous shift", k: "previous", w: 145 });
+  else cols.push({ h: "Restriction", k: "restriction", w: left });
+  const wrap = (t: string, font: any, w: number) => {
+    const out: string[] = []; let line = "";
+    for (const word of latin(t).split(/\s+/).filter(Boolean)) {
+      const tryLine = line ? line + " " + word : word;
+      if (font.widthOfTextAtSize(tryLine, size) <= w - 2 * pad || !line) line = tryLine; else { out.push(line); line = word; }
+    }
+    return out.length || line ? [...out, line] : [""];
+  };
+  const colour: Record<string, any> = { ADD: rgb(0.11, 0.42, 0.18), CANCEL: rgb(0.63, 0.11, 0.11), CHANGE: rgb(0.54, 0.35, 0) };
+  const border = rgb(0.54, 0.61, 0.69), headBg = rgb(0.87, 0.91, 0.95), stripe = rgb(0.965, 0.973, 0.984), ink = rgb(0.07, 0.07, 0.07);
+  const n = rows.length;
+  let page: any, y = 0, pageNo = 0;
+  const pages: any[] = [];
+  const header = () => {
+    let x = M;
+    for (const c of cols) {
+      page.drawRectangle({ x, y: y - lh - 2 * pad, width: c.w, height: lh + 2 * pad, color: headBg, borderColor: border, borderWidth: 0.7 });
+      page.drawText(c.h, { x: x + pad, y: y - pad - size, size, font: fb, color: ink }); x += c.w;
+    }
+    y -= lh + 2 * pad;
+  };
+  const newPage = () => {
+    page = doc.addPage([W, H]); pages.push(page); pageNo++; y = H - M;
+    if (pageNo === 1) {
+      page.drawText(latin(`Roster changes: ${team}`), { x: M, y: y - 18, size: 18, font: fb, color: ink }); y -= 26;
+      page.drawText(latin(`${n} change${n === 1 ? "" : "s"}. Sent ${fmt(at)}. Times are Adelaide time.`), { x: M, y: y - 11, size: 11, font: f, color: ink }); y -= 20;
+      if (banner) for (const l of wrap(banner, f, W - 2 * M)) { page.drawText(l, { x: M, y: y - size, size, font: f, color: rgb(0.5, 0.3, 0) }); y -= lh; }
+      y -= 6;
+    } else { page.drawText(latin(`Roster changes: ${team} (continued)`), { x: M, y: y - 12, size: 12, font: fb, color: ink }); y -= 20; }
+    header();
+  };
+  newPage();
+  rows.forEach((r: any, i) => {
+    const cells = cols.map((c) => wrap(c.k === "id" || c.k === "level" ? (r[c.k] || "-") : r[c.k], c.k === "action" || c.bold ? fb : f, c.w));
+    const hgt = Math.max(...cells.map((l) => l.length)) * lh + 2 * pad;
+    if (y - hgt < M + 16) newPage();
+    let x = M;
+    cols.forEach((c, j) => {
+      page.drawRectangle({ x, y: y - hgt, width: c.w, height: hgt, color: i % 2 ? stripe : rgb(1, 1, 1), borderColor: border, borderWidth: 0.7 });
+      cells[j].forEach((l, k) => page.drawText(l, { x: x + pad, y: y - pad - size - k * lh, size, font: c.k === "action" || c.bold ? fb : f,
+        color: c.k === "action" ? (colour[r.action] || ink) : ink }));
+      x += c.w;
+    });
+    y -= hgt;
+  });
+  pages.forEach((pg, i) => pg.drawText(latin(`${team} Team Roster - page ${i + 1} of ${pages.length}`), { x: M, y: M - 14, size: 8, font: f, color: rgb(0.4, 0.4, 0.4) }));
+  const bytes = await doc.save();
+  let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+const pdfName = (team: string, at: Date) => {
+  const d = parts(at);
+  return `Roster changes ${team} ${d.day} ${d.month} ${d.year} ${d.hour}${d.minute}.pdf`.replace(/[^A-Za-z0-9 ._-]/g, "");
+};
+
+async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string; html?: string; attachments?: { filename: string; content: string }[] }) {
   if (!RESEND) throw new Error("RESEND_API_KEY is not set");
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" }, body: JSON.stringify(msg),
@@ -343,7 +421,7 @@ function summaryBody(rows: any[], gmap: Map<string, any>, at: Date, cluster: str
   return body;
 }
 
-async function crSummary(sampleHours = 0, layout = CR_LAYOUT, sampleTo = "") {
+async function crSummary(sampleHours = 0, layout = CR_LAYOUT, sampleTo = "", withPdf = CR_PDF) {
   const now = new Date();
   let q = sb.from("roster_email_queue").select("id,cluster,group_id,created_at,payload,cr_due_at").eq("kind", "change").order("id");
   q = sampleHours
@@ -382,9 +460,10 @@ async function crSummary(sampleHours = 0, layout = CR_LAYOUT, sampleTo = "") {
     if (layout === "station") { // one sample per station, all to the Lower Eyre trial address (the owner's)
       for (const gid of [...new Set(rows.map((r: any) => r.group_id))].sort((a, b) => String(gmap.get(a)?.name).localeCompare(String(gmap.get(b)?.name)))) {
         const list = rows.filter((r: any) => r.group_id === gid), team = gmap.get(gid)?.name || "Team";
-        const m = stationEmail(team, list.map((r: any) => r.payload), now, { banner:
-          `SAMPLE for review: the ${team} email Country Rostering would have got for the real ${team} changes of the last ${sampleHours} hours. Nothing was sent to Country Rostering.` });
-        await send({ from: `${team} Team Roster <${FROM}>`, to, subject: `SAMPLE — ${m.subject}`, text: m.text, html: m.html });
+        const banner = `SAMPLE for review: the ${team} email Country Rostering would have got for the real ${team} changes of the last ${sampleHours} hours. Nothing was sent to Country Rostering.`;
+        const m = stationEmail(team, list.map((r: any) => r.payload), now, { banner, pdf: withPdf });
+        const attachments = withPdf ? [{ filename: pdfName(team, now), content: await stationPdf(team, list.map((r: any) => r.payload), now, banner) }] : undefined;
+        await send({ from: `${team} Team Roster <${FROM}>`, to, subject: `SAMPLE — ${m.subject}`, text: m.text, html: m.html, attachments });
         sent.push({ team, changes: list.length });
       }
       return { sample: true, layout, emails: sent };
@@ -415,15 +494,16 @@ async function crSummary(sampleHours = 0, layout = CR_LAYOUT, sampleTo = "") {
         const list = set.filter((r: any) => r.group_id === gid);
         if (!list.length) continue;
         const cluster = list[0].cluster, c = cmap.get(cluster);
-        const m = stationEmail(team, list.map((r: any) => r.payload), now, kind === "trial"
-          ? { banner: "TRIAL: these changes are on a trial or test roster, so this email came only to the trial address. Nothing was sent to Country Rostering." } : {});
+        const banner = kind === "trial" ? "TRIAL: these changes are on a trial or test roster, so this email came only to the trial address. Nothing was sent to Country Rostering." : "";
+        const m = stationEmail(team, list.map((r: any) => r.payload), now, { banner: banner || undefined, pdf: withPdf });
         const to = kind === "live" ? (c?.country_rostering_email || "").trim() : (c?.trial_email || "").trim();
         if (to) {
           const replyTo = uniq([...(mgrs || []).filter((x: any) => x.group_id === gid).map((x: any) => x.notify_email), c?.area_manager_email]);
           const cc = kind === "live" ? uniq([c?.country_rostering_cc]) : [];
           await send({ from: `${team} Team Roster <${FROM}>`, to: [to], cc: cc.length ? cc : undefined,
             reply_to: kind === "live" && replyTo.length ? replyTo : undefined,
-            subject: kind === "trial" ? `TRIAL — ${m.subject}` : m.subject, text: m.text, html: m.html });
+            subject: kind === "trial" ? `TRIAL — ${m.subject}` : m.subject, text: m.text, html: m.html,
+            attachments: withPdf ? [{ filename: pdfName(team, now), content: await stationPdf(team, list.map((r: any) => r.payload), now, banner) }] : undefined });
         }
         await mark(list.map((r: any) => r.id)); // no address: nothing to send to, mark it done
         out.push({ to: to ? kind : "nobody (no address)", team, changes: list.length });
@@ -474,7 +554,8 @@ Deno.serve(async (req) => {
     const h = Math.min(Math.max(Number(body.sample_hours) || 0, 0), 72);
     const layout = body.layout === "station" || body.layout === "cluster" ? body.layout : CR_LAYOUT;
     const sampleTo = h && typeof body.sample_to === "string" ? body.sample_to : "";
-    try { return json({ summary: await crSummary(h, layout, sampleTo) }); } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }
+    const withPdf = (h && typeof body.pdf === "boolean") ? body.pdf as boolean : CR_PDF;
+    try { return json({ summary: await crSummary(h, layout, sampleTo, withPdf) }); } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }
   }
   const { data: jobs, error } = await sb.rpc("roster_email_claim");
   if (error) return json({ error: error.message }, 500);

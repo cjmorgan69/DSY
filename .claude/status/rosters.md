@@ -663,3 +663,7 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   Date, Start, Finish, Restriction, Was) under "STATION: <TEAM>". `CR_LAYOUT` now defaults to "station" for the summaries
   and the straight-away single emails; secret CR_LAYOUT=cluster switches back. The only OP&R address in
   `roster_contacts` is the shared Country Rostering inbox. 24-hour sample sent to the owner (5 station emails).
+- PDF attachment (16 Dec 2026, function version 19, owner's request): each 07:00 / 19:00 station email can carry a
+  landscape A4 PDF of the same table (pdf-lib, Helvetica; title, change count, coloured actions, page numbers), and
+  the email says "The same table is attached as a PDF." The single straight-away emails get no PDF. OFF until the owner
+  approves: set secret CR_PDF=on to switch it on. Sample: add "pdf": true. Sample sent to the owner (5 stations).
