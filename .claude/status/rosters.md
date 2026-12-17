@@ -645,3 +645,13 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   "Name (ID x, level)" in bold. The plain text stays as the fallback. Version 15 (owner, 15 Dec 2026: "all the live
   emails"): the team manager alerts ("Crew member: Name" in bold) and the area manager digest (names in bold) also get
   an HTML part; they still carry no ID (16 Nov rule). Sample sent 15 Dec 2026 (48 hours: Central Eyre 11, Lower Eyre 1, West Coast 21 changes).
+
+## iPhone widget of the dashboard roster summary (17 Dec 2026)
+
+Owner asked for an iPhone widget of the dashboard's "Roster · next 24 hours". Claude artifact "DSY Roster"
+(https://claude.ai/artifact/PFHheLCx98R53bGaTNT81f, private to the owner; built locally in `.widget-roster/`, not committed).
+It reads a new public Supabase edge function `roster-widget` (verify_jwt off, source `supabase/functions/roster-widget/`):
+counts only, the same numbers `roster_coverage` already gives anyone, no names. Window as on the dashboard (3 hours back,
+21 ahead). Widget shows teams with no crew now, fully crewed, one crew, gap hours ahead, and each team's 24 hours as
+squares (teams with no crew first; each row opens that team's roster page). Names of who is on shift are not shown: the
+widget cannot hold a sign-in. Team list is fixed in the function: update it there if a team is added.
