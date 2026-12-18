@@ -656,4 +656,4 @@ counts only, the same numbers `roster_coverage` already gives anyone, no names. 
 squares (teams with no crew first; each row opens that team's roster page). Names of who is on shift are not shown: the
 widget cannot hold a sign-in. Team list is fixed in the function: update it there if a team is added.
 Large size by cluster (owner, 18 Dec 2026): one cluster a screen (4 teams, dashboard order), Lower Eyre first, ‹ › buttons
-to Central Eyre and West Coast; it goes back to Lower Eyre 30 minutes after the last tap. Top totals stay for all teams.
+to Central Eyre and West Coast; it goes back to Lower Eyre 30 minutes after the last tap. Top numbers count that cluster only (owner, 18 Dec 2026).
