@@ -657,3 +657,5 @@ squares (teams with no crew first; each row opens that team's roster page). Name
 widget cannot hold a sign-in. Team list is fixed in the function: update it there if a team is added.
 Large size by cluster (owner, 18 Dec 2026): one cluster a screen (4 teams, dashboard order), Lower Eyre first, ‹ › buttons
 to Central Eyre and West Coast; it goes back to Lower Eyre 30 minutes after the last tap. Top numbers count that cluster only (owner, 18 Dec 2026).
+Medium by cluster too (owner, 18 Dec 2026): one cluster a page (the widget's page arrows, Lower Eyre first, back to page 1
+at each reload): cluster name, teams with no crew now and gap hours for that cluster, its four teams with crew now.
