@@ -658,4 +658,4 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   keeps the weekly settings, writes "Schedule reset" to the change log.
 - SQL `supabase/roster-schedule-reset.sql` (migration `roster_schedule_reset`, applied 22 Dec 2026, so the period fix is
   already live for every team; only Wudinna's next period changed). Tested in SQL (rolled back) and in a headless
-  browser with a stand-in database. Page part on a branch, not merged.
+  browser with a stand-in database. Live (PR #438, merged 22 Dec 2026).

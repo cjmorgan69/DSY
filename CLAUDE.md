@@ -201,8 +201,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Country Rostering summary (14 Dec 2026): one email per cluster at about 07:00 and 19:00, grouped by team
   then person; urgent changes still straight away; compact wording with IDs (see `rosters.md`). Switched on
   14 Dec 2026 (function version 13; secret `CR_SUMMARY=off` switches it off). Name and ID in bold (HTML part) since 15 Dec 2026, version 14; manager alerts and the digest bold the name too (version 15). Guide and crew wording live (PR #427, merged 14 Dec 2026).
-- Weekly schedule follows the current cut-off, with a Reset schedule button (22 Dec 2026; see `rosters.md`). Database part
-  live; page part on a branch, not merged.
+- Weekly schedule follows the current cut-off, with a Reset schedule button (22 Dec 2026; see `rosters.md`). Live
+  (PR #438, merged 22 Dec 2026).
 - Larger case-night slide text (28 Nov 2026): bigger dot points, busy slides split in two (see `classroom.md`).
   Live (PR #388, merged 28 Nov 2026). Same for drive mindset, manual tasks and medical conditions:
   live (PR #389, merged 28 Nov 2026).
