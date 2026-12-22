@@ -341,6 +341,8 @@
                     p_editing: editing
                 }, timeoutMs);
 
+                refreshSchedule();
+
                 return {
                     success: true,
                     team: config.name,
@@ -353,6 +355,7 @@
 
             case "resetRosterSent":
                 await rpc("roster_reset_sent", { p_group: me.group_id }, timeoutMs);
+                refreshSchedule();
 
                 return {
                     success: true,
@@ -765,6 +768,7 @@
                 line(data.period);
                 (data.warnings || []).forEach(text => line("Please check: " + text));
 
+                refreshSchedule();
                 if (hooks && hooks.refresh) hooks.refresh();
             } catch (error) {
                 status.textContent =
@@ -792,6 +796,18 @@
         }).format(new Date(value));
     }
 
+    // Set by buildSchedulePanel: reads the schedule again after the
+    // sent cut-off changes, so the panel shows the new next send.
+    let refreshSchedule = () => {};
+
+    // Always Adelaide time, whatever the phone's time zone.
+    function cutOffText(value) {
+        return new Intl.DateTimeFormat("en-AU", {
+            timeZone: "Australia/Adelaide", weekday: "short", day: "numeric", month: "short",
+            hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+        }).format(new Date(value));
+    }
+
     function buildSchedulePanel() {
         const sendPanel = document.getElementById("rosterSendPanel");
 
@@ -810,14 +826,14 @@
         panel.innerHTML =
             '<h3 style="margin-top:0">Schedule set-up</h3>' +
             '<p class="field-help" style="margin-top:0">Sends the roster to Country Rostering by itself ' +
-            'each week, the same as <strong>Send now</strong>. It continues from where the last roster ' +
-            'sent finished.</p>' +
+            'each week, the same as <strong>Send now</strong>. Each roster starts from the current sent ' +
+            'cut-off.</p>' +
             '<div class="form-grid">' +
             '<div class="field"><label for="scheduleSendDay">Send every</label>' +
             '<select id="scheduleSendDay">' + options(WEEKDAYS) + '</select></div>' +
             '<div class="field"><label for="scheduleSendHour">At</label>' +
             '<select id="scheduleSendHour">' + options(hours) + '</select></div>' +
-            '<div class="field"><label for="scheduleFirstDay">Roster starts on the next</label>' +
+            '<div class="field"><label for="scheduleFirstDay">If there is no cut-off, start on the next</label>' +
             '<select id="scheduleFirstDay">' + options(WEEKDAYS) + '</select></div>' +
             '<div class="field"><label for="scheduleDays">Number of days</label>' +
             '<input id="scheduleDays" type="number" min="1" max="28" inputmode="numeric"></div>' +
@@ -831,7 +847,15 @@
             '<button id="schedulePause" class="btn-secondary" type="button" hidden>Pause</button>' +
             '<button id="scheduleSkip" class="btn-secondary" type="button" hidden>Skip the next send</button>' +
             '</div>' +
-            '<div id="scheduleStatus" aria-live="polite" style="font-size:.9rem"></div>';
+            '<div id="scheduleStatus" aria-live="polite" style="font-size:.9rem"></div>' +
+            '<hr style="margin:1rem 0;border:0;border-top:1px solid currentColor;opacity:.2">' +
+            '<div class="field"><label for="scheduleRestartDay">Reset the schedule to start from (08:00)</label>' +
+            '<input id="scheduleRestartDay" type="date">' +
+            '<p class="field-help" style="margin:.3rem 0 0">Moves the sent cut-off to this day, back or forward, ' +
+            'and the next scheduled roster starts there. The weekly settings stay the same.</p></div>' +
+            '<div class="action-bar">' +
+            '<button id="scheduleRestart" class="btn-secondary" type="button">Reset schedule</button>' +
+            '</div>';
 
         sendPanel.after(panel);
 
@@ -840,7 +864,11 @@
         let current = null;
 
         const show = data => {
-            current = data;
+            showSettings(data);
+            showNext(data);
+        };
+
+        const showSettings = data => {
             field("scheduleSendDay").value = data.send_dow;
             field("scheduleSendHour").value = data.send_hour;
             field("scheduleFirstDay").value = data.first_dow;
@@ -849,6 +877,11 @@
             field("scheduleRemindCount").textContent =
                 "(" + (data.people || 0) + (data.people === 1 ? " person has" : " people have") +
                 " reminders turned on).";
+        };
+
+        const showNext = data => {
+            current = data;
+            field("scheduleRestartDay").value = data.cutoff_day || "";
             field("scheduleSave").textContent = data.enabled ? "Save changes" : "Save and switch on";
             field("schedulePause").hidden = !data.enabled;
             field("scheduleSkip").hidden = !data.enabled;
@@ -873,7 +906,22 @@
                 line("Next send: " + longDate(data.next_send_at) + " at " + hours[data.send_hour] +
                     ", for the roster " + longDate(data.next_first + "T12:00:00") + " to " +
                     longDate(data.next_last + "T12:00:00") + ".", true);
+
+                if (data.cutoff_day && data.next_first > data.cutoff_day) {
+                    line("Check: the cut-off is " + longDate(data.cutoff_day + "T12:00:00") +
+                        ", before this send. The days from then to " +
+                        longDate(data.next_first + "T12:00:00") + " will not be sent by the schedule. " +
+                        "Send them with Send now, or choose an earlier send day.");
+                } else if (new Date(data.next_send_at) > new Date(data.sent_until || 0) &&
+                    data.next_first === data.cutoff_day) {
+                    line("Check: this roster will already have started when it is sent. " +
+                        "Choose an earlier send day or hour to send it ahead of time.");
+                }
             }
+
+            line(data.sent_until
+                ? "Current sent cut-off: " + cutOffText(data.sent_until) + "."
+                : "No sent cut-off is set.");
 
             if (data.last_result) {
                 line("Last time (" + longDate(data.last_run_at) + "): " + data.last_result);
@@ -881,15 +929,20 @@
         };
 
         const run = async (name, args) => {
+            let saved = false;
+
             panel.querySelectorAll("button").forEach(button => { button.disabled = true; });
 
             try {
                 show(await rpc(name, { p_group: me.group_id, ...args }));
+                saved = true;
             } catch (error) {
                 status.textContent = "That didn't save: " + error.message;
             } finally {
                 panel.querySelectorAll("button").forEach(button => { button.disabled = false; });
             }
+
+            return saved;
         };
 
         const settings = enabled => ({
@@ -908,9 +961,33 @@
         field("scheduleSkip").addEventListener("click", () =>
             run("roster_schedule_skip", { p_skip: !(current && current.skipped) }));
 
-        rpc("roster_schedule_get", { p_group: me.group_id }).then(show, error => {
+        field("scheduleRestart").addEventListener("click", async () => {
+            const day = field("scheduleRestartDay").value;
+
+            if (!day) {
+                status.textContent = "Choose the day the next roster starts first.";
+                return;
+            }
+
+            if (!window.confirm(
+                "Reset the schedule to start from " + longDate(day + "T12:00:00") + " 08:00?\n\n" +
+                "The sent cut-off moves to that time. Changes to shifts after it " +
+                "won't be notified to Country Rostering until the roster is sent again. " +
+                "Bookings are not changed."
+            )) return;
+
+            if (await run("roster_schedule_restart", { p_first: day }) && hooks && hooks.refresh) {
+                hooks.refresh();
+            }
+        });
+
+        const load = display => rpc("roster_schedule_get", { p_group: me.group_id }).then(display, error => {
             status.textContent = "Could not load the schedule: " + error.message;
         });
+
+        // Only the next send is redrawn, so settings being typed are kept.
+        refreshSchedule = () => load(showNext);
+        load(show);
     }
 
     /*

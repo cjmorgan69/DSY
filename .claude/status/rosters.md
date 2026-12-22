@@ -645,3 +645,17 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   "Name (ID x, level)" in bold. The plain text stays as the fallback. Version 15 (owner, 15 Dec 2026: "all the live
   emails"): the team manager alerts ("Crew member: Name" in bold) and the area manager digest (names in bold) also get
   an HTML part; they still carry no ID (16 Nov rule). Sample sent 15 Dec 2026 (48 hours: Central Eyre 11, Lower Eyre 1, West Coast 21 changes).
+
+## Weekly schedule follows the current cut-off; Reset schedule (22 Dec 2026)
+
+- Owner: Wudinna's cut-off was put back to Mon 28 Dec 08:00 but the schedule still showed the roster from Mon 4 Jan.
+  Cause: `roster_schedule_first` ignored a cut-off earlier than the send time, even on the same day (send Mon 17:00).
+  Now the cut-off is used when its roster day is the send day or later; an older cut-off still falls back to the chosen
+  weekday, and the panel warns which days would be missed. It also warns when a roster would go out after it has started.
+- Schedule set-up shows the current cut-off, and re-reads the schedule after Edit sent cut-off, Reset sent status or
+  Send now (before, only on a page reload). New "Reset the schedule to start from" date and Reset schedule button
+  (`roster_schedule_restart`): moves the cut-off to that day 08:00, back or forward, clears a skip or waiting retry,
+  keeps the weekly settings, writes "Schedule reset" to the change log.
+- SQL `supabase/roster-schedule-reset.sql` (migration `roster_schedule_reset`, applied 22 Dec 2026, so the period fix is
+  already live for every team; only Wudinna's next period changed). Tested in SQL (rolled back) and in a headless
+  browser with a stand-in database. Live (PR #438, merged 22 Dec 2026).
