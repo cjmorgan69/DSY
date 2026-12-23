@@ -30,6 +30,11 @@ const CR_LAYOUT = (Deno.env.get("CR_LAYOUT") || "station").toLowerCase() === "cl
 // holding a separate table per station. Switched on 16 Dec 2026 (owner); it replaces the station emails for the summaries
 // (single straight-away emails are unchanged). Secret CR_PDF=off switches it off. Samples: "pdf": true or false.
 const CR_PDF = (Deno.env.get("CR_PDF") || "on").toLowerCase() !== "off";
+// OP&R Best Practice Email Communication Guide V1.1 (owner, 23 Dec 2026): every email to Country Rostering is ONE per
+// station, subject "STATION – FIRST DATE – Firstname SURNAME ID" (one person) or "STATION – FIRST DATE – Roster Update",
+// the PDF named the same plus the send time, a short body and the station's roster manager(s) as the signature. This
+// covers the 07:00 / 19:00 summaries and the single straight-away emails. Secret CR_GUIDE=off switches back.
+const CR_GUIDE = (Deno.env.get("CR_GUIDE") || "on").toLowerCase() !== "off";
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 function parts(d: Date) {
@@ -267,6 +272,47 @@ const pdfName = (name: string, at: Date) => {
   return `Roster changes ${name} ${d.day} ${d.month} ${d.year} ${d.hour}${d.minute}.pdf`.replace(/[^A-Za-z0-9 ._-]/g, "");
 };
 
+// OP&R guide format (see CR_GUIDE). Dates written in full; surname in capitals then ID, as in the guide's example.
+const longDate = (d: Date) => new Intl.DateTimeFormat("en-AU", { timeZone: TZ, day: "numeric", month: "long", year: "numeric" }).format(d);
+const guideStaff = (p: any) => {
+  const w = String(p.member || "").trim().split(/\s+/), last = (w.pop() || "").toUpperCase();
+  return [...w, last].join(" ") + (p.staff_id ? " " + p.staff_id : "");
+};
+function guideSubject(team: string, list: any[]) {
+  const first = new Date(Math.min(...list.map((p) => Date.parse(p.start))));
+  const people = new Set(list.map((p) => p.staff_id ? "id:" + p.staff_id : "name:" + String(p.member).toLowerCase()));
+  return `${team.toUpperCase()} – ${longDate(first)} – ${people.size === 1 ? guideStaff(list[0]) : "Roster Update"}`;
+}
+const guidePdfName = (subject: string, at: Date) =>
+  `${subject.replace(/–/g, "-")} (sent ${longDate(at)} ${hhmm(at).replace(":", "")}).pdf`.replace(/[^A-Za-z0-9 ._()'-]/g, "");
+// Roster managers of each station (profile name and alert address), for the signature.
+async function managersOf(gids: string[]) {
+  const out = new Map<string, { name: string; email: string }[]>();
+  if (!gids.length) return out;
+  const { data: m } = await sb.from("roster_managers").select("group_id,member_id,notify_email").in("group_id", gids);
+  const ids = [...new Set((m || []).map((x: any) => x.member_id).filter(Boolean))];
+  const { data: pr } = ids.length ? await sb.from("profiles").select("id,full_name").in("id", ids) : { data: [] as any[] };
+  const names = new Map((pr || []).map((x: any) => [x.id, x.full_name]));
+  for (const x of m || []) {
+    const name = String(names.get(x.member_id) || "").trim();
+    if (!name) continue;
+    out.set(x.group_id, [...(out.get(x.group_id) || []), { name, email: String(x.notify_email || "").trim() }]);
+  }
+  for (const [k, v] of out) out.set(k, v.sort((a, b) => a.name.localeCompare(b.name)));
+  return out;
+}
+// One station's email in the guide format, with its PDF. No embedded roster in the body.
+async function guideMail(team: string, list: any[], at: Date, mgrs: { name: string; email: string }[], banner = "") {
+  const subject = guideSubject(team, list), n = list.length;
+  const sig = mgrs.length ? mgrs.map((x) => `${x.name}\nRoster Manager, ${team}` + (x.email ? `\n${x.email}` : "")).join("\n\n") : `${team} Roster Manager`;
+  const text = (banner ? banner + "\n\n------------------------------\n\n" : "") +
+    `Hello Country Rostering,\n\nPlease see the attached roster update for ${team}: ${n} change${n === 1 ? "" : "s"}. ` +
+    `Each change is listed in the attached PDF with the staff member's full name, ID, date, start and finish times (Adelaide time) and restriction code.\n\n` +
+    `Regards,\n\n${sig}`;
+  return { subject, text, html: toHtml(text, []),
+    attachments: [{ filename: guidePdfName(subject, at), content: await rosterPdf(subject, [{ team, list }], at, banner) }] };
+}
+
 async function send(msg: { from: string; to: string[]; cc?: string[]; reply_to?: string[]; subject: string; text: string; html?: string; attachments?: { filename: string; content: string }[] }) {
   if (!RESEND) throw new Error("RESEND_API_KEY is not set");
   const r = await fetch("https://api.resend.com/emails", {
@@ -293,7 +339,7 @@ async function handle(job: any) {
   if (job.kind === "test") {
     if (!trialTo.length) throw new Error(`No trial address set for ${cluster}`);
     await send({ from: `${cluster} Team Roster <${FROM}>`, to: trialTo, subject: `Test email from the ${cluster} roster`,
-      text: `This is a test email from the new ${cluster} roster on dsytraining.com.\n\nIf you can read this, roster emails are working.\n` +
+      text: `This is a test email from the new ${cluster} roster.\n\nIf you can read this, roster emails are working.\n` +
         `Sent ${fmt(new Date())} (Adelaide time).\n\nThe ${cluster} cluster is ${trial ? "on TRIAL: all roster emails come only to this address." : "live."}` });
     return;
   }
@@ -316,10 +362,13 @@ async function handle(job: any) {
   if (hold) await sb.from("roster_email_queue").update({ cr_due_at: due.toISOString() }).eq("id", job.id);
 
   const station = CR_LAYOUT === "station" ? stationEmail(teamName, [p], new Date(), { single: true }) : null;
-  const crSubject = station ? station.subject : `Roster change: ${teamName} — ${p.member}${p.staff_id ? ` (ID ${p.staff_id})` : ""} — ${shortDay(start)}`;
-  const crBody = station ? station.text : `Hello Country Rostering,\n\nPlease update the ${teamName} roster. Times are Adelaide time.\n\n` +
+  const crSubject0 = station ? station.subject : `Roster change: ${teamName} — ${p.member}${p.staff_id ? ` (ID ${p.staff_id})` : ""} — ${shortDay(start)}`;
+  const crBody0 = station ? station.text : `Hello Country Rostering,\n\nPlease update the ${teamName} roster. Times are Adelaide time.\n\n` +
     `${teamName.toUpperCase()}\n${personLine(p)}\n${changeBlock([p])}\nThanks,\n${teamName} Team Roster (sent automatically)`;
-  const crHtml = station ? station.html : toHtml(crBody, [personLine(p)]);
+  const crHtml0 = station ? station.html : toHtml(crBody0, [personLine(p)]);
+  // OP&R guide format for the single straight-away email (built only when it would be sent or shown in a trial copy).
+  const guide = CR_GUIDE && outside && !hold ? await guideMail(teamName, [p], new Date(), (await managersOf([job.group_id])).get(job.group_id) || []) : null;
+  const crSubject = guide ? guide.subject : crSubject0, crBody = guide ? guide.text : crBody0, crHtml = guide ? guide.html : crHtml0;
   const mgrSubject = `[Roster Alert] ${p.action} in hard-copy period — ${teamName} — ${p.member}`;
   // Roster manager alert (owner, 16 Dec 2026: easy to read, not one block): the same labelled lines as the Country
   // Rostering email, then what happened with Country Rostering. HTML gets a two-column table; plain text stays readable.
@@ -363,7 +412,7 @@ async function handle(job: any) {
   let crSent = false, crError = "";
   if (outside && cr && !hold) {
     try {
-      await send({ from: sender, to: [cr], cc: uniq([contact?.country_rostering_cc]), reply_to: managerTo.length ? managerTo : undefined, subject: crSubject, text: crBody, html: crHtml });
+      await send({ from: sender, to: [cr], cc: uniq([contact?.country_rostering_cc]), reply_to: managerTo.length ? managerTo : undefined, subject: crSubject, text: crBody, html: crHtml, attachments: guide ? guide.attachments : undefined });
       crSent = true;
     } catch (e) { crError = String((e as Error).message || e); }
   }
@@ -522,6 +571,17 @@ async function crSummary(sampleHours = 0, layout = CR_LAYOUT, sampleTo = "", wit
     if (!to.length) throw new Error("No Lower Eyre trial address set");
     if (!rows.length) return { sample: true, changes: 0 };
     const sent: unknown[] = [];
+    if (CR_GUIDE && withPdf) { // one sample per station in the OP&R guide format
+      const mgrs = await managersOf([...new Set(rows.map((r: any) => r.group_id))]);
+      for (const gid of [...new Set(rows.map((r: any) => r.group_id))].sort((a, b) => String(gmap.get(a)?.name).localeCompare(String(gmap.get(b)?.name)))) {
+        const list = rows.filter((r: any) => r.group_id === gid), team = gmap.get(gid)?.name || "Team";
+        const m = await guideMail(team, list.map((r: any) => r.payload), now, mgrs.get(gid) || [],
+          `SAMPLE for review: the ${team} email Country Rostering would have got for the real ${team} changes of the last ${sampleHours} hours. Nothing was sent to Country Rostering.`);
+        await send({ from: `${team} Team Roster <${FROM}>`, to, subject: `SAMPLE — ${m.subject}`, text: m.text, html: m.html, attachments: m.attachments });
+        sent.push({ team, changes: list.length });
+      }
+      return { sample: true, guide: true, emails: sent };
+    }
     if (withPdf) { // one sample per cluster: short email, one PDF with a table per station
       for (const cluster of [...new Set(rows.map((r: any) => r.cluster))].sort()) {
         const list = rows.filter((r: any) => r.cluster === cluster);
@@ -557,6 +617,34 @@ async function crSummary(sampleHours = 0, layout = CR_LAYOUT, sampleTo = "", wit
   const out: unknown[] = [];
   const both = (text: string, list: any[]) => ({ text, html: toHtml(text, list.map((r: any) => personLine(r.payload))) });
   const mark = (ids: number[]) => sb.from("roster_email_queue").update({ cr_summary_at: new Date().toISOString() }).in("id", ids);
+  if (CR_GUIDE && withPdf) {
+    // Live: one email per station to Country Rostering in the OP&R guide format (CC the cluster's CC address, replies to
+    // the station's roster managers and the area manager); trial and test rows to the trial address.
+    const real = rows.filter(isReal), trial = rows.filter((r: any) => !isReal(r));
+    const gids = [...new Set(rows.map((r: any) => r.group_id))].sort((a, b) => String(gmap.get(a)?.name).localeCompare(String(gmap.get(b)?.name)));
+    const mgrs = await managersOf(gids);
+    for (const gid of gids) {
+      const team = gmap.get(gid)?.name || "Team";
+      for (const [kind, set] of [["live", real], ["trial", trial]] as const) {
+        const list = set.filter((r: any) => r.group_id === gid);
+        if (!list.length) continue;
+        const c = cmap.get(list[0].cluster);
+        const to = kind === "live" ? (c?.country_rostering_email || "").trim() : (c?.trial_email || "").trim();
+        if (to) {
+          const m = await guideMail(team, list.map((r: any) => r.payload), now, mgrs.get(gid) || [],
+            kind === "trial" ? "TRIAL: these changes are on a trial or test roster, so this email came only to the trial address. Nothing was sent to Country Rostering." : "");
+          const replyTo = uniq([...(mgrs.get(gid) || []).map((x) => x.email), c?.area_manager_email]);
+          const cc = kind === "live" ? uniq([c?.country_rostering_cc]) : [];
+          await send({ from: `${team} Team Roster <${FROM}>`, to: [to], cc: cc.length ? cc : undefined,
+            reply_to: kind === "live" && replyTo.length ? replyTo : undefined,
+            subject: kind === "trial" ? `TRIAL — ${m.subject}` : m.subject, text: m.text, html: m.html, attachments: m.attachments });
+        }
+        await mark(list.map((r: any) => r.id)); // no address: nothing to send to, mark it done
+        out.push({ to: to ? kind : "nobody (no address)", team, changes: list.length });
+      }
+    }
+    return out;
+  }
   if (withPdf) {
     // Live: one email per cluster to Country Rostering with the cluster PDF (a table per station); trial rows to the trial address.
     const real = rows.filter(isReal), trial = rows.filter((r: any) => !isReal(r));

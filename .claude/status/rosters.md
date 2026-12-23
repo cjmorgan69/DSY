@@ -690,3 +690,7 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   phone numbers, owner) and no mention of DSY. Samples and a draft email to Kate (OP&R) built in the scratchpad and sent
   to the owner through the new `email-preview` function (sends only to the Lower Eyre trial address). NOT built into
   roster-email yet: waiting for Kate. The From address still contains dsytraining.com.
+- Guide format LIVE (23 Dec 2026, function version 25, owner: "implement these changes"): the 07:00 / 19:00 summaries
+  now go as one email per station, and the single straight-away emails use the same format with a PDF attached.
+  Reply-To: the station's roster managers (plus the area manager on summaries). Secret CR_GUIDE=off switches back to
+  the cluster PDFs. Samples (sample mode) also use it. Test email text no longer names the website.
