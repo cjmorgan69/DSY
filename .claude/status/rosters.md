@@ -684,3 +684,9 @@ now describes tap to book (sections 1, 3, 4, 6 and 9 updated 3 Dec 2026).
   change a labelled block in plain text (Name, ID, Level, Date, Start, Finish, Restriction, Previous shift, Change made,
   Country Rostering: "In the 07:00 summary" / "Emailed straight away" / "Within 24 hours: crew asked to phone"); HTML
   is a table per station with the same columns.
+- OP&R email guide (V1.1, 23 Dec 2026): owner asked for one Country Rostering summary per team with the subject and PDF
+  name in the guide's format ("STREAKY BAY – 22 December 2026 – Roster Update", or "LOCK – 23 December 2026 – Gabby
+  ZERK 300905" for one person), signed by the team's roster manager(s) (name, "Roster Manager, <team>", notify email; no
+  phone numbers, owner) and no mention of DSY. Samples and a draft email to Kate (OP&R) built in the scratchpad and sent
+  to the owner through the new `email-preview` function (sends only to the Lower Eyre trial address). NOT built into
+  roster-email yet: waiting for Kate. The From address still contains dsytraining.com.
