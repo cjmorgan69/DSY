@@ -5,7 +5,7 @@ walk-through and asks key questions. Trial, on a branch, not merged. Not linked 
 
 ## Chest pain (`/pov/chest-pain/`, Graham, 62, AO only)
 
-Cab, farmhouse, lounge doorway, chairside, ambulance, ED, debrief with score and answer review. About 10 minutes, 11 or more
+Cab, farmhouse, lounge doorway, chairside, ambulance, ED, debrief with score and answer review. About 10 minutes, 15
 scored decisions. Decision questions come from the walk-through's `content.js`; obs, times and ISBAR match it.
 
 Written for this page, for the owner to review: the spoken lines (Graham, his wife, partner, nurse, EOC Clinician), the
