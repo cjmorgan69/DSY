@@ -1,0 +1,4 @@
+export {Scene,Box3,LessDepth,PerspectiveCamera,WebGLRenderer,Vector2,Vector3,Quaternion,Matrix4,Color,Group,Mesh,Points,InstancedMesh,BufferGeometry,BufferAttribute,Float32BufferAttribute,PlaneGeometry,TubeGeometry,CatmullRomCurve3,BoxGeometry,SphereGeometry,MeshBasicMaterial,MeshStandardMaterial,ShaderMaterial,CanvasTexture,TextureLoader,PMREMGenerator,PointLight,SpotLight,HemisphereLight,DirectionalLight,AgXToneMapping,NeutralToneMapping,ACESFilmicToneMapping,NoToneMapping,SRGBColorSpace,LinearFilter,LinearMipmapLinearFilter,AdditiveBlending,DoubleSide,FrontSide,BackSide,EquirectangularReflectionMapping,PCFSoftShadowMap,PCFShadowMap,VSMShadowMap,MathUtils,Object3D} from 'three';
+export {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+export {HDRLoader} from 'three/examples/jsm/loaders/HDRLoader.js';
+export {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';

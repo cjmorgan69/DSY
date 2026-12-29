@@ -13,7 +13,7 @@
   S.door = { file: "lounge", point: "door", pano: "door.jpg", occ: true, tv: true, people: ["graham", "wife"], sound: "room" };
   S.chair = { file: "lounge", point: "chair", pano: "chair.jpg", occ: true, people: ["graham", "wife", "partner"], screens: ["screen"], sound: "room" };
   S.amb = { file: "amb", point: "amb", pano: "amb.jpg", occ: true, people: ["graham"], screens: ["screen"], sound: "road", env: .5 };
-  S.ed = { file: "ed", point: "ed", pano: "ed.jpg", occ: true, people: ["graham", "nurse", "partner"], screens: ["screen"], sound: "ward", env: .55 };
+  S.ed = { file: "ed", point: "ed", pano: "ed.jpg", occ: true, people: ["graham", "nurse", "partner"], screens: ["screen"], sound: "ward", env: .48 };
 
   function mdt(x, w, h, t) {
     x.fillStyle = "#0a1420"; x.fillRect(0, 0, w, h); x.fillStyle = "#b3261e"; x.fillRect(0, 0, w, h * .15); x.fillStyle = "#fff"; x.textBaseline = "middle"; x.textAlign = "left"; x.font = "700 " + h * .082 + "px system-ui"; x.fillText("PRIORITY 2", w * .03, h * .078); x.textAlign = "right"; x.fillText("2115", w * .97, h * .078); x.textAlign = "left";
@@ -29,7 +29,9 @@
   }
   var ppl = function (n) { return E.on[n]; };
   /* Graham as he is now: pain on his face, breathing rate, what is attached */
-  function graham(pain) { var g = ppl("graham"); g.want.pain = pain; g.rr = P.obs ? P.obs.rr : 20; g.show("cannula", !!P.notes.o2); g.show("cuff", !!P.notes.cuff); g.show("clip", !!P.notes.clip); return g; }
+  /* sweaty and pale while the pain is bad, easing as it settles */
+  function ill(g, pain) { g.want.pain = pain; g.want.sweat = Math.min(1, pain * 1.2); g.want.pale = Math.min(1, .3 + pain * .8); }
+  function graham(pain) { var g = ppl("graham"); ill(g, pain); g.U.sweat.value = g.want.sweat; g.U.pale.value = g.want.pale; g.rr = P.obs ? P.obs.rr : 20; g.show("cannula", !!P.notes.o2); g.show("cuff", !!P.notes.cuff); g.show("clip", !!P.notes.clip); return g; }
   function face(who, fov) { var p = ppl(who), h = p.at("head", [0, .02, 0]); E.focus(h, fov || 44); for (var k in E.on) if (k !== who && E.on[k].target !== null) E.on[k].lookAt(k === "wife" || k === "partner" ? h : "you"); p.lookAt("you"); if (E.def === S.cab) setTimeout(function () { p.lookAt(null); }, 1700); /* a glance, then eyes on the road */ }
   function wide() { E.relax(); }
   function place(k, t, s) { return P.go(S[k], t, s).then(function () { if (E.screens.screen) E.screens.screen.draw = P.monitor; if (E.screens.mdt) E.screens.mdt.draw = mdt; if (E.screens.tv) E.screens.tv.draw = footy; }); }
@@ -109,7 +111,7 @@
   }
   /* ======================== 5. Reassess and call ======================== */
   async function reassess() {
-    P.clock("2142", "With Graham"); var g = ppl("graham"); E.focus(E.screens.screen.at, 32); P.vitals(V2); g.rr = 18; g.want.pain = .5;
+    P.clock("2142", "With Graham"); var g = ppl("graham"); E.focus(E.screens.screen.at, 32); P.vitals(V2); g.rr = 18; ill(g, .5);
     await P.tell("Four minutes after the GTN", "", { table: [["Pulse", "92, now 88"], ["BP", "138/86, now 118/74"], ["SpO2", "96% on nasal cannula"], ["Respirations", "20, now 18"], ["Pain", "8, now 6"], ["ECG", "Sinus rhythm"]] });
     face("graham", 40); await P.say("graham", "It's better, but still there. Bit of a headache now.", { sub: "Headache is an expected effect of GTN." });
     await P.ask(P.decision("Reassessment and escalation")); P.clock("2144", "Calling the EOC Clinician"); P.sfx("radio"); wide();
@@ -125,7 +127,7 @@
     await P.find("Vital signs every 3 to 5 minutes. Check the monitor.", [{ id: "m", at: E.screens.screen.at, label: "Check the monitor" }]); E.focus(E.screens.screen.at, 32); P.sfx("cuff");
     await P.tell("Steady so far", "You are watching for more pain, a rhythm change, BP or pulse outside the limits, or a change in conscious state. If any occur, consult the EOC Clinician.", { next: "Keep watching" });
     face("graham", 46); await P.ask(P.decision("Extrication and transport"), { lead: "What if it gets worse on the way?" });
-    P.clock("2208", "Two minutes out"); P.vitals(V3); g.rr = 16; g.want.pain = .28; await P.say("graham", "Five out of ten, I reckon. It's easing.", { sub: "Pulse 84, BP 122/76, SpO2 97% on nasal cannula, still in sinus rhythm." });
+    P.clock("2208", "Two minutes out"); P.vitals(V3); g.rr = 16; ill(g, .28); await P.say("graham", "Five out of ten, I reckon. It's easing.", { sub: "Pulse 84, BP 122/76, SpO2 97% on nasal cannula, still in sinus rhythm." });
   }
   async function handover() {
     P.clock("2210", "Cleve Hospital ED"); await place("ed", "2210", "Cleve Hospital"); var g = graham(.25), n = ppl("nurse"), k = ppl("partner"); n.lookAt("you"); k.lookAt(g.at("head")); g.rr = 16;

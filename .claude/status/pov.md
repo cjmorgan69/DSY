@@ -14,5 +14,9 @@ Graham question (carry chair, stand and pivot only).
 
 Prompts: skipping allergies or PDE-5 inhibitors in the history is allowed, and the partner stops you before the medicine.
 
-Not done: recorded voices (text only; needs the owner's OK for ElevenLabs credits), AR version, a real phone test by
+People polished and voices added 29 Dec 2026 (owner: "Polish the people then go ahead with voices"): 28 recorded lines,
+2,424 ElevenLabs credits, one take each; words checked by transcription, owner still to check them by ear. Voice list in
+`pov/README.md`. The partner's decision questions and "You" lines are text only.
+
+Not done: AR version, a real phone test by
 the owner, link from the walk-through or Learn page, lesson.

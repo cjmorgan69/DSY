@@ -8,7 +8,8 @@ First-person, playable versions of the walk-through scenarios. First one: chest 
   draws the moving things over it: people who breathe, blink, look at you and talk, the monitor, MDT and TV screens,
   the road, and your hands. This keeps it realistic but light enough for a phone.
 - `shared/engine.js` - camera, touch, people, lighting, screens, tap dots. No clinical content.
-- `shared/game.js`, `shared/game.css` - the panel, question types, score, monitor display, sound (made in the browser).
+- `shared/game.js`, `shared/game.css` - the panel, question types, score, monitor display, sound effects (made in the browser),
+  recorded voices.
 - `shared/people/*.glb` - Graham, his wife, partner, nurse, hands. `shared/vendor/` - three.js bundle.
 - `chest-pain/story.js` - the story. `chest-pain/scenes/` - pictures, light data and invisible shapes per place.
 - **The decision questions, answers and reasons are read live from `/modules/chest-pain/content.js`.** Change them there
@@ -24,5 +25,23 @@ so the paths at the top need changing, and the free models have to be downloaded
 `play.js` plays the whole scenario in a browser (`node play.js drive right 390 844`).
 
 ## Credits
+
+Faces: `facemap.py` (called by `human.py`) enlarges the face and paints in pores, lines, stubble and tired eyes. The
+engine adds sweat and pallor (`want.sweat`, `want.pale`, 0 to 1), moving eyes, winces and soft-edged hair.
+
+## Voices
+
+Each recorded line is an MP3 in `<scenario>/voice/`, matched to the words on screen by `voices.js`. If the words in
+`story.js` change, that line shows as text only until it is recorded again. "You" lines are never voiced. The mouth
+follows the sound; the mute button silences voices and sounds. ElevenLabs `eleven_v4`, one take each. Recording costs
+credits: ask the owner first, and never repeat a take without asking. Flow `Y5PV2iwn0UFXW6hMlyir`.
+
+| Person | Voice | Voice id |
+|---|---|---|
+| Graham | Tanksinker | `YrAYvOVjAFiqVwBgB4qI` |
+| Graham's wife | Anne | `ZkDZ5VCyH0GGbxO7o4aO` |
+| Partner | Hannah Jayne | `M7ya1YbaeFaPXljg9BpK` |
+| EOC Clinician (phone filter added in the page) | Paul | `WLKp2jV6nrS8aMkPPDRO` |
+| ED nurse | Peter | `NMbn4FNN0acONjKLsueJ` |
 
 People: MakeHuman / MPFB assets (CC0). Furniture, textures, skies: Poly Haven (CC0). three.js (MIT licence).

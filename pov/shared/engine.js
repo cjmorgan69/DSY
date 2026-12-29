@@ -84,7 +84,7 @@
     S.environment = env; S.environmentIntensity = def.env || 1; this.renderer.toneMappingExposure = Math.pow(2, (m.exposure || 0) + (def.ev || 0));
     m.lights.forEach(function (l) {
       var c = new T.Color(l.col[0], l.col[1], l.col[2]), I = l.e / (4 * Math.PI) * (l.kind === "AREA" ? 2 : 1), q = new T.PointLight(c, I, 0, 2);
-      q.position.copy(b2t(l.pos)); if (def.shadow !== false) { q.castShadow = true; q.shadow.mapSize.set(512, 512); q.shadow.bias = -.004; q.shadow.normalBias = .02; q.shadow.camera.near = .1; q.shadow.camera.far = 8; q.shadow.radius = 4; } G.add(q);
+      q.position.copy(b2t(l.pos)); if (def.shadow !== false) { q.castShadow = true; q.shadow.mapSize.set(1024, 1024); q.shadow.bias = -.004; q.shadow.normalBias = .02; q.shadow.camera.near = .1; q.shadow.camera.far = 8; q.shadow.radius = 4; } G.add(q);
     });
     if (occ) {
       var h = new Uint32Array(occ, 0, 2), g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(new Float32Array(occ, 8, h[0] * 3), 3)); g.setIndex(new T.BufferAttribute(new Uint32Array(occ, 8 + h[0] * 12, h[1]), 1));
@@ -147,8 +147,47 @@
   };
 
   /* ---------- people ---------- */
+  /* Skin: light bleeds a little past the shadow edge (as it does through real skin), with sweat and pallor on demand. */
+  var NOISE = "float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}";
+  function skin(m, U, face) {
+    m.onBeforeCompile = function (s) {
+      s.uniforms.uSweat = U.sweat; s.uniforms.uPale = U.pale;
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uSweat,uPale;" + NOISE)
+        .replace("#include <map_fragment>", "#include <map_fragment>\n{float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(l)*vec3(1.02,1.0,.95)*.93,uPale*.24);}")
+        .replace("#include <lights_physical_pars_fragment>", "#include <lights_physical_pars_fragment>\n#undef RE_Direct\nvoid RE_Direct_Skin(const in IncidentLight L,const in vec3 p,const in vec3 n,const in vec3 v,const in vec3 cn,const in PhysicalMaterial m,inout ReflectedLight o){RE_Direct_Physical(L,p,n,v,cn,m,o);float d=dot(n,L.direction);vec3 w=vec3(.26,.12,.07);o.directDiffuse+=(saturate((d+w)/((1.+w)*(1.+w)))-saturate(d)*.92)*step(-.4,d)*L.color*BRDF_Lambert(m.diffuseContribution)*.7;}\n#define RE_Direct RE_Direct_Skin");
+      if (face) s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\nfloat wet=0.;if(uSweat>.01){wet=uSweat*smoothstep(.30,.72,vn(vMapUv*7.)*.65+vn(vMapUv*23.)*.35);" +
+        "vec2 g=vMapUv*vec2(120.,130.),bd=vec2(0.);float bs=0.;for(int i=0;i<2;i++){vec2 q=g+float(i)*vec2(17.37,9.71),c=floor(q);vec2 o=vec2(h1(c),h1(c+7.7))*.5+.25,e=q-c-o;float r=.09+.13*h1(c+3.1),d=length(e)/r,on=step(1.-.16*wet,h1(c+9.2))*(1.-smoothstep(.75,1.,d));bd+=e/r*on;bs=max(bs,on);}" +
+        "normal=normalize(tbn*vec3(mapN.xy+bd*.85,mapN.z));wet=max(wet*.72,bs);}")
+        .replace("#include <lights_physical_fragment>", "roughnessFactor=mix(roughnessFactor,.24,wet);\n#include <lights_physical_fragment>");
+    };
+    m.customProgramCacheKey = function () { return "skin" + (face ? 1 : 0); };
+  }
+  /* Eyes turn by themselves, ahead of the head; the lids shade the top of the eyeball. */
+  function eyes(o, U) {
+    var g = o.geometry, p = g.attributes.position, n = p.count, A = new Float32Array(n * 3), c = [[0, 0, 0, 0], [0, 0, 0, 0]], i, k, v;
+    for (i = 0; i < n; i++) { v = c[p.getX(i) > 0 ? 0 : 1]; v[0] += p.getX(i); v[1] += p.getY(i); v[2] += p.getZ(i); v[3]++; }
+    for (i = 0; i < n; i++) { v = c[p.getX(i) > 0 ? 0 : 1]; for (k = 0; k < 3; k++) A[i * 3 + k] = v[k] / v[3]; }
+    g.setAttribute("eyeC", new T.BufferAttribute(A, 3)); var r = 0; for (i = 0; i < n; i++) r = Math.max(r, Math.hypot(p.getX(i) - A[i * 3], p.getY(i) - A[i * 3 + 1])); 
+    o.material.onBeforeCompile = function (s) {
+      s.uniforms.uGaze = U.gaze; s.uniforms.uLid = U.lid; s.uniforms.uR = { value: r };
+      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec3 eyeC;uniform vec2 uGaze;uniform float uR;varying vec2 vEye;varying vec2 vIris;vec3 turnEye(vec3 v){float a=uGaze.x,b=uGaze.y;v.yz=mat2(cos(b),sin(b),-sin(b),cos(b))*v.yz;v.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*v.xz;return v;}")
+        .replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nobjectNormal=turnEye(objectNormal);").replace("#include <begin_vertex>", "#include <begin_vertex>\nvIris=(position-eyeC).xy/uR;transformed=eyeC+turnEye(position-eyeC);vEye=(transformed-eyeC).xy/uR;");
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vEye;varying vec2 vIris;uniform float uLid;")
+        .replace("#include <map_fragment>", "#include <map_fragment>\n{float lid=smoothstep(.22,.85,vEye.y+uLid);float side=smoothstep(.45,.95,abs(vEye.x));diffuseColor.rgb*=(1.-.55*lid)*(1.-.5*side)*vec3(1.,1.-.06*side,1.-.08*side);}");
+    };
+  }
+  /* Hair: some strands in the free models face backwards, which made dark patches. Use rounded, outward light directions. */
+  function hair(o, root) {
+    var g = o.geometry, p = g.attributes.position, N = g.attributes.normal, n = p.count, i, x, y, z, l, s, c = new T.Vector3(), b = new T.Box3().setFromBufferAttribute(p); b.getCenter(c); var top = b.max.y, h = (b.max.x - b.min.x) * .5, cy = top - h * 1.05, A = new Float32Array(n * 3);
+    for (i = 0; i < n; i++) { x = p.getX(i) - c.x; y = p.getY(i) - cy; z = p.getZ(i) - c.z; if (y < 0) y *= .25; l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l; s = N.getX(i) * x + N.getY(i) * y + N.getZ(i) * z < 0 ? -1 : 1; A[i * 3] = x * .62 + N.getX(i) * s * .5; A[i * 3 + 1] = y * .62 + N.getY(i) * s * .5; A[i * 3 + 2] = z * .62 + N.getZ(i) * s * .5; }
+    g.setAttribute("normal", new T.BufferAttribute(A, 3)); g.normalizeNormals();
+    var m = o.material, fix = function (q) { q.onBeforeCompile = function (s) { s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;float faceDirection=1.;").replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\nmaterial.specularF90=.18;"); }; q.customProgramCacheKey = function () { return "hair"; }; };
+    m.normalMap = null; m.side = T.DoubleSide; m.roughness = .66; m.envMapIntensity = .8; m.transparent = false; m.alphaTest = /ponytail/.test(m.name) ? .35 : .8; fix(m);
+    /* second, see-through pass for the wispy edge */
+    var f = o.clone(); f.material = m.clone(); f.material.transparent = true; f.material.alphaTest = .02; f.material.depthWrite = false; f.material.depthFunc = T.LessDepth; fix(f.material); f.renderOrder = 3; f.castShadow = false; f.frustumCulled = false; if (o.isSkinnedMesh) f.bind(o.skeleton, o.bindMatrix); return f;
+  }
   function Person(name, g) {
-    var me = this; this.name = name; this.obj = g.scene; this.clips = {}; this.bones = {}; this.morphs = []; this.props = {}; this.m = { blink: 0, jaw: 0, pain: 0, frown: 0, smile: 0 }; this.want = { pain: 0, frown: 0, smile: 0 };
+    var me = this; this.name = name; this.obj = g.scene; this.clips = {}; this.bones = {}; this.morphs = []; this.props = {}; this.m = { blink: 0, jaw: 0, ou: 0, ee: 0, pain: 0, frown: 0, smile: 0 }; this.want = { pain: 0, frown: 0, smile: 0, sweat: 0, pale: 0 }; var U = this.U = { sweat: { value: 0 }, pale: { value: 0 }, gaze: { value: new T.Vector2() }, lid: { value: 0 } }, add = [];
     g.animations.forEach(function (a) { me.clips[a.name.replace(name + "_", "")] = a; });
     g.scene.traverse(function (o) {
       if (o.isBone) { me.bones[o.name] = o; o.userData.rest = { q: o.quaternion.clone(), p: o.position.clone() }; }
@@ -156,14 +195,17 @@
         o.frustumCulled = false; o.castShadow = o.receiveShadow = true; if (o.morphTargetDictionary && o.morphTargetInfluences) me.morphs.push(o);
         var m = o.material, n = m.name || "";
         if (/^(eyebrows|eyelashes)/.test(n)) { m.transparent = true; m.alphaTest = .02; m.depthWrite = false; o.castShadow = false; o.renderOrder = 2; }
-        if (/^hair/.test(n)) { m.transparent = false; m.alphaTest = .42; m.alphaToCoverage = true; m.side = T.DoubleSide; m.roughness = .62; }
+        if (/^hair/.test(n)) add.push([o, hair(o)]);
+        if (/^(teeth|tongue)/.test(n)) { m.color.setScalar(/^tongue/.test(n) ? .22 : .42); if (/^tongue/.test(n)) m.color.g *= .8; m.envMapIntensity = .35; m.roughness = .5; } /* the inside of a mouth is dark */
         if (/^clothes/.test(n)) m.side = T.DoubleSide;
-        if (n === "skin") { m.roughness = name === "graham" ? .43 : .55; }
-        if (n === "eye") { m.roughness = .08; o.castShadow = false; }
+        if (/^skin/.test(n)) { m.roughness = .54; if (m.normalScale) m.normalScale.set(.8, .8); skin(m, U, n === "skin"); }
+        if (n === "eye") { m.roughness = .07; o.castShadow = false; eyes(o, U); }
         if (/^(teeth|tongue)/.test(n)) o.castShadow = false;
         ["cannula", "cuff", "clip"].forEach(function (k) { if (o.name === k || (o.parent && o.parent.name === k)) { (me.props[k] = me.props[k] || []).push(o); o.visible = false; } });
       }
     });
+    add.forEach(function (a) { a[0].parent.add(a[1]); });
+    g.scene.updateMatrixWorld(true); this.headRest = me.bones.head.getWorldQuaternion(new T.Quaternion()).invert(); this.eyeOff = 0; this.sac = { x: 0, y: 0, t: 0 }; this.wince = 0; this.nextWince = 5; this.voice = null;
     this.t0 = Math.random() * 10; this.nextBlink = 2; this.rr = 14; this.talkT = 0; this.gaze = { y: 0, p: 0 }; this.base = {};
   }
   var PP = Person.prototype;
@@ -174,7 +216,7 @@
     this.obj.updateMatrixWorld(true); this.base = {}; for (k in B) this.base[k] = { q: B[k].quaternion.clone(), pw: B[k].parent.getWorldQuaternion(new T.Quaternion()) };
     this.poseName = n; this.objQ = this.obj.getWorldQuaternion(new T.Quaternion());
   };
-  var qa = new T.Quaternion(), qb = new T.Quaternion(), qc = new T.Quaternion(), va = new T.Vector3(), vb = new T.Vector3(), AX = new T.Vector3(1, 0, 0), AY = new T.Vector3(0, 1, 0), AZ = new T.Vector3(0, 0, 1);
+  var qa = new T.Quaternion(), qb = new T.Quaternion(), qc = new T.Quaternion(), va = new T.Vector3(), vb = new T.Vector3(), AX = new T.Vector3(1, 0, 0), AY = new T.Vector3(0, 1, 0), AZ = new T.Vector3(0, 0, 1), qd = new T.Quaternion(), qe = new T.Quaternion(), vc = new T.Vector3();
   /* turn a bone by q, given in the figure's own upright frame, on top of its pose */
   PP.turn = function (bone, q) { var b = this.bones[bone], s = this.base[bone]; if (!b) return; qb.copy(this.objQ).invert().multiply(s.pw); qc.copy(qb).invert(); b.quaternion.copy(qc.multiply(q).multiply(qb)).multiply(s.q); };
   PP.lookAt = function (t) { this.target = t; };
@@ -186,22 +228,37 @@
     if (calm) br *= .5;
     this.turn("spine_03", qa.setFromAxisAngle(AX, -(.010 + .013 * (this.rr > 18 ? 1.35 : 1)) * br)); this.turn("neck_01", qa.setFromAxisAngle(AX, .012 * br));
     var s = .035 * lift; this.turn("clavicle_l", qa.setFromAxisAngle(AZ, s)); this.turn("clavicle_r", qa.setFromAxisAngle(AZ, -s));
+    /* small shifts of weight, and Graham's hand working at his chest */
+    var k0 = calm ? 0 : 1, sw = Math.sin(t * .43) * .6 + Math.sin(t * .29 + 1.7) * .4, pn = this.m.pain, wn = this.wince;
+    this.turn("spine_01", qa.setFromAxisAngle(AZ, k0 * sw * (/recliner|stretcher/.test(this.poseName) ? .010 : .014)));
+    if (this.poseName === "recliner") { this.turn("upperarm_r", qa.setFromAxisAngle(AZ, k0 * (Math.sin(t * 1.7) * .012 * pn))); this.turn("hand_r", qa.setFromAxisAngle(AZ, k0 * (Math.sin(t * 1.7 + .6) * .05 * pn + wn * .03))); this.turn("lowerarm_l", qa.setFromAxisAngle(AX, k0 * Math.sin(t * .6) * .02 * pn)); }
     /* head follows the person being spoken to */
     var gy = 0, gp = 0;
     if (this.target) {
       var tg = this.target === "you" ? this.eye : this.target; this.bones.head.getWorldPosition(va); vb.copy(tg).sub(va).applyQuaternion(qa.copy(this.obj.quaternion).invert());
       gy = clamp(Math.atan2(vb.x, vb.z), -1.15, 1.15) * .86; gp = clamp(-Math.atan2(vb.y - .1, Math.hypot(vb.x, vb.z)), -.5, .55) * .6; if (/recliner|stretcher/.test(this.poseName)) gp += this.poseName === "stretcher" ? .16 : .02;
     }
-    gy += Math.sin(t * .37) * .025 + Math.sin(t * .91) * .012; gp += Math.sin(t * .53) * .014; if (this.talkT > 0) { gp += Math.sin(t * 5.1) * .016; gy += Math.sin(t * 3.3) * .02; }
+    gy += Math.sin(t * .37) * .025 + Math.sin(t * .91) * .012; gp += Math.sin(t * .53) * .014 + wn * .10; gy += wn * .05; if (this.talkT > 0) { gp += Math.sin(t * 5.1) * .016; gy += Math.sin(t * 3.3) * .02; }
     var k = 1 - Math.exp(-dt * 3.2); this.gaze.y += (gy - this.gaze.y) * k; this.gaze.p += (gp - this.gaze.p) * k;
     this.turn("neck_01", qa.setFromAxisAngle(AY, this.gaze.y * .4).multiply(new T.Quaternion().setFromAxisAngle(AX, this.gaze.p * .3 + .012 * br)));
     this.turn("head", qa.setFromAxisAngle(AY, this.gaze.y * .6).multiply(new T.Quaternion().setFromAxisAngle(AX, this.gaze.p * .7)));
+    /* eyes: straight at the target, with the small quick movements real eyes make */
+    this.sac.t -= dt; if (this.sac.t < 0) { this.sac.t = .5 + Math.random() * 2.2; var big = Math.random() < .16 ? 3.2 : 1; this.sac.x = (Math.random() - .5) * .07 * big; this.sac.y = (Math.random() - .5) * .04 * big; if (big > 1) this.sac.t = .45; }
+    var hb = this.bones.head; hb.getWorldQuaternion(qd); hb.getWorldPosition(vc); vb.set(0, .07, .07).applyQuaternion(qe.copy(qd).multiply(this.headRest)); vc.add(vb); qe.invert(); var ex = 0, ey = 0;
+    if (this.target) { vb.copy(this.target === "you" ? this.eye : this.target).sub(vc).applyQuaternion(qe); ex = clamp(Math.atan2(vb.x, vb.z), -.48, .48); ey = clamp(-Math.atan2(vb.y, Math.hypot(vb.x, vb.z)), -.30, .34); }
+    var U = this.U, ke = 1 - Math.exp(-dt * 26); U.gaze.value.x += (ex + this.sac.x * k0 - U.gaze.value.x) * ke; U.gaze.value.y += (ey + this.sac.y * k0 - U.gaze.value.y) * ke; U.lid.value = m.pain * .10 + Math.max(0, U.gaze.value.y) * .3;
+    U.sweat.value += (w.sweat - U.sweat.value) * (1 - Math.exp(-dt * .8)); U.pale.value += (w.pale - U.pale.value) * (1 - Math.exp(-dt * .8));
     if (this.poseName === "wave") { this.turn("lowerarm_r", qa.setFromAxisAngle(AZ, calm ? 0 : Math.sin(t * 5.4) * .24)); }
     if (this.poseName === "drive" && !calm) { var st = Math.sin(t * .8) * .02 + Math.sin(t * 2.1) * .008; this.turn("upperarm_l", qa.setFromAxisAngle(AX, st)); this.turn("upperarm_r", qa.setFromAxisAngle(AX, -st)); }
     /* face */
     this.nextBlink -= dt; if (this.nextBlink < -.18) this.nextBlink = 1.6 + Math.random() * 3.6; m.blink = this.nextBlink < 0 ? Math.sin(Math.min(1, -this.nextBlink / .18) * Math.PI) : 0;
-    this.talkT = Math.max(0, this.talkT - dt); var j = this.talkT > 0 ? Math.max(0, Math.sin(t * 13.1) * .5 + Math.sin(t * 8.3) * .35 + Math.sin(t * 21) * .15) * .42 + .03 : 0; m.jaw += (j - m.jaw) * (1 - Math.exp(-dt * 22));
-    ["pain", "frown", "smile"].forEach(function (x) { m[x] += (w[x] * (x === "pain" ? .85 + .15 * Math.sin(t * .9) : 1) - m[x]) * (1 - Math.exp(-dt * 2.5)); });
+    m.blink = Math.max(m.blink, clamp(U.gaze.value.y * .55 + wn * .75, 0, .8));
+    this.talkT = Math.max(0, this.talkT - dt); var j = 0, u = 0, e = 0, v = this.voice && this.voice();
+    if (v) { j = v.open; u = v.ou; e = v.ee; } else if (this.talkT > 0) j = Math.max(0, Math.sin(t * 13.1) * .5 + Math.sin(t * 8.3) * .35 + Math.sin(t * 21) * .15) * .42 + .03;
+    var kj = 1 - Math.exp(-dt * 24); m.jaw += (j * .8 - m.jaw) * kj; m.ou += (u - m.ou) * kj * .7; m.ee += (e - m.ee) * kj * .7;
+    if (w.pain > .35 && !calm) { this.nextWince -= dt; if (this.nextWince < 0 && !(this.talkT > 0) && !v) { this.nextWince = 6 + Math.random() * 7; this.wincing = 1.5; } }
+    this.wincing = Math.max(0, (this.wincing || 0) - dt); this.wince += ((this.wincing > 0 ? 1 : 0) - this.wince) * (1 - Math.exp(-dt * 4));
+    var talking = this.talkT > 0 || !!v; ["pain", "frown", "smile"].forEach(function (x) { m[x] += (w[x] * (x === "pain" ? (.62 + .12 * Math.sin(t * .9) + .5 * wn) * (talking ? .28 : 1) : 1) - m[x]) * (1 - Math.exp(-dt * 2.5)); });
     this.morphs.forEach(function (o) { for (var x in o.morphTargetDictionary) if (x in m) o.morphTargetInfluences[o.morphTargetDictionary[x]] = m[x]; });
   };
 

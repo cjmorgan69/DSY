@@ -24,9 +24,27 @@
   var tapped = function (b) { return new Promise(function (ok) { b.addEventListener("click", function () { G.sfx("tap"); ok(b); }, { once: true }); }); };
   var CAST = { graham: ["Graham", "g"], wife: ["Graham's wife", "w"], partner: ["Your partner", ""], nurse: ["ED nurse", "n"], eoc: ["EOC Clinician, on the phone", "e"], you: ["You", ""] };
   function speaker(who) { var c = CAST[who]; return c ? el("p", "who " + c[1], c[0]) : null; }
-  function speak(who, text) { var p = E.on && E.on[who]; for (var k in E.on) if (k !== who) E.on[k].talkT = 0; if (p) p.talk(Math.min(9, .6 + text.length * .052)); }
+  /* Say a line: the recording if there is one, with the mouth following the sound; otherwise the mouth just moves for a while. */
+  var clips = {}, now = null, turn = 0;
+  function clip(f) { return clips[f] || (clips[f] = fetch((G.o.voices || "voice/") + f + ".mp3").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (y, n) { A.decodeAudioData(b, y, n); }); }).catch(function () { delete clips[f]; return null; })); }
+  G.loadVoices = function () { if (!A || !window.POV_VOICE || G.voicesAsked) return; G.voicesAsked = 1; var L = Object.keys(POV_VOICE).map(function (k) { return POV_VOICE[k]; }); (function nx() { var f = L.shift(); if (f) clip(f).then(nx); })(); };
+  function hush() { turn++; if (now) { try { now.stop(); } catch (e) {} now = null; } for (var k in E.on) { E.on[k].talkT = 0; E.on[k].voice = null; } }
+  function speak(who, text) {
+    hush(); var p = E.on && E.on[who], f = window.POV_VOICE && POV_VOICE[text], me = turn, plain = function () { if (p) p.talk(Math.min(9, .6 + text.length * .052)); }; if (!f || !A) return plain();
+    clip(f).then(function (b) {
+      if (me !== turn) return; if (!b) return plain();
+      var s = A.createBufferSource(), an = A.createAnalyser(), T = new Float32Array(512), F = new Uint8Array(256), out = s; an.fftSize = 512; an.smoothingTimeConstant = .4; s.buffer = b;
+      if (who === "eoc") { var h = A.createBiquadFilter(), l = A.createBiquadFilter(); h.type = "highpass"; h.frequency.value = 380; l.type = "lowpass"; l.frequency.value = 3100; s.connect(h); h.connect(l); out = l; }
+      out.connect(an); an.connect(voiceGain); if (p) p.voice = function () {
+        an.getFloatTimeDomainData(T); an.getByteFrequencyData(F); for (var i = 0, e = 0; i < 512; i++) e += T[i] * T[i]; e = Math.sqrt(e / 512); var hz = A.sampleRate / 512, sum = function (a, z) { for (var i = Math.round(a / hz), n = 0, t = 0; i <= z / hz; i++) { t += F[i]; n++; } return t / (n || 1) / 255; };
+        var lo = sum(250, 900), mid = sum(1600, 3200), on = Math.min(1, Math.max(0, e - .012) * 7.5), tilt = (mid - lo * .72) * 3; return { open: Math.pow(on, .75) * .46 * (tilt > 0 ? .75 : 1), ou: on * Math.min(.7, Math.max(0, -tilt)), ee: on * Math.min(.8, Math.max(0, tilt)) };
+      };
+      s.onended = function () { if (me === turn && p) p.voice = null; }; s.start(A.currentTime + .12); now = s;
+    });
+  }
+  G.hush = hush;
   G.say = function (who, text, o) {
-    o = o || {}; speak(who, text); var b = btn(o.next || "Continue"); open([speaker(who), el("p", "line", text), o.sub ? el("p", "sub", o.sub) : null, b]); return tapped(b);
+    o = o || {}; speak(who, text); var b = btn(o.next || "Continue"); open([speaker(who), el("p", "line", text), o.sub ? el("p", "sub", o.sub) : null, b]); return tapped(b).then(function (x) { hush(); return x; });
   };
   G.tell = function (title, text, o) { o = o || {}; var b = btn(o.next || "Continue"); open([title ? el("h2", "", title) : null, text ? el("p", "line", text) : null, o.list ? list(o.list) : null, o.table ? kv(o.table) : null, o.src ? el("p", "src", o.src) : null, b]); return tapped(b); };
   function list(a) { var u = el("ul", "facts"); a.forEach(function (x) { u.appendChild(el("li", "", x)); }); return u; }
@@ -149,8 +167,8 @@
   function strip() { var c = $("#obs canvas"), x = c.getContext("2d"), w = 372, h = 60; if (c.width !== w) { c.width = w; c.height = h; } (function f(n) { requestAnimationFrame(f); if ($("#obs").hidden) return; var t = n / 1000; if (!(E.screens.screen && E.screens.screen.draw)) beat(E.time); x.clearRect(0, 0, w, h); trace(x, w, h * .78, h * .66, ecg, E.time, "#6ee787", 4, 2.6); })(0); }
 
   /* ---------- sound, all made on the fly ---------- */
-  var A = null, master, room = null, muted = false; try { muted = localStorage.getItem("dsy-pov-mute") === "1"; } catch (e) {}
-  function audio() { if (A) { if (A.state === "suspended") A.resume(); return; } var C = window.AudioContext || window.webkitAudioContext; if (!C) return; A = new C(); master = A.createGain(); master.gain.value = muted ? 0 : .8; master.connect(A.destination); }
+  var A = null, master, voiceGain, room = null, muted = false; try { muted = localStorage.getItem("dsy-pov-mute") === "1"; } catch (e) {}
+  function audio() { if (A) { if (A.state === "suspended") A.resume(); return; } var C = window.AudioContext || window.webkitAudioContext; if (!C) return; A = new C(); master = A.createGain(); master.gain.value = muted ? 0 : .8; master.connect(A.destination); voiceGain = A.createGain(); voiceGain.gain.value = 1.25; voiceGain.connect(master); G.loadVoices(); }
   function tone(f, d, v, type, when) { var o = A.createOscillator(), g = A.createGain(), t = A.currentTime + (when || 0); o.type = type || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .03); }
   G.sfx = function (k) { if (!A || muted) return; if (k === "tap") tone(520, .06, .05, "triangle"); if (k === "yes") { tone(660, .16, .07); tone(990, .24, .06, "sine", .09); } if (k === "no") tone(210, .22, .08, "triangle"); if (k === "beep" && G.beeps) tone(600 + ((G.obs && G.obs.sp) || 95) * 2.6, .09, .035); if (k === "cuff") { for (var i = 0; i < 9; i++) tone(74, .10, .10, "square", i * .12); } if (k === "page") { [0, .16, .32, .8, .96, 1.12].forEach(function (t) { tone(1480, .11, .06, "square", t); }); } if (k === "radio") { tone(1200, .07, .05, "square"); tone(900, .07, .05, "square", .09); } };
   function noise() { var b = A.createBuffer(1, A.sampleRate * 3, A.sampleRate), d = b.getChannelData(0), l = 0; for (var i = 0; i < d.length; i++) { l = (l + .035 * (Math.random() * 2 - 1)) / 1.035; d[i] = l * 5; } var s = A.createBufferSource(); s.buffer = b; s.loop = true; return s; }

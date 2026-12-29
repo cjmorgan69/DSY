@@ -1,0 +1,32 @@
+/* Recorded lines: the words on screen, and the file in voice/ that says them. A line whose words are changed in story.js
+   simply shows as text until it is recorded again (that costs ElevenLabs credits: ask the owner first). */
+window.POV_VOICE = {
+  "I've got this heavy pressure right across my chest. It's going down my left arm. Started about 45 minutes ago while I was watching the footy.": "graham01",
+  "Heavy. Like a weight sitting on me. I wasn't doing anything, it just came on.": "graham02",
+  "Down the left arm, and a little bit into my jaw.": "graham03",
+  "Worse than my usual angina. Normally my spray fixes it. Not tonight.": "graham04",
+  "Two sprays, over about half an hour. A little relief, then it came straight back.": "graham05",
+  "Sick in the stomach, but I haven't thrown up. Sweaty. Bit short of breath.": "graham06",
+  "Angina, four years now. High blood pressure and cholesterol.": "graham07",
+  "None that I know of.": "graham08",
+  "No, I don't take any of those.": "graham09",
+  "Righto. That's easier.": "graham10",
+  "Tastes awful. All right, it's down.": "graham11",
+  "It's better, but still there. Bit of a headache now.": "graham12",
+  "Is it a heart attack?": "graham13",
+  "Five out of ten, I reckon. It's easing.": "graham14",
+  "Thank God. He's in the lounge. He's had his spray and it's done nothing. Please, come through.": "wife01",
+  "No, he doesn't.": "wife02",
+  "He has his spray, aspirin 100 every day, atorvastatin, metoprolol and perindopril.": "wife03",
+  "Dinner, about half past six.": "wife04",
+  "Known angina, and his own spray isn't touching it. I don't love that.": "partner01",
+  "And if he arrests on us? Pads are within reach the whole time. I'll be on the monitor, you're with him. Two minutes out.": "partner02",
+  "I'll set up the monitor. You keep talking to him.": "partner03",
+  "Monitor's on. Can you get him connected while I do a manual pulse and resps?": "partner04",
+  "Before we give him anything, did we ask about allergies?": "partner05",
+  "Hang on. We haven't asked about PDE-5 inhibitors. We can't give GTN until we have.": "partner06",
+  "Chair's here. I've got the cables, you guide him. Nice and slow.": "partner07",
+  "Thanks. His two sprays and your dose make three doses, so no further GTN. Transport now and notify the hospital. Call me back if his BP or pulse fall outside the limits, or the pain changes.": "eoc01",
+  "Hi, who have you brought us?": "nurse01",
+  "Got it. Three GTN in total, the last at 2138. We'll take him from here. Thanks, team.": "nurse02"
+};

@@ -9,7 +9,8 @@ CAST={
  'nurse':dict(m=dict(gender=1,age=.5,muscle=.55,weight=.5,proportions=.6,height=.55),skin='young_asian_male',hair=('short04',None),brow='eyebrow001',clothes=['toigo_wool_pants','toigo_basic_tucked_t-shirt','shoes06'],body=1024,poses=['hold','stand'],race='asian'),
 }
 MORPH={'blink':dict(eyeBlinkLeft=1,eyeBlinkRight=1),'jaw':dict(jawOpen=1),
- 'pain':dict(browDownLeft=.8,browDownRight=.8,browInnerUp=.6,eyeSquintLeft=.8,eyeSquintRight=.8,cheekSquintLeft=.7,cheekSquintRight=.7,noseSneerLeft=.35,noseSneerRight=.35,mouthStretchLeft=.55,mouthStretchRight=.55),
+ 'pain':dict(browDownLeft=.8,browDownRight=.8,browInnerUp=.6,eyeSquintLeft=.8,eyeSquintRight=.8,cheekSquintLeft=.7,cheekSquintRight=.7,noseSneerLeft=.35,noseSneerRight=.35,mouthStretchLeft=.14,mouthStretchRight=.14,mouthPressLeft=.4,mouthPressRight=.4,mouthClose=.12,mouthFrownLeft=.3,mouthFrownRight=.3),
+ 'ou':dict(mouthFunnel=.75,mouthPucker=.45),'ee':dict(mouthStretchLeft=.45,mouthStretchRight=.45,mouthSmileLeft=.25,mouthSmileRight=.25),
  'frown':dict(mouthFrownLeft=.8,mouthFrownRight=.8,browInnerUp=.8),'smile':dict(mouthSmileLeft=.55,mouthSmileRight=.55,cheekSquintLeft=.3,cheekSquintRight=.3)}
 def mhmat(d,key):
     for f in glob.glob(d+'/*.mhmat'):
@@ -83,6 +84,7 @@ def build(who):
     hid=set()
     for v in bm.verts:
         if v.index in dele: continue
+        if any(gi[g.group]=='neck_01' and g.weight>.03 for g in b.data.vertices[v.index].groups): continue
         if any(t.ray_cast(v.co+v.normal*-.004,v.normal,.09)[0] is not None for t in trees): hid.add(v.index)
     for _ in range(2): hid={i for i in hid if all(e.other_vert(bm.verts[i]).index in hid or e.other_vert(bm.verts[i]).index in dele for e in bm.verts[i].link_edges)}
     print('ray hidden',len(hid)); dele|=hid
@@ -101,20 +103,21 @@ def build(who):
         for p in o.data.polygons: p.use_smooth=True
     # materials
     sk=mhmat(A+'skins/'+c['skin'],'diffuseTexture')
-    pale=(lambda x: x*np.array([.98,1.0,1.02])*.97+.02) if who=='graham' else None
     def setm(o,m): o.data.materials.clear(); o.data.materials.append(m); [setattr(p,'material_index',0) for p in o.data.polygons]
-    setm(b,mat('skin',tex(sk,who+'_skin',c['body'],pale),rough=.55))
-    
+    import facemap; fd,fn,rest=facemap.make(who,b,parts,rig,sk,S+'/out/tex/')
+    setm(b,mat('skin',fd,fn,rough=.55)); b.data.materials.append(mat('skinb',rest,rough=.6)); facemap.split(b)
     for o in parts:
         k,s=o['kind'],o['src']; d=A+k+'/'+s
-        if k=='eyes': setm(o,mat('eye',tex(glob.glob(A+'eyes/materials/'+('blue*eye.png' if who in('graham','wife') else 'brown*eye.png'))[0],who+'_eye',256,lambda c:c*.45+lum(c)*.40),rough=.12)); continue
+        if k=='eyes': setm(o,mat('eye',tex(glob.glob(A+'eyes/materials/'+('blue*eye.png' if who in('graham','wife') else 'brown*eye.png'))[0],who+'_eye',512,(lambda c:np.where((lum(c)>.55),c*.55+lum(c)*.33,c*.62+lum(c)*.45+.02)) if who in('graham','wife') else (lambda c:np.where((lum(c)>.55),c*.55+lum(c)*.33,c*.50+lum(c)*.16))),rough=.12)); continue
         if k=='tongue': o.data.materials.clear(); src=mhmat(d,'diffuseTexture')
         src=mhmat(d,'diffuseTexture') or (glob.glob(d+'/*.png') or [None])[0]
         nor=mhmat(d,'normalmapTexture')
         fx=None; al=False; r=.85; name=k
         if k in('eyebrows','eyelashes','hair'):
             al=True; r=.6; h=c['hair'][1]
-            if h and k!='eyelashes': fx=tint((.80,.78,.75),1.9) if h=='grey' else tint((.93,.88,.80),1.15)
+            if k=='eyelashes': fx=lambda c:c*0+.05
+            if k=='eyebrows' and h: fx=lambda c:c*0+np.array((.34,.32,.30))
+            if h and k=='hair': fx=tint((.80,.78,.75),1.9) if h=='grey' else tint((.93,.88,.80),1.15)
             nor=None
         if k=='teeth': r=.3
         if k=='clothes':
@@ -124,10 +127,10 @@ def build(who):
             if who=='wife' and s=='toigo_wool_pants': fx=tint((.42,.38,.36),1.1)
         ao=mhmat(d,'aomapTexture')
         if ao and k=='clothes':
-            A2=np.asarray(Image.open(ao).convert('L').resize((1024,1024))).astype(float)[...,None]/255; f0=fx
-            im0=Image.open(src).convert('RGB').resize((1024,1024)); src=S+'/work/'+who+s+'_ao.png'
+            A2=np.asarray(Image.open(ao).convert('L').resize((2048,2048))).astype(float)[...,None]/255; f0=fx
+            im0=Image.open(src).convert('RGB').resize((2048,2048)); src=S+'/work/'+who+s+'_ao.png'
             Image.fromarray((np.asarray(im0)*(.25+.75*A2)).astype('uint8')).save(src)
-        if src: setm(o,mat(name+'_'+s,tex(src,who+'_'+s,256 if k in('eyebrows','eyelashes','teeth','tongue') else 1024,fx,al),nor and tex(nor,who+'_'+s+'_n',512),r,al))
+        if src: setm(o,mat(name+'_'+s,tex(src,who+'_'+s,(512 if k in('eyebrows','eyelashes') else 256) if k in('eyebrows','eyelashes','teeth','tongue') else 1024 if (who=='nurse' or 'shoes' in s) else 1536,fx,al),nor and tex(nor,who+'_'+s+'_n',1024),r,al))
         else: print('no tex',s)
     for o in [b]+parts:
         o.name=who+'_'+o['src'] if 'src' in o else who+'_body'; print(o.name,len(o.data.vertices),[m.name for m in o.data.materials],[m.type for m in o.modifiers], o.parent and o.parent.name)
