@@ -18,7 +18,8 @@
     this.camera = new T.PerspectiveCamera(60, 1, .05, 300); this.camera.rotation.order = "YXZ";
     this.place = null; this.people = {}; this.files = {}; this.screens = {}; this.spots = []; this.tick = []; this.pan = { x: 0, y: 0 };
     this.look = { yaw: 0, pitch: 0, fov: 62 }; this.goal = null; this.drag = null; this.vel = { x: 0, y: 0 }; this.time = 0;
-    this.loader = new T.GLTFLoader(); this.loader.setMeshoptDecoder(T.MeshoptDecoder); this.texLoader = new T.TextureLoader(); this.pmrem = new T.PMREMGenerator(R);
+    this.loader = new T.GLTFLoader(); this.loader.setMeshoptDecoder(T.MeshoptDecoder); this.loader.register(function (ps) { ps.textureLoader = new T.TextureLoader(ps.options.manager); return { name: "DSY_plain_images" }; }); /* skin and clothes as ordinary images, so a strict page policy cannot block them */
+     this.texLoader = new T.TextureLoader(); this.pmrem = new T.PMREMGenerator(R);
     this._input(); this.resize(); window.addEventListener("resize", function () { me.resize(); });
     var last = performance.now();
     R.setAnimationLoop(function (now) { var dt = Math.min(.05, (now - last) / 1000); last = now; me.frame(dt); });
