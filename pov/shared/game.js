@@ -30,9 +30,10 @@
   G.loadVoices = function () { if (!A || !window.POV_VOICE || G.voicesAsked) return; G.voicesAsked = 1; var L = Object.keys(POV_VOICE).map(function (k) { return POV_VOICE[k]; }); (function nx() { var f = L.shift(); if (f) clip(f).then(nx); })(); };
   function hush() { turn++; if (now) { try { now.stop(); } catch (e) {} now = null; } for (var k in E.on) { E.on[k].talkT = 0; E.on[k].voice = null; } }
   function speak(who, text) {
-    hush(); var p = E.on && E.on[who], f = window.POV_VOICE && POV_VOICE[text], me = turn, plain = function () { if (p) p.talk(Math.min(9, .6 + text.length * .052)); }; if (!f || !A) return plain();
+    hush(); if (keep && !keep.loop) { keep.pause(); keep.onended = null; quiet(); wake(); } var p = E.on && E.on[who], f = window.POV_VOICE && POV_VOICE[text], me = turn, plain = function () { if (p) p.talk(Math.min(9, .6 + text.length * .052)); }; if (!f || !A) return plain();
     clip(f).then(function (b) {
-      if (me !== turn) return; if (!b) return plain();
+      if (me !== turn) return;
+      if (!b || A.state !== "running") { plain(); if (keep && !muted) { keep.loop = false; keep.src = (G.o.voices || "voice/") + f + ".mp3"; keep.onended = function () { keep.onended = null; quiet(); keep.play().catch(function () {}); }; keep.play().catch(function () {}); } return; }
       var s = A.createBufferSource(), an = A.createAnalyser(), T = new Float32Array(512), F = new Uint8Array(256), out = s; an.fftSize = 512; an.smoothingTimeConstant = .4; s.buffer = b;
       if (who === "eoc") { var h = A.createBiquadFilter(), l = A.createBiquadFilter(); h.type = "highpass"; h.frequency.value = 380; l.type = "lowpass"; l.frequency.value = 3100; s.connect(h); h.connect(l); out = l; }
       out.connect(an); an.connect(voiceGain); if (p) p.voice = function () {
@@ -168,7 +169,17 @@
 
   /* ---------- sound, all made on the fly ---------- */
   var A = null, master, voiceGain, room = null, muted = false; try { muted = localStorage.getItem("dsy-pov-mute") === "1"; } catch (e) {}
-  function audio() { if (A) { if (A.state === "suspended") A.resume(); return; } var C = window.AudioContext || window.webkitAudioContext; if (!C) return; A = new C(); master = A.createGain(); master.gain.value = muted ? 0 : .8; master.connect(A.destination); voiceGain = A.createGain(); voiceGain.gain.value = 1.25; voiceGain.connect(master); G.loadVoices(); }
+  /* iPhones silence web sound when the ring switch is off. Asking for "playback", and keeping a silent track going, makes it
+     behave like a video, which plays anyway. The same track says the lines if the main sound will not start. */
+  var keep = null;
+  function wake() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    if (!keep) { keep = document.createElement("audio"); keep.setAttribute("playsinline", ""); keep.preload = "auto"; quiet(); }
+    if (keep.paused && !muted) { var q = keep.play(); if (q) q.catch(function () {}); }
+    if (A && A.state !== "running") { var z = A.resume(); if (z) z.catch(function () {}); }
+  }
+  function quiet() { keep.loop = true; keep.src = (G.o.voices || "voice/") + "silence.mp3"; }
+  function audio() { wake(); if (A) return; var C = window.AudioContext || window.webkitAudioContext; if (!C) return; A = new C(); master = A.createGain(); master.gain.value = muted ? 0 : .8; master.connect(A.destination); voiceGain = A.createGain(); voiceGain.gain.value = 1.25; voiceGain.connect(master); wake(); G.loadVoices(); }
   function tone(f, d, v, type, when) { var o = A.createOscillator(), g = A.createGain(), t = A.currentTime + (when || 0); o.type = type || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .03); }
   G.sfx = function (k) { if (!A || muted) return; if (k === "tap") tone(520, .06, .05, "triangle"); if (k === "yes") { tone(660, .16, .07); tone(990, .24, .06, "sine", .09); } if (k === "no") tone(210, .22, .08, "triangle"); if (k === "beep" && G.beeps) tone(600 + ((G.obs && G.obs.sp) || 95) * 2.6, .09, .035); if (k === "cuff") { for (var i = 0; i < 9; i++) tone(74, .10, .10, "square", i * .12); } if (k === "page") { [0, .16, .32, .8, .96, 1.12].forEach(function (t) { tone(1480, .11, .06, "square", t); }); } if (k === "radio") { tone(1200, .07, .05, "square"); tone(900, .07, .05, "square", .09); } };
   function noise() { var b = A.createBuffer(1, A.sampleRate * 3, A.sampleRate), d = b.getChannelData(0), l = 0; for (var i = 0; i < d.length; i++) { l = (l + .035 * (Math.random() * 2 - 1)) / 1.035; d[i] = l * 5; } var s = A.createBufferSource(); s.buffer = b; s.loop = true; return s; }
@@ -186,9 +197,11 @@
   G.boot = function (o) {
     panel = $("#panel"); E = G.engine = new PovEngine($("#view"), { base: "", people: o.people, tag: o.tag || "", spots: $("#spots") }); G.o = o;
     new ResizeObserver(cover).observe(panel); window.addEventListener("resize", cover); sound(); strip();
-    $("#snd").addEventListener("click", function () { muted = !muted; try { localStorage.setItem("dsy-pov-mute", muted ? "1" : "0"); } catch (e) {} audio(); if (master) master.gain.value = muted ? 0 : .8; sound(); });
+    $("#snd").addEventListener("click", function () { muted = !muted; try { localStorage.setItem("dsy-pov-mute", muted ? "1" : "0"); } catch (e) {} audio(); if (master) master.gain.value = muted ? 0 : .8; if (keep && muted) keep.pause(); sound(); });
+    ["pointerup", "touchend", "click"].forEach(function (k) { document.addEventListener(k, function () { if (A) wake(); }, true); });
+    var tb = $("#test"); if (tb) tb.addEventListener("click", function () { muted = false; try { localStorage.setItem("dsy-pov-mute", "0"); } catch (e) {} audio(); if (master) master.gain.value = .8; sound(); setTimeout(function () { speak("test", Object.keys(window.POV_VOICE || {})[0]); }, 250); $("#testmsg").hidden = false; });
     document.addEventListener("pointerdown", audio); document.addEventListener("keydown", audio);
-    document.addEventListener("visibilitychange", function () { if (A) document.hidden ? A.suspend() : A.resume(); });
+    document.addEventListener("visibilitychange", function () { if (!A) return; if (document.hidden) { A.suspend(); if (keep) keep.pause(); } else wake(); });
     return E;
   };
   G.el = el; G.btn = btn; G.tapped = tapped; G.list = list;

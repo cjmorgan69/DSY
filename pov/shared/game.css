@@ -44,3 +44,4 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 @media (orientation:landscape) and (max-height:520px){#obs{top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px)}}
 @media (min-width:760px) and (min-height:521px){#sheet .in{margin:auto auto 6vh}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+.snd-test{display:block;width:100%;min-height:44px;margin-top:8px;background:none;border:1px solid rgba(255,255,255,.35);border-radius:12px;color:inherit;font:inherit;cursor:pointer}

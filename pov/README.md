@@ -45,3 +45,6 @@ credits: ask the owner first, and never repeat a take without asking. Flow `Y5PV
 | ED nurse | Peter | `NMbn4FNN0acONjKLsueJ` |
 
 People: MakeHuman / MPFB assets (CC0). Furniture, textures, skies: Poly Haven (CC0). three.js (MIT licence).
+
+iPhone sound: `wake()` in `game.js` plays `voice/silence.mp3` on a loop so the voices are heard with the ring switch off.
+Every scenario's `voice/` folder needs that file. The start screen has a Test the sound button.
