@@ -27,7 +27,7 @@ def make(who,b,parts,rig,src,out):
     red=c[...,0]-c[...,1]; near=face&(abs(x)<.02)&(z<nose[2]-.014)&(z>nose[2]-.060)&(y<nose[1]+.045); 
     if near.any(): w=np.clip(red[near]-np.percentile(red[near],70),0,None); mz=float((z[near]*w).sum()/max(w.sum(),1e-6))
     print('face',who,'eyes',L.round(3),'nose',nose.round(3),'mouth z',round(mz,3),'cover',M.mean().round(2))
-    old={'graham':1.,'wife':.75,'partner':.12,'nurse':.05}[who]; male=who in('graham','nurse')
+    old={'graham':1.,'wife':.75,'partner':.12,'nurse':.05,'emma':.05,'ben':.12,'midwife':.30}[who]; male=who in('graham','nurse','ben')
     n=lambda s:(lambda g:g/g.std())(G(rng.standard_normal((H,W)),s))
     lum=c@np.array([.3,.59,.11]); hp=lum-G(lum,9)
     pores=-np.clip(n(1.5)-1.0,0,2.5)*.55+n(3.2)*.16+n(.8)*.05; zone=np.where(face,1,.35)
@@ -53,7 +53,7 @@ def make(who,b,parts,rig,src,out):
     lip=np.exp(-(abs(x)/.027)**4-(abs(z-mz)/.0095)**2)*face*(y<nose[1]+.045)
     if male:
         jaw=face*(1-sm(.088,.112,y-nose[1]+n(18)*.002)); st=np.clip((1-sm(-.030,-.004,z-nose[2]+n(18)*.0018-.55*np.clip(abs(x)-.046,0,.03)+.30*np.clip(abs(x)-.018,0,.028)))*(1-lip*1.3),0,1)*jaw*sm(mz-.080,mz-.045,z)
-        d=(G((rng.random((H,W))>(.90 if who=='graham' else .95)).astype(float),.75)); d/=d.max(); a={'graham':.62,'nurse':.16}[who]
+        d=(G((rng.random((H,W))>(.90 if who=='graham' else .95)).astype(float),.75)); d/=d.max(); a={'graham':.62,'nurse':.16,'ben':.40}[who]
         c=c*(1-(st*d*a)[...,None])+np.array((.40,.38,.36) if who=='graham' else (.12,.10,.09))*(st*d*a)[...,None]; c*=1-(st*(.075 if who=='graham' else .015))[...,None]*np.array([1.1,.95,.75]); h+=st*d*.9
     lipc=np.array([.95,.90,.94]) if who=='graham' else np.array([1.,.90,.90]); c*=1-lip[...,None]*(1-lipc); cr=np.cos(x*2*np.pi/.0021+n(8)*1.2)*lip; h+=cr*.5
     if who=='graham': l=(c@np.array([.3,.59,.11]))[...,None]; c=(c*.80+l*.20)*np.array([.985,1.0,1.0])

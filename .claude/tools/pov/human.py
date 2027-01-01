@@ -7,7 +7,13 @@ CAST={
  'wife':dict(m=dict(gender=0,age=.78,muscle=.4,weight=.62,proportions=.5,height=.42),skin='old_caucasian_female',hair=('toigo_curled_under_bob','silver'),brow='eyebrow010',clothes=['toigo_wool_pants','toigo_fisherman_sweater','shoes04'],body=1024,poses=['clasp','wave']),
  'partner':dict(m=dict(gender=0,age=.52,muscle=.6,weight=.5,proportions=.6,height=.55),skin='middleage_caucasian_female',hair=('ponytail01',None),brow='eyebrow010',clothes=['male_casualsuit01','shoes03'],body=1024,poses=['drive','kneel','stand','hold']),
  'nurse':dict(m=dict(gender=1,age=.5,muscle=.55,weight=.5,proportions=.6,height=.55),skin='young_asian_male',hair=('short04',None),brow='eyebrow001',clothes=['toigo_wool_pants','toigo_basic_tucked_t-shirt','shoes06'],body=1024,poses=['hold','stand'],race='asian'),
+ 'emma':dict(m=dict(gender=0,age=.53,muscle=.42,weight=.60,proportions=.6,height=.5),skin='young_caucasian_female',hair=('braid01',None),brow='eyebrow010',clothes=['toigo_harem_pants','joepal_crude_t-shirt_female'],body=1024,poses=['floor','floorbaby','stretcherbaby'],targets={'stomach/stomach-pregnant-incr':.55}),
+ 'ben':dict(m=dict(gender=1,age=.55,muscle=.6,weight=.55,proportions=.6,height=.58),skin='young_caucasian_male2',hair=('short03',None),brow='eyebrow001',clothes=['male_casualsuit05','shoes05'],body=1024,poses=['comfort','stand','wave','beside']),
+ 'midwife':dict(m=dict(gender=0,age=.60,muscle=.5,weight=.58,proportions=.5,height=.48),skin='middleage_african_female',hair=('rehmanpolanski_hair_bun_brown',None),brow='eyebrow010',clothes=['toigo_wool_pants','toigo_basic_tucked_t-shirt','shoes06'],body=1024,poses=['hold','stand'],race='african'),
 }
+import json as _j
+if os.path.exists('cast.json'):
+    for _k,_v in _j.load(open('cast.json')).items(): CAST[_k].update(_v)
 MORPH={'blink':dict(eyeBlinkLeft=1,eyeBlinkRight=1),'jaw':dict(jawOpen=1),
  'pain':dict(browDownLeft=.8,browDownRight=.8,browInnerUp=.6,eyeSquintLeft=.8,eyeSquintRight=.8,cheekSquintLeft=.7,cheekSquintRight=.7,noseSneerLeft=.35,noseSneerRight=.35,mouthStretchLeft=.14,mouthStretchRight=.14,mouthPressLeft=.4,mouthPressRight=.4,mouthClose=.12,mouthFrownLeft=.3,mouthFrownRight=.3),
  'ou':dict(mouthFunnel=.75,mouthPucker=.45),'ee':dict(mouthStretchLeft=.45,mouthStretchRight=.45,mouthSmileLeft=.25,mouthSmileRight=.25),
@@ -21,7 +27,10 @@ def tex(src,name,size,fx=None,alpha=False):
     a=np.asarray(im).astype(float); rgb=a[...,:3]/255
     if fx is not None: rgb=fx(rgb)
     a=a.copy(); a[...,:3]=np.clip(rgb,0,1)*255; im=Image.fromarray(a.astype('uint8'),im.mode)
-    p=S+'/out/tex/'+name+('.png' if alpha else '.jpg'); os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p,quality=88); return p
+    if name=='ben_short01': # thin on top in the original: thicken it
+        o=a[...,3:]/255; c=(a[...,:3]*(o>.97)).sum((0,1))/(o>.97).sum(); L0=lum(a[...,:3]); a[...,:3]=c*(.55+.45*np.clip(L0/max(1,L0[o>.97].mean()),.5,1.7)); print('hair colour',c)
+        a[...,3]=np.clip(a[...,3]*2.6,0,255); im=Image.fromarray(a.astype('uint8'),im.mode)
+    p=S+'/out/tex'+os.environ.get('SUF','')+'/'+name+('.png' if alpha else '.jpg'); os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p,quality=88); return p
 lum=lambda c:(c@np.array([.3,.59,.11]))[...,None]
 def tint(col,gain=1.,flat=0.): return lambda c: np.array(col)*((lum(c)*(1-flat)+lum(c).mean()*flat)*gain)
 def region(fA,test,fB): return lambda c: np.where(test(c),fA(c),fB(c))
@@ -37,7 +46,9 @@ def build(who):
     c=CAST[who]; mpsetup.init()
     H=mpsetup.svc('humanservice','HumanService'); T=mpsetup.svc('targetservice','TargetService'); C=mpsetup.svc('clothesservice','ClothesService')
     macro=dict(c['m'],cupsize=.5,firmness=.35,race=dict(asian=0.,caucasian=0.,african=0.)); macro['race'][c.get('race','caucasian')]=1.
-    b=H.create_human(macro_detail_dict=macro); T.bake_targets(b); b.name='body'
+    b=H.create_human(macro_detail_dict=macro); 
+    for t,w in c.get('targets',{}).items(): T.load_target(b,S+'/dl/mpfb/data/targets/'+t+'.target.gz',weight=w,name=os.path.basename(t))
+    T.bake_targets(b); b.name='body'
     rig=H.add_builtin_rig(b,'game_engine'); rig.name=who
     parts=[]
     def add(sub,n,typ):
@@ -95,6 +106,11 @@ def build(who):
         d=[v for v in bm.verts if sw.ray_cast(v.co+v.normal*-.03,v.normal,.12)[0] is not None]
         ds=set(d); d=[v for v in d if all(e.other_vert(v) in ds for e in v.link_edges)]
         bmesh.ops.delete(bm,geom=d,context='VERTS'); bm.to_mesh(o.data); bm.free()
+    for o in parts:
+        if o['src'] in('toigo_basic_tucked_t-shirt','joepal_crude_t-shirt_female') and who!='nurse':
+            bm=bmesh.new(); bm.from_mesh(o.data); bm.normal_update()
+            for v in bm.verts: v.co+=v.normal*.0028
+            bm.to_mesh(o.data); bm.free()
     # only bone weights
     bones={x.name for x in rig.data.bones}
     for o in [b]+parts:
@@ -104,7 +120,7 @@ def build(who):
     # materials
     sk=mhmat(A+'skins/'+c['skin'],'diffuseTexture')
     def setm(o,m): o.data.materials.clear(); o.data.materials.append(m); [setattr(p,'material_index',0) for p in o.data.polygons]
-    import facemap; fd,fn,rest=facemap.make(who,b,parts,rig,sk,S+'/out/tex/')
+    import facemap; fd,fn,rest=facemap.make(who,b,parts,rig,sk,S+'/out/tex'+os.environ.get('SUF','')+'/')
     setm(b,mat('skin',fd,fn,rough=.55)); b.data.materials.append(mat('skinb',rest,rough=.6)); facemap.split(b)
     for o in parts:
         k,s=o['kind'],o['src']; d=A+k+'/'+s
@@ -117,13 +133,16 @@ def build(who):
             al=True; r=.6; h=c['hair'][1]
             if k=='eyelashes': fx=lambda c:c*0+.05
             if k=='eyebrows' and h: fx=lambda c:c*0+np.array((.34,.32,.30))
-            if h and k=='hair': fx=tint((.80,.78,.75),1.9) if h=='grey' else tint((.93,.88,.80),1.15)
+            if h and k=='hair': fx=tint((.80,.78,.75),1.9) if h=='grey' else tint((.93,.88,.80),1.15) if h=='silver' else tint(tuple(h[:3]),h[3],h[4])
+            if k=='eyebrows' and h and not isinstance(h,str): fx=lambda c:c*0+np.array(h[:3])*.35
             nor=None
         if k=='teeth': r=.3
         if k=='clothes':
             if s=='male_casualsuit01': fx=tint((.17,.40,.31),1.6)
             if s=='toigo_fisherman_sweater': fx=tint((.30,.44,.62),1.5)
             if who=='nurse' and s!='shoes06': fx=tint((.14,.24,.46),1.7,.3)
+            if who=='midwife' and s!='shoes06': fx=tint((.36,.10,.20),1.7,.3)
+            if s=='joepal_crude_t-shirt_female': fx=tint((.50,.60,.58),.92)
             if who=='wife' and s=='toigo_wool_pants': fx=tint((.42,.38,.36),1.1)
         ao=mhmat(d,'aomapTexture')
         if ao and k=='clothes':
@@ -142,5 +161,8 @@ def build(who):
             pb.rotation_mode='QUATERNION'; pb.keyframe_insert('rotation_quaternion',frame=1); pb.keyframe_insert('location',frame=1)
         rig.animation_data.action=None
     poselib.reset(rig)
-    bpy.ops.wm.save_as_mainfile(filepath=S+'/blend/'+who+'.blend')
-if __name__=='__main__': build(sys.argv[1])
+    bpy.ops.wm.save_as_mainfile(filepath=S+'/blend/'+who+os.environ.get('SUF','')+'.blend')
+if __name__=='__main__':
+    if len(sys.argv)>2:
+        import json; CAST[sys.argv[1]].update(json.loads(sys.argv[2]))
+    build(sys.argv[1])

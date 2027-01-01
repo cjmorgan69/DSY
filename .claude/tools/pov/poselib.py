@@ -87,5 +87,29 @@ def P_hold(rig):
     P_stand(rig); c=head(rig,'spine_02')
     for s,k in(('l',1),('r',-1)):
         ik(rig,s,c+V((k*.12,-.33,.02)),(k*.8,.1,-1)); hand(rig,s,(-k*.3,-1,.15),(-k*.6,.2,.6)); curl(rig,s,30)
+def _floor(rig):
+    torso(rig,40,6,12)
+    for s,k in(('l',1),('r',-1)):
+        aim(rig,'thigh_'+s,(k*.30,-.92,.62)); aim(rig,'calf_'+s,(k*.02,-.42,-1)); aim(rig,'foot_'+s,(k*.12,-1,-.22))
+def P_floor(rig):
+    _floor(rig); c=head(rig,'spine_01')
+    ik(rig,'l',c+V((.10,-.215,.270)),(1,.1,-.5)); hand(rig,'l',(-.85,-.50,-.02),(0,.55,-1)); curl(rig,'l',20)
+    aim(rig,'upperarm_r',(-.55,-.30,-1)); aim(rig,'lowerarm_r',(-.42,-1,.12)); hand(rig,'r',(-.30,-1,.20),(-.2,.2,1)); curl(rig,'r',30,20)
+def _cradle(rig,lean):
+    c=head(rig,'spine_03'); a=math.radians(lean); f=V((0,-math.cos(a),math.sin(a))); u=V((0,math.sin(a),math.cos(a))); x=V((1,0,0))
+    ik(rig,'l',c+x*.03+f*.235-u*.215,x*.9-f*.1-u*.75); hand(rig,'l',-x-f*.05+u*.05,-f*.55+u); curl(rig,'l',20)
+    ik(rig,'r',c-x*.085+f*.265-u*.045,-x*.9-u*.7); hand(rig,'r',x*.9+f*.25-u*.15,-f-u*.1); curl(rig,'r',17)
+def P_floorbaby(rig): _floor(rig); _cradle(rig,40)
+def P_stretcherbaby(rig):
+    torso(rig,48,6,14); legs(rig,(0,-1,.12),(0,-1,-.13),(0,-.45,1),.09); _cradle(rig,48)
+def P_comfort(rig):
+    torso(rig,-16,0,0)
+    for s,k in(('l',1),('r',-1)): aim(rig,'thigh_'+s,(k*.12,-.55,-1)); aim(rig,'calf_'+s,(k*.02,1,-.06)); aim(rig,'foot_'+s,(0,.7,-1))
+    c=head(rig,'spine_03')
+    ik(rig,'r',c+V((-.06,-.45,-.30)),(-.8,.1,-1)); hand(rig,'r',(.05,-1,-.35),(.3,.1,-1)); curl(rig,'r',34,26)
+    ik(rig,'l',c+V((.10,-.42,-.30)),(.8,.1,-1)); hand(rig,'l',(-.35,-1,-.25),(-.5,0,-1)); curl(rig,'l',22)
+def P_beside(rig):
+    P_stand(rig); c=head(rig,'spine_02')
+    ik(rig,'r',c+V((-.10,-.40,-.06)),(-.8,.1,-1)); hand(rig,'r',(.1,-1,-.1),(.2,0,-1)); curl(rig,'r',18)
 POSES={k[2:]:v for k,v in list(globals().items()) if k.startswith('P_')}
 def apply(rig,name): reset(rig); POSES[name](rig)

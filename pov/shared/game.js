@@ -23,7 +23,7 @@
   function btn(t, cls) { var b = el("button", cls || "go", t); b.type = "button"; return b; }
   var tapped = function (b) { return new Promise(function (ok) { b.addEventListener("click", function () { G.sfx("tap"); ok(b); }, { once: true }); }); };
   var CAST = { graham: ["Graham", "g"], wife: ["Graham's wife", "w"], partner: ["Your partner", ""], nurse: ["ED nurse", "n"], eoc: ["EOC Clinician, on the phone", "e"], you: ["You", ""] };
-  function speaker(who) { var c = CAST[who]; return c ? el("p", "who " + c[1], c[0]) : null; }
+  function speaker(who) { var c = (G.o.cast || {})[who] || CAST[who]; return c ? el("p", "who " + c[1], c[0]) : null; }
   /* Say a line: the recording if there is one, with the mouth following the sound; otherwise the mouth just moves for a while. */
   var clips = {}, now = null, turn = 0;
   function clip(f) { return clips[f] || (clips[f] = fetch((G.o.voices || "voice/") + f + ".mp3").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (y, n) { A.decodeAudioData(b, y, n); }); }).catch(function () { delete clips[f]; return null; })); }
@@ -108,10 +108,10 @@
   G.order = function (q, rows, o) {
     return new Promise(function (ok) {
       var n = 0, slips = 0, box = el("div", "opts"), head = el("p", "sub"), mix = rows.map(function (r, i) { return i; }); mix = [3, 0, 4, 2, 1].filter(function (i) { return i < rows.length; });
-      function sub() { head.textContent = n < rows.length ? "Next: " + rows[n].name : "Handover given."; }
+      function sub() { head.textContent = n < rows.length ? o.hint || "Next: " + rows[n].name : o.end || "Handover given."; }
       mix.forEach(function (i) { var b = option(rows[i].t); b.addEventListener("click", function () {
         if (i === n) { b.disabled = true; b.classList.remove("wrong"); b.classList.add("right"); b.firstChild.textContent = rows[i].k; G.sfx("tap"); n++; box.appendChild(b); [].slice.call(box.children).sort(function (x, y) { return (x.dataset.o || 99) - (y.dataset.o || 99); }); b.dataset.o = i; for (var k = 0; k < rows.length; k++) { var c = box.querySelector('[data-o="' + k + '"]'); if (c) box.insertBefore(c, box.children[k]); } sub();
-          if (n === rows.length) { mark(q, slips === 0, slips ? slips + (slips === 1 ? " line" : " lines") + " out of order" : "In order", rows.map(function (r) { return r.k + ": " + r.name; }).join(", "), o.why); var g2 = btn("Continue"); [el("p", "verdict " + (slips ? "n" : "y"), slips ? "All there, with " + slips + " out of order along the way." : "Clear and in order."), el("p", "", o.why), g2].forEach(function (x) { panel.appendChild(x); }); cover(); g2.scrollIntoView({ block: "nearest" }); tapped(g2).then(function () { ok(!slips); }); }
+          if (n === rows.length) { mark(q, slips === 0, slips ? slips + (slips === 1 ? " line" : " lines") + " out of order" : "In order", rows.map(function (r) { return r.k + ": " + (r.name || r.t); }).join(", "), o.why); var g2 = btn("Continue"); [el("p", "verdict " + (slips ? "n" : "y"), slips ? "All there, with " + slips + " out of order along the way." : o.good || "Clear and in order."), el("p", "", o.why), g2].forEach(function (x) { panel.appendChild(x); }); cover(); g2.scrollIntoView({ block: "nearest" }); tapped(g2).then(function () { ok(!slips); }); }
         } else { slips++; b.classList.add("wrong"); G.sfx("no"); setTimeout(function () { b.classList.remove("wrong"); }, 700); } }); box.appendChild(b); });
       sub(); open([el("h2", "", q), head, box]);
     });
@@ -165,7 +165,7 @@
     big("HR /min", o.hr, "", h * .235, "#39e36b", .17); big("SpO2 %", o.sp, "", h * .485, "#3cc4ff", .17); big("NIBP mmHg", o.bp, "", h * .73, "#ffd166", .105); big("RR /min", o.rr, "", h * .925, "#e8eef0", .09);
     x.strokeStyle = "#16262d"; x.lineWidth = 2; x.beginPath(); x.moveTo(W, h * .085); x.lineTo(W, h); x.moveTo(0, h * .74); x.lineTo(W, h * .74); x.stroke(); x.fillStyle = "#8aa1aa"; x.font = "500 " + h * .05 + "px system-ui"; x.fillText("Sinus rhythm", w * .02, h * .81); x.fillText("NIBP " + (o.at || ""), w * .02, h * .90);
   };
-  function strip() { var c = $("#obs canvas"), x = c.getContext("2d"), w = 372, h = 60; if (c.width !== w) { c.width = w; c.height = h; } (function f(n) { requestAnimationFrame(f); if ($("#obs").hidden) return; var t = n / 1000; if (!(E.screens.screen && E.screens.screen.draw)) beat(E.time); x.clearRect(0, 0, w, h); trace(x, w, h * .78, h * .66, ecg, E.time, "#6ee787", 4, 2.6); })(0); }
+  function strip() { var c = $("#obs canvas"), x = c.getContext("2d"), w = 372, h = 60; if (c.width !== w) { c.width = w; c.height = h; } (function f(n) { requestAnimationFrame(f); if ($("#obs").hidden) return; var t = n / 1000; if (!(E.screens.screen && E.screens.screen.draw)) beat(E.time); x.clearRect(0, 0, w, h); if (G.o.strip === "spo2") trace(x, w, h * .84, h * .58, ple, E.time, "#67d4ff", 4, 2.6); else trace(x, w, h * .78, h * .66, ecg, E.time, "#6ee787", 4, 2.6); })(0); }
 
   /* ---------- sound, all made on the fly ---------- */
   var A = null, master, voiceGain, room = null, muted = false; try { muted = localStorage.getItem("dsy-pov-mute") === "1"; } catch (e) {}
@@ -182,6 +182,18 @@
   function audio() { wake(); if (A) return; var C = window.AudioContext || window.webkitAudioContext; if (!C) return; A = new C(); master = A.createGain(); master.gain.value = muted ? 0 : .8; master.connect(A.destination); voiceGain = A.createGain(); voiceGain.gain.value = 1.25; voiceGain.connect(master); wake(); G.loadVoices(); }
   function tone(f, d, v, type, when) { var o = A.createOscillator(), g = A.createGain(), t = A.currentTime + (when || 0); o.type = type || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .03); }
   G.sfx = function (k) { if (!A || muted) return; if (k === "tap") tone(520, .06, .05, "triangle"); if (k === "yes") { tone(660, .16, .07); tone(990, .24, .06, "sine", .09); } if (k === "no") tone(210, .22, .08, "triangle"); if (k === "beep" && G.beeps) tone(600 + ((G.obs && G.obs.sp) || 95) * 2.6, .09, .035); if (k === "cuff") { for (var i = 0; i < 9; i++) tone(74, .10, .10, "square", i * .12); } if (k === "page") { [0, .16, .32, .8, .96, 1.12].forEach(function (t) { tone(1480, .11, .06, "square", t); }); } if (k === "radio") { tone(1200, .07, .05, "square"); tone(900, .07, .05, "square", .09); } };
+  /* a newborn's cry: short falling wails, each with the two bright bands a small throat makes */
+  G.cry = function (n, soft) {
+    if (!A || muted) return; var t = A.currentTime + .05, L = [.95, .70, 1.05, .60, .85, .75];
+    for (var i = 0; i < (n || 5); i++) {
+      var d = L[i % 6], o = A.createOscillator(), v = A.createOscillator(), vg = A.createGain(), g = A.createGain(), f0 = 430 + (i * 37 % 60); o.type = "sawtooth"; v.frequency.value = 7.5; vg.gain.value = 7 + i * 2 % 5; v.connect(vg); vg.connect(o.frequency);
+      o.frequency.setValueAtTime(f0 * .82, t); o.frequency.linearRampToValueAtTime(f0 * 1.16, t + d * .22); o.frequency.linearRampToValueAtTime(f0 * 1.05, t + d * .65); o.frequency.exponentialRampToValueAtTime(f0 * .70, t + d);
+      var pk = (soft || 1) * .75; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pk, t + .07); g.gain.setValueAtTime(pk, t + d * .6); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      [[1150, 5, 1], [3300, 6, .55], [5200, 6, .18]].forEach(function (b) { var f = A.createBiquadFilter(), q = A.createGain(); f.type = "bandpass"; f.frequency.value = b[0]; f.Q.value = b[1]; q.gain.value = b[2]; o.connect(f); f.connect(q); q.connect(g); });
+      var z = noise(), zf = A.createBiquadFilter(), zg = A.createGain(); zf.type = "bandpass"; zf.frequency.value = 2600; zf.Q.value = .8; zg.gain.setValueAtTime(.0001, t + d); zg.gain.linearRampToValueAtTime((soft || 1) * .09, t + d + .10); zg.gain.linearRampToValueAtTime(.0001, t + d + .24); z.connect(zf); zf.connect(zg); zg.connect(master); z.start(t + d); z.stop(t + d + .26); /* the quick breath in between */
+      g.connect(master); o.start(t); v.start(t); o.stop(t + d + .02); v.stop(t + d + .02); t += d + .27;
+    }
+  };
   function noise() { var b = A.createBuffer(1, A.sampleRate * 3, A.sampleRate), d = b.getChannelData(0), l = 0; for (var i = 0; i < d.length; i++) { l = (l + .035 * (Math.random() * 2 - 1)) / 1.035; d[i] = l * 5; } var s = A.createBufferSource(); s.buffer = b; s.loop = true; return s; }
   G.sfxPlace = function (k) {
     if (!A) return; if (room) { var old = room; old.g.gain.setTargetAtTime(0, A.currentTime, .2); setTimeout(function () { old.n.forEach(function (n) { try { n.stop(); } catch (e) {} }); }, 1200); room = null; } if (!k) return;
