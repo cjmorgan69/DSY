@@ -11,7 +11,7 @@
    module may be left out when a topic has only stations (the hub pages then show it as not made yet) */
 window.DSY_TOPICS = [
   { id:'pregnancy-birth', group:'birth', title:'Pregnancy and birth', protocol:'CPP-059-AO', patient:'Emma, 29: 39 weeks, second baby, needing to push near Elliston',
-    module:'pregnancy-birth', walk:'/modules/pregnancy-birth-ao/', mdt:'pregnancy', custom:'pregnancy-birth-ao', stations:'/stations/pregnancy-birth/', pcr:'emma', slides:'/classroom/pregnancy-birth/' },
+    module:'pregnancy-birth', walk:'/modules/pregnancy-birth-ao/', pov:'/pov/pregnancy-birth/', mdt:'pregnancy', custom:'pregnancy-birth-ao', stations:'/stations/pregnancy-birth/', pcr:'emma', slides:'/classroom/pregnancy-birth/' },
   { id:'newborn-care', group:'birth', title:'Newborn care and resuscitation', protocol:'CPP-012-AO', patient:'Lucy, 31, and her baby: a fast birth south of Arno Bay, and he doesn\'t breathe',
     module:'newborn-care', walk:'/modules/newborn-care-ao/', mdt:'newborn', custom:'newborn-care-ao', stations:'/stations/newborn-care/', pcr:'newborn', slides:'/classroom/newborn-care/' },
   { id:'pph', group:'birth', title:'Postpartum haemorrhage', protocol:'CPP-053-AO', patient:'Megan, 34: a quick fourth birth in Streaky Bay, then the bleeding won\'t stop',

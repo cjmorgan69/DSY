@@ -28,7 +28,8 @@ Not done: AR version.
 
 ## Pregnancy and birth (`/pov/pregnancy-birth/`, Emma, 29, ending A, AO only)
 
-Built 1 Jan 2027, on a branch, not merged. Follows the approved script (`.claude/references/pov-birth-script.md`): cab,
+Built 1 Jan 2027. Live (merged 1 Jan 2027, owner: make both live), linked from the birth module, Emma's walk-through
+(AO) and Learn, and added as a lesson. Follows the approved script (`.claude/references/pov-birth-script.md`): cab,
 farmhouse, lounge, the birth, ambulance, Port Lincoln Hospital, debrief with score. About 12 minutes, 14 scored decisions. Owner approved the
 script, the name Ruby and the voices (29 lines, about 2,100 ElevenLabs credits, one take each).
 
@@ -44,4 +45,4 @@ Not done: endings B and C; AR version.
 Owner's first play (1 Jan 2027): road noise heard in the house, and the ambulance layout was wrong. Fixed for both scenarios:
 the house, yard and ward backgrounds no longer have a low rumble (house: quiet wall clock; yard: crickets; ward: faint air),
 and the ambulance was rebuilt with the patient on the right facing the rear and the player on the left facing forwards.
-The chest pain page on the live site keeps the old sound and layout until this branch is merged.
+Live 1 Jan 2027.

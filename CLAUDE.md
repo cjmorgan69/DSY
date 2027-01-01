@@ -266,7 +266,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `/pov/chest-pain/`, AO only, trial, with recorded voices (see `pov.md`).
   Live (PR #439, merged 1 Jan 2027); linked from the chest pain module, Graham's walk-through (AO) and Learn, and added as a lesson.
   Next: Emma's birth (ending A) in first person; script `.claude/references/pov-birth-script.md` and voices approved (1 Jan 2027).
-  Built at `/pov/pregnancy-birth/`, on a branch, not merged: owner to try it first.
+  Built at `/pov/pregnancy-birth/`: live with the ambulance layout and sound fixes (merged 1 Jan 2027), linked like chest pain, and a
+  lesson. Endings B and C and AR versions not done.
   Emma's walk-through story fixes, and "birthing parent" replaced by Emma / the mother on the birth pages: live (1 Jan 2027).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
