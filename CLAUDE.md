@@ -263,7 +263,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   `/modules/motorcycle-trauma-p/` (Matt, 29, west of Tumby Bay; the only paramedic for the whole job, TB81 AO/AR crew);
   intro video by Mark. Live (PR #434, merged 15 Dec 2026); not yet lessons.
 - Point-of-view chest pain scenario (29 Dec 2026): first-person playable version of Graham's walk-through,
-  `/pov/chest-pain/`, AO only, trial, with recorded voices (see `pov.md`). On a branch, not merged; not linked from any page.
+  `/pov/chest-pain/`, AO only, trial, with recorded voices (see `pov.md`).
+  Live (PR #439, merged 1 Jan 2027); not linked from any page and not a lesson yet.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
