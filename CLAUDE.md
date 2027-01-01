@@ -18,6 +18,7 @@ settings or play files you leave in the container: send files with the file tool
 - `/microlearning/tools/video/` - the narrated intro-video pipeline (`make.sh`, `align.py`, `render.js`, `voice.json`).
 - `/modules/` - walk-through scenarios. 24 are rebuilt (16 converted plus the new refusal, seizures, amputation, overdose, cardiac arrest, not-starting-CPR, children's cardiac arrest, pregnancy and birth, and newborn care ones; 2 Dec 2026) on the microlearning template with facilitator and student
   versions (their `index.html` loads `microlearning/shared/module.js`); the rest are the old standalone style.
+- `/pov/` - trial first-person scenarios (chest pain). Read `pov/README.md`.
 - `/scenarios/` - trial scenario customiser: pick a walk-through and change its local details (names, places, times).
   Templates are in Supabase `public.scenarios`. Read `scenarios/README.md`. 24 templates (every rebuilt walk-through except spinal), all published (6 Dec 2026).
 - `/training/` - the training-session app (Supabase). `/teams/`, `/region/` - team and region pages. A session can
@@ -133,6 +134,7 @@ working in before changing anything there; do not load them all.
 | `ar-course.md` | Ambulance Responder course page, bookings, Day 6 stations and slides |
 | `tools.md` | Obstetric companion, treatment simulator |
 | `paramedic-solo.md` | Paramedic single responder (regional) theme: rules, open questions, suggested order |
+| `pov.md` | Point-of-view (first-person) scenarios under `/pov/` |
 | `vehicle-check.md` | Vehicle check app (`/vehicle-check/`), FRM-384 checklist data, stock-to-order list, Supabase tables |
 
 What exists for each topic (module, walk-through, MDT job, customiser, stations, PCR job, slides) is listed in
@@ -260,6 +262,9 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   Multi-trauma, motorcycle v tree: module `/microlearning/motorcycle-trauma/` and student-only walk-through
   `/modules/motorcycle-trauma-p/` (Matt, 29, west of Tumby Bay; the only paramedic for the whole job, TB81 AO/AR crew);
   intro video by Mark. Live (PR #434, merged 15 Dec 2026); not yet lessons.
+- Point-of-view chest pain scenario (29 Dec 2026): first-person playable version of Graham's walk-through,
+  `/pov/chest-pain/`, AO only, trial, with recorded voices (see `pov.md`).
+  Live (PR #439, merged 1 Jan 2027); not linked from any page and not a lesson yet.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;
