@@ -80,7 +80,7 @@ for (const t of topics) {
   const at = "topic " + t.id + ": ";
   if (t.group && !groups.includes(t.group)) bad("topics", at + "group '" + t.group + "' is not in DSY_GROUPS");
   if (t.module && !exists("microlearning/" + t.module + "/content.js")) bad("topics", at + "module /microlearning/" + t.module + "/ not found");
-  for (const k of ["walk", "stations", "slides"]) if (local(t[k]) && !resolves(target("index.html", t[k]))) bad("topics", at + k + " " + t[k] + " not found");
+  for (const k of ["walk", "pov", "stations", "slides"]) if (local(t[k]) && !resolves(target("index.html", t[k]))) bad("topics", at + k + " " + t[k] + " not found");
   if (t.mdt && !mdtIds.includes(t.mdt)) bad("topics", at + "MDT job '" + t.mdt + "' is not in mdt/jobs.js");
   if (t.pcr && !pcrIds.includes(t.pcr)) bad("topics", at + "PCR job '" + t.pcr + "' is not in tools/pcr/jobs.js");
   if (t.walk) for (const k of ["mdt", "custom", "pcr", "stations"]) if (!t[k]) note("topics", at + "has a walk-through but no " + k);

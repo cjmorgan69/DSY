@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/shared/gate.js?v=20261230b" data-level="student"></script>
+<script src="/shared/gate.js?v=20270101a" data-level="student"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learn on your own - DSY Training</title>
@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../training/theme.css?v=20261230b">
-<link rel="stylesheet" href="../../hub/hub.css?v=20261230b">
+<link rel="stylesheet" href="../../training/theme.css?v=20270101a">
+<link rel="stylesheet" href="../../hub/hub.css?v=20270101a">
 </head>
 <body>
 <main class="wrap">
@@ -28,7 +28,7 @@
   <section class="stack" id="list"></section>
   <p class="small muted">Training resource only. It does not replace the SAAS protocols or advice from the EOC Clinician.</p>
 </main>
-<script src="../topics.js?v=20261230b"></script>
+<script src="../topics.js?v=20270101a"></script>
 <script>
 (function () {
   var KEY = "dsy-hub-progress", done = {};
@@ -42,7 +42,7 @@
       { key: "practise", n: 2, label: "Practise the call", sub: t.walk ? t.patient : "Walk-through coming", href: t.walk ? ".." + "/.." + t.walk + "?mode=student" : null },
       { key: "mdt", n: 3, label: "Drill the MDT", sub: t.mdt ? "Data terminal, dispatch to clear" : "Coming", href: t.mdt ? "../../mdt/#job=" + t.mdt + "&self=1" : null },
       { key: "pcr", n: 4, label: "Write the PCR", sub: t.pcr ? "Patient care record, after the walk-through" : "Coming", href: t.pcr ? "../../tools/pcr/#job=" + t.pcr : null }
-    ];
+    ].concat(t.pov ? [{ key: "pov", n: "+", extra: true, label: "Play it in first person", sub: "Optional, trial, about 10 minutes with sound", href: "../.." + t.pov }] : []);
   }
   function render() {
     list.textContent = "";
@@ -55,7 +55,7 @@
       var grid = el("div", "steps"), mine = 0, avail = 0;
       steps(t).forEach(function (s) {
         var id = t.id + ":" + s.key, a = el("a", "step" + (done[id] ? " done" : "") + (s.href ? "" : " off"));
-        if (s.href) { a.href = s.href; avail++; total++; if (done[id]) { mine++; got++; } }
+        if (s.href) { a.href = s.href; if (!s.extra) { avail++; total++; if (done[id]) { mine++; got++; } } } /* extras do not count towards the total */
         a.appendChild(el("span", "n", done[id] ? "✓" : String(s.n)));
         var txt = el("span"); txt.appendChild(el("b", null, s.label)); txt.appendChild(el("small", null, s.sub)); a.appendChild(txt);
         a.addEventListener("click", function () { done[id] = Date.now(); save(); setTimeout(render, 300); });
