@@ -265,7 +265,7 @@ Development" cards. Raised with the owner and NOT yet decided or done:
 - Point-of-view chest pain scenario (29 Dec 2026): first-person playable version of Graham's walk-through,
   `/pov/chest-pain/`, AO only, trial, with recorded voices (see `pov.md`).
   Live (PR #439, merged 1 Jan 2027); linked from the chest pain module, Graham's walk-through (AO) and Learn, and added as a lesson.
-  Next: Emma's birth (ending A) in first person; draft script `.claude/references/pov-birth-script.md` with the owner to review.
+  Next: Emma's birth (ending A) in first person; draft script `.claude/references/pov-birth-script.md` approved with voices (1 Jan 2027); being built.
   Emma's walk-through story fixes, and "birthing parent" replaced by Emma / the mother on the birth pages: live (1 Jan 2027).
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.

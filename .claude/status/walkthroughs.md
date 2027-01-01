@@ -320,7 +320,7 @@ hours), partner Ben, no known complications.
   Wording (owner, 1 Jan 2027): "birthing parent" is not used on this walk-through, the module or the stations (nor in the
   first-person version): "Emma"/"her" here, "the mother"/"her" on the other two. CPP-059-AO itself says "birthing parent".
   Same change on the old childbirth page, PPH module and walk-through, AR Day 6 stations, obstetric companion and medical
-  conditions slides. "Birth parent" remains once in newborn care (`/modules/newborn-care-ao/`) and in the vehicle check notes.
+  conditions slides. Newborn care and the vehicle check notes too.
 
 ## Newborn care and resuscitation (Lucy, 31, and her baby, south of Arno Bay, 2 Dec 2026)
 

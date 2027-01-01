@@ -1,7 +1,7 @@
 # Emma's birth in first person: draft script (ending A)
 
 You play the Clinician (AO1). About 12 minutes. AO version only to start with. Protocol points are from CPP-059-AO,
-CPP-012-AO and CTL-128. **Everything spoken, and anything marked DSY, was written by Claude for the lead instructor to review.**
+CPP-012-AO and CTL-128. **Everything spoken, and anything marked DSY, was written by Claude; the lead instructor approved the script and the recording on 1 Jan 2027.**
 
 Emma is covered by a blanket throughout. The perineal checks and the birth are described in words; the picture stays on
 Emma's face, Ben and your crew partner. The baby is first seen wrapped, on Emma's chest.

@@ -135,7 +135,7 @@ window.VEHICLE_ITEM_INFO = (function () {
     { m: /^Chair Stretcher/, what: "Compact carry chair: a manual-task aid for moving patients.", docs: ["CPPRO-001"], scope: S.kit },
     /* ---------- warmth, newborn, birth ---------- */
     { m: /^Rescue Blankets|^Emergency Blankets/, what: "Space blankets to insulate a hypothermic patient.", docs: ["CPP-019-AO"], scope: S.kit },
-    { m: /^Blankets|Flannelette Blanket/, what: "Blankets to keep the patient warm, and to wrap the birth parent and newborn.", docs: ["CPP-019-AO", "CPP-012-AO", "CPP-063-AO"], scope: S.kit },
+    { m: /^Blankets|Flannelette Blanket/, what: "Blankets to keep the patient warm, and to wrap the mother and newborn.", docs: ["CPP-019-AO", "CPP-012-AO", "CPP-063-AO"], scope: S.kit },
     { m: /^Thermal Heat Hat/, what: "Heat-retaining hat.", docs: [], scope: S.kit, note: "Not named in an AO protocol (newborns get a beanie: CPP-012-AO)." },
     { m: /Mattress Gel Warming/, what: "TransWarmer heat mattress for a cold newborn (36.4 °C or less); line it with a sheet, blanket or towel and remove it above 37.5 °C.", docs: ["CPP-012-AO", "CPPRO-046"], scope: S.kit },
     { m: /Neo-Help/, what: "NeoHelp suit for a newborn under 37 weeks or under 2500 g (under 28 weeks: do not dry first).", docs: ["CPP-012-AO", "CPPRO-046"], scope: S.kit },

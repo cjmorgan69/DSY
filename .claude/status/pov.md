@@ -29,4 +29,4 @@ Not done: AR version.
 ## Pregnancy and birth (Emma, ending A): planned
 
 Owner said yes to a first-person version (1 Jan 2027). Draft script for review: `.claude/references/pov-birth-script.md`.
-No voices until the owner approves the lines. Emma covered throughout, checks and birth in words; endings B and C later.
+Owner approved the script, the name Ruby and the voices (1 Jan 2027). Emma covered throughout, checks and birth in words; endings B and C later.

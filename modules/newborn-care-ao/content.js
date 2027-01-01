@@ -101,7 +101,7 @@ window.MODULE = {
         teaching: ["Seek help early: these cases are infrequent (CPP-012-AO)", "Heat the ambulance on the way (25 degrees for transport)"],
         realJob: "Get the newborn kit out of the bag and onto a towel the moment you walk in.",
         decisions: [{ q: "Which kit goes in with you for a birth?", options: ["Only the maternity kit", "The maternity kit and the newborn resuscitation equipment", "Nothing until you've looked"], answer: 1,
-          why: "If the birth is imminent, contents of the maternity kit should be prepared close to the labouring birth parent, including newborn resuscitation equipment (CPP-059-AO)." }]
+          why: "If the birth is imminent, contents of the maternity kit should be prepared close to the labouring mother, including newborn resuscitation equipment (CPP-059-AO)." }]
       } }
     ] },
 
