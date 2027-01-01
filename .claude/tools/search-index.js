@@ -110,6 +110,7 @@ function build() {
     const links = [];
     if (t.module) links.push(["Module", "/microlearning/" + t.module + "/"]);
     if (t.walk) links.push(["Walk-through", t.walk]);
+    if (t.pov) links.push(["First person", t.pov]);
     if (t.stations) links.push(["Stations", t.stations]);
     if (t.slides) links.push(["Case night", t.slides]);
     if (t.mdt) links.push(["MDT job", "/mdt/#job=" + t.mdt]);

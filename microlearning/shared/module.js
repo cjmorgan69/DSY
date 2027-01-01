@@ -559,6 +559,7 @@
   relCodes.forEach(function (c) { ((window.RELATED || {})[c] || []).forEach(function (r) {
     var home = SCOPE === "ar" ? (M.relatedCodes || [])[0] : P.code; // AR pages list their own AO code first
     if (r.kind === "PCR trainer" && (c !== home || (SCOPE === "ar" && !r.arHref))) return; // one scenario = one PCR job: only the page's own protocol's
+    if (r.aoOnly && (SCOPE === "ar" || c !== P.code)) return; // no AR version, and only on its own protocol's pages
     var here = location.pathname.replace(/index\.html$/, "");
     if (seen[r.href] || here === r.href || here.slice(-r.href.length) === r.href) return; seen[r.href] = 1; rel.push(r); }); });
   if (rel.length) {

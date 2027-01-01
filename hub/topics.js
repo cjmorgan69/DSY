@@ -1,6 +1,7 @@
 /* DSY topic list: one entry per topic, used by the hub pages (/hub/, /hub/learn/, /hub/run/).
    Add a topic here when a module, walk-through or MDT job is made, and it appears on every page.
    module: folder under /microlearning/   walk: walk-through page (add ?mode=student for students)
+   pov: first-person playable version (/pov/), if any; shown on Learn as an optional extra step
    mdt: job id in /mdt/jobs.js   stations: practical skills stations page, if any
    custom: slug in the scenario customiser (/scenarios/), if it can be customised
    pcr: job id in /tools/pcr/jobs.js (PCR trainer: write the patient care record after the walk-through)
@@ -22,7 +23,7 @@ window.DSY_TOPICS = [
   { id:'not-starting-cpr', group:'heart', title:'Not starting CPR', protocol:'CPP-020-AO', patient:'Keith, 79: found unresponsive in bed by his wife, Wudinna',
     module:'not-starting-cpr', walk:'/modules/not-starting-cpr-ao/', mdt:'not-starting-cpr', custom:'not-starting-cpr-ao', stations:'/stations/not-starting-cpr/', pcr:'keith', slides:'/classroom/not-starting-cpr/' },
   { id:'chest-pain', group:'heart', title:'Chest pain', protocol:'CPP-007-AO', patient:'Graham, 62: chest pain not settling with his own GTN',
-    module:'chest-pain', walk:'/modules/chest-pain/', mdt:'chest-pain', custom:'chest-pain-ao', stations:'/stations/chest-pain-acpo/', pcr:'graham', slides:'/classroom/chest-pain/' },
+    module:'chest-pain', walk:'/modules/chest-pain/', pov:'/pov/chest-pain/', mdt:'chest-pain', custom:'chest-pain-ao', stations:'/stations/chest-pain-acpo/', pcr:'graham', slides:'/classroom/chest-pain/' },
   { id:'asthma', group:'heart', title:'Asthma', protocol:'CPP-050-AO', patient:'Karen, 45: more severe asthma at 2 am',
     module:'asthma', walk:'/modules/asthma-ao/', mdt:'asthma', custom:'asthma-ao', stations:'/stations/asthma/', pcr:'karen', slides:'/classroom/asthma/' },
   { id:'anaphylaxis', group:'heart', title:'Anaphylaxis', protocol:'CPP-003-AO', patient:'David, 54: bee sting and an expired EpiPen',
