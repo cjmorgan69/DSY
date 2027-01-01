@@ -70,7 +70,7 @@ window.MODULE = {
       { t: "Skin to skin", text: "If both are well enough: keeps the baby warm and releases oxytocin. Breastfeeding if she wants; no need to force it." }
     ] },
     { scope: "ar", title: "What ARs do (CPP-060-AR)", tone: "good", steps: [
-      { t: "Basic care, keep mother and newborn warm", text: "Reassess blood loss again and again; birthing parent observations." },
+      { t: "Basic care, keep mother and newborn warm", text: "Reassess blood loss again and again; the mother's observations." },
       { t: "Consult the EOC Clinician" },
       { t: "Request clinical support" },
       { t: "Abnormal observations but no external bleeding", text: "Suspect concealed bleeding: consult the EOC Clinician." },
@@ -97,7 +97,7 @@ window.MODULE = {
   tool: {
     check: { q: "Placenta out 15 minutes ago. About 600 mL on the pads, fundus soft, HR 118, radial pulse present, GCS 15. What first?", a: "PPH, most likely Tone. Consult the EOC Clinician, activate clinical support, massage the fundus until it firms (then hands off), check for tears, empty the bladder, transport and notify." },
     title: "PPH checker",
-    intro: "Answer the questions about the birthing parent to see the next steps in CPP-053-AO.",
+    intro: "Answer the questions about the mother to see the next steps in CPP-053-AO.",
     fields: [
       { id: "loss", type: "choice", label: "Blood loss since the birth", options: [
         { value: "small", label: "Under 500 mL and settling" },
@@ -122,7 +122,7 @@ window.MODULE = {
       }
       if (!pph) {
         return { tone: "good", headline: "Not PPH yet: keep watching", why: ["Blood loss under 500 mL and settling"],
-          actions: ["Reassess blood loss and observations again and again", AR ? "Birthing parent observations; consult the EOC Clinician if anything changes" : "Know where the fundus is: firm means minimal palpation, hands off (CPPRO-023)", "Encourage her to empty her bladder", "Skin to skin; keep both warm"] };
+          actions: ["Reassess blood loss and observations again and again", AR ? "The mother's observations; consult the EOC Clinician if anything changes" : "Know where the fundus is: firm means minimal palpation, hands off (CPPRO-023)", "Encourage her to empty her bladder", "Skin to skin; keep both warm"] };
       }
       why.push(v.loss === "big" ? "500 mL or more" : v.loss === "trickle" ? "A continual trickle" : "Abnormal observations without visible blood");
       head = v.loss === "hidden" ? "Suspect PPH with concealed bleeding" : "Primary postpartum haemorrhage";
@@ -284,5 +284,5 @@ window.MODULE.ar.intro = [window.MODULE.intro[0], window.MODULE.intro[1],
   "For an AR crew: consult the EOC Clinician and request clinical support early (CPP-060-AR), keep her lying down and warm, and keep reassessing."];
 window.MODULE.ar.tool = Object.assign({}, window.MODULE.tool, {
   check: { q: "Placenta out 15 minutes ago. About 600 mL on the pads, HR 118, radial pulse present, GCS 15. What first?", a: "PPH. Consult the EOC Clinician and request clinical support (CPP-060-AR), keep her lying down and warm, direct pressure on any bleeding tear, keep reassessing, and transport as advised." },
-  intro: "Answer the questions about the birthing parent to see the next steps for an AR crew (CPP-060-AR)."
+  intro: "Answer the questions about the mother to see the next steps for an AR crew (CPP-060-AR)."
 });

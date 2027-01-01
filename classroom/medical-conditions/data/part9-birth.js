@@ -116,7 +116,7 @@
       {
         type: 'compare',
         title: 'The SAAS maternity kit',
-        left: { head: 'Crew member assisting the birth', points: ['Focus on the birthing parent and the delivery', 'Help them into a comfortable position', 'Monitor blood and fluid loss'] },
+        left: { head: 'Crew member assisting the birth', points: ['Focus on the mother and the delivery', 'Help her into a comfortable position', 'Monitor blood and fluid loss'] },
         right: { head: 'Second crew member', points: ['Focus on the newborn; help with the parent', 'Fetch equipment', 'Talk with the support person and others (other children?)'] },
         callout: { text: 'Safety glasses, gloves and gown from the kit: worn at all times when assisting a birth.' },
         notes: {

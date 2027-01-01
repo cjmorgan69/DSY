@@ -288,7 +288,7 @@ window.MODULE = {
       ["Massage it every few minutes", "Nothing: the birth is over"],
       ["Minimal palpation, hands off; recheck on reassessment", "Blood loss, the observations and the newborn's warmth"],
       ["Push down to empty the uterus", "Only the baby"],
-      ["If the fundus is firm then minimal palpation and hands off (CPPRO-023).", "Birthing parent observations (continually reassess); keep both warm (CPP-060-AR)."],
+      ["If the fundus is firm then minimal palpation and hands off (CPPRO-023).", "Megan's observations (continually reassess); keep both warm (CPP-060-AR)."],
       ["Keep her lying down and warm; the fundus; the labia and perineum; empty the bladder without standing her (CPP-053-AO)", "Keep her lying down and warm; consult the EOC Clinician and request clinical support (CPP-060-AR); direct pressure on any bleeding tear"],
       ["Activate clinical support early and consult the EOC Clinician, who may involve a SAAS Medical Practitioner or the SA Perinatal Advice Line", "Consult the EOC Clinician and request clinical support (CPP-060-AR)"],
       ["Fundal massage until contraction is felt, then hands off, and early clinical support or rapid transport, are the primary treatments", "Early clinical support or rapid transport are the main treatments an AR crew can give"],
