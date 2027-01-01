@@ -7,7 +7,7 @@ CAST={
  'wife':dict(m=dict(gender=0,age=.78,muscle=.4,weight=.62,proportions=.5,height=.42),skin='old_caucasian_female',hair=('toigo_curled_under_bob','silver'),brow='eyebrow010',clothes=['toigo_wool_pants','toigo_fisherman_sweater','shoes04'],body=1024,poses=['clasp','wave']),
  'partner':dict(m=dict(gender=0,age=.52,muscle=.6,weight=.5,proportions=.6,height=.55),skin='middleage_caucasian_female',hair=('ponytail01',None),brow='eyebrow010',clothes=['male_casualsuit01','shoes03'],body=1024,poses=['drive','kneel','stand','hold']),
  'nurse':dict(m=dict(gender=1,age=.5,muscle=.55,weight=.5,proportions=.6,height=.55),skin='young_asian_male',hair=('short04',None),brow='eyebrow001',clothes=['toigo_wool_pants','toigo_basic_tucked_t-shirt','shoes06'],body=1024,poses=['hold','stand'],race='asian'),
- 'emma':dict(m=dict(gender=0,age=.53,muscle=.42,weight=.60,proportions=.6,height=.5),skin='young_caucasian_female',hair=('braid01',None),brow='eyebrow010',clothes=['toigo_harem_pants','joepal_crude_t-shirt_female'],body=1024,poses=['floor','floorbaby','stretcherbaby'],targets={'stomach/stomach-pregnant-incr':.55}),
+ 'emma':dict(m=dict(gender=0,age=.53,muscle=.42,weight=.60,proportions=.6,height=.5),skin='young_caucasian_female',hair=('braid01',None),brow='eyebrow010',clothes=['toigo_harem_pants','joepal_crude_t-shirt_female'],body=1024,poses=['floor','floorbaby','stretcherbaby','stretcherbabyR'],targets={'stomach/stomach-pregnant-incr':.55}),
  'ben':dict(m=dict(gender=1,age=.55,muscle=.6,weight=.55,proportions=.6,height=.58),skin='young_caucasian_male2',hair=('short03',None),brow='eyebrow001',clothes=['male_casualsuit05','shoes05'],body=1024,poses=['comfort','stand','wave','beside']),
  'midwife':dict(m=dict(gender=0,age=.60,muscle=.5,weight=.58,proportions=.5,height=.48),skin='middleage_african_female',hair=('rehmanpolanski_hair_bun_brown',None),brow='eyebrow010',clothes=['toigo_wool_pants','toigo_basic_tucked_t-shirt','shoes06'],body=1024,poses=['hold','stand'],race='african'),
 }
@@ -59,6 +59,9 @@ def build(who):
         for m in list(o.modifiers):
             if m.type!='ARMATURE': o.modifiers.remove(m)
         if not any(m.type=='ARMATURE' for m in o.modifiers): print('NO ARM',o.name)
+    if who=='emma': # shoulder length: longer hair hangs away from her back when she reclines
+        import bmesh
+        o=parts[5]; zc=rig.data.bones['neck_01'].head_local.z-.035; bm=bmesh.new(); bm.from_mesh(o.data); n0=len(bm.verts); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,zc),plane_no=(0,0,1),clear_inner=True); bm.to_mesh(o.data); bm.free(); print('hair trim',o.name,n0,len(o.data.vertices))
     co=lambda o:np.array([v.co[:] for v in o.data.vertices])
     base={o.name:co(o) for o in parts if o['kind'] in('eyebrows','eyelashes','teeth','tongue')}
     res={}

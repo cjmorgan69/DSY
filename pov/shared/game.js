@@ -195,13 +195,19 @@
     }
   };
   function noise() { var b = A.createBuffer(1, A.sampleRate * 3, A.sampleRate), d = b.getChannelData(0), l = 0; for (var i = 0; i < d.length; i++) { l = (l + .035 * (Math.random() * 2 - 1)) / 1.035; d[i] = l * 5; } var s = A.createBufferSource(); s.buffer = b; s.loop = true; return s; }
+  /* a wall clock: two seconds of soft tick, tock */
+  function clockTick() { var r = A.sampleRate, b = A.createBuffer(1, r * 2, r), d = b.getChannelData(0); [0, 1].forEach(function (k) { for (var i = 0; i < r * .03; i++) { var t = i / r; d[k * r + i] = Math.exp(-t * 260) * (Math.sin(t * 6.283 * (k ? 1900 : 2300)) * .6 + (Math.random() - .5) * .5); } }); var s = A.createBufferSource(); s.buffer = b; s.loop = true; return s; }
+  /* Only "road" has any rumble in it. A house, a yard and a ward must not sound like the ambulance moving. */
   G.sfxPlace = function (k) {
-    if (!A) return; if (room) { var old = room; old.g.gain.setTargetAtTime(0, A.currentTime, .2); setTimeout(function () { old.n.forEach(function (n) { try { n.stop(); } catch (e) {} }); }, 1200); room = null; } if (!k) return;
-    var g = A.createGain(), N = []; g.gain.value = 0; g.connect(master); var n = noise(), f = A.createBiquadFilter(); f.type = "lowpass"; n.connect(f); f.connect(g); N.push(n); n.start();
-    if (k === "road") { f.frequency.value = 260; [47, 94, 141].forEach(function (q, i) { var o = A.createOscillator(), v = A.createGain(); o.type = "triangle"; o.frequency.value = q; v.gain.value = [.10, .05, .02][i]; o.connect(v); v.connect(g); o.start(); N.push(o); }); g.gain.setTargetAtTime(.42, A.currentTime, .5); }
-    if (k === "night") { f.frequency.value = 420; var o = A.createOscillator(), v = A.createGain(), l = A.createOscillator(), lg = A.createGain(); o.frequency.value = 4100; v.gain.value = 0; l.type = "square"; l.frequency.value = 13; lg.gain.value = .006; l.connect(lg); lg.connect(v.gain); o.connect(v); v.connect(g); o.start(); l.start(); N.push(o, l); g.gain.setTargetAtTime(.22, A.currentTime, .5); }
-    if (k === "room") { f.frequency.value = 300; g.gain.setTargetAtTime(.06, A.currentTime, .5); } if (k === "ward") { f.frequency.value = 520; g.gain.setTargetAtTime(.10, A.currentTime, .5); }
-    room = { g: g, n: N };
+    if (!A) return; if (room) { var old = room; old.g.gain.cancelScheduledValues(A.currentTime); old.g.gain.setTargetAtTime(0, A.currentTime, .12); setTimeout(function () { old.n.forEach(function (n) { try { n.stop(); } catch (e) {} }); old.g.disconnect(); }, 900); room = null; } if (!k) return;
+    var g = A.createGain(), N = [], level = { road: .42, night: .22, room: .05, ward: .05 }[k] || 0; g.gain.value = 0; g.connect(master);
+    function add(n, to) { n.connect(to || g); n.start(); N.push(n); }
+    function air(type, freq, v) { var f = A.createBiquadFilter(), q = A.createGain(); f.type = type; f.frequency.value = freq; f.Q.value = .5; q.gain.value = v; f.connect(q); q.connect(g); add(noise(), f); }
+    if (k === "road") { air("lowpass", 260, 1); [47, 94, 141].forEach(function (q, i) { var o = A.createOscillator(), v = A.createGain(); o.type = "triangle"; o.frequency.value = q; v.gain.value = [.10, .05, .02][i]; v.connect(g); add(o, v); }); }
+    if (k === "night") { var o = A.createOscillator(), v = A.createGain(), l = A.createOscillator(), lg = A.createGain(); o.frequency.value = 4100; v.gain.value = 0; l.type = "square"; l.frequency.value = 13; lg.gain.value = .006; lg.connect(v.gain); v.connect(g); add(l, lg); add(o, v); }
+    if (k === "room") add(clockTick());
+    if (k === "ward") air("highpass", 1500, .5);
+    g.gain.setTargetAtTime(level, A.currentTime, .4); room = { g: g, n: N };
   };
   function sound() { var b = $("#snd"); b.setAttribute("aria-label", muted ? "Turn sound on" : "Turn sound off"); b.innerHTML = muted ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9.5l5 5M22 9.5l-5 5"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>'; }
 

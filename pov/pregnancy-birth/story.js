@@ -14,7 +14,7 @@
   S.door = { file: "birth", point: "door", pano: "door.jpg", occ: true, people: ["emma", "ben"], sound: "room" };
   S.floor = { file: "birth", point: "floor", pano: "floor.jpg", occ: true, people: ["emma", "ben", "partner"], sound: "room" };
   S.baby = { file: "birth", point: "floor", pano: "baby.jpg", occ: true, people: [{ who: "emma", pose: "floorbaby" }, "ben", "partner"], sound: "room" };
-  S.amb = { file: "mamb", point: "mamb", pano: "amb.jpg", occ: true, people: ["emma"], screens: ["screen"], sound: "road", env: .5 };
+  S.amb = { file: "mamb", point: "mamb", pano: "amb.jpg", occ: true, people: [{ who: "emma", pose: "stretcherbabyR" }], screens: ["screen"], sound: "road", env: .5 };
   S.ward = { file: "mat", point: "mat", pano: "ward.jpg", occ: true, people: ["emma", "midwife", "ben", "partner"], screens: ["screen"], sound: "ward", env: .48 };
 
   function mdt(x, w, h) {
@@ -25,10 +25,10 @@
   }
   var ppl = function (n) { return E.on[n]; };
   /* where the baby's face is, once she is in Emma's arms */
-  function little() { return ppl("emma").at("spine_03", [.05, .10, .21]); }
+  function little() { return ppl("emma").at("spine_03", [E.def === S.amb ? -.05 : .05, .10, .21]); }
   /* Emma in labour: 1 is the height of a contraction, .2 is the rest in between */
   function labour(k) { var e = ppl("emma"); e.want.pain = k; e.want.sweat = .35 + k * .5; e.want.pale = 0; e.rr = k > .5 ? 26 : 20; e.show("baby", false); return e; }
-  function mother() { var e = ppl("emma"); e.want.pain = 0; e.want.smile = .75; e.want.sweat = .35; e.U.sweat.value = .35; e.rr = 18; e.show("baby", true); e.lookAt(little()); return e; }
+  function mother() { var e = ppl("emma"); e.want.pain = 0; e.want.smile = .75; e.want.sweat = .35; e.U.sweat.value = .35; e.rr = 18; e.show(E.def === S.amb ? "babyR" : "baby", true); /* in the ambulance she is turned towards your seat */ e.lookAt(little()); return e; }
   function face(who, fov) { var p = ppl(who), h = p.at("head", [0, .02, 0]); E.focus(h, fov || 44); for (var k in E.on) if (k !== who && E.on[k].target !== null && !(k === "emma" && P.notes.born)) E.on[k].lookAt(h); p.lookAt("you"); if (E.def === S.cab) setTimeout(function () { p.lookAt(null); }, 1700); }
   function wide() { E.relax(); }
   function place(k, t, s) { return P.go(S[k], t, s).then(function () { if (E.screens.screen) E.screens.screen.draw = P.monitor; if (E.screens.mdt) E.screens.mdt.draw = mdt; }); }

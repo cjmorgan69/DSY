@@ -202,7 +202,7 @@
         if (/^skin/.test(n)) { m.roughness = .54; if (m.normalScale) m.normalScale.set(.8, .8); skin(m, U, n === "skin"); }
         if (n === "eye") { m.roughness = .07; o.castShadow = false; eyes(o, U); }
         if (/^(teeth|tongue)/.test(n)) o.castShadow = false;
-        ["cannula", "cuff", "clip", "baby"].forEach(function (k) { if (o.name === k || (o.parent && o.parent.name === k)) { (me.props[k] = me.props[k] || []).push(o); o.visible = false; } });
+        ["cannula", "cuff", "clip", "baby", "babyR"].forEach(function (k) { if (o.name === k || (o.parent && o.parent.name === k)) { (me.props[k] = me.props[k] || []).push(o); o.visible = false; } });
       }
     });
     add.forEach(function (a) { a[0].parent.add(a[1]); });

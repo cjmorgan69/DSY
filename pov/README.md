@@ -31,6 +31,12 @@ the hair and skin choices. Export a person again after any change to `poselib.py
 After rendering only some viewpoints (`pts=`), run the script once with `NOPANO=1` so the meta file has every viewpoint again.
 `play.js` plays the whole scenario in a browser (`node play.js drive right 390 844`).
 
+`ambroom.py` is the back of the ambulance, shared by every scenario. Lead instructor (1 Jan 2027): the patient is on the
+stretcher along the right-hand side, facing the rear; the attendant (the player) sits on the left facing forwards, level with
+the patient's thighs. Keep this layout in every new scenario.
+
+Background sound: only the `road` sound may have engine or road rumble. `node sounds.js pregnancy-birth` measures each place.
+
 ## Credits
 
 Faces: `facemap.py` (called by `human.py`) enlarges the face and paints in pores, lines, stubble and tired eyes. The

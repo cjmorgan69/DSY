@@ -172,11 +172,11 @@ def export_occ(name,ratio=.3):
     v=np.array(Vv,'<f4'); i=np.array(Ii,'<u4'); open(S+'out/occ_%s.bin'%name,'wb').write(np.array([len(v),i.size],'<u4').tobytes()+v.tobytes()+i.tobytes()); print('OCC',name,len(v),len(i))
 def expo(e):
     bpy.context.scene.view_settings.exposure=e; META['exposure']=e
-def stretcher(rig,lean=48,blanket=True,x=0):
+def stretcher(rig,lean=48,blanket=True,x=0,near=0):
     """ambulance stretcher built around a semi-reclined figure facing -Y"""
     p=bone(rig,'pelvis'); z=p.z-.13; ye=mat('styel',(.80,.52,.02),.35,coat=.3); ch=mat('stch',(.55,.57,.6),.25,.9); mt=mat('mattress',(.03,.045,.075),.5,bump=.15,noise=300); wh=mat('sheet',(.82,.84,.86),.85); O=[]
     O.append(cushion((.56,1.30,.09),(p.x,p.y-.62,z-.045),mt,None,.03,.004)); O.append(cushion((.55,1.0,.012),(p.x,p.y-.5,z+.004),wh,None,.005,.004))
-    a=math.radians(lean); u=V((0,math.sin(a),math.cos(a))); n=V((0,-math.cos(a),math.sin(a))); b0=V((p.x,p.y+.12,z-.02))
+    a=math.radians(lean); u=V((0,math.sin(a),math.cos(a))); n=V((0,-math.cos(a),math.sin(a))); b0=V((p.x,p.y+.12,z-.02))+n*near
     O.append(cushion((.56,.09,.84),b0+u*.42-n*.055,mt,(-lean,0,0),.03,.004)); O.append(cushion((.54,.012,.80),b0+u*.42-n*.006,wh,(-lean,0,0),.005,.004))
     O.append(cushion((.44,.11,.28),b0+u*.74+n*.045,wh,(-lean,0,0),.05,.02))
     for k in(-1,1):
