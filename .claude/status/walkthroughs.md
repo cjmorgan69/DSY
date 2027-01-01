@@ -314,6 +314,9 @@ hours), partner Ben, no known complications.
   direction (story), baby needs stimulation. C: frank breech, all-fours, parent effort only. APGARs, EBL, EOC replies DSY.
   "ARs likewise" for no manoeuvres unless directed is DSY. MDT `pregnancy`, PCR `emma`/`emmaAR` (ending A), stations,
   deck (shared builder), customiser `pregnancy-birth-ao` (published). Live (PR #414, merged 2 Dec 2026).
+  Story fixes 1 Jan 2027 (owner approved; on a branch, not merged): B and C babies respond within 10 seconds (CPP-012-AO:
+  do not continue stimulation if apnoeic, white and floppy after 10 seconds); the EOC call stays open on speaker; cord cut
+  0429, obs 0450 and an ending A ISBAR added. Customiser template to be updated in Supabase when it merges.
 
 ## Newborn care and resuscitation (Lucy, 31, and her baby, south of Arno Bay, 2 Dec 2026)
 

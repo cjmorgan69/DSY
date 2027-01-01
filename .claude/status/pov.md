@@ -25,3 +25,8 @@ People polished and voices added 29 Dec 2026 (owner: "Polish the people then go 
 Played on the owner's iPhone, including with the ring switch on silent.
 
 Not done: AR version.
+
+## Pregnancy and birth (Emma, ending A): planned
+
+Owner said yes to a first-person version (1 Jan 2027). Draft script for review: `.claude/references/pov-birth-script.md`.
+No voices until the owner approves the lines. Emma covered throughout, checks and birth in words; endings B and C later.

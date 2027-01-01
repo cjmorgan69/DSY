@@ -1,6 +1,6 @@
 /* Pregnancy and Birth - AO walk-through scenario (Emma, 29, near Elliston), with an Ambulance Responder version
    (?scope=ar) and three endings the facilitator chooses (?ending=a, b or c; without it all three show). Content only: the
-   layout lives in /microlearning/shared/module.js. Built 1 Dec 2026 with the pregnancy and birth module, on SAAS
+   layout lives in /microlearning/shared/module.js. Built 1 Dec 2026 (story fixes 1 Jan 2027) with the pregnancy and birth module, on SAAS
    CPP-059-AO Pregnancy and Birth - AO v1.0 (22 January 2025), CPP-060-AR, CTL-128 Obstetric Aide-memoire v1.0 (the
    reverse side as transcribed in /tools/obstetric/), CTL-065 Pregnancy RDR Chart, CTL-061 APGAR, CPP-012-AO / CPP-035-AR
    Newborn Care. Owner's choices (1 Dec 2026): imminent birth at home near Elliston, booked at Port Lincoln about 2 hours
@@ -129,7 +129,7 @@ window.MODULE = {
       { text: "0414. AO2 calls the EOC Clinician while AO1 stays with Emma and Ben lays out towels by the heater." },
       { box: { title: "The EOC Clinician call (story)", items: [
         "AO2: \"29 year old, 39 weeks plus 2, second baby, no complications, one baby. Waters broke 0330, clear. Contractions every 2 minutes, urge to push. Obs normal on the pregnancy chart. We're 2 hours from Port Lincoln Hospital, where she's booked. Birth looks imminent; we're staying.\"",
-        "The EOC Clinician (story): \"Agreed, stay. Clinical support is a long way off, so I'll stay on the line and I have the Perinatal Advice Line ready. I'm letting MedSTAR Kids know. Call me when the head is born, or straight away if anything isn't normal.\""
+        "The EOC Clinician (story): \"Agreed, stay. Clinical support is a long way off, so stay on the line with me, on speaker. I have the Perinatal Advice Line ready, and I'm letting MedSTAR Kids know. Tell me when the head is born, or straight away if anything isn't normal.\""
       ] } },
       { breakpoint: { title: "Ready for the birth", type: "Practical skill",
         prompts: ["Show your set-up: what's laid out, and where?", "What's ready for the baby?", "Who does what at the birth?", "What about pain relief?"],
@@ -173,7 +173,7 @@ window.MODULE = {
         realJob: "Ben may want to cut the cord. Show him where, between the two clamps furthest from the baby.",
         cards: [{ q: "Where do the cord clamps go?", a: "10, 15 and 20 cm from the newborn. Cut between the 2 clamps furthest from the newborn (CPP-059-AO)." }]
       } },
-      { text: "0446. Emma says she needs to push again. A small gush of blood that stops, and the cord lengthens. The placenta is born with her effort, and goes into the zip-lock bag. Blood loss looks about 250 mL (DSY). The bleeding has stopped.", muted: true },
+      { text: "0429. The cord is clamped in 3 places, and Ben cuts it between the 2 clamps furthest from the baby. 0446. Emma says she needs to push again. A small gush of blood that stops, and the cord lengthens. The placenta is born with her effort, and goes into the zip-lock bag. Blood loss looks about 250 mL (DSY). The bleeding has stopped.", muted: true },
       { breakpoint: { title: "The placenta, and watching for bleeding", type: "Decision making",
         prompts: ["What are the signs the placenta is coming?", "How is it delivered?", "What is too much bleeding?", "What do you check, and how often?"],
         expected: [
@@ -205,7 +205,7 @@ window.MODULE = {
         decisions: [{ q: "60 seconds since the head, no shoulders. May the AO start the manoeuvres?", options: ["Yes, straight away", "Only if directed by an EOC Clinician", "Pull gently instead"], answer: 1,
           why: "CTL-128: AOs must not perform manoeuvres unless directed by an EOC Clinician." }]
       } },
-      { text: "0427:30. AO2 on speaker. The EOC Clinician (story), with the Perinatal Advice Line: \"Suspected shoulder dystocia, I hear you. Start McRoberts now: lay her flat on her back and bring her thighs up to her tummy. Your partner keeps time. Thirty seconds.\"" },
+      { text: "0427:30. AO2 says it to the phone, still on speaker. The EOC Clinician (story), with the Perinatal Advice Line: \"Suspected shoulder dystocia, I hear you. Start McRoberts now: lay her flat on her back and bring her thighs up to her tummy. Your partner keeps time. Thirty seconds.\"" },
       { breakpoint: { title: "Under direction", type: "Practical skill",
         prompts: ["Show McRoberts as CTL-128 describes it.", "The EOC Clinician then directs suprapubic pressure. Who, where and how?", "What next, if nothing changes?", "What do you keep doing the whole time?"],
         expected: [
@@ -229,7 +229,7 @@ window.MODULE = {
         teaching: ["Prepare for newborn resuscitation before every birth, and especially after an emergency", "The newborn care and resuscitation module covers the next steps"],
         realJob: "Rub his back firmly with a warm towel while you open the airway. Talk to him."
       } },
-      { text: "0429:20. After rubbing with a warm towel, he gasps, then cries. Pink by 0431. APGAR 5 at 1 minute, 8 at 5 minutes (DSY). Skin-to-skin on Emma. The EOC Clinician (story): \"Well done. Watch Emma's bleeding closely. MedSTAR Kids will advise on where you head.\"", muted: true }
+      { text: "0429:10. Within 10 seconds of rubbing with a warm towel, he gasps, then cries. Pink by 0431. APGAR 5 at 1 minute, 8 at 5 minutes (DSY). Skin-to-skin on Emma. The EOC Clinician (story): \"Well done. Watch Emma's bleeding closely. MedSTAR Kids will advise on where you head.\"", muted: true }
     ] },
 
     /* ---------- Ending C: breech ---------- */
@@ -248,7 +248,7 @@ window.MODULE = {
         decisions: [{ q: "The breech is visible and you can't get to hospital in time. What position?", options: ["Flat on her back", "All-fours", "Knee-chest"], answer: 1,
           why: "If presenting part of fetus does not resemble a head, suspect breech presentation: immediately encourage the birthing parent into the all-fours position (CPP-059-AO, CTL-128)." }]
       } },
-      { text: "0421. AO2 calls the EOC Clinician. The EOC Clinician (story): \"Suspected breech, birth imminent. All-fours, her effort only, hands off the baby. I've notified MedSTAR Kids and I have the Perinatal Advice Line with me. Have the newborn kit ready, and tell me the time of birth.\"" },
+      { text: "0421. AO2 tells the EOC Clinician, still on speaker. The EOC Clinician (story): \"Suspected breech, birth imminent. All-fours, her effort only, hands off the baby. I've notified MedSTAR Kids and I have the Perinatal Advice Line with me. Have the newborn kit ready, and tell me the time of birth.\"" },
       { text: "0428. With Emma on all-fours, the legs, body and arms are born with her pushes, then the head with the next contraction. A baby girl, floppy, not crying.", muted: true },
       { breakpoint: { title: "After a breech", type: "Decision making",
         prompts: ["What first for the baby?", "When is the cord clamped?", "What about Emma?", "What do you tell the EOC Clinician?"],
@@ -261,10 +261,13 @@ window.MODULE = {
         teaching: ["Every breech birth: prepare for newborn resuscitation before it happens", "Note the times of each part of the birth if you can (DSY)"],
         realJob: "Two of you, two patients. Say out loud who is watching whom."
       } },
-      { text: "0428:30. After a warm rub and a gentle head position, she breathes and cries. APGAR 6 at 1 minute, 9 at 5 minutes (DSY). Skin-to-skin on Emma. The EOC Clinician (story): \"Good work. Keep them both warm. MedSTAR Kids will advise on where you head.\"", muted: true }
+      { text: "0428:10. Within 10 seconds of a warm rub and a gentle head position, she breathes, then cries. APGAR 6 at 1 minute, 9 at 5 minutes (DSY). Skin-to-skin on Emma. The EOC Clinician (story): \"Good work. Keep them both warm. MedSTAR Kids will advise on where you head.\"", muted: true }
     ] },
 
     { title: "Transport and handover", blocks: [
+      { table: { title: "Obs after the birth (DSY)", table: { head: ["", "Emma 0413", "Emma 0450"], rows: [
+        ["Pulse", "96", "92"], ["BP", "118/72", "112/70"], ["RR", "20", "18"], ["SpO2", "99% (room air)", "99% (room air)"], ["GCS", "15", "15"]
+      ] } } },
       { breakpoint: { title: "Moving two patients", type: "Decision making",
         prompts: ["Where to?", "How does Emma travel?", "How is the baby kept warm?", "What goes with them, and what do you hand over?"],
         expected: [
@@ -275,7 +278,14 @@ window.MODULE = {
         ],
         teaching: ["Early notification to the receiving facility, always", "Keep checking Emma's bleeding all the way"],
         realJob: "Two hours is a long drive with a newborn. Plan the warmth before you shut the doors."
-      } }
+      } },
+      { ending: "a", table: { title: "ISBAR: an example for ending A (DSY)", table: { head: ["", "Example"], rows: [
+        ["I", "\"I'm [name], Ambulance Officer from Elliston. This is Emma, 29, and her baby girl.\""],
+        ["S", "\"Born at home at 0427, at 39 weeks and 2 days. Uncomplicated birth. Both are well.\""],
+        ["B", "\"Second baby, booked with you. No problems this pregnancy. Waters broke at 0330, clear. No known allergies.\""],
+        ["A", "\"Emma: pulse 96, now 92. BP 118/72, now 112/70. Blood loss about 250 mL, and the bleeding has stopped. Baby: cried straight away, APGAR 8 at 1 minute and 9 at 5 minutes.\""],
+        ["R", "\"Head at 0426, birth 0427, cord clamped and cut 0429, placenta 0446, here in its bag. Skin-to-skin and warm all the way. EOC Clinician consulted from 0414. Please keep watching her bleeding.\""]
+      ] } } }
     ] },
 
     { title: "Debrief", blocks: [
