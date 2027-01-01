@@ -6,6 +6,7 @@
   var T = window.THREE, D2R = Math.PI / 180;
   var b2t = function (p) { return new T.Vector3(p[0], p[2], -p[1]); };
   var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
+  var dir = function (def) { return def.dir || "scenes/"; }; /* a scene can borrow another scenario's pictures */
   var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -42,19 +43,19 @@
   };
   P.preload = function (def) {
     var me = this, f = def.file; if (!f) return Promise.resolve();
-    var a = [this.json("scenes/meta_" + f + ".json" + (this.opts.tag || "")), this.env("scenes/probe_" + f + ".hdr")];
-    if (def.occ) a.push(this.bin("scenes/occ_" + f + ".bin"));
+    var a = [this.json(dir(def) + "meta_" + f + ".json" + (this.opts.tag || "")), this.env(dir(def) + "probe_" + f + ".hdr")];
+    if (def.occ) a.push(this.bin(dir(def) + "occ_" + f + ".bin"));
     (def.people || []).forEach(function (p) { a.push(me.person(p.who || p)); });
-    var im = new Image(); im.src = this.opts.base + "scenes/" + def.pano;
+    var im = new Image(); im.src = this.opts.base + dir(def) + def.pano;
     return Promise.all(a);
   };
 
   /* ---------- places ---------- */
   P.go = function (def) {
     var me = this;
-    return this.json("scenes/meta_" + def.file + ".json" + (this.opts.tag || "")).then(function (m) {
-      return Promise.all([m, me.tex("scenes/" + def.pano), me.env("scenes/probe_" + def.file + ".hdr"), def.occ ? me.bin("scenes/occ_" + def.file + ".bin") : null,
-        Promise.all((def.people || []).map(function (p) { return me.person(p.who || p); })), Promise.all((def.glow || []).map(function (g) { return me.tex("scenes/" + g.pano); }))]);
+    return this.json(dir(def) + "meta_" + def.file + ".json" + (this.opts.tag || "")).then(function (m) {
+      return Promise.all([m, me.tex(dir(def) + def.pano), me.env(dir(def) + "probe_" + def.file + ".hdr"), def.occ ? me.bin(dir(def) + "occ_" + def.file + ".bin") : null,
+        Promise.all((def.people || []).map(function (p) { return me.person(p.who || p); })), Promise.all((def.glow || []).map(function (g) { return me.tex(dir(def) + "" + g.pano); }))]);
     }).then(function (r) { me._build(def, r[0], r[1], r[2], r[3], r[4], r[5]); });
   };
   P._patch = function (pt, tex, extra) {
@@ -182,7 +183,7 @@
     for (i = 0; i < n; i++) { x = p.getX(i) - c.x; y = p.getY(i) - cy; z = p.getZ(i) - c.z; if (y < 0) y *= .25; l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l; s = N.getX(i) * x + N.getY(i) * y + N.getZ(i) * z < 0 ? -1 : 1; A[i * 3] = x * .62 + N.getX(i) * s * .5; A[i * 3 + 1] = y * .62 + N.getY(i) * s * .5; A[i * 3 + 2] = z * .62 + N.getZ(i) * s * .5; }
     g.setAttribute("normal", new T.BufferAttribute(A, 3)); g.normalizeNormals();
     var m = o.material, fix = function (q) { q.onBeforeCompile = function (s) { s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;float faceDirection=1.;").replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\nmaterial.specularF90=.18;"); }; q.customProgramCacheKey = function () { return "hair"; }; };
-    m.normalMap = null; m.side = T.DoubleSide; m.roughness = .66; m.envMapIntensity = .8; m.transparent = false; m.alphaTest = /ponytail/.test(m.name) ? .35 : .8; fix(m);
+    m.normalMap = null; m.side = T.DoubleSide; m.roughness = .66; m.envMapIntensity = .8; m.transparent = false; m.alphaTest = /ponytail|short01/.test(m.name) ? .35 : .8; fix(m);
     /* second, see-through pass for the wispy edge */
     var f = o.clone(); f.material = m.clone(); f.material.transparent = true; f.material.alphaTest = .02; f.material.depthWrite = false; f.material.depthFunc = T.LessDepth; fix(f.material); f.renderOrder = 3; f.castShadow = false; f.frustumCulled = false; if (o.isSkinnedMesh) f.bind(o.skeleton, o.bindMatrix); return f;
   }
@@ -201,7 +202,7 @@
         if (/^skin/.test(n)) { m.roughness = .54; if (m.normalScale) m.normalScale.set(.8, .8); skin(m, U, n === "skin"); }
         if (n === "eye") { m.roughness = .07; o.castShadow = false; eyes(o, U); }
         if (/^(teeth|tongue)/.test(n)) o.castShadow = false;
-        ["cannula", "cuff", "clip"].forEach(function (k) { if (o.name === k || (o.parent && o.parent.name === k)) { (me.props[k] = me.props[k] || []).push(o); o.visible = false; } });
+        ["cannula", "cuff", "clip", "baby", "babyR"].forEach(function (k) { if (o.name === k || (o.parent && o.parent.name === k)) { (me.props[k] = me.props[k] || []).push(o); o.visible = false; } });
       }
     });
     add.forEach(function (a) { a[0].parent.add(a[1]); });
@@ -230,13 +231,13 @@
     var s = .035 * lift; this.turn("clavicle_l", qa.setFromAxisAngle(AZ, s)); this.turn("clavicle_r", qa.setFromAxisAngle(AZ, -s));
     /* small shifts of weight, and Graham's hand working at his chest */
     var k0 = calm ? 0 : 1, sw = Math.sin(t * .43) * .6 + Math.sin(t * .29 + 1.7) * .4, pn = this.m.pain, wn = this.wince;
-    this.turn("spine_01", qa.setFromAxisAngle(AZ, k0 * sw * (/recliner|stretcher/.test(this.poseName) ? .010 : .014)));
+    this.turn("spine_01", qa.setFromAxisAngle(AZ, k0 * sw * (/recliner|stretcher|floor/.test(this.poseName) ? .010 : .014)));
     if (this.poseName === "recliner") { this.turn("upperarm_r", qa.setFromAxisAngle(AZ, k0 * (Math.sin(t * 1.7) * .012 * pn))); this.turn("hand_r", qa.setFromAxisAngle(AZ, k0 * (Math.sin(t * 1.7 + .6) * .05 * pn + wn * .03))); this.turn("lowerarm_l", qa.setFromAxisAngle(AX, k0 * Math.sin(t * .6) * .02 * pn)); }
     /* head follows the person being spoken to */
     var gy = 0, gp = 0;
     if (this.target) {
       var tg = this.target === "you" ? this.eye : this.target; this.bones.head.getWorldPosition(va); vb.copy(tg).sub(va).applyQuaternion(qa.copy(this.obj.quaternion).invert());
-      gy = clamp(Math.atan2(vb.x, vb.z), -1.15, 1.15) * .86; gp = clamp(-Math.atan2(vb.y - .1, Math.hypot(vb.x, vb.z)), -.5, .55) * .6; if (/recliner|stretcher/.test(this.poseName)) gp += this.poseName === "stretcher" ? .16 : .02;
+      gy = clamp(Math.atan2(vb.x, vb.z), -1.15, 1.15) * .86; gp = clamp(-Math.atan2(vb.y - .1, Math.hypot(vb.x, vb.z)), -.5, .55) * .6; if (/recliner|stretcher|floor/.test(this.poseName)) gp += this.poseName === "recliner" ? .02 : .16;
     }
     gy += Math.sin(t * .37) * .025 + Math.sin(t * .91) * .012; gp += Math.sin(t * .53) * .014 + wn * .10; gy += wn * .05; if (this.talkT > 0) { gp += Math.sin(t * 5.1) * .016; gy += Math.sin(t * 3.3) * .02; }
     var k = 1 - Math.exp(-dt * 3.2); this.gaze.y += (gy - this.gaze.y) * k; this.gaze.p += (gp - this.gaze.p) * k;

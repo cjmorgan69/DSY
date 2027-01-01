@@ -48,6 +48,8 @@ if who!='hands':
         bm.to_mesh(c.data); bm.free(); c.data.materials.clear(); c.data.materials.append(mk('cuff',(.045,.10,.22),.85)); sol=c.modifiers.new('s','SOLIDIFY'); sol.thickness=.009; sol.offset=-1; c.modifiers.move(len(c.modifiers)-1,0); print('cuff verts',len(c.data.vertices))
         # SpO2 clip
         b1=rig.data.bones['index_03_l']; me=bpy.data.meshes.new('clip'); bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); bmesh.ops.scale(bm,vec=(.020,.040,.021),verts=bm.verts); bmesh.ops.bevel(bm,geom=bm.edges[:],offset=.005,segments=3,affect='EDGES'); bm.to_mesh(me); bm.free(); o=bpy.data.objects.new('clip',me); bpy.context.scene.collection.objects.link(o); me.materials.append(mk('clip',(.55,.62,.68),.4)); me.transform(b1.matrix_local@M.Translation((0,b1.length*.55,0))); skin(o,rig,'index_03_l')
+    if who=='emma':
+        import addbaby; addbaby.add(rig); addbaby.add(rig,-1,'babyR')
     for o in bpy.data.objects:
         if o.type=='MESH' and o.name.endswith('teeth_base'):
             pass

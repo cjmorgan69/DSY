@@ -126,6 +126,7 @@ def monitor(loc,rotz=0,tilt=-12,scr='screen'):
     m=q.matrix_world; META.setdefault('screens',{})[scr]=dict(c=list(m.translation),x=list((m.to_3x3()@V((1,0,0)))),z=list((m.to_3x3()@V((0,0,1)))),w=.252,h=.166); return r
 def point(name,loc,to,lon=80,lat=(-50,38),fov=62): META['points'][name]=dict(pos=list(loc),to=list(to),lon=lon,lat=list(lat),fov=fov)
 def render(name,W=1024,spp=24,probe=None,ref=False,alpha=False,crop=None):
+    if os.environ.get('NOPANO'): META['points'][name].update((lambda d:dict(yaw=math.atan2(-d.x,d.y),pitch=math.atan2(d.z,math.hypot(d.x,d.y))))(V(META['points'][name]['to'])-V(META['points'][name]['pos']))); return
     s=bpy.context.scene; p=META['points'][name]; c=bpy.data.cameras.new('c'); o=link(bpy.data.objects.new('cam',c)); s.camera=o
     o.location=p['pos']; d=V(p['to'])-V(p['pos']); yaw=math.atan2(-d.x,d.y); o.rotation_euler=(math.pi/2,0,yaw); p['yaw']=yaw; p['pitch']=math.atan2(d.z,math.hypot(d.x,d.y))
     c.type='PANO'; c.panorama_type='EQUIRECTANGULAR'; c.longitude_min=-math.radians(p['lon']); c.longitude_max=math.radians(p['lon']); c.latitude_min=math.radians(p['lat'][0]); c.latitude_max=math.radians(p['lat'][1])
@@ -140,6 +141,7 @@ def render(name,W=1024,spp=24,probe=None,ref=False,alpha=False,crop=None):
             if q.get('person'): q.visible_camera=False
 def probe(name,loc,W=128,spp=128):
     """linear HDR light probe at a figure's position, without people and without the exported key lights"""
+    if os.environ.get('NOPANO'): return
     s=bpy.context.scene; c=bpy.data.cameras.new('p'); o=link(bpy.data.objects.new('pcam',c)); s.camera=o; o.location=loc; o.rotation_euler=(math.pi/2,0,0); c.type='PANO'; c.panorama_type='EQUIRECTANGULAR'; c.longitude_min=-math.pi; c.longitude_max=math.pi; c.latitude_min=-math.pi/2; c.latitude_max=math.pi/2
     s.render.resolution_x=W; s.render.resolution_y=W//2; s.cycles.samples=spp; s.render.film_transparent=False; sv=[]
     for q in bpy.data.objects:
@@ -163,18 +165,18 @@ def export_occ(name,ratio=.3):
     for o in OCC:
         me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); t=bpy.data.objects.new('t',me); link(t); t.matrix_world=o.matrix_world.copy(); me.calc_loop_triangles()
         if len(me.loop_triangles)>700:
-            d=t.modifiers.new('d','DECIMATE'); d.ratio=max(ratio,700/len(me.loop_triangles)) if len(me.loop_triangles)<6000 else 2000/len(me.loop_triangles)
+            d=t.modifiers.new('d','DECIMATE'); d.ratio=max(ratio,700/len(me.loop_triangles)) if len(me.loop_triangles)<6000 else (9000 if o.name.startswith('blanket') else 2000)/len(me.loop_triangles)
             bpy.context.view_layer.update(); dg2=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(t.evaluated_get(dg2)); me.calc_loop_triangles()
         mw=t.matrix_world; v=[mw@x.co for x in me.vertices]; Vv+= [(p.x,p.z,-p.y) for p in v]; Ii+=[tuple(i+n for i in f.vertices) for f in me.loop_triangles]; n+=len(v); bpy.data.objects.remove(t)
         dg=bpy.context.evaluated_depsgraph_get()
     v=np.array(Vv,'<f4'); i=np.array(Ii,'<u4'); open(S+'out/occ_%s.bin'%name,'wb').write(np.array([len(v),i.size],'<u4').tobytes()+v.tobytes()+i.tobytes()); print('OCC',name,len(v),len(i))
 def expo(e):
     bpy.context.scene.view_settings.exposure=e; META['exposure']=e
-def stretcher(rig,lean=48,blanket=True,x=0):
+def stretcher(rig,lean=48,blanket=True,x=0,near=0):
     """ambulance stretcher built around a semi-reclined figure facing -Y"""
     p=bone(rig,'pelvis'); z=p.z-.13; ye=mat('styel',(.80,.52,.02),.35,coat=.3); ch=mat('stch',(.55,.57,.6),.25,.9); mt=mat('mattress',(.03,.045,.075),.5,bump=.15,noise=300); wh=mat('sheet',(.82,.84,.86),.85); O=[]
     O.append(cushion((.56,1.30,.09),(p.x,p.y-.62,z-.045),mt,None,.03,.004)); O.append(cushion((.55,1.0,.012),(p.x,p.y-.5,z+.004),wh,None,.005,.004))
-    a=math.radians(lean); u=V((0,math.sin(a),math.cos(a))); n=V((0,-math.cos(a),math.sin(a))); b0=V((p.x,p.y+.12,z-.02))
+    a=math.radians(lean); u=V((0,math.sin(a),math.cos(a))); n=V((0,-math.cos(a),math.sin(a))); b0=V((p.x,p.y+.12,z-.02))+n*near
     O.append(cushion((.56,.09,.84),b0+u*.42-n*.055,mt,(-lean,0,0),.03,.004)); O.append(cushion((.54,.012,.80),b0+u*.42-n*.006,wh,(-lean,0,0),.005,.004))
     O.append(cushion((.44,.11,.28),b0+u*.74+n*.045,wh,(-lean,0,0),.05,.02))
     for k in(-1,1):
@@ -187,9 +189,10 @@ def stretcher(rig,lean=48,blanket=True,x=0):
         import numpy as np
         bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); T=[]
         for o in rig.children_recursive:
-            if o.type=='MESH' and ('body' in o.name or 'suit' in o.name or 'shoes' in o.name):
-                e=o.evaluated_get(dg); me=e.to_mesh(); T.append(BVHTree.FromPolygons([o.matrix_world@v.co for v in me.vertices],[q.vertices[:] for q in me.polygons])); e.to_mesh_clear()
-        nx,ny=44,72; xs=np.linspace(-.40,.40,nx); ys=np.linspace(p.y-.12,p.y-1.30,ny); Z=np.zeros((ny,nx))
+            if o.type=='MESH' and any(k in o.name for k in('body','suit','shoes','pants')):
+                cut=p.y-.35 if 'emma_body' in o.name else 99
+                e=o.evaluated_get(dg); me=e.to_mesh(); T.append(BVHTree.FromPolygons([o.matrix_world@v.co for v in me.vertices],[q.vertices[:] for q in me.polygons if (o.matrix_world@q.center).y<cut])); e.to_mesh_clear()
+        nx,ny=44,72; xs=np.linspace(-.40,.40,nx); ys=np.linspace(p.y+(.06 if rig.name.startswith('emma') else -.12),p.y-1.30,ny); Z=np.zeros((ny,nx))
         for j,yy in enumerate(ys):
             for i,xx in enumerate(xs):
                 h=z+.012 if abs(xx)<.29 else z-.02-(abs(xx)-.29)*1.6
