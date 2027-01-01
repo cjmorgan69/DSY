@@ -317,6 +317,8 @@ hours), partner Ben, no known complications.
   Story fixes 1 Jan 2027 (owner approved; on a branch, not merged): B and C babies respond within 10 seconds (CPP-012-AO:
   do not continue stimulation if apnoeic, white and floppy after 10 seconds); the EOC call stays open on speaker; cord cut
   0429, obs 0450 and an ending A ISBAR added. Customiser template to be updated in Supabase when it merges.
+  Wording (owner, 1 Jan 2027): "birthing parent" is not used on this walk-through, the module or the stations (nor in the
+  first-person version): "Emma"/"her" here, "the mother"/"her" on the other two. CPP-059-AO itself says "birthing parent".
 
 ## Newborn care and resuscitation (Lucy, 31, and her baby, south of Arno Bay, 2 Dec 2026)
 

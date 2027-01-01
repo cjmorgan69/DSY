@@ -32,7 +32,7 @@ window.MODULE = {
       { box: { title: "Learning objectives", items: [
         "Take a focused obstetric history and decide whether birth is imminent (CTL-128)",
         "Consult the EOC Clinician, request clinical support, and set up the maternity kit and newborn resuscitation equipment",
-        "Support a hands-off, birthing parent-centred birth: privacy, consent, their position, perineal guarding, the timing of the head",
+        "Support a hands-off birth centred on Emma: privacy, consent, her position, perineal guarding, the timing of the head",
         "Give post-delivery care: skin-to-skin, warmth, delayed cord clamping, the newborn's first minutes and APGAR",
         "Recognise shoulder dystocia or breech and follow CTL-128 and the EOC Clinician (the ending the facilitator chooses)",
         "Watch for postpartum haemorrhage, and transport both patients warm, with notification"
@@ -155,7 +155,7 @@ window.MODULE = {
           "Note the time of the head (0426); wait for the next contraction; encourage active pushing. The shoulders should come with it, or within 60 seconds",
           "Pull on the head or body. Support the birth of the rest of the body (CPP-059-AO)"
         ],
-        teaching: ["Restitution: once the head is born, the baby turns to face one of the birthing parent's thighs (CPP-059-AO definitions)", "Call the times out loud so AO2 can write them"],
+        teaching: ["Restitution: once the head is born, the baby turns to face one of Emma's thighs (CPP-059-AO definitions)", "Call the times out loud so AO2 can write them"],
         realJob: "'Little breaths, Emma, pant, pant, pant.' Then quiet. Let her body do it.",
         decisions: [{ q: "The head is born. The shoulders haven't come yet. What now?", options: ["Pull gently to help", "Note the time and wait for the next contraction", "Ask her to stop pushing for 5 minutes"], answer: 1,
           why: "Note time of birth of fetal head, then wait for next contraction. Shoulders should be born with the next contraction or within < 60 seconds (CPP-059-AO)." }]
@@ -178,14 +178,14 @@ window.MODULE = {
         prompts: ["What are the signs the placenta is coming?", "How is it delivered?", "What is too much bleeding?", "What do you check, and how often?"],
         expected: [
           "An urge to bear down; a trickle or gush of blood that stops; a full feeling in the vagina; the cord lengthening; the placenta visible (CTL-128)",
-          "Birthing parent effort and gravity only; usually within 60 minutes. Encourage her to void her bladder. Bag the placenta for the hospital (CPP-059-AO)",
+          "Emma's effort and gravity only; usually within 60 minutes. Encourage her to void her bladder. Bag the placenta for the hospital (CPP-059-AO)",
           "More than 500 mL, a continual trickle, or abnormal obs without external blood: postpartum haemorrhage, CPP-053-AO (CTL-128)",
           "Visual checks for bleeding and regular obs on the pregnancy RDR chart, all the way to hospital (CPP-059-AO)"
         ],
         teaching: ["Even after an uncomplicated birth, risks remain: a continual flow or trickle of blood is of concern", "Signs of shock (faster breathing, faster heart rate, low BP) mean a thorough assessment and escalation"],
         realJob: "Weigh up the pads by eye and say it out loud: 'About a cupful so far.' The next person to look will thank you.",
         decisions: [{ q: "The placenta hasn't come at 10 minutes. What do you do?", options: ["Pull gently on the cord", "Wait: effort and gravity only, usually within 60 minutes", "Press hard on the abdomen"], answer: 1,
-          why: "Await spontaneous expulsion of the placenta by birthing parent effort and gravity only; placenta is usually birthed within 60 minutes post-delivery of the baby (CPP-059-AO)." }]
+          why: "Await spontaneous expulsion of the placenta by Emma's effort and gravity only; placenta is usually birthed within 60 minutes post-delivery of the baby (CPP-059-AO)." }]
       } }
     ] },
 
@@ -210,7 +210,7 @@ window.MODULE = {
         prompts: ["Show McRoberts as CTL-128 describes it.", "The EOC Clinician then directs suprapubic pressure. Who, where and how?", "What next, if nothing changes?", "What do you keep doing the whole time?"],
         expected: [
           "Patient flat on her back, thighs to abdomen (knees to nipples): Ben and AO2 each hold a leg (CTL-128)",
-          "The second clinician, on the side of the birthing parent facing the back of the baby's head: sustained pressure with two hands just above the pubic bone (CTL-128)",
+          "The second clinician, on Emma's side facing the back of the baby's head: sustained pressure with two hands just above the pubic bone (CTL-128)",
           "Add a slow, gentle 'CPR type' rocking motion; then the all-fours manoeuvre, always supporting the baby's head when changing position (CTL-128), as the EOC Clinician directs",
           "Time each step in 30-second blocks, out loud; discourage pushing between manoeuvres; never pull on the head; prepare for newborn resuscitation"
         ],
@@ -241,12 +241,12 @@ window.MODULE = {
           "The presenting part doesn't resemble a head: suspect breech. Immediately encourage the all-fours position (CPP-059-AO)",
           "Yes: the breech is externally visible. Request URGENT clinical support and notify MedSTAR Kids (CTL-128)",
           "Not footling. Two hours from hospital with the birth already happening: no. So the all-fours position, consult the EOC Clinician (CTL-128)",
-          "Birthing parent effort only once the breech is visible; anticipate newborn resuscitation and postpartum haemorrhage if labour is prolonged (CTL-128). Hands off the baby (DSY)"
+          "Emma's effort only once the breech is visible; anticipate newborn resuscitation and postpartum haemorrhage if labour is prolonged (CTL-128). Hands off the baby (DSY)"
         ],
         teaching: ["If birth were not imminent: minimise scene time, rapid transport, semi-recumbent, monitor progress, encourage panting, not pushing (CTL-128)", "Footling breech: extricate and rapidly transport, consult (CTL-128)"],
         realJob: "Hands off the breech is the hardest part. Keep your hands ready, but still.",
         decisions: [{ q: "The breech is visible and you can't get to hospital in time. What position?", options: ["Flat on her back", "All-fours", "Knee-chest"], answer: 1,
-          why: "If presenting part of fetus does not resemble a head, suspect breech presentation: immediately encourage the birthing parent into the all-fours position (CPP-059-AO, CTL-128)." }]
+          why: "If presenting part of fetus does not resemble a head, suspect breech presentation: immediately encourage Emma into the all-fours position (CPP-059-AO, CTL-128)." }]
       } },
       { text: "0421. AO2 tells the EOC Clinician, still on speaker. The EOC Clinician (story): \"Suspected breech, birth imminent. All-fours, her effort only, hands off the baby. I've notified MedSTAR Kids and I have the Perinatal Advice Line with me. Have the newborn kit ready, and tell me the time of birth.\"" },
       { text: "0428. With Emma on all-fours, the legs, body and arms are born with her pushes, then the head with the next contraction. A baby girl, floppy, not crying.", muted: true },
