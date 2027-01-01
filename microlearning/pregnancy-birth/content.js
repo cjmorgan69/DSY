@@ -36,8 +36,8 @@ window.MODULE = {
   video: { src: "intro.mp4", poster: "intro-poster.jpg", title: "Pregnancy and birth: what AOs need to know" },
 
   intro: [
-    "Hands off: give the birthing parent the minimum intervention that is compatible with optimal safety, and encourage them to follow their own instincts and push accordingly (CPP-059-AO).",
-    "A birthing parent-centred approach underpins all care. Create dignity and privacy, and gain voluntary consent before any physical assessment or intervention.",
+    "Hands off: give the mother the minimum intervention that is compatible with optimal safety, and encourage her to follow her own instincts and push accordingly (CPP-059-AO).",
+    "A mother-centred approach underpins all care. Create dignity and privacy, and gain voluntary consent before any physical assessment or intervention.",
     "Even after an uncomplicated birth, risks remain. Stay vigilant for postpartum haemorrhage, and keep the newborn warm."
   ],
 
@@ -60,7 +60,7 @@ window.MODULE = {
       { t: "Not imminent?", text: "Prioritise transport and notification. Imminent: remain on scene." }
     ] },
     { title: "The birth (second stage)", check: { q: "The head is born. The shoulders haven't come yet. What do you do?", a: "Note the time of the head, then wait for the next contraction. The shoulders should be born with it, or within 60 seconds." }, steps: [
-      { t: "Their chosen position", text: "Encourage the birthing parent into the birth position they choose, where appropriate." },
+      { t: "Her chosen position", text: "Encourage the mother into the birth position she chooses, where appropriate." },
       { t: "Perineal guarding", text: "A warm (or dry) combine on the perineum once crowning starts; replace it as needed to keep it warm." },
       { t: "As the head crowns", text: "Consider gentle pressure with the flat tips of at least two fingers on top of the head. Under 37 weeks: no pressure at any stage. Encourage panting." },
       { t: "Note the time of the head", text: "Then wait for the next contraction. Encourage active pushing." },
@@ -75,32 +75,32 @@ window.MODULE = {
       "Under 37 weeks, or known complications: consult, request clinical support and activate MedSTAR Kids, prepare for newborn resuscitation"
     ] },
     { scope: "ao", title: "After the birth (third stage)", tone: "good", items: [
-      "Skin-to-skin (remove wet clothing); keep the birthing parent and newborn warm",
+      "Skin-to-skin (remove wet clothing); keep the mother and newborn warm",
       "Newborn care as per CPP-012-AO: dry, warm, APGAR at 1 and 5 minutes",
       "Delay cord cutting more than 1 minute; clamp in 3 places (10, 15 and 20 cm from the newborn); cut between the 2 clamps furthest from the newborn",
-      "Visual perineal assessment; reassess the birthing parent's observations",
-      "Placenta: birthing parent effort and gravity only, usually within 60 minutes. Encourage them to void their bladder. Bag the placenta for the hospital",
+      "Visual perineal assessment; reassess the mother's observations",
+      "Placenta: the mother's effort and gravity only, usually within 60 minutes. Encourage her to void her bladder. Bag the placenta for the hospital",
       "More than 500 mL, a continual trickle, or abnormal obs: postpartum haemorrhage (CPP-053-AO)"
     ] },
     { scope: "ar", title: "After the birth (third stage)", tone: "good", items: [
-      "Skin-to-skin (remove wet clothing); keep the birthing parent and newborn warm",
+      "Skin-to-skin (remove wet clothing); keep the mother and newborn warm",
       "Newborn care as per CPP-035-AR: dry, warm, APGAR at 1 and 5 minutes",
       "Delay cord cutting more than 1 minute; clamp in 3 places (10, 15 and 20 cm from the newborn); cut between the 2 clamps furthest from the newborn",
-      "Visual perineal assessment; reassess the birthing parent's observations",
-      "Placenta: birthing parent effort and gravity only, usually within 60 minutes. Encourage them to void their bladder. Bag the placenta for the hospital",
+      "Visual perineal assessment; reassess the mother's observations",
+      "Placenta: the mother's effort and gravity only, usually within 60 minutes. Encourage her to void her bladder. Bag the placenta for the hospital",
       "Postpartum haemorrhage, or abnormal obs with no external bleeding: consult the EOC Clinician and request clinical support (CPP-060-AR)"
     ] },
     { scope: "ao", title: "Transport", items: [
       "From 28 weeks, or in labour: semi-recumbent or left lateral (more than 30 degrees), never flat on the back",
       "To the booked birthing hospital where possible (discuss with the EOC Clinician if it's a long way)",
       "Unstable patients in labour who need urgent medical help: the geographically closest emergency department",
-      "Transport the birthing parent and newborn, warm, with the placenta and any blood-stained items. Early notification, always"
+      "Transport the mother and newborn, warm, with the placenta and any blood-stained items. Early notification, always"
     ] },
     { scope: "ar", title: "Transport", items: [
       "From 28 weeks, or in labour: semi-recumbent or left lateral (more than 30 degrees), never flat on the back",
       "Consult the EOC Clinician for transport options (CPP-060-AR): the booked birthing hospital where possible",
       "Unstable patients in labour who need urgent medical help: the geographically closest emergency department",
-      "Transport the birthing parent and newborn, warm, with the placenta and any blood-stained items. Early notification, always"
+      "Transport the mother and newborn, warm, with the placenta and any blood-stained items. Early notification, always"
     ] }
   ],
 
@@ -131,7 +131,7 @@ window.MODULE = {
       }
       if (v.part === "notHead") {
         return { tone: "no", headline: "Suspect breech presentation", why: ["The presenting part doesn't look like a head"], alerts: alerts,
-          actions: ["Immediately encourage the all-fours position", "Refer to CTL-128 and follow advice via the EOC Clinician", "Request urgent clinical support and notify MedSTAR Kids", "Birthing parent effort only; anticipate newborn resuscitation"] };
+          actions: ["Immediately encourage the all-fours position", "Refer to CTL-128 and follow advice via the EOC Clinician", "Request urgent clinical support and notify MedSTAR Kids", "The mother's effort only; anticipate newborn resuscitation"] };
       }
       if (v.shoulders) {
         return { tone: "no", headline: "Suspect shoulder dystocia", why: ["Shoulders not born within 60 seconds of the head"], alerts: alerts,
@@ -141,7 +141,7 @@ window.MODULE = {
         why.push("The baby is born");
         acts.push("Note the time of birth; skin-to-skin; keep both warm", "Newborn care (" + (AR ? "CPP-035-AR" : "CPP-012-AO") + "): dry, warm, APGAR at 1 and 5 minutes",
           "Delay cord cutting more than 1 minute; clamp in 3 places (10, 15, 20 cm), cut between the 2 furthest from the newborn",
-          "Visual perineal assessment and the birthing parent's obs; placenta by their effort and gravity only");
+          "Visual perineal assessment and the mother's obs; placenta by her effort and gravity only");
         if (v.bleed) { alerts.push(AR ? "Possible postpartum haemorrhage: consult the EOC Clinician and request clinical support (CPP-060-AR)." : "Possible postpartum haemorrhage: refer to CPP-053-AO; consult the EOC Clinician and request clinical support."); tone = "no"; head = "Born: now watch for bleeding"; }
         else { tone = "good"; head = "Born: warm, skin-to-skin, wait for the placenta"; }
         acts.push("Transport to the receiving facility with notification" + (AR ? " (consult the EOC Clinician for transport options)" : ""));
@@ -151,7 +151,7 @@ window.MODULE = {
         why.push(v.part === "head" ? "The head is visible: birth is imminent" : "Signs of imminent birth");
         head = "Imminent: stay, set up, be ready";
         acts.push("Remain on scene; consult the EOC Clinician and request clinical support", "Prepare the maternity kit and newborn resuscitation equipment close by; warm the room",
-          "Their chosen position; warm combine on the perineum once crowning starts", "Note the time of the head; shoulders with the next contraction or within 60 seconds; don't pull");
+          "Her chosen position; warm combine on the perineum once crowning starts", "Note the time of the head; shoulders with the next contraction or within 60 seconds; don't pull");
       } else {
         why.push("No signs of imminent birth");
         head = "Not imminent: transport";
@@ -202,8 +202,8 @@ window.MODULE = {
   ],
 
   quiz: [
-    { q: "What does 'hands off' mean in this protocol?", options: ["Don't touch the patient", "The minimum intervention compatible with optimal safety; they follow their own instincts and push", "Wait for the paramedics"], answer: 1,
-      why: "Clinicians should provide the birthing parent with the minimum level of birth intervention that is compatible with optimal safety, and encourage them to follow their own bodily instincts and push accordingly." },
+    { q: "What does 'hands off' mean in this protocol?", options: ["Don't touch the patient", "The minimum intervention compatible with optimal safety; she follows her own instincts and pushes", "Wait for the paramedics"], answer: 1,
+      why: "Clinicians should provide the mother with the minimum level of birth intervention that is compatible with optimal safety, and encourage her to follow her own bodily instincts and push accordingly." },
     { q: "When is on-scene clinical support requested?", options: ["Only if there are complications", "For all imminent and non-imminent deliveries, particularly with risk factors", "Never"], answer: 1,
       why: "On scene clinical support should be requested for all imminent and non-imminent deliveries, particularly if risk factors have been identified." },
     { q: "Which chart do you use for obs from 20 weeks gestation?", options: ["The adult RDR chart", "The Pregnancy RDR chart (CTL-065)", "The paediatric chart"], answer: 1,
@@ -223,13 +223,13 @@ window.MODULE = {
     { q: "May an AO do the shoulder dystocia manoeuvres on their own decision?", options: ["Yes", "No: only if directed by an EOC Clinician", "Only McRoberts"], answer: 1,
       why: "CTL-128: AOs must not perform manoeuvres unless directed by an EOC Clinician." },
     { q: "The presenting part doesn't look like a head. What position?", options: ["Flat on her back", "All-fours", "Knee-chest"], answer: 1,
-      why: "Suspect breech presentation: immediately encourage the birthing parent into the all-fours position; refer to CTL-128 and follow advice via the EOC Clinician." },
+      why: "Suspect breech presentation: immediately encourage the mother into the all-fours position; refer to CTL-128 and follow advice via the EOC Clinician." },
     { q: "You can see the cord. What position?", options: ["All-fours", "Knee-chest, then transport in exaggerated Sims position", "Semi-recumbent"], answer: 1,
       why: "Suspect cord prolapse: immediately encourage knee-chest position; refer to CTL-128; transport in exaggerated Sims position." },
     { q: "When is the cord cut, and where?", options: ["Straight away, anywhere", "After more than 1 minute; clamp at 10, 15 and 20 cm, cut between the 2 furthest from the newborn", "Never by the crew"], answer: 1,
       why: "Where no immediate concerns, delay cord cutting (> 1 min post-delivery); clamp cord in 3 places (10, 15 and 20 cm from the newborn); cut between the 2 clamps furthest away from the newborn." },
-    { q: "How is the placenta delivered?", options: ["Pull gently on the cord", "Birthing parent effort and gravity only", "Push on the abdomen"], answer: 1,
-      why: "Await spontaneous expulsion of the placenta by birthing parent effort and gravity only; it is usually birthed within 60 minutes." },
+    { q: "How is the placenta delivered?", options: ["Pull gently on the cord", "The mother's effort and gravity only", "Push on the abdomen"], answer: 1,
+      why: "Await spontaneous expulsion of the placenta by the mother's effort and gravity only; it is usually birthed within 60 minutes." },
     { scope: "ao", q: "After the birth: a continual trickle of blood. What next?", options: ["Normal: ignore it", "Suspect postpartum haemorrhage: CPP-053-AO, consult, request clinical support", "Pull out the placenta"], answer: 1,
       why: "A continual flow or trickle of blood from the vagina is of concern (CPP-059-AO). CTL-128: > 500 mL blood loss, a continual trickle, or abnormal parameters without external blood: refer to PPH." },
     { scope: "ar", q: "After the birth: a continual trickle of blood. What does CPP-060-AR say?", options: ["Ignore it", "Consult the EOC Clinician and request clinical support", "Pull out the placenta"], answer: 1,

@@ -5,7 +5,7 @@
 const C = require("./convert.js"), f = C.f;
 const T = [["0330", "{{t-25}}"], ["0355", "{{t+0}}"], ["0410", "{{t+15}}"], ["0413", "{{t+18}}"], ["0414", "{{t+19}}"], ["0420", "{{t+25}}"],
   ["0421", "{{t+26}}"], ["0424", "{{t+29}}"], ["0426", "{{t+31}}"], ["0427", "{{t+32}}"], ["0428", "{{t+33}}"], ["0429", "{{t+34}}"],
-  ["0431", "{{t+36}}"], ["0446", "{{t+51}}"]];
+  ["0431", "{{t+36}}"], ["0446", "{{t+51}}"], ["0450", "{{t+55}}"]];
 C.run({
   slug: "pregnancy-birth-ao", src: "modules/pregnancy-birth-ao/content.js",
   swaps: [
@@ -15,6 +15,7 @@ C.run({
     ["Her birth is booked at Port Lincoln Hospital, about 2 hours away.", "Her birth is booked at {{hospital}}, about 2 hours away."],
     ["\"Port Lincoln Hospital (booked): about 2 hours\"", "\"{{hospital}} (booked): about 2 hours\""],
     ["We're 2 hours from Port Lincoln Hospital, where she's booked.", "We're 2 hours from {{hospital}}, where she's booked."],
+    ["Ambulance Officer from Elliston", "Ambulance Officer from {{station}}"],
     ["\"Load and go to Port Lincoln Hospital\"", "\"Load and go to {{hospital}}\""],
     [/Emma, 29\b/g, "Emma, {{age}}"], [/a 29 year old woman/g, "a {{age}} year old woman"], [/29 year old female/g, "{{age}} year old female"], [/"29 year old, 39 weeks/g, "\"{{age}} year old, 39 weeks"],
     ...T.map(([a, b]) => [new RegExp("\\b" + a + "\\b", "g"), b]),
