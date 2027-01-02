@@ -291,14 +291,23 @@ li[hidden]{display:none!important}
     var mine = up.filter(function (w) { return w.my; });
     var open = up.filter(function (w) { return !w.my && !arDayState(w.day); });
     var html = '<section class="panel pad stack ar-card"><div class="ar-head"><div><span class="eyebrow">Your course</span><h2>' + esc(a.cohort.course_name || "Ambulance Responder Course") + "</h2></div></div>";
+    var forms = '<p class="small muted ar-forms">Forms from your welcome email: <button class="link small" type="button" data-act="arform" data-k="vendor">Vendor form</button> · ' +
+      '<button class="link small" type="button" data-act="arform" data-k="cover">Ambulance Cover application</button></p>';
+    if (a.cohort.phase === "nominating" || a.cohort.phase === "deciding") {   /* dates are still being chosen: nothing to book here */
+      var closes = a.cohort.closes ? new Date(a.cohort.closes + "T12:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }) : "";
+      html += a.cohort.nominating ? '<p>Which course dates can you make? Tick every one that suits by the end of <b>' + esc(closes) + '</b>.</p><a class="btn" href="../ar/course/">Choose my dates</a>'
+        : '<p class="small muted">Choosing dates has closed. Your facilitator is confirming them, and they will show here.</p>';
+      mine = mine.filter(function (w) { return w.my === "confirmed"; });
+      if (mine.length) html += '<ul class="ar-list">' + mine.map(function (w) { return arRow(w, title); }).join("") + "</ul>";
+      return html + forms + '<a class="link small" href="../ar/course/">All course days, attendance and progress</a></section>';
+    }
     html += mine.length ? '<ul class="ar-list">' + mine.map(function (w) { return arRow(w, title); }).join("") + "</ul>"
       : '<p class="small muted">' + (open.length ? "Nothing booked yet. Pick your dates below." : done >= total && total ? "All course days done. Well done." : "No dates to book yet. Your facilitator will add them.") + "</p>";
     if (open.length) {
       html += '<details class="ar-more"' + (S.arMore || !mine.length ? " open" : "") + '><summary>Dates to book (' + open.length + ")</summary>" +
         '<ul class="ar-list">' + open.map(function (w) { return arRow(w, title); }).join("") + "</ul></details>";
     }
-    html += '<p class="small muted ar-forms">Forms from your welcome email: <button class="link small" type="button" data-act="arform" data-k="vendor">Vendor form</button> · ' +
-      '<button class="link small" type="button" data-act="arform" data-k="cover">Ambulance Cover application</button></p>';
+    html += forms;
     return html + '<a class="link small" href="../ar/course/">All course days, attendance and progress</a></section>';
   }
 

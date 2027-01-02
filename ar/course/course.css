@@ -267,3 +267,14 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .ind-when { display: block; }
 .ind-sec h3 { margin: 0; }
 @media print { .ind-sec { break-inside: avoid; } }
+
+/* Choosing dates: students tick what they can make, the leader confirms one date per day */
+.closes { align-self: flex-start; padding: .45rem .9rem; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 800; }
+.closes.shut { background: var(--yellow-light); color: var(--yellow); }
+.nom { cursor: pointer; flex-wrap: nowrap; }
+.nom.on { background: var(--green-light); }
+.nom input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--primary); }
+.nom-say { flex: none; font-size: .8rem; font-weight: 800; color: var(--green); }
+.bar { display: block; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--primary); }
+.plain { list-style: disc; padding-left: 1.2rem; }
