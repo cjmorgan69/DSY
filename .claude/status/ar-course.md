@@ -241,3 +241,18 @@ Days are decided separately: a weekend pair (Days 1 and 2) has to be checked by 
 changed, so "Tentative, option 1" stays on a confirmed date until edited.
 Tested on a local copy of the database with five students, and on "2027 draft (tentative)" as Morgan Christophers in a
 rolled-back run (the group is still in normal booking). Live (PR #447, merged 2 Jan 2027).
+
+### Booking or availability made clear: TEST, not live (2 Jan 2027, owner)
+
+The owner tried the draft group while it was still in normal booking and thought it was the availability page. Variation
+on a branch, not merged, no PR yet; tried as a private claude.ai page ("Course booking test") with made-up students:
+1. Build the course asks first: ask for availability, or students book themselves. New phase `planned` = availability
+   first but not opened (students see no dates and can't book).
+2. A banner on every facilitator screen says which way the group is set.
+3. The student availability page has its own title, blue colours and "This is not a booking"; booking stays green.
+4. Student view (`#preview`) is a read-only preview of the chosen group as any of its students; `#student` is still
+   the person's own enrolment (the training calendar card links there).
+Rebuild the test page: `node .claude/tools/course-test/build.js <out.html>` (real app.js and course.css over an in-memory
+copy of the database rules, `mock.js`), then republish to the same private page.
+To go live: owner's OK, then run `supabase/course-nominate.sql` again on the live database (adds `planned`; NOT applied
+yet, and it must go in before the pages), run stamp.js and check.js, update guide section 14, PR.

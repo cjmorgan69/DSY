@@ -72,6 +72,7 @@
     var h = location.hash.slice(1);
     if (!S.me) return;
     if (h !== S.lastHash) { S.draft = {}; S.lastHash = h; }
+    S.preview = false;
     if (h === "student" || !S.me.facilitator) return loadStudent();
     if (!S.d) return loadFacilitator();
     renderFac();
@@ -124,6 +125,7 @@
     }
     // Only the course days count: consolidation days (course_days.extra) are extra.
     var xtra = {}; (h.days || []).forEach(function (x) { if (x.extra) xtra[x.day] = true; });
+    if (h.cohort.phase === "planned") return renderPlanned(h, facLink);
     if (collecting(h.cohort.phase)) return renderNominate(h, facLink);
     var days = studentDays(h), total = h.cohort.total_days || days.filter(function (x) { return !xtra[x.day]; }).length;
     var done = days.filter(function (x) { return x.state === "done" && !xtra[x.day]; }).length;
@@ -153,7 +155,7 @@
         linksHtml(next.x.links) + '<div class="row">' + icsLink(next.w, title(next.x), h.cohort.course_name) + "</div></div></section>";
     }
 
-    html += '<section class="stack"><h2>Course days</h2>';
+    html += '<section class="stack"><h2>Book your dates</h2><p class="small muted">Tapping Book reserves your place on that date.</p>';
     days.forEach(function (x) {
       var chip = { done: '<span class="chip good">Done</span>', booked: '<span class="chip hi">Booked</span>', part: '<span class="chip warn">Left early</span>', open: '<span class="chip">To book</span>' }[x.state];
       html += '<div class="stack"><div class="dayhead"><h3>' + esc(title(x)) + "</h3>" + chip + "</div>" + linksHtml(x.links);
@@ -218,7 +220,8 @@
   function renderNominate(h, facLink) {
     var days = nomDays(h), ask = days.filter(function (x) { return x.opts.length && x.state !== "done"; });
     var n = ask.filter(function (x) { return x.answered; }).length, open = h.cohort.nominating, closes = h.cohort.nominate_closes;
-    var html = '<main class="wrap">' + header({ title: h.cohort.course_name, line: h.student.first_name + " " + h.student.last_name + " · " + h.cohort.name }, facLink);
+    var html = '<main class="wrap avail">' + header({ title: "Your availability", line: h.cohort.course_name + " · " + h.student.first_name + " " + h.student.last_name + " · " + h.cohort.name }, facLink);
+    html += '<div class="notbook"><b>This is not a booking.</b> ' + (open ? "You are only telling us which dates you could come. Nothing is booked until your facilitator confirms the dates." : "Nothing is booked yet. Your facilitator is still choosing the dates.") + "</div>";
     html += '<section class="panel pad next stack"><div class="dayhead"><h2>' + (open ? "Which dates can you make?" : "Nominations have closed") + "</h2>" +
       (open ? '<span class="chip warn closes">Closes ' + esc(shortDate(closes).replace(",", "")) + "</span>" : "") + "</div>" +
       (open ? "<p>Tick <b>every</b> date you can make, not just your favourite. Your facilitator then picks the date that suits the most people for each day, and you are booked on it automatically.</p>" +
@@ -226,7 +229,7 @@
         : "<p>Your facilitator is choosing the final dates. They show here once they are confirmed. To change an answer, contact your facilitator.</p>") +
       '<div class="count">' + n + " of " + ask.length + " days answered" + (n === ask.length && n ? " ✓" : "") + "</div>" +
       (h.workshops.some(function (w) { return w.my && !w.cancelled && w.date >= h.today; }) ? '<p class="small muted">Dates you booked earlier are not final. Tick them here as well if you can still make them.</p>' : "") + "</section>";
-    html += '<section class="stack"><h2>Course days</h2>';
+    html += '<section class="stack"><h2>' + (open ? "Tick all you can make" : "Your answers") + "</h2>";
     days.forEach(function (x) {
       var name = x.day === 0 ? x.title || "Induction" : "Day " + x.day + (x.title ? " · " + x.title : "");
       var chip = x.state === "done" ? '<span class="chip good">Done</span>' : !x.opts.length ? "" : x.na ? '<span class="chip warn">None suit</span>' : x.answered ? '<span class="chip good">Answered</span>' : '<span class="chip">' + (open ? "To answer" : "No answer") + "</span>";
@@ -249,6 +252,14 @@
       html += "</div>";
     });
     app.innerHTML = html + "</section></main>";
+  }
+  /* Availability first, but not opened yet: no dates and no Book buttons, so nobody books by mistake. */
+  function renderPlanned(h, facLink) {
+    app.innerHTML = '<main class="wrap avail">' + header({ title: "Your availability", line: h.cohort.course_name + " · " + h.student.first_name + " " + h.student.last_name + " · " + h.cohort.name }, facLink) +
+      '<section class="panel pad next stack"><h2>Nothing to do yet</h2><p>Your facilitator will soon ask which course dates you can make. The date options show here once that opens.</p></section>' +
+      '<section class="stack"><h2>Course days</h2><ul class="panel sessions">' + studentDays(h).map(function (x) {
+        return '<li class="person"><div class="who"><b>' + esc(x.day === 0 ? x.title || "Induction" : "Day " + x.day + (x.title ? " · " + x.title : "")) + "</b></div>" + (x.state === "done" ? '<span class="chip good">Done</span>' : "") + "</li>";
+      }).join("") + "</ul></section></main>";
   }
   function studentCall(name, args, msg) {
     busy(true);
@@ -341,13 +352,14 @@
     var picker = S.cohorts.length ? '<select id="cohort" aria-label="Group">' + S.cohorts.map(function (c) {
       return '<option value="' + c.id + '"' + (c.id === S.cohortId ? " selected" : "") + ">" + esc(c.name) + (c.archived ? " (archived)" : "") + "</option>";
     }).join("") + "</select>" : "";
-    var html = '<main class="wrap">' + header({ title: "AR course bookings", line: "Facilitator · " + (S.me.name || "") }, '<a class="link" href="/ar/">AR course page</a><a class="link" href="#student">Student view</a>');
+    var html = '<main class="wrap">' + header({ title: "AR course bookings", line: "Facilitator · " + (S.me.name || "") }, '<a class="link" href="/ar/">AR course page</a><a class="link" href="#preview">Student view</a>');
     if (d.none || h === "new") {
       html += newGroupForm(d.none);
       app.innerHTML = html + "</main>"; return;
     }
+    if (h === "preview") return previewScreen(d);
     var nNew = newEvents(d).length;
-    html += '<div class="row no-print">' + picker + '<a class="link" href="#new">+ New group</a></div>';
+    html += '<div class="row no-print">' + picker + '<a class="link" href="#new">+ New group</a></div>' + modeBanner(d, h);
     if ((m = /^w=(.+)$/.exec(h))) { html += workshopScreen(d, m[1]); app.innerHTML = html + "</main>"; return; }
     if ((m = /^ind=(.+)$/.exec(h))) { html += inductionScreen(d, m[1]); app.innerHTML = html + "</main>"; return; }
     var tabs = [["dates", "Dates"], ["students", "Students"], ["induction", "Induction"]].concat(availOffered(d) ? [["availability", "Availability"]] : [], [["progress", "Progress"], ["changes", "Changes"], ["setup", "Setup"]]);
@@ -363,6 +375,46 @@
     else html += datesTab(d);
     app.innerHTML = html + "</main>";
     if (h === "changes" && d.events.length) store(seenKey(), d.events[0].at);
+  }
+
+  /* ---- Student view: a read-only preview of the chosen group, as any of its students sees it ---- */
+  function previewHome(d, s) {
+    var c = d.cohort, today = todayIso();
+    return { enrolled: true, today: today, student: s ? { first_name: s.first_name, last_name: s.last_name } : { first_name: "A new", last_name: "student" },
+      cohort: { name: c.name, course_name: c.course_name, total_days: c.total_days, cutoff_hours: c.cancel_cutoff_hours, phase: c.phase, nominate_closes: c.nominate_closes, nominating: isOpen(c) },
+      days: d.days.map(function (x) { return { day: x.day_number, title: x.title, links: x.links, extra: x.extra }; }),
+      workshops: d.workshops.map(function (w) {
+        var n = counts(d, w), b = s && d.book[w.id + "|" + s.id], a = s && d.att[w.id + "|" + s.id];
+        var ahead = b && b.status === "waitlist" ? d.bookings.filter(function (y) { return y.workshop_id === w.id && y.status === "waitlist" && y.booked_at < b.booked_at; }).length : 0;
+        return { id: w.id, day: w.day_number, date: w.date, start: hm(w.start_time), end: hm(w.end_time), location: w.location, notes: w.notes, capacity: w.capacity, cancelled: w.cancelled, booked: n.booked, waitlist: n.wait,
+          my: b && b.status !== "cancelled" ? b.status : null, my_place: ahead + 1, attended: a ? a.status : null, can_make: !!(s && d.can[w.id + "|" + s.id]),
+          can_cancel: new Date(w.date + "T" + (hm(w.start_time) || "00:00")) - new Date() > c.cancel_cutoff_hours * 36e5 };
+      }),
+      unavailable: d.unavailable.filter(function (u) { return s && u.student_id === s.id; }).map(function (u) { return { day: u.day_number, note: u.note, source: u.source }; }) };
+  }
+  function previewScreen(d) {
+    var s = d.active.filter(function (x) { return x.id === S.previewAs; })[0] || d.active[0] || null;
+    S.preview = true; S.naOpen = {}; S.home = previewHome(d, s); renderStudent();
+    app.insertAdjacentHTML("afterbegin", '<div class="previewbar"><div><b>Preview: what students see</b><span class="small">Buttons and ticks don\'t work here.</span><div class="grid2">' +
+      '<div class="field"><label for="cohort">Group</label><select id="cohort">' + S.cohorts.map(function (c) { return '<option value="' + c.id + '"' + (c.id === S.cohortId ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="field"><label for="pv-as">Student</label><select id="pv-as">' + (d.active.length ? d.active.map(function (x) { return '<option value="' + x.id + '"' + (x === s ? " selected" : "") + ">" + esc(nameOf(x)) + "</option>"; }).join("") : "<option>No students yet</option>") + "</select></div></div>" +
+      '<div class="row"><a class="link" href="#dates">‹ Back to facilitator view</a><a class="link" href="#student">My own enrolment</a></div></div></div>');
+    [].forEach.call(app.querySelectorAll(".nom"), function (x) { x.disabled = true; });
+  }
+
+  /* ---- Which way this group gets its dates, shown on every facilitator screen ---- */
+  function modeBanner(d, h) {
+    var c = d.cohort, open = isOpen(c), n;
+    var go = function (tab, text) { return h === tab ? "" : '<button class="btn" data-tab="' + tab + '">' + text + "</button>"; };
+    var box = function (cls, title, line, btn) { return '<div class="mode ' + cls + ' no-print"><div><b>' + title + '</b><span class="small">' + line + "</span></div>" + btn + "</div>"; };
+    if (c.phase === "planned") return box("ask", "Availability first: not open yet", "Students see no dates and can't book. Add the date options, then open it.", go("availability", "Open it"));
+    if (collecting(c.phase)) {
+      var days = availDays(d); n = d.active.filter(function (s) { return !days.some(function (x) { return x.silent.indexOf(s) > -1; }); }).length;
+      return box("ask", open ? "Collecting availability until " + esc(shortDate(c.nominate_closes).replace(",", "")) : "Availability closed: choose the dates",
+        n + " of " + d.active.length + " students have answered every day. Nobody is booked yet.", go("availability", open ? "View" : "Decide"));
+    }
+    if (c.phase === "confirmed") return box("book", "Dates confirmed", "Students are booked. They can still cancel, or book any other date you add.", "");
+    return box("book", "Students are booking", "Each tap on Book reserves a place on that date.", '<button class="btn ghost" data-act="mode-change">Change</button>');
   }
 
   /* ---- Availability: ask for every date students can make, then confirm one date per day ---- */
@@ -395,7 +447,8 @@
       return '<section class="panel pad stack"><h2>Dates confirmed</h2><p>Each student is booked on the confirmed dates they ticked. Anyone who can\'t make one is under "Can\'t make a day" on the Dates tab until they book or you clear them.</p>' +
         '<div class="row"><button class="btn" data-tab="dates">See the dates</button></div></section>';
     }
-    if (c.phase === "booking") {
+    if (c.phase === "booking" || c.phase === "planned") {
+      if (!days.length) return '<section class="panel pad stack"><h2>Add the date options first</h2><p>Give each course day two or more dates, then open availability here.</p><div class="row"><button class="btn" data-tab="dates">Go to Dates</button></div></section>';
       return '<section class="panel pad stack"><h2>Ask which dates students can make</h2><p>Students tick every date they can make. You then confirm one date per day, and they are booked for you. While this is on, they can\'t book dates themselves.</p>' +
         '<p class="small muted">Add all the date options and students first. About a week is long enough. No email is sent: tell the group yourself that it\'s open.</p>' +
         '<div class="grid2"><div class="field"><label for="av-closes">Closes at the end of</label><input id="av-closes" type="date" min="' + todayIso() + '" value="' + plusDays(7) + '"></div></div>' +
@@ -472,6 +525,18 @@
   }
   function buildPanel(d) {
     if (!S.building) return '<button class="btn wide" data-act="b-toggle">Build the course: pick days, dates and start times</button>';
+    var c = d.cohort, avail = c.phase === "planned" || collecting(c.phase);
+    if (S.building === "ask") {
+      var booked = d.bookings.filter(function (b) { return b.status === "confirmed"; }).length;
+      var opt = function (v, title, line, now) {
+        return '<button class="choice ' + v + '" data-act="mode-set" data-mode="' + v + '"><b>' + title + "</b><span>" + line + "</span>" + (now ? '<span class="chip">Set now</span>' : "") + "</button>";
+      };
+      return '<section class="panel pad stack"><h2>How will students get their dates?</h2><p class="small muted">Choose this first. It decides what students see.</p>' +
+        opt("planned", "Ask for availability first", "Students tick every date they can make. You then pick one date per day and they are booked for you. Best for keeping the group together.", avail) +
+        opt("booking", "Students book dates themselves", "Students see Book buttons as soon as you add a date, and choose one date per day.", !avail) +
+        (booked && !avail ? '<p class="small muted">' + booked + (booked === 1 ? " booking has" : " bookings have") + " already been made in this group. If you ask for availability, they stay on hold until you confirm the dates.</p>" : "") +
+        '<div class="row"><button class="btn ghost" data-act="b-toggle">Close</button></div></section>';
+    }
     var rows = buildDays(d).map(function (n) {
       var tpl = !d.dayList.length ? arDay(n) : null;
       if (tpl && tpl.extra && n !== 0) return consRow(n, true);
@@ -484,7 +549,9 @@
         '<div class="b-dates">' + whenLine(n) + '</div><button class="link small" type="button" data-act="b-more">+ Another date for ' + dayName(n) + "</button></div>";
     }).join("");
     return '<section class="panel pad stack"><h2>Build the course</h2><p class="small muted">Tick a day, then give it a date and start time. Adding a date ticks the day for you. ' +
-      'Use "Another date" to run the same day more than once: students book the one that suits them. Each date can have its own location.</p>' +
+      (avail ? 'Use "Another date" to give students options: they tick every one they can make, and you choose one later.' : 'Use "Another date" to run the same day more than once: students book the one that suits them.') + " Each date can have its own location.</p>" +
+      '<div class="mode ' + (avail ? "ask" : "book") + '"><div><b>' + (avail ? "These are options, not bookings" : "Students can book these as soon as you add them") + "</b></div>" +
+      (c.phase === "booking" || c.phase === "planned" ? '<button class="btn ghost" data-act="mode-change">Change</button>' : "") + "</div>" +
       '<div id="b-rows">' + rows + '</div><button class="btn ghost" type="button" data-act="b-cons">+ Add a consolidation day</button><div class="grid2">' +
       '<div class="field"><label for="b-end">Finish (optional, all days)</label><input id="b-end" type="time"></div>' +
       '<div class="field"><label for="b-loc">Location (any date left blank)</label><input id="b-loc" placeholder="e.g. Cummins station"></div>' +
@@ -550,10 +617,6 @@
   function datesTab(d) {
     var html = "", today = todayIso();
     var WHY = { no_match: "Confirmed date isn't one they ticked", no_answer: "Didn't answer for this day" };
-    if (collecting(d.cohort.phase)) {
-      html += '<section class="panel pad next"><div class="dayhead"><div><h2>' + (isOpen(d.cohort) ? "Collecting availability until " + esc(shortDate(d.cohort.nominate_closes)) : "Availability closed: choose the dates") +
-        '</h2></div><button class="btn" data-tab="availability">' + (isOpen(d.cohort) ? "View" : "Decide") + "</button></div></section>";
-    }
     var cant = d.unavailable.filter(function (u) { var s = d.byStudent[u.student_id]; return s && s.active && facStates(d, s).filter(function (x) { return x.day === u.day_number && x.state !== "done"; }).length; });
     if (cant.length) {
       html += '<section class="stack"><div class="dayhead"><h2>Can\'t make a day</h2><span class="chip warn">' + cant.length + '</span></div><ul class="panel sessions">' +
@@ -838,6 +901,7 @@
   });
   app.addEventListener("change", function (e) {
     var t = e.target;
+    if (t.id === "pv-as") { S.previewAs = t.value; return renderFac(); }
     if (t.classList.contains("nom")) {
       var nd = +t.getAttribute("data-day"), on1 = [].filter.call(document.querySelectorAll('.nom[data-day="' + nd + '"]'), function (x) { return x.checked; }).map(function (x) { return x.getAttribute("data-id"); });
       return studentCall("course_nominate", { p_day: nd, p_workshops: on1, p_none: false, p_note: "" }, "Saved");
@@ -879,6 +943,7 @@
     if (t.hasAttribute("data-tab")) { location.hash = t.getAttribute("data-tab"); return; }
     var a = t.getAttribute("data-act"), id = t.getAttribute("data-id"), sid = t.getAttribute("data-sid"), day = +t.getAttribute("data-day");
     var d = S.d;
+    if (S.preview) return toast("This is a preview. Students can tap this.");
 
     // student
     if (a === "book") return studentCall("course_book", { p_workshop: id, p_waitlist: false }, "Booked");
@@ -895,7 +960,7 @@
     if (a === "av-open") {
       var closes = $("av-closes").value;
       if (!closes) return toast("Choose a closing date", true);
-      if (d.cohort.phase === "booking" && !confirm("Open " + d.cohort.name + " for availability until " + fmtDate(closes) + "? Students can't book dates themselves until you confirm them.")) return;
+      if (!collecting(d.cohort.phase) && !confirm("Open " + d.cohort.name + " for availability until " + fmtDate(closes) + "? Students can't book dates themselves until you confirm them.")) return;
       return act(q(sb.rpc("course_nominate_open", { p_cohort: S.cohortId, p_closes: closes })).then(function () { return loadFacilitator(); }).then(function () { toast("Open until " + shortDate(closes)); }));
     }
     if (a === "av-close" || a === "av-stop") {
@@ -923,7 +988,15 @@
     // facilitator
     if (a === "w-add-toggle") { S.adding = !S.adding; return renderFac(); }
     if (a === "form") { e.preventDefault(); return downloadForm(id).catch(fail); }
-    if (a === "b-toggle") { S.building = !S.building; return renderFac(); }
+    if (a === "b-toggle") { S.building = S.building ? false : d.cohort.phase === "booking" || d.cohort.phase === "planned" ? "ask" : true; return renderFac(); }
+    if (a === "mode-change") { S.building = "ask"; if (/^#?(dates)?$/.test(location.hash)) renderFac(); else location.hash = "dates"; window.scrollTo(0, 0); return; }
+    if (a === "mode-set") {
+      var mode = t.getAttribute("data-mode");
+      S.building = true;
+      if (mode === d.cohort.phase) return renderFac();
+      return act(q(sb.from("course_cohorts").update({ phase: mode }).eq("id", S.cohortId)).then(function () { return loadFacilitator(); })
+        .then(function () { toast(mode === "planned" ? "Set to availability first" : "Students can book dates themselves"); }));
+    }
     if (a === "b-more") {
       var row = t.closest(".b-row"), box = row.querySelector(".b-dates");
       box.insertAdjacentHTML("beforeend", whenLine(+row.getAttribute("data-day"), true));

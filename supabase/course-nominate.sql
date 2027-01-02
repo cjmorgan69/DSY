@@ -1,6 +1,7 @@
 -- AR course: ask for availability first, then decide the dates (/ar/course/), 2 Jan 2027. Run after course-setup.sql.
 -- Phases of a group (course_cohorts.phase):
 --   booking     normal booking (the default: every existing group stays here)
+--   planned     availability first, not opened yet: students see no dates and can't book
 --   nominating  students tick every date they can make, until the end of nominate_closes (Adelaide)
 --   closed      closed early by the facilitator; still to decide
 --   confirmed   dates decided: normal booking again, on the final dates
@@ -8,8 +9,11 @@
 -- students who can't make a confirmed date reuse course_unavailable (source says which). Nothing here sends email.
 
 alter table public.course_cohorts
-  add column if not exists phase text not null default 'booking' check (phase in ('booking', 'nominating', 'closed', 'confirmed')),
+  add column if not exists phase text not null default 'booking' check (phase in ('booking', 'planned', 'nominating', 'closed', 'confirmed')),
   add column if not exists nominate_closes date;
+-- 'planned' was added after the first version went live (NOT yet applied to the live database, 2 Jan 2027).
+alter table public.course_cohorts drop constraint if exists course_cohorts_phase_check;
+alter table public.course_cohorts add constraint course_cohorts_phase_check check (phase in ('booking', 'planned', 'nominating', 'closed', 'confirmed'));
 
 -- student = they said so; no_match = the confirmed date was not one they ticked; no_answer = they never answered that day
 alter table public.course_unavailable
@@ -83,7 +87,7 @@ begin
   select * into w from course_workshops where id = p_workshop for update;
   if w.id is null or w.cohort_id <> me.cohort_id then raise exception 'That date is not part of your course.'; end if;
   select * into c from course_cohorts where id = w.cohort_id;
-  if c.phase in ('nominating', 'closed') then raise exception 'Dates are not final yet. Tick the dates you can make on the AR course page; you are booked once they are confirmed.'; end if;
+  if c.phase in ('planned', 'nominating', 'closed') then raise exception 'Dates are not final yet. Tick the dates you can make on the AR course page; you are booked once they are confirmed.'; end if;
   if w.cancelled then raise exception 'That date has been cancelled.'; end if;
   if w.date < course_today() then raise exception 'That date has already run.'; end if;
   if exists (select 1 from course_attendance a join course_workshops x on x.id = a.workshop_id

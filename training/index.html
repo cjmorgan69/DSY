@@ -292,10 +292,10 @@ li[hidden]{display:none!important}
     var open = up.filter(function (w) { return !w.my && !arDayState(w.day); });
     var html = '<section class="panel pad stack ar-card"><div class="ar-head"><div><span class="eyebrow">Your course</span><h2>' + esc(a.cohort.course_name || "Ambulance Responder Course") + "</h2></div></div>";
     // Availability first: no Book buttons while the group is nominating (ticks are on /ar/course/).
-    var asking = a.cohort.phase === "nominating" || a.cohort.phase === "closed";
+    var asking = a.cohort.phase === "nominating" || a.cohort.phase === "closed" || a.cohort.phase === "planned";
     if (asking) {
-      html += a.cohort.nominating ? '<p>Tick every course date you can make. Closes ' + esc(new Date(a.cohort.nominate_closes + "T12:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }).replace(",", "")) +
-        '.</p><p><a class="btn" href="../ar/course/#student">Tick my dates</a></p>' : '<p class="small muted">Nominations have closed. Your facilitator is choosing the final dates.</p>';
+      html += a.cohort.nominating ? '<p><b>This is not a booking.</b> Tick every course date you can make. Closes ' + esc(new Date(a.cohort.nominate_closes + "T12:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }).replace(",", "")) +
+        '.</p><p><a class="btn" href="../ar/course/#student">Tick my dates</a></p>' : a.cohort.phase === "planned" ? '<p class="small muted">Nothing to do yet. Your facilitator will soon ask which dates you can make.</p>' : '<p class="small muted">Nominations have closed. Your facilitator is choosing the final dates.</p>';
       mine = []; open = [];
     } else html += mine.length ? '<ul class="ar-list">' + mine.map(function (w) { return arRow(w, title); }).join("") + "</ul>"
       : '<p class="small muted">' + (open.length ? "Nothing booked yet. Pick your dates below." : done >= total && total ? "All course days done. Well done." : "No dates to book yet. Your facilitator will add them.") + "</p>";
