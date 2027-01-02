@@ -207,7 +207,8 @@ lessons, topic, location and who leads; no bookings, attendance or reflection; a
 facilitator. The session page has a Team field (teams you can change, not courses); bookings
 and attendance stay with the session. Phones keep the list. Live (on main by 23 Nov 2026).
 Order within a day (owner, 2 Jan 2027): leader-led first, then team-led and AR course days, each by start time; month and
-list (`dayOrder` in `training/index.html`).
+list (`dayOrder` in `training/index.html`). The dashboard's 4-week calendar and upcoming list use the same order
+(`drawSessions` in `dash.js`); its Next session box stays by start time.
 
 ## Team dashboard for Volunteer Team Leaders (owner, 22 Nov 2026)
 
