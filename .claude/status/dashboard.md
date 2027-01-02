@@ -206,6 +206,8 @@ to open it; drag it to a day to COPY it there (owner: a copy, not a move): a box
 lessons, topic, location and who leads; no bookings, attendance or reflection; a team-led copy for another team has no
 facilitator. The session page has a Team field (teams you can change, not courses); bookings
 and attendance stay with the session. Phones keep the list. Live (on main by 23 Nov 2026).
+Order within a day (owner, 2 Jan 2027): leader-led first, then team-led and AR course days, each by start time; month and
+list (`dayOrder` in `training/index.html`).
 
 ## Team dashboard for Volunteer Team Leaders (owner, 22 Nov 2026)
 

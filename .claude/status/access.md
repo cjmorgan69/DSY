@@ -103,6 +103,10 @@ live preview with skipped dates and reasons, existing dates kept) and **Add one 
 Holiday data is in `training/sa-dates.js` (2026, 2027, 2028 Terms 1-3; the department's page refuses automated reads,
 2027 is from third-party calendars that agree): add each year when published. Leader guide section 9 updated.
 
+Lower Eyre 2027 (owner, 2 Jan 2027): 150 sessions added by SQL from the owner's "2027 team training calendar" doc, 1 Feb
+to 8 Dec, 7 to 9 pm: Tumby Bay and Port Neill Mon, Cummins Tue, Coffin Bay Wed, alternating leader-led (Chris Morgan)
+and team-led (no facilitator yet); Tumby Bay is on the opposite week to the other three. School and public holidays left out.
+
 ## Sign-in lands on the Team Page (owner, 19 Nov 2026)
 
 `/signin/` with no `next` now goes to `/teams/` (was `/hub/learn/`); a page that sent someone to sign in still gets
