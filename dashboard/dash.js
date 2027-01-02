@@ -417,7 +417,7 @@
   function loadSessions() {
     var t = todayIso(), end = addDays(t, 60);
     return Promise.all([
-      sb.from("sessions").select("id,group_id,session_date,start_time,end_time,location,session_type,topic,facilitator_name,lesson_id,lesson_ids").gte("session_date", t).lte("session_date", end).order("session_date").order("start_time"),
+      sb.from("sessions").select("id,group_id,session_date,start_time,end_time,location,session_type,topic,facilitator_name,lesson_id,lesson_ids").gte("session_date", t).lte("session_date", end).order("session_date").order("start_time").order("session_type"),
       sb.from("groups").select("id,name,cluster"),
       sb.rpc("my_access").then(function (x) { return { data: [{ cluster: (x.data && x.data.cluster) || null }] }; })
     ]).then(function (r) {
@@ -453,6 +453,11 @@
     if (need.length) html += '<div class="banner warn"><span><b style="font-size:1rem">' + need.length + " of " + soon.length + "</b> sessions in the next 4 weeks have no lesson. " +
       '<a href="/training/">Allocate lessons →</a></span></div>';
     else if (soon.length) html += '<div class="banner"><span class="small">Every session in the next 4 weeks has a lesson. 👍</span></div>';
+    // calendar and list: leader-led first within a day, as on /training/ (owner, 2 Jan 2027); "Next session" above stays by time
+    var led = function (s) { return s.session_type === "leader" ? 0 : 1; };
+    rows = rows.slice().sort(function (a, b) {
+      return a.session_date < b.session_date ? -1 : a.session_date > b.session_date ? 1 : led(a) - led(b) || String(a.start_time || "").localeCompare(String(b.start_time || ""));
+    });
     // 4-week calendar from this week's Monday
     var d0 = dOf(t), k = (d0.getUTCDay() + 6) % 7, mon = addDays(t, -k);
     html += '<div class="cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (x) { return '<div class="dn">' + x + "</div>"; }).join("");
