@@ -240,4 +240,4 @@ yet), one row per student per day, so it can't hold ticks per date; it is reused
 Days are decided separately: a weekend pair (Days 1 and 2) has to be checked by the leader. Workshop notes are not
 changed, so "Tentative, option 1" stays on a confirmed date until edited.
 Tested on a local copy of the database with five students, and on "2027 draft (tentative)" as Morgan Christophers in a
-rolled-back run (the group is still in normal booking). Database part applied 2 Jan 2027; pages on a branch, not merged.
+rolled-back run (the group is still in normal booking). Live (PR #447, merged 2 Jan 2027).
