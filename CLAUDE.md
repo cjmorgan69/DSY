@@ -269,6 +269,8 @@ Development" cards. Raised with the owner and NOT yet decided or done:
   Built at `/pov/pregnancy-birth/`: live with the ambulance layout and sound fixes (merged 1 Jan 2027), linked like chest pain, and a
   lesson. Endings B and C and AR versions not done.
   Emma's walk-through story fixes, and "birthing parent" replaced by Emma / the mother on the birth pages: live (1 Jan 2027).
+- AR course availability first (2 Jan 2027): students tick every date they can make, the leader confirms one date per day,
+  students are booked and the rest flagged (see `ar-course.md`). Database part applied; pages on a branch, not merged.
 - Next new topic: owner to pick from the completion plan. The MVA hypo scenario
   (`/modules/hypo/`) is to be converted when asked.
 - Tap-to-book 7-day roster sheet (2 Dec 2026): tap the first and last hour on the 7-day sheet to fill in Book a shift;

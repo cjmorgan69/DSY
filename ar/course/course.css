@@ -92,7 +92,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .link:hover { text-decoration: underline; }
 .top .link { padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.82rem; }
 .top .link:hover { color: var(--primary-dark); text-decoration: none; }
-.busy .btn, .busy .link, .busy .tap, .busy .seg button { pointer-events: none; opacity: .55; }
+.busy .btn, .busy .link, .busy .tap, .busy .tick, .busy .seg button { pointer-events: none; opacity: .55; }
 
 /* Badges (roster status badges) */
 .chip { display: inline-flex; align-items: center; padding: 0.25rem 0.55rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; background: #f1f5f9; color: var(--muted); }
@@ -267,3 +267,18 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .ind-when { display: block; }
 .ind-sec h3 { margin: 0; }
 @media print { .ind-sec { break-inside: avoid; } }
+
+/* Availability: tick every date you can make (students), choose one date per day (facilitators) */
+.tick { cursor: pointer; }
+.tick input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--primary); }
+.tick.on { background: var(--green-light); }
+.tick input:disabled { cursor: not-allowed; }
+.tick:has(input:disabled) { cursor: default; }
+.tick-word { flex: none; color: var(--muted); font-weight: 700; }
+.tick.on .tick-word { color: var(--green); }
+.closes { font-size: .85rem; padding: .35rem .75rem; }
+.av-n { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: .84rem; color: var(--muted); }
+.av-n b { font-size: 1.15rem; color: var(--text); }
+.av-cant { color: var(--red); }
+label.tick { flex-wrap: nowrap; }
+@media (max-width: 480px) { .tick-word { display: none; } }

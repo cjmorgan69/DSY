@@ -219,3 +219,25 @@ linking to `/ar/course/`; an "AR course" filter chip (shown when there are AR da
 filters; shown in every cluster (cohorts have no cluster). A failed read never blocks the calendar. Tested with stand-in
 data. On 25 Nov 2026 the 2026 and 2027 groups had no upcoming dates set. Live (PR #373, merged 25 Nov 2026).
 
+
+## Availability first (2 Jan 2027, owner)
+
+To avoid one student on one date and three on the other. A group has a phase (`course_cohorts.phase`: booking, the
+default; nominating; closed; confirmed) and a closing date (`nominate_closes`, to the end of that day, Adelaide time).
+- Nominating: `/ar/course/` shows students every date option to tick (as many as they can make) or "can't make any" with
+  a note. Saved per tap by `course_nominate()`. `course_book()` refuses while nominating or closed. The training calendar
+  card shows a "Tick my dates" link in place of the Book buttons.
+- Availability tab (facilitators; shows once a day has two or more upcoming dates): open with a closing date (default a
+  week, must be before the first option), see who can and can't, close early, stop. After closing: one date per day, the
+  suggested one fits the most people (capacity counts; tie = earlier date), or "Keep every date" (e.g. inductions at
+  different stations; students book their own).
+- `course_decide()` does it in one go: other dates cancelled, students who ticked the date booked (waiting list past
+  capacity, first to answer first), everyone else flagged. An earlier booking on the chosen date stands if the student
+  never answered that day.
+Tables: `course_availability` (ticks) is new. `course_unavailable` was in use by the app's "can't make a day" notes (no rows
+yet), one row per student per day, so it can't hold ticks per date; it is reused for "none suit" and the flags, with a new
+`source` column (student / no_match / no_answer). SQL: `supabase/course-nominate.sql`. No emails or notifications.
+Days are decided separately: a weekend pair (Days 1 and 2) has to be checked by the leader. Workshop notes are not
+changed, so "Tentative, option 1" stays on a confirmed date until edited.
+Tested on a local copy of the database with five students, and on "2027 draft (tentative)" as Morgan Christophers in a
+rolled-back run (the group is still in normal booking). Database part applied 2 Jan 2027; pages on a branch, not merged.

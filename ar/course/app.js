@@ -2,6 +2,8 @@
    Students: see their days, book or switch dates, join a waiting list, say they can't make a day, add to calendar.
    Facilitators: groups, dates (add, edit, cancel), the roll (present, late, left early, absent + note),
    students (paste IDs), progress (print a record), recent changes, and group setup (days and their material).
+   Availability first (2 Jan 2027, supabase/course-nominate.sql): a group can be put in a "nominating" phase, where students
+   tick every date they can make; the facilitator then confirms one date per day (Availability tab) and students are booked.
    Booking rules live in the database functions (supabase/course-setup.sql); facilitators edit the tables directly. */
 (function () {
   "use strict";
@@ -9,7 +11,7 @@
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrYW9kbmJucHN1YXl2bXh2eGJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3NzIxMzQsImV4cCI6MjEwNzM0ODEzNH0.q3lTeCQAQjYeMUNl6lwsrxUAsTijJikABW4Ua2N4bmI";
   var sb = window.supabase.createClient(SB_URL, SB_KEY);
   var app = document.getElementById("app");
-  var S = { me: null, home: null, cohorts: [], cohortId: null, d: null, draft: {}, adding: false, naOpen: {}, building: false, picking: false, people: null, pTeam: "", pQ: "", pSel: {} };
+  var S = { me: null, home: null, cohorts: [], cohortId: null, d: null, draft: {}, adding: false, naOpen: {}, building: false, picking: false, people: null, pTeam: "", pQ: "", pSel: {}, pick: {} };
   var ATT = { present: "Present", late: "Late", left_early: "Left early", absent: "Absent" };
   var DONE = { present: 1, late: 1 };
 
@@ -122,6 +124,7 @@
     }
     // Only the course days count: consolidation days (course_days.extra) are extra.
     var xtra = {}; (h.days || []).forEach(function (x) { if (x.extra) xtra[x.day] = true; });
+    if (collecting(h.cohort.phase)) return renderNominate(h, facLink);
     var days = studentDays(h), total = h.cohort.total_days || days.filter(function (x) { return !xtra[x.day]; }).length;
     var done = days.filter(function (x) { return x.state === "done" && !xtra[x.day]; }).length;
     var today = h.today, title = function (d) { return d.day === 0 ? d.title || "Induction" : "Day " + d.day + (d.title ? " · " + d.title : ""); };
@@ -129,6 +132,9 @@
 
     html += '<section class="panel pad stack"><div class="dayhead"><h2>Your progress</h2><span class="count">' + done + " of " + total + " days</span></div>" + tracker(days) +
       (done >= total && total ? '<div class="done-badge">Course days complete. Well done.</div>' : "") + "</section>";
+    if (h.cohort.phase === "confirmed" && done < total) {
+      html += '<div class="done-badge">The course dates are confirmed. You are booked on each confirmed date you said you could make. Check your days below.</div>';
+    }
 
     // dates the facilitator cancelled under a booking
     days.forEach(function (x) {
@@ -180,7 +186,10 @@
         }).join("") + "</ul>";
       }
       var na = h.unavailable.filter(function (u) { return u.day === x.day; })[0];
-      if (na) {
+      if (na && na.source && na.source !== "student") {
+        html += '<div class="na-sent"><div><b>' + (na.source === "no_answer" ? "You didn't answer for this day, so you are not booked." : "The confirmed date isn't one you said you could make, so you are not booked.") +
+          "</b><span>If you can make it after all, book it above. Otherwise, contact your facilitator: they can see you need another date.</span></div></div>";
+      } else if (na) {
         html += '<div class="na-sent"><div><b>You told your facilitator you can\'t make any of these dates.</b>' + (na.note ? '<span class="muted">"' + esc(na.note) + '"</span>' : "") +
           '</div><button class="btn ghost" data-act="na-withdraw" data-day="' + x.day + '">Take back</button></div>';
       } else if (!bookedHere && list.length) {
@@ -196,9 +205,54 @@
     html += '<p class="small muted">Cancelling or changing a date closes ' + h.cohort.cutoff_hours + " hours before it starts. If a full date frees up, the first person on its waiting list is booked automatically.</p></main>";
     app.innerHTML = html;
   }
+  function collecting(phase) { return phase === "nominating" || phase === "closed"; }
+  /* Availability first: tick every date you can make. Each tap saves the whole answer for that day (course_nominate). */
+  function nomDays(h) {
+    return studentDays(h).map(function (x) {
+      x.opts = x.ws.filter(function (w) { return !w.cancelled && w.date >= h.today; });
+      x.na = h.unavailable.filter(function (u) { return u.day === x.day; })[0];
+      x.answered = !!x.na || x.opts.some(function (w) { return w.can_make; });
+      return x;
+    });
+  }
+  function renderNominate(h, facLink) {
+    var days = nomDays(h), ask = days.filter(function (x) { return x.opts.length && x.state !== "done"; });
+    var n = ask.filter(function (x) { return x.answered; }).length, open = h.cohort.nominating, closes = h.cohort.nominate_closes;
+    var html = '<main class="wrap">' + header({ title: h.cohort.course_name, line: h.student.first_name + " " + h.student.last_name + " · " + h.cohort.name }, facLink);
+    html += '<section class="panel pad next stack"><div class="dayhead"><h2>' + (open ? "Which dates can you make?" : "Nominations have closed") + "</h2>" +
+      (open ? '<span class="chip warn closes">Closes ' + esc(shortDate(closes).replace(",", "")) + "</span>" : "") + "</div>" +
+      (open ? "<p>Tick <b>every</b> date you can make, not just your favourite. Your facilitator then picks the date that suits the most people for each day, and you are booked on it automatically.</p>" +
+        '<p class="small muted">Your ticks save as you go. You can change them until the end of ' + esc(fmtDate(closes)) + ".</p>"
+        : "<p>Your facilitator is choosing the final dates. They show here once they are confirmed. To change an answer, contact your facilitator.</p>") +
+      '<div class="count">' + n + " of " + ask.length + " days answered" + (n === ask.length && n ? " ✓" : "") + "</div>" +
+      (h.workshops.some(function (w) { return w.my && !w.cancelled && w.date >= h.today; }) ? '<p class="small muted">Dates you booked earlier are not final. Tick them here as well if you can still make them.</p>' : "") + "</section>";
+    html += '<section class="stack"><h2>Course days</h2>';
+    days.forEach(function (x) {
+      var name = x.day === 0 ? x.title || "Induction" : "Day " + x.day + (x.title ? " · " + x.title : "");
+      var chip = x.state === "done" ? '<span class="chip good">Done</span>' : !x.opts.length ? "" : x.na ? '<span class="chip warn">None suit</span>' : x.answered ? '<span class="chip good">Answered</span>' : '<span class="chip">' + (open ? "To answer" : "No answer") + "</span>";
+      html += '<div class="stack"><div class="dayhead"><h3>' + esc(name) + "</h3>" + chip + "</div>" + linksHtml(x.links);
+      if (x.state === "done") { html += '<p class="muted small">Done on ' + esc(fmtDate(x.doneOn.date)) + ".</p></div>"; return; }
+      if (!x.opts.length) { html += '<p class="muted small">Date to be advised.</p></div>'; return; }
+      html += '<ul class="panel sessions">' + x.opts.map(function (w) {
+        return '<li><label class="session tick' + (w.can_make ? " on" : "") + '"><input type="checkbox" class="nom" data-id="' + w.id + '" data-day="' + x.day + '"' + (w.can_make ? " checked" : "") + (open ? "" : " disabled") + ">" + whenBox(w.date) +
+          '<span class="what"><span class="t">' + esc(timeText(w)) + "</span>" + (w.location ? '<span class="small muted">' + esc(w.location) + "</span>" : "") +
+          (w.notes ? '<span class="small muted">' + esc(w.notes) + "</span>" : "") + "</span>" + '<span class="small tick-word">' + (w.can_make ? "I can make it" : open ? "Tick if you can" : "") + "</span></label></li>";
+      }).join("") + "</ul>";
+      if (x.na) {
+        html += '<div class="na-sent"><div><b>You said you can\'t make any of these dates.</b>' + (x.na.note ? '<span class="muted">"' + esc(x.na.note) + '"</span>' : "") + (open ? "<span>If that changes, tick a date.</span>" : "") +
+          "</div>" + (open ? '<button class="btn ghost" data-act="nom-clear" data-day="' + x.day + '">Take back</button>' : "") + "</div>";
+      } else if (open && S.naOpen[x.day]) {
+        html += '<div class="na-form"><b>Can\'t make any of the ' + dayName(x.day) + ' dates?</b><span class="small muted">This clears any ticks for the day. Your facilitator will see it.</span>' +
+          '<textarea id="na-' + x.day + '" maxlength="300" placeholder="Optional note, e.g. away all of March"></textarea>' +
+          '<div class="na-actions"><button class="btn" data-act="nom-none" data-day="' + x.day + '">Send</button><button class="btn ghost" data-act="na-toggle" data-day="' + x.day + '">Never mind</button></div></div>';
+      } else if (open) html += '<button class="link na-link" data-act="na-toggle" data-day="' + x.day + '">Can\'t make any of these dates?</button>';
+      html += "</div>";
+    });
+    app.innerHTML = html + "</section></main>";
+  }
   function studentCall(name, args, msg) {
     busy(true);
-    q(sb.rpc(name, args)).then(function (h) { S.home = h; S.naOpen = {}; renderStudent(); if (msg) toast(msg); }).catch(fail).then(function () { busy(false); });
+    q(sb.rpc(name, args)).then(function (h) { S.home = h; S.naOpen = {}; renderStudent(); if (msg) toast(msg); }).catch(function (e) { if (name === "course_nominate") renderStudent(); fail(e); }).then(function () { busy(false); });
   }
 
   /* ============================ FACILITATOR ============================ */
@@ -232,11 +286,13 @@
         wids.length ? q(sb.from("course_bookings").select("*").in("workshop_id", wids)) : [],
         wids.length ? q(sb.from("course_attendance").select("*").in("workshop_id", wids)) : [],
         sids.length ? q(sb.from("course_unavailable").select("*").in("student_id", sids).eq("status", "open")) : [],
-        sids.length ? q(sb.from("course_induction").select("*").in("student_id", sids)) : []
+        sids.length ? q(sb.from("course_induction").select("*").in("student_id", sids)) : [],
+        wids.length ? q(sb.from("course_availability").select("workshop_id,student_id").in("workshop_id", wids)) : []
       ]);
     }).then(function (r) {
       d.bookings = r[0]; d.attendance = r[1]; d.unavailable = r[2];
       d.ind = {}; (r[3] || []).forEach(function (x) { if (x.done) d.ind[x.student_id + "|" + x.item] = x; });
+      d.can = {}; (r[4] || []).forEach(function (x) { d.can[x.workshop_id + "|" + x.student_id] = 1; });
       index(d); S.d = d; renderFac();
     });
   }
@@ -294,18 +350,84 @@
     html += '<div class="row no-print">' + picker + '<a class="link" href="#new">+ New group</a></div>';
     if ((m = /^w=(.+)$/.exec(h))) { html += workshopScreen(d, m[1]); app.innerHTML = html + "</main>"; return; }
     if ((m = /^ind=(.+)$/.exec(h))) { html += inductionScreen(d, m[1]); app.innerHTML = html + "</main>"; return; }
-    var tabs = [["dates", "Dates"], ["students", "Students"], ["induction", "Induction"], ["progress", "Progress"], ["changes", "Changes"], ["setup", "Setup"]];
+    var tabs = [["dates", "Dates"], ["students", "Students"], ["induction", "Induction"]].concat(availOffered(d) ? [["availability", "Availability"]] : [], [["progress", "Progress"], ["changes", "Changes"], ["setup", "Setup"]]);
     html += '<div class="tabs many" role="tablist">' + tabs.map(function (t) {
       return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (h === t[0]) + '">' + t[1] + (t[0] === "changes" && nNew && h !== "changes" ? '<span class="n">' + nNew + "</span>" : "") + "</button>";
     }).join("") + "</div>";
     if (h === "students") html += studentsTab(d);
     else if (h === "induction") html += inductionTab(d);
+    else if (h === "availability") html += availTab(d);
     else if (h === "progress") html += progressTab(d);
     else if (h === "changes") html += changesTab(d);
     else if (h === "setup") html += setupTab(d);
     else html += datesTab(d);
     app.innerHTML = html + "</main>";
     if (h === "changes" && d.events.length) store(seenKey(), d.events[0].at);
+  }
+
+  /* ---- Availability: ask for every date students can make, then confirm one date per day ---- */
+  function availDays(d) {
+    var today = todayIso();
+    return d.dayList.map(function (n) {
+      var opts = d.workshops.filter(function (w) { return w.day_number === n && !w.cancelled && w.date >= today; });
+      var studs = d.active.filter(function (s) { return !d.workshops.some(function (w) { var a = d.att[w.id + "|" + s.id]; return w.day_number === n && a && DONE[a.status]; }); });
+      var none = {}; d.unavailable.forEach(function (u) { if (u.day_number === n && (u.source || "student") === "student") none[u.student_id] = u; });
+      var silent = studs.filter(function (s) { return !none[s.id] && !opts.some(function (w) { return d.can[w.id + "|" + s.id]; }); });
+      var rows = opts.map(function (w) {
+        var can = studs.filter(function (s) { return d.can[w.id + "|" + s.id]; });
+        return { w: w, can: can, cant: studs.filter(function (s) { return !d.can[w.id + "|" + s.id] && silent.indexOf(s) < 0; }), fits: w.capacity == null ? can.length : Math.min(can.length, w.capacity) };
+      });
+      // Suggested: fits the most people; a tie goes to the earlier date (workshops come sorted by date).
+      var best = null; rows.forEach(function (r) { if (r.fits && (!best || r.fits > best.fits)) best = r; });
+      return { day: n, rows: rows, studs: studs, silent: silent, none: none, best: best, tie: best && rows.filter(function (r) { return r.fits === best.fits; }).length > 1 };
+    }).filter(function (x) { return x.rows.length; });
+  }
+  function availOffered(d) {
+    return d.cohort.phase !== "booking" || availDays(d).some(function (x) { return x.rows.length > 1; });
+  }
+  function isOpen(c) { return c.phase === "nominating" && todayIso() <= c.nominate_closes; }
+  function pickOf(x) { return S.pick[x.day] || (x.best ? x.best.w.id : ""); }
+  function names(list) { return list.map(function (s) { return esc(nameOf(s)); }).join(", "); }
+  function plusDays(n) { var x = toDate(todayIso()), p = function (v) { return (v < 10 ? "0" : "") + v; }; x.setDate(x.getDate() + n); return x.getFullYear() + "-" + p(x.getMonth() + 1) + "-" + p(x.getDate()); }
+  function availTab(d) {
+    var c = d.cohort, days = availDays(d), open = isOpen(c), html = "";
+    if (c.phase === "confirmed") {
+      return '<section class="panel pad stack"><h2>Dates confirmed</h2><p>Each student is booked on the confirmed dates they ticked. Anyone who can\'t make one is under "Can\'t make a day" on the Dates tab until they book or you clear them.</p>' +
+        '<div class="row"><button class="btn" data-tab="dates">See the dates</button></div></section>';
+    }
+    if (c.phase === "booking") {
+      return '<section class="panel pad stack"><h2>Ask which dates students can make</h2><p>Students tick every date they can make. You then confirm one date per day, and they are booked for you. While this is on, they can\'t book dates themselves.</p>' +
+        '<p class="small muted">Add all the date options and students first. About a week is long enough. No email is sent: tell the group yourself that it\'s open.</p>' +
+        '<div class="grid2"><div class="field"><label for="av-closes">Closes at the end of</label><input id="av-closes" type="date" min="' + todayIso() + '" value="' + plusDays(7) + '"></div></div>' +
+        '<button class="btn" data-act="av-open">Open to ' + d.active.length + (d.active.length === 1 ? " student" : " students") + "</button></section>";
+    }
+    var waiting = d.active.filter(function (s) { return days.some(function (x) { return x.silent.indexOf(s) > -1; }); });
+    html += '<section class="panel pad stack"><div class="dayhead"><h2>' + (open ? "Collecting availability" : "Ready to decide") + '</h2><span class="chip ' + (open ? "warn" : "hi") + '">' + (open ? "Closes " + esc(shortDate(c.nominate_closes).replace(",", "")) : "Closed") + "</span></div>" +
+      "<p><b>" + (d.active.length - waiting.length) + " of " + d.active.length + "</b> students have answered every day." + (waiting.length ? ' <span class="muted">Still to finish: ' + names(waiting) + ".</span>" : "") + "</p>" +
+      '<details><summary class="link">Change the closing date, or stop</summary><div class="stack" style="margin-top:.75rem"><div class="field"><label for="av-closes">Closes at the end of</label><input id="av-closes" type="date" min="' + todayIso() + '" value="' + esc(c.nominate_closes >= todayIso() ? c.nominate_closes : plusDays(2)) + '"></div>' +
+      '<div class="row"><button class="btn ghost" data-act="av-open">' + (open ? "Save closing date" : "Open again") + '</button><button class="btn danger" data-act="av-stop">Stop and go back to normal booking</button></div></div></details>' +
+      (open ? '<button class="btn" data-act="av-close">Close now and decide</button>' : "") + "</section>";
+    html += '<section class="stack"><h2>' + (open ? "So far" : "Choose one date per day") + "</h2>" +
+      (open ? "" : '<p class="small muted">The suggested date fits the most people (places count; a tie goes to the earlier date). Each day is worked out on its own, so check days that run as a pair, such as a weekend.</p>');
+    days.forEach(function (x) {
+      var pick = pickOf(x), nn = Object.keys(x.none).map(function (k) { return d.byStudent[k]; }).filter(function (s) { return x.studs.indexOf(s) > -1; });
+      html += '<div class="stack"><h3>' + esc(dayLabel(d, x.day)) + '</h3><ul class="panel sessions">' + x.rows.map(function (r) {
+        var on = !open && pick === r.w.id, over = r.w.capacity != null && r.can.length > r.w.capacity;
+        var inner = (open ? "" : '<input type="radio" class="av-pick" name="av-' + x.day + '" value="' + r.w.id + '" data-day="' + x.day + '"' + (on ? " checked" : "") + ">") + whenBox(r.w.date) +
+          '<span class="what"><span class="t">' + esc(timeText(r.w)) + (r.w.location ? " · " + esc(r.w.location) : "") + "</span>" +
+          (r.w.notes ? '<span class="small muted">' + esc(r.w.notes) + "</span>" : "") +
+          (r.can.length ? '<span class="small">Can: ' + names(r.can) + "</span>" : "") + (r.cant.length ? '<span class="small av-cant">Can\'t: ' + names(r.cant) + "</span>" : "") +
+          (over ? '<span class="small av-cant">Only ' + r.w.capacity + " places: " + (r.can.length - r.w.capacity) + " would go on the waiting list</span>" : "") + "</span>" +
+          '<span class="av-n"><b>' + r.can.length + "</b> of " + x.studs.length + (r === x.best ? '<span class="chip good">' + (x.tie ? "Suggested (tie)" : "Suggested") + "</span>" : "") + "</span>";
+        return "<li>" + (open ? '<div class="session">' + inner + "</div>" : '<label class="session tick' + (on ? " on" : "") + '">' + inner + "</label>") + "</li>";
+      }).join("") + (open || x.rows.length < 2 ? "" : '<li><label class="session tick' + (pick === "keep" ? " on" : "") + '"><input type="radio" class="av-pick" name="av-' + x.day + '" value="keep" data-day="' + x.day + '"' + (pick === "keep" ? " checked" : "") +
+        '><span class="what"><span class="t">Keep every date</span><span class="small muted">Students book their own, e.g. inductions at different stations</span></span></label></li>') + "</ul>" +
+        nn.map(function (s) { return '<p class="small av-cant">' + esc(nameOf(s)) + " can't make any of these" + (x.none[s.id].note ? ': "' + esc(x.none[s.id].note) + '"' : "") + "</p>"; }).join("") +
+        (x.silent.length ? '<p class="small muted">No answer: ' + names(x.silent) + "</p>" : "") + "</div>";
+    });
+    html += "</section>";
+    if (!open) html += '<div class="savebar"><button class="btn wide" data-act="av-decide">Confirm these dates</button></div>';
+    return html;
   }
 
   /* The AR course days (owner, 24 Nov 2026), from the course completion checklist plus Operational Safety (Day 1),
@@ -427,11 +549,16 @@
   }
   function datesTab(d) {
     var html = "", today = todayIso();
+    var WHY = { no_match: "Confirmed date isn't one they ticked", no_answer: "Didn't answer for this day" };
+    if (collecting(d.cohort.phase)) {
+      html += '<section class="panel pad next"><div class="dayhead"><div><h2>' + (isOpen(d.cohort) ? "Collecting availability until " + esc(shortDate(d.cohort.nominate_closes)) : "Availability closed: choose the dates") +
+        '</h2></div><button class="btn" data-tab="availability">' + (isOpen(d.cohort) ? "View" : "Decide") + "</button></div></section>";
+    }
     var cant = d.unavailable.filter(function (u) { var s = d.byStudent[u.student_id]; return s && s.active && facStates(d, s).filter(function (x) { return x.day === u.day_number && x.state !== "done"; }).length; });
     if (cant.length) {
       html += '<section class="stack"><div class="dayhead"><h2>Can\'t make a day</h2><span class="chip warn">' + cant.length + '</span></div><ul class="panel sessions">' +
         cant.map(function (u) {
-          return '<li class="person"><div class="who"><b>' + esc(nameOf(d.byStudent[u.student_id])) + "</b><span class=\"small muted\">" + esc(dayLabel(d, u.day_number)) + " · sent " + esc(fmtStamp(u.sent_at)) + "</span>" +
+          return '<li class="person"><div class="who"><b>' + esc(nameOf(d.byStudent[u.student_id])) + "</b><span class=\"small muted\">" + esc(dayLabel(d, u.day_number)) + (WHY[u.source] ? " · flagged " : " · sent ") + esc(fmtStamp(u.sent_at)) + "</span>" + (WHY[u.source] ? '<span class="small">' + WHY[u.source] + "</span>" : "") +
             (u.note ? '<span class="small">"' + esc(u.note) + '"</span>' : "") + '</div><button class="btn ghost" data-act="na-clear" data-sid="' + u.student_id + '" data-day="' + u.day_number + '">Clear</button></li>';
         }).join("") + '</ul><p class="small muted">Add another date for that day: they drop off this list when they book it.</p></section>';
     }
@@ -656,7 +783,8 @@
     var seen = store(seenKey()) || "", wById = {};
     d.workshops.forEach(function (w) { wById[w.id] = w; });
     var words = { booked: "booked", switched: "switched to", cancelled: "cancelled", waitlist: "joined the waiting list for", promoted: "moved up from the waiting list onto",
-      left_waitlist: "left the waiting list for", cant_make: "can't make any date for", withdrew: "took back their can't-make note for" };
+      left_waitlist: "left the waiting list for", cant_make: "can't make any date for", withdrew: "took back their can't-make note for",
+      auto_booked: "was booked on the confirmed date for", flag_no_match: "can't make the confirmed date for", flag_no_answer: "gave no availability, so is not booked for" };
     return '<ul class="panel sessions">' + d.events.map(function (e) {
       var w = wById[e.workshop_id];
       return '<li class="event' + (e.at > seen ? " new" : "") + '"><span class="t">' + esc(fmtStamp(e.at)) + "</span><span><b>" + esc(nameOf(d.byStudent[e.student_id])) + "</b> " +
@@ -706,10 +834,15 @@
   function act(p) { busy(true); return p.catch(fail).then(function () { busy(false); }); }
 
   app.addEventListener("change", function (e) {
-    if (e.target.id === "cohort") { S.cohortId = e.target.value; S.draft = {}; act(loadCohort()); }
+    if (e.target.id === "cohort") { S.cohortId = e.target.value; S.draft = {}; S.pick = {}; act(loadCohort()); }
   });
   app.addEventListener("change", function (e) {
     var t = e.target;
+    if (t.classList.contains("nom")) {
+      var nd = +t.getAttribute("data-day"), on1 = [].filter.call(document.querySelectorAll('.nom[data-day="' + nd + '"]'), function (x) { return x.checked; }).map(function (x) { return x.getAttribute("data-id"); });
+      return studentCall("course_nominate", { p_day: nd, p_workshops: on1, p_none: false, p_note: "" }, "Saved");
+    }
+    if (t.classList.contains("av-pick")) { S.pick[t.getAttribute("data-day")] = t.value; var y = window.scrollY; renderFac(); window.scrollTo(0, y); return; }
     if (t.id === "p-team") { S.pTeam = t.value; $("p-list").innerHTML = peopleRows(S.d); }
     if (t.classList.contains("p-pick")) {
       var id = t.getAttribute("data-id");
@@ -754,6 +887,38 @@
     if (a === "na-toggle") { S.naOpen[day] = !S.naOpen[day]; return renderStudent(); }
     if (a === "na-send") return studentCall("course_cant_make", { p_day: day, p_note: ($("na-" + day) || {}).value || "", p_withdraw: false }, "Sent to your facilitator");
     if (a === "na-withdraw") return studentCall("course_cant_make", { p_day: day, p_note: "", p_withdraw: true }, "Taken back");
+
+    if (a === "nom-none") return studentCall("course_nominate", { p_day: day, p_workshops: [], p_none: true, p_note: ($("na-" + day) || {}).value || "" }, "Saved");
+    if (a === "nom-clear") return studentCall("course_nominate", { p_day: day, p_workshops: [], p_none: false, p_note: "" }, "Taken back");
+
+    // facilitator: availability
+    if (a === "av-open") {
+      var closes = $("av-closes").value;
+      if (!closes) return toast("Choose a closing date", true);
+      if (d.cohort.phase === "booking" && !confirm("Open " + d.cohort.name + " for availability until " + fmtDate(closes) + "? Students can't book dates themselves until you confirm them.")) return;
+      return act(q(sb.rpc("course_nominate_open", { p_cohort: S.cohortId, p_closes: closes })).then(function () { return loadFacilitator(); }).then(function () { toast("Open until " + shortDate(closes)); }));
+    }
+    if (a === "av-close" || a === "av-stop") {
+      if (!confirm(a === "av-close" ? "Close now? Students can't change their ticks after this." : "Stop collecting and go back to normal booking? The dates stay as they are.")) return;
+      return act(q(sb.rpc("course_nominate_close", { p_cohort: S.cohortId, p_stop: a === "av-stop" })).then(function () { S.pick = {}; return loadFacilitator(); }));
+    }
+    if (a === "av-decide") {
+      var picks = [], keep = [], miss = [], gone = 0, lines = [];
+      availDays(d).forEach(function (x) {
+        var p = pickOf(x);
+        if (!p) { miss.push(dayName(x.day)); return; }
+        if (p === "keep") { keep.push(x.day); lines.push(dayName(x.day) + ": keep every date"); return; }
+        var r = x.rows.filter(function (y) { return y.w.id === p; })[0];
+        if (!r) { miss.push(dayName(x.day)); return; }
+        picks.push(p); gone += x.rows.length - 1; lines.push(dayName(x.day) + ": " + shortDate(r.w.date) + ", " + r.can.length + " of " + x.studs.length + " can");
+      });
+      if (miss.length) return toast("Choose a date for " + miss.join(", "), true);
+      if (!confirm("Confirm these dates?\n\n" + lines.join("\n") + "\n\n" + (gone === 1 ? "1 other date is" : gone + " other dates are") + " cancelled and students are booked. This can't be undone in one step.")) return;
+      return act(q(sb.rpc("course_decide", { p_cohort: S.cohortId, p_picks: picks, p_keep: keep })).then(function (r) {
+        S.pick = {}; location.hash = "dates";
+        return loadFacilitator().then(function () { toast("Dates confirmed. " + r.booked + " booked" + (r.waitlist ? ", " + r.waitlist + " waiting" : "") + (r.flagged ? ", " + r.flagged + " to follow up" : "")); });
+      }));
+    }
 
     // facilitator
     if (a === "w-add-toggle") { S.adding = !S.adding; return renderFac(); }
@@ -822,6 +987,9 @@
     if (a === "w-save") {
       return act(Promise.resolve().then(function () {
         var w = readWorkshopForm();
+        var old = d.workshops.filter(function (x) { return x.id === id; })[0], ticks = d.active.filter(function (s) { return d.can[id + "|" + s.id]; }).length;
+        if (collecting(d.cohort.phase) && ticks && (w.date !== old.date || w.start_time !== (old.start_time && hm(old.start_time)) || w.end_time !== (old.end_time && hm(old.end_time))) &&
+          !confirm(ticks + (ticks === 1 ? " student has" : " students have") + " ticked this date as it was. Their ticks stay, so check with them. Save the change?")) throw new Error("Not saved");
         return q(sb.from("course_workshops").update(w).eq("id", id));
       }).then(function () { return q(sb.rpc("course_promote", { p_workshop: id })); }).then(function () { return refresh("Saved"); }));
     }
