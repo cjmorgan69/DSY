@@ -35,5 +35,6 @@ the photo's time and GPS (exifr) name the nearest town (list in the page). A pho
 
 The owner was away from Sunday 29 November 2026 to the end of December. A reliever drove the vehicle and filled in the
 December pages by hand; the owner has sent them off and the last page used was 1234018 (owner, 2 Jan 2027). No Claude
-sheets for December. January 2027 starts at 1234019. Still needed before making January's sheets: the reliever's last
-odometer reading (ask the owner), to check that the Travel Diary's first January trip starts from it.
+sheets for December. January 2027 starts at 1234019. The reliever's last reading was 76838 (31 December,
+in the Travel Diary from the paper pages), and the diary's 1 January 2027 trip starts from it, so the chain is good.
+The diary holds only the reliever's last three December days; the rest are on the paper pages.
