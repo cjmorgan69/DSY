@@ -573,13 +573,17 @@ li[hidden]{display:none!important}
   var DESK = window.matchMedia ? window.matchMedia("(min-width: 900px)") : { matches: false };
   function monthOn() { return S.tab === "calendar" && !S.plan && !S.detail && DESK.matches && (S.calView || "month") === "month"; }
   function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  /* Within one day: leader-led sessions first, then everything else, each by start time (owner, 2 Jan 2027). */
+  function dayOrder(a, b) {
+    return (a.session_type === "leader" ? 0 : 1) - (b.session_type === "leader" ? 0 : 1) || String(a.start_time || "").localeCompare(String(b.start_time || ""));
+  }
   function renderMonth(list, t) {
     var m = S.month || t.slice(0, 7), first = parseDate(m + "-01"), start = new Date(first), cells = [];
     start.setDate(1 - ((first.getDay() + 6) % 7));
     var end = new Date(first.getFullYear(), first.getMonth() + 1, 0); end.setDate(end.getDate() + (7 - ((end.getDay() + 6) % 7) - 1));
     var byDay = {}; list.forEach(function (s) { (byDay[s.session_date] = byDay[s.session_date] || []).push(s); });
     for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-      var k = ymd(d), items = (byDay[k] || []).sort(function (a, b) { return String(a.start_time || "").localeCompare(String(b.start_time || "")); });
+      var k = ymd(d), items = (byDay[k] || []).sort(dayOrder);
       cells.push('<div class="day' + (k.slice(0, 7) !== m ? " out" : "") + (k === t ? " today" : "") + '" data-day="' + k + '"><span class="dn">' + d.getDate() + "</span>" + items.map(function (s) {
         if (s.ar) return '<a class="ms ar' + (s.session_date < t ? " past" : "") + '" href="../ar/course/" title="' + esc(arLabel(s) + " - " + arTime(s) + (s.location ? " - " + s.location : "") + " - " + s.group + " - " + s.booked + " booked") + '"><b>AR course · Day ' + esc(s.day) + "</b><span>" + esc(s.start_time ? hhmm(s.start_time) : "Time to be set") + "</span>" + (s.title ? "<span>" + esc(s.title) + "</span>" : "") + "</a>";
         var g = groupOf(s.group_id), ls = lessonsOf(s), team = s.session_type === "team", move = editableTeams().length > 0;
@@ -640,7 +644,7 @@ li[hidden]{display:none!important}
     if (month) return html + renderMonth(S.sessions.filter(function (s) {
       return inView(groupOf(s.group_id)) && (S.filter === "all" || s.group_id === S.filter) && (S.typeFilter === "all" || s.session_type === S.typeFilter);
     }).concat(arShown(t, true)), t);
-    list = list.concat(arShown(t, S.showPast)).sort(function (a, b) { return a.session_date < b.session_date ? -1 : a.session_date > b.session_date ? 1 : String(a.start_time || "").localeCompare(String(b.start_time || "")); });
+    list = list.concat(arShown(t, S.showPast)).sort(function (a, b) { return a.session_date < b.session_date ? -1 : a.session_date > b.session_date ? 1 : dayOrder(a, b); });
     if (!list.length) return html + '<div class="panel empty">No sessions to show.</div>';
     return html + '<ul class="panel list">' + list.map(function (s) {
       if (s.ar) return '<li><a class="item" href="../ar/course/" style="text-decoration:none;color:inherit">' + tile(s.session_date) +
