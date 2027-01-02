@@ -107,6 +107,13 @@ follows the leader to any device and two leaders on one computer don't share it.
 (`dsy-dash-gcal`) to the account once and removes it. Blank = Google Calendar for whoever is signed into Google.
 Column added by Claude 16 Nov 2026.
 
+## Training sessions panel: cluster shown first (owner, 2 Jan 2027)
+
+The owner's login has no cluster (lead instructor, can change everything), so the panel showed every cluster. Private
+column `user_settings.sessions_cluster` (Lower Eyre for the owner) now sets which cluster the panel opens on, with an
+All clusters button beside it. Display only: `profiles.cluster` stays blank, because setting it would take away editing
+of the other clusters. A real cluster from `my_access()` wins over it. The car dashboard still counts every cluster.
+
 ## Relief cover (16 Nov 2026)
 
 `/dashboard/relief/` (leader gate; linked from both dashboard footers). Owner: a leader can hand their access to a
