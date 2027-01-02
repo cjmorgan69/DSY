@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=20270102b">
+<link rel="stylesheet" href="theme.css?v=20270102c">
 <style>
 /* AR course card (member view): the student's AR course dates, separate from team sessions. */
 .ar-card { border-left: 5px solid var(--brand); }
@@ -64,10 +64,10 @@ li[hidden]{display:none!important}
 <div class="wrap" id="app"><p class="muted">Loading...</p></div>
 <div id="toast" class="toast" hidden></div>
 
-<script src="config.js?v=20270102b"></script>
-<script src="pwreveal.js?v=20270102b" defer></script>
-<script src="/shared/reminders.js?v=20270102b" defer></script>
-<script src="sa-dates.js?v=20270102b"></script>
+<script src="config.js?v=20270102c"></script>
+<script src="pwreveal.js?v=20270102c" defer></script>
+<script src="/shared/reminders.js?v=20270102c" defer></script>
+<script src="sa-dates.js?v=20270102c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (function () {
@@ -291,7 +291,13 @@ li[hidden]{display:none!important}
     var mine = up.filter(function (w) { return w.my; });
     var open = up.filter(function (w) { return !w.my && !arDayState(w.day); });
     var html = '<section class="panel pad stack ar-card"><div class="ar-head"><div><span class="eyebrow">Your course</span><h2>' + esc(a.cohort.course_name || "Ambulance Responder Course") + "</h2></div></div>";
-    html += mine.length ? '<ul class="ar-list">' + mine.map(function (w) { return arRow(w, title); }).join("") + "</ul>"
+    // Availability first: no Book buttons while the group is nominating (ticks are on /ar/course/).
+    var asking = a.cohort.phase === "nominating" || a.cohort.phase === "closed";
+    if (asking) {
+      html += a.cohort.nominating ? '<p>Tick every course date you can make. Closes ' + esc(new Date(a.cohort.nominate_closes + "T12:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }).replace(",", "")) +
+        '.</p><p><a class="btn" href="../ar/course/#student">Tick my dates</a></p>' : '<p class="small muted">Nominations have closed. Your facilitator is choosing the final dates.</p>';
+      mine = []; open = [];
+    } else html += mine.length ? '<ul class="ar-list">' + mine.map(function (w) { return arRow(w, title); }).join("") + "</ul>"
       : '<p class="small muted">' + (open.length ? "Nothing booked yet. Pick your dates below." : done >= total && total ? "All course days done. Well done." : "No dates to book yet. Your facilitator will add them.") + "</p>";
     if (open.length) {
       html += '<details class="ar-more"' + (S.arMore || !mine.length ? " open" : "") + '><summary>Dates to book (' + open.length + ")</summary>" +

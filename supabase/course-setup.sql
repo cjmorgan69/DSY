@@ -1,4 +1,5 @@
 -- AR course bookings app (/ar/course/), 13 Nov 2026.
+-- Run course-nominate.sql after this file: it replaces course_home, course_book and course_cant_make (2 Jan 2027).
 -- Replaces the Google Sheet app at /course/ for new groups. The old app and its sheet are not touched.
 -- Students sign in with their DSY account (ambulance ID + password). They are matched to a group by
 -- profiles.staff_id = course_students.staff_id (both normalised with norm_id).
