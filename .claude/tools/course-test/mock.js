@@ -3,7 +3,7 @@
    The functions mirror supabase/course-setup.sql and course-nominate.sql: change them together. */
 (function () {
   "use strict";
-  var KEY = "dsy-course-test-v1", DB, who = "L", n = 0;
+  var KEY = "dsy-course-test-v2", DB, who = "L", n = 0;
   var id = function (p) { return p + "-" + (++DB.seq); };
   var now = function () { return new Date(Date.now() + (n++ % 1000)).toISOString(); };
   var today = function () { return new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Adelaide" }); };
@@ -17,7 +17,7 @@
     [7, "2027-03-20", "09:00", "16:00", "Cummins"], [7, "2027-03-21", "09:00", "16:00", "Cummins"], [8, "2027-04-03", "09:00", "16:00", "Cummins"], [8, "2027-04-04", "09:00", "16:00", "Cummins"], [9, "2027-04-17", "09:00", "16:00", "Cummins"], [9, "2027-04-18", "09:00", "16:00", "Cummins"]];
   function seed() {
     DB = { seq: 0, course_cohorts: [], course_days: [], course_workshops: [], course_students: [], course_bookings: [], course_attendance: [], course_unavailable: [], course_availability: [], course_events: [], course_induction: [] };
-    DB.course_cohorts.push({ id: "g1", name: "2027 draft (test copy)", course_name: "Ambulance Responder Course", total_days: 8, cancel_cutoff_hours: 48, archived: false, phase: "booking", nominate_closes: null, created_at: now() });
+    DB.course_cohorts.push({ id: "g1", name: "2027 draft (test copy)", course_name: "Ambulance Responder Course", total_days: 10, cancel_cutoff_hours: 48, archived: false, phase: "booking", nominate_closes: null, created_at: now() });
     DAYS.forEach(function (d) { DB.course_days.push({ cohort_id: "g1", day_number: d[0], title: d[1], links: [], extra: !!d[2] }); });
     DATES.forEach(function (w) { DB.course_workshops.push({ id: id("w"), cohort_id: "g1", day_number: w[0], date: w[1], start_time: w[2] + ":00", end_time: w[3] + ":00", location: w[4], capacity: null, notes: "", cancelled: false }); });
     PEOPLE.forEach(function (p, i) { DB.course_students.push({ id: "s" + (i + 1), cohort_id: "g1", staff_id: "90000" + (i + 1), first_name: p, last_name: "Sample", active: true }); });

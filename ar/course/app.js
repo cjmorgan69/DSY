@@ -517,6 +517,16 @@
       (extra ? '<button class="b-x" type="button" data-act="b-rm" aria-label="Remove this date">×</button>' : "") +
       '<input class="b-loc" placeholder="Location (blank = the one below)" aria-label="Location for this Day ' + n + ' date"></div>';
   }
+  // Dates already in the group open filled in, so the builder shows the whole course and can change it.
+  function savedDates(d, n) {
+    return d.workshops.filter(function (w) { return w.day_number === n && !w.cancelled && w.date >= todayIso(); })
+      .sort(function (a, b) { return a.date + (a.start_time || "") < b.date + (b.start_time || "") ? -1 : 1; });
+  }
+  function savedLine(w) {
+    var lab = ' for Day ' + w.day_number + ", " + esc(shortDate(w.date)) + '"';
+    return '<div class="b-when saved" data-id="' + w.id + '"><input type="date" class="b-date" value="' + w.date + '" aria-label="Date' + lab + '><input class="b-loc" value="' + esc(w.location || "") + '" placeholder="Location" aria-label="Location' + lab +
+      '><input type="time" class="b-start" value="' + (w.start_time ? hm(w.start_time) : "") + '" aria-label="Start' + lab + '><span class="small muted">to</span><input type="time" class="b-fin" value="' + (w.end_time ? hm(w.end_time) : "") + '" aria-label="Finish' + lab + "></div>";
+  }
   function consRow(n, unticked) {
     return '<div class="b-row cons" data-day="' + n + '" data-title="Consolidation" data-extra="1"><label class="check"><input type="checkbox" class="b-pick"' + (unticked ? "" : " checked") + '> <span><b>Day ' + n +
       '</b> <span class="b-title">· Consolidation (extra, not counted in the days to complete)</span></span></label>' +
@@ -542,21 +552,21 @@
       if (tpl && tpl.extra && n !== 0) return consRow(n, true);
       var cons = isExtra(d, n) && n !== 0;
       var title = d.dayTitle[n] || (tpl ? tpl.title : "") || "";
-      var have = d.workshops.filter(function (w) { return w.day_number === n && !w.cancelled; }).length;
+      var saved = savedDates(d, n), have = saved.length;
       return '<div class="b-row' + (cons ? " cons" : "") + '" data-day="' + n + '"' + (tpl ? ' data-title="' + esc(tpl.title) + '"' + (tpl.extra ? ' data-extra="1"' : "") : "") +
-        '><label class="check"><input type="checkbox" class="b-pick"> <span><b>' + dayName(n) + "</b>" + (n === 0 ? ' <span class="b-title">· before the course, once they have a SAAS ID</span>' : title ? ' <span class="b-title">· ' + esc(title) + (cons ? " (extra)" : "") + "</span>" : "") +
-        (have ? ' <span class="chip">' + have + (have === 1 ? " date" : " dates") + " already</span>" : "") + "</span></label>" +
-        '<div class="b-dates">' + whenLine(n) + '</div><button class="link small" type="button" data-act="b-more">+ Another date for ' + dayName(n) + "</button></div>";
+        '><label class="check"><input type="checkbox" class="b-pick"' + (have ? " checked disabled" : "") + "> <span><b>" + dayName(n) + "</b>" + (n === 0 ? ' <span class="b-title">· before the course, once they have a SAAS ID</span>' : title ? ' <span class="b-title">· ' + esc(title) + (cons ? " (extra)" : "") + "</span>" : "") +
+        (have ? ' <span class="chip">' + have + (have === 1 ? " date" : " dates") + "</span>" : "") + "</span></label>" +
+        '<div class="b-dates">' + (have ? saved.map(savedLine).join("") : whenLine(n)) + '</div><button class="link small" type="button" data-act="b-more">+ Another date for ' + dayName(n) + "</button></div>";
     }).join("");
-    return '<section class="panel pad stack"><h2>Build the course</h2><p class="small muted">Tick a day, then give it a date and start time. Adding a date ticks the day for you. ' +
+    return '<section class="panel pad stack"><h2>Build the course</h2><p class="small muted">' + (d.workshops.some(function (w) { return !w.cancelled && w.date >= todayIso(); }) ? "The dates you already have are filled in. Change any of them here, or add more. To cancel one, close this and tap it in the list. " : "Tick a day, then give it a date and start time. Adding a date ticks the day for you. ") +
       (avail ? 'Use "Another date" to give students options: they tick every one they can make, and you choose one later.' : 'Use "Another date" to run the same day more than once: students book the one that suits them.') + " Each date can have its own location.</p>" +
       '<div class="mode ' + (avail ? "ask" : "book") + '"><div><b>' + (avail ? "These are options, not bookings" : "Students can book these as soon as you add them") + "</b></div>" +
       (c.phase === "booking" || c.phase === "planned" ? '<button class="btn ghost" data-act="mode-change">Change</button>' : "") + "</div>" +
       '<div id="b-rows">' + rows + '</div><button class="btn ghost" type="button" data-act="b-cons">+ Add a consolidation day</button><div class="grid2">' +
-      '<div class="field"><label for="b-end">Finish (optional, all days)</label><input id="b-end" type="time"></div>' +
-      '<div class="field"><label for="b-loc">Location (any date left blank)</label><input id="b-loc" placeholder="e.g. Cummins station"></div>' +
-      '<div class="field"><label for="b-cap">Places (blank = no limit)</label><input id="b-cap" type="number" min="1" inputmode="numeric"></div></div>' +
-      '<div class="row"><button class="btn" data-act="b-save">Add the ticked days</button><button class="btn ghost" data-act="b-toggle">Close</button></div></section>';
+      '<div class="field"><label for="b-end">Finish (optional, new dates)</label><input id="b-end" type="time"></div>' +
+      '<div class="field"><label for="b-loc">Location (new dates left blank)</label><input id="b-loc" placeholder="e.g. Cummins station"></div>' +
+      '<div class="field"><label for="b-cap">Places (new dates, blank = no limit)</label><input id="b-cap" type="number" min="1" inputmode="numeric"></div></div>' +
+      '<div class="row"><button class="btn" data-act="b-save">Save dates</button><button class="btn ghost" data-act="b-toggle">Close</button></div></section>';
   }
 
   /* ---- Students from the people list (course_people(): ID, name, teams, signed up) ---- */
@@ -1010,12 +1020,21 @@
       return;
     }
     if (a === "b-save") {
-      var cap = $("b-cap").value.trim(), ws = [], titles = [], missing = [];
+      var cap = $("b-cap").value.trim(), ws = [], titles = [], missing = [], edits = [], blank = 0;
       [].forEach.call(document.querySelectorAll(".b-row"), function (r) {
         if (!r.querySelector(".b-pick").checked) return;
         var n = +r.getAttribute("data-day"), newTitle = r.getAttribute("data-title"), extra = r.getAttribute("data-extra") === "1", dated = 0;
         [].forEach.call(r.querySelectorAll(".b-when"), function (l) {
-          var date = l.querySelector(".b-date").value;
+          var date = l.querySelector(".b-date").value, wid = l.getAttribute("data-id");
+          if (wid) {
+            dated++;
+            if (!date) { blank++; return; }
+            var old = d.workshops.filter(function (w) { return w.id === wid; })[0];
+            var now = { date: date, start_time: l.querySelector(".b-start").value || null, end_time: l.querySelector(".b-fin").value || null, location: l.querySelector(".b-loc").value.trim() };
+            var time = now.date !== old.date || now.start_time !== (old.start_time ? hm(old.start_time) : null) || now.end_time !== (old.end_time ? hm(old.end_time) : null);
+            if (time || now.location !== (old.location || "")) { now.updated_at = new Date().toISOString(); edits.push({ id: wid, row: now, told: time && d.active.some(function (s) { var b = d.book[wid + "|" + s.id]; return d.can[wid + "|" + s.id] || (b && b.status !== "cancelled"); }) }); }
+            return;
+          }
           if (!date) return;
           dated++;
           ws.push({ cohort_id: S.cohortId, day_number: n, date: date, start_time: l.querySelector(".b-start").value || null, end_time: $("b-end").value || null,
@@ -1027,10 +1046,15 @@
       // A group built from the AR days (none saved yet) gets its days to complete: every AR day except consolidation.
       var setTotal = !d.dayList.length && !d.cohort.total_days ? q(sb.from("course_cohorts").update({ total_days: AR_CORE }).eq("id", S.cohortId)) : null;
       if (missing.length) return toast("Give Day " + missing.join(", Day ") + " a date, or untick it", true);
-      if (!ws.length) return toast("Tick at least one day and give it a date", true);
-      return act(q(sb.from("course_workshops").insert(ws)).then(function () {
+      if (blank) return toast("One of your saved dates is blank. Put a date in, or close this and cancel it from the list", true);
+      if (!ws.length && !edits.length) return toast("Nothing has changed. Change a date or add one first", true);
+      var told = edits.filter(function (x) { return x.told; }).length;
+      if (told && !confirm("Students have already booked or ticked " + (told === 1 ? "a date" : told + " dates") + " you are changing. Their bookings and ticks stay, so check with them. Save the changes?")) return;
+      return act(Promise.all(edits.map(function (x) { return q(sb.from("course_workshops").update(x.row).eq("id", x.id)); })).then(function () {
+        return ws.length ? q(sb.from("course_workshops").insert(ws)) : null;
+      }).then(function () {
         if (titles.length) return q(sb.from("course_days").upsert(titles));
-      }).then(function () { return setTotal; }).then(function () { S.building = false; if (setTotal) d.cohort.total_days = AR_CORE; return refresh(ws.length + (ws.length === 1 ? " date added" : " dates added")); }));
+      }).then(function () { return setTotal; }).then(function () { S.building = false; if (setTotal) d.cohort.total_days = AR_CORE; return refresh([ws.length ? ws.length + " added" : "", edits.length ? edits.length + " changed" : ""].filter(Boolean).join(", ")); }));
     }
     if (a === "p-toggle") {
       S.picking = !S.picking; S.pSel = {};

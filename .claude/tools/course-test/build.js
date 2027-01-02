@@ -31,7 +31,7 @@ body { overflow-x: clip; }
   <div><label for="t-who">You are looking as</label><select id="t-who"></select></div>
   <div class="row"><button id="t-fill" type="button">Fill in the other students' answers</button><button id="t-reset" type="button">Start again</button></div>
   <details><summary>What to try</summary><ol class="small">
-    <li>As the leader, tap Build the course, then Ask for availability first.</li>
+    <li>As the leader, tap Build the course, then Ask for availability first. Your 2027 draft dates are already filled in: change any you like.</li>
     <li>Tap Open it and open the group to students.</li>
     <li>Switch to a student and tick some dates.</li>
     <li>Tap Fill in the other students' answers, then switch back to the leader.</li>

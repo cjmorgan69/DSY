@@ -304,3 +304,9 @@ label.tick { flex-wrap: nowrap; }
 .previewbar { background: var(--yellow-light); border-bottom: 2px solid #e5c76b; }
 .previewbar > div { width: min(760px, 100%); margin: 0 auto; padding: .8rem 1rem .3rem; display: flex; flex-direction: column; gap: .5rem; }
 .previewbar select { background: #fff; }
+/* Builder: a date already in the group (date and place, then start to finish) */
+.b-when.saved { align-items: center; }
+.b-dates .b-when.saved .b-loc { flex: 1 1 0; width: 0; }
+.b-dates .b-when.saved .b-date { flex: 1 1 45%; }
+.b-dates .b-when.saved .b-loc { flex: 1 1 40%; }
+.b-dates .b-when.saved .b-start, .b-dates .b-when.saved .b-fin { flex: 1 1 35%; }

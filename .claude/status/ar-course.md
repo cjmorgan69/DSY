@@ -252,6 +252,7 @@ on a branch, not merged, no PR yet; tried as a private claude.ai page ("Course b
 3. The student availability page has its own title, blue colours and "This is not a booking"; booking stays green.
 4. Student view (`#preview`) is a read-only preview of the chosen group as any of its students; `#student` is still
    the person's own enrolment (the training calendar card links there).
+5. Build the course opens with the dates already in the group filled in and editable (owner, 2 Jan 2027); before, the boxes were blank.
 Rebuild the test page: `node .claude/tools/course-test/build.js <out.html>` (real app.js and course.css over an in-memory
 copy of the database rules, `mock.js`), then republish to the same private page.
 To go live: owner's OK, then run `supabase/course-nominate.sql` again on the live database (adds `planned`; NOT applied
